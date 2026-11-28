@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.2.0](https://github.com/simpel/bibi/compare/@bibi/mail-v1.1.0...@bibi/mail-v1.2.0) (2026-11-28)
+
+
+### Features
+
+* customers accept, ask for changes or decline a quote by link, and the brand moves to the organization ([85f5007](https://github.com/simpel/bibi/commit/85f50072f75cf1e7ddd7a9b4bc3df083a69d60ff))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.1.1
+    * @bibi/core bumped to 7.0.0
+    * @bibi/i18n bumped to 5.1.0
+    * @bibi/logger bumped to 0.2.1
+
 ## [1.1.0](https://github.com/simpel/bibi/compare/@bibi/mail-v1.0.0...@bibi/mail-v1.1.0) (2026-11-27)
 
 
