@@ -863,7 +863,7 @@ One table held for `[startsAt, endsAt)`: for a reservation (`RESERVATION`, `rese
 ### BookingPage (`BookingPage`)
 The organization's public booking page, lightly white-labelled. One per organization. Owned: `slug` (unique), intro and policy per locale (`sv`, `en`), `embedOrigins` (https origins; plain strings, ADR 0056 allows values that are not ids), `published`, and its guest lists (`BookingPageList` join rows: the lists whose values guests count, in order). `bookingPage.get|update` (`diningSetup:*`).
 
-> **Deprecated (ADR 0124):** `logoKey`, `coverKey`, `accentColor`, `contactPhone` and `contactEmail` are no longer read or written; the brand and public contact details are on `OrganizationProfile`. The columns are dropped in a later release (expand/contract, ADR 0013).
+> **Brand (ADR 0124):** the page has no logo, cover, accent colour or contact details of its own; they are the organization's brand on `OrganizationProfile`.
 
 ### Changes on existing entities
 - A layout's seated pieces are tables once a sitting uses it; `FloorElement.label` is the table number.

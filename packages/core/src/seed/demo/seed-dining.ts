@@ -6,7 +6,6 @@ import { setDiningServiceException } from "../../features/dining-service/excepti
 import { createDiningService } from "../../features/dining-service/operations";
 import { createLayout } from "../../features/floor-plan/layout-operations";
 import { getFloorPlan } from "../../features/floor-plan/plan-operations";
-import { updateOrganizationProfile } from "../../features/organization-profile/operations";
 import { saveTableCombinations } from "../../features/table-combination/operations";
 import type { ExecuteContext } from "../../operations/context";
 import { execute } from "../../operations/execute";
@@ -167,12 +166,7 @@ async function seedDiningRoom({
   }
   const { page } = dining;
   if (page) {
-    // The colour and contact details are the organization's brand (ADR 0124).
-    const { accentColor, contactPhone, contactEmail, ...texts } = page;
-    const brand = { accentColor, contactPhone, contactEmail };
-    const branded = await execute({ operation: updateOrganizationProfile, input: brand, context });
-    if (!branded.ok) return branded;
-    const input = { ...texts, slug: org.slug, published: true, embedOrigins: [] as string[] };
+    const input = { ...page, slug: org.slug, published: true, embedOrigins: [] as string[] };
     const published = await execute({ operation: updateBookingPage, input, context });
     if (!published.ok) return published;
   }

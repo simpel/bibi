@@ -282,15 +282,10 @@ model BookingPage {
   organizationId String            @unique
   /// The first part of the public address `/book/<slug>/<room>`; unique across organizations.
   slug           String            @unique
-  /// Deprecated (ADR 0124): the brand moved to `OrganizationProfile`. No longer read or written;
-  /// dropped in a later release (expand/contract, ADR 0013). The same holds for the contact fields.
-  logoKey        String?
-  coverKey       String?
-  accentColor    String?
+  /// Logo, cover, accent colour and contact details are the organization's brand
+  /// (`OrganizationProfile`, ADR 0124), not the page's.
   intro          Json              @default("{}")
   policy         Json              @default("{}")
-  contactPhone   String?
-  contactEmail   String?
   /// Https origins allowed to embed the page (`frame-ancestors`); values, not ids (ADR 0056).
   embedOrigins   String[]
   published      Boolean           @default(false)

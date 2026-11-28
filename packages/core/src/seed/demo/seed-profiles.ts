@@ -77,8 +77,9 @@ export async function seedDemoProfiles({
     city: venue.city,
   };
   const orgNumber = org.finance?.orgNumber ?? null;
-  // The contact details stay as the dining seed set them: they are the brand (ADR 0124).
-  const input = { legalName: org.name, orgNumber, ...address };
+  // The contact details and colour are the brand on public pages and emails (ADR 0124).
+  const brand = org.config.brand ?? { contactEmail: null };
+  const input = { legalName: org.name, orgNumber, ...address, ...brand };
   const saved = await execute({ operation: updateOrganizationProfile, input, context });
   if (!saved.ok) return saved;
   const users = [...userIds.entries()];

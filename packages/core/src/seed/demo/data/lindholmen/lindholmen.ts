@@ -101,6 +101,12 @@ export const lindholmen: DemoOrg = {
       postalCode: "417 56",
       city: "Göteborg",
     },
+    brand: {
+      accentColor: "#0b5c7a",
+      contactPhone: "+46 31 555 01 00",
+      contactEmail: "hej@lindholmen-demo.bibi.test",
+      quoteValidityDays: 10,
+    },
     venueHours: lindholmenHours,
     items,
     floorPlans: [...lindholmenFloorPlans, kajenFloorPlan, terrassenFloorPlan],

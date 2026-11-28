@@ -138,7 +138,6 @@ const kajenDining: DemoDining = {
     },
   ],
   page: {
-    accentColor: "#0b5c7a",
     intro: {
       sv: "Boka bord i Kajen med utsikt över älven. Lunch vardagar och middag tisdag till lördag.",
       en: "Book a table in Kajen with a view of the river. Lunch on weekdays and dinner Tuesday to Saturday.",
@@ -147,8 +146,6 @@ const kajenDining: DemoDining = {
       sv: "Avboka kostnadsfritt senast tre timmar före. För sällskap från åtta personer tas en deposition på 200 kr per person.",
       en: "Cancel free of charge up to three hours before. Parties of eight or more pay a deposit of SEK 200 per person.",
     },
-    contactPhone: "+46 31 555 01 00",
-    contactEmail: "kajen@lindholmen-demo.bibi.test",
   },
 };
 

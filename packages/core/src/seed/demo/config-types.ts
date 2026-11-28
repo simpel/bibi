@@ -206,16 +206,10 @@ export type DemoDining = {
   /** Guests the seeded reservations rotate through, and list values for need counts. */
   guests: readonly { name: string; phone: string }[];
   needs: readonly { list: string; value: string }[];
-  /**
-   * The organization's one booking page (its address is the organization's slug); set on one
-   * room. The accent colour and contact details are saved as the organization's brand (ADR 0124).
-   */
+  /** The organization's one booking page (its address is the organization's slug); set on one room. */
   page?: {
-    accentColor: string;
     intro: { sv: string; en: string };
     policy: { sv: string; en: string };
-    contactPhone: string;
-    contactEmail: string;
   };
 };
 
@@ -233,6 +227,16 @@ export type DemoConfig = {
     postalCode: string;
     city: string;
     timeZone?: string;
+  };
+  /**
+   * The organization's brand on its booking, quote and payment pages and customer emails, and
+   * its quote validity days (ADR 0124), set with `organizationProfile.update`.
+   */
+  brand?: {
+    accentColor: string;
+    contactPhone: string;
+    contactEmail: string;
+    quoteValidityDays?: number;
   };
   /** The venue's opening hours (ADR 0064 rule 10), set with `venueHours.set`. */
   venueHours: HoursPattern;

@@ -35,6 +35,6 @@
 
 ## Consequences
 - The state machine table in core gains `SENT → CHANGES_REQUESTED`, and the tests cover it.
-- The migration copies logo, cover and accent colour from `BookingPage` to the profile. It fills empty profile contact fields from the booking page, keeps the profile's values where both are set. The booking page's columns are no longer read and are dropped in a later release (expand/contract, ADR 0013).
+- The migration copies logo, cover and accent colour from `BookingPage` to the profile. It fills empty profile contact fields from the booking page, keeps the profile's values where both are set. With no customers yet, a second migration in the same release drops the booking page's columns instead of a later contract step (ADR 0013).
 - The reminder needs `Quote.reminderSentAt` so it goes out only once.
 - Everyone who answers for or follows the order is notified of every customer answer (`QUOTE_ANSWERED`), and the order's quote shows the message.

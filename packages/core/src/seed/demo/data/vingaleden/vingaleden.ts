@@ -44,6 +44,11 @@ export const vingaleden: DemoOrg = {
       // The venue override (ADR 0064): same offset as the organization, so times read the same.
       timeZone: "Europe/Oslo",
     },
+    brand: {
+      accentColor: "#1f5f3f",
+      contactPhone: "+46 31 555 02 00",
+      contactEmail: "bokning@vingaleden-demo.bibi.test",
+    },
     venueHours: saltholmenHours,
     items,
     floorPlans: vingaledenFloorPlans,
