@@ -40,6 +40,8 @@ export const previewPipelineSetup = defineOperation({
 export const activatePipelineSetup = defineOperation({
   name: "pipelineSetup.activate",
   kind: "command",
+  // Types, states, statuses and the grid in one transaction: a busy server needs more than 5 s.
+  transactionTimeoutMs: 30_000,
   description:
     "Save a pipeline setup (the same draft as pipelineSetup.preview, which must have no " +
     "errors) as one audited batch through the normal operations: new item types are created, " +

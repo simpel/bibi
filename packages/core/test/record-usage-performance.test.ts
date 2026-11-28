@@ -49,6 +49,7 @@ describe("field usage on the record supertable (ADR 0056)", () => {
       timings.push(performance.now() - started);
       expect(usage.total).toBe(LINES / EVERY);
     }
-    expect(Math.max(...timings)).toBeLessThan(50);
+    // The fastest run: a missing index is slow every time, other test workers only now and then.
+    expect(Math.min(...timings)).toBeLessThan(50);
   });
 });

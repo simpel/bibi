@@ -1,4 +1,4 @@
-import { loadTestEnv } from "@bibi/config/load-test-env";
+import { loadTestEnv, TEST_MAX_WORKERS } from "@bibi/config/load-test-env";
 import { defineConfig } from "vitest/config";
 
 // Root `.env` with DATABASE_URL moved to `<db>_test` (never the dev database), AI key blanked.
@@ -7,8 +7,8 @@ loadTestEnv();
 export default defineConfig({
   test: {
     include: ["test/**/*.test.ts"],
-    // Tests hit the real Postgres; run files serially to keep connection count low.
-    fileParallelism: false,
+    // Files run in parallel against the real Postgres; each test makes its own organization.
+    maxWorkers: TEST_MAX_WORKERS,
     testTimeout: 20_000,
   },
 });

@@ -22,6 +22,12 @@ const BLANKED = [
   "VISMA_CLIENT_SECRET",
 ];
 
+/**
+ * Parallel test files per package. Each test makes its own organization, so files share no data;
+ * with 3 connections per worker, the database packages Turbo runs at once stay below Postgres' 100.
+ */
+export const TEST_MAX_WORKERS = 4;
+
 export function loadTestEnv(): void {
   loadRootEnv();
   const url = testDatabaseUrl({
@@ -30,4 +36,6 @@ export function loadTestEnv(): void {
   });
   if (url) process.env.DATABASE_URL = url;
   for (const key of BLANKED) process.env[key] = "";
+  // A small pool per worker keeps the parallel workers below max_connections (TEST_MAX_WORKERS).
+  process.env.DATABASE_POOL_MAX = "3";
 }
