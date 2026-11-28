@@ -58,7 +58,8 @@ export async function createOrder({ page }: PageInput): Promise<string> {
 
 /** The back of a column in customize mode. */
 export const columnBack = ({ page, name }: PageInput & { name: string }) =>
-  page.locator(`[data-slot="kanban-phase-back"][aria-label="${name}"]`);
+  // A hidden copy of a column can still be in the DOM right after a navigation: take the shown one.
+  page.locator(`[data-slot="kanban-phase-back"][aria-label="${name}"]`).filter({ visible: true });
 
 /** A status chip's drag handle (the chip's first button; the second opens its menu). */
 export const chip = ({ scope, name }: { scope: Page | Locator; name: string }) =>
