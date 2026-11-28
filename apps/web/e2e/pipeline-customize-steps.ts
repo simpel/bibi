@@ -58,7 +58,8 @@ export async function createOrder({ page }: PageInput): Promise<string> {
 
 /** The back of a column in customize mode. */
 export const columnBack = ({ page, name }: PageInput & { name: string }) =>
-  // A hidden copy of a column can still be in the DOM right after a navigation: take the shown one.
+  // Right after a page load React streams the board into a hidden `<div id="S:n">` before it
+  // swaps it into place, so a hidden copy of a column can exist for a moment: take the shown one.
   page.locator(`[data-slot="kanban-phase-back"][aria-label="${name}"]`).filter({ visible: true });
 
 /** A status chip's drag handle (the chip's first button; the second opens its menu). */
