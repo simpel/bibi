@@ -468,7 +468,11 @@
         "questions": {
           "setUp": {
             "question": "How do I set up table booking?",
-            "answer": "Open the room under **Items**, go to its **Layouts** tab and click **Take table bookings in this room**. Give it an address word. (You can also do this under **Administration**, **Table booking**, **Dining rooms**.)\nOpen **Booking settings** to create its **Sittings** (for example Lunch and Dinner), number its tables and join tables into **Combinations**. Use **Open bookings until** to say how far ahead guests can book, and **Exceptions** to close a date.\nBack on **Table booking**, fill in the **Booking page** with logo, colour and texts, then switch on **Published**."
+            "answer": "Open the room under **Items**, go to its **Layouts** tab and click **Take table bookings in this room**. Give it an address word. (You can also do this under **Administration**, **Table booking**, **Dining rooms**.)\nOpen **Booking settings** to create its **Sittings** (for example Lunch and Dinner), number its tables and join tables into **Combinations**. Use **Open for booking** to say how far ahead guests can book, and **Exceptions** to close a date.\nBack on **Table booking**, fill in the **Booking page** with logo, colour and texts, then switch on **Published**."
+          },
+          "bookingDates": {
+            "question": "How do I choose which dates guests can book?",
+            "answer": "Open the room's **Booking settings** and find **Open for booking**. Set a **First day guests can book**, for example when you open for the season, and a **Last day guests can book**. Clear a date with its cross.\nIf you would rather keep a window that moves with the calendar, fill in **open this many days ahead**, for example 90. Guests can then always book from today up to that many days ahead. Leave it empty to let each sitting decide."
           },
           "phoneBooking": {
             "question": "How do I take a phone booking?",

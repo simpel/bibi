@@ -468,7 +468,11 @@
         "questions": {
           "setUp": {
             "question": "Hur ställer jag in bordsbokning?",
-            "answer": "Öppna rummet under **Artiklar**, gå till fliken **Möbleringar** och klicka på **Ta emot bordsbokningar i det här rummet**. Ge det ett adressord. (Du kan också göra det under **Administration**, **Bordsbokning**, **Matsalsrum**.)\nÖppna **Bokningsinställningar** för att skapa dess **Sittningar** (till exempel Lunch och Middag), numrera borden och slå ihop bord till **Kombinationer**. Med **Öppna bokningar till** säger du hur långt fram gäster kan boka, och med **Undantag** stänger du ett datum.\nTillbaka på **Bordsbokning** fyller du i **Bokningssida** med logotyp, färg och texter och slår sedan på **Publicerad**."
+            "answer": "Öppna rummet under **Artiklar**, gå till fliken **Möbleringar** och klicka på **Ta emot bordsbokningar i det här rummet**. Ge det ett adressord. (Du kan också göra det under **Administration**, **Bordsbokning**, **Matsalsrum**.)\nÖppna **Bokningsinställningar** för att skapa dess **Sittningar** (till exempel Lunch och Middag), numrera borden och slå ihop bord till **Kombinationer**. Med **Öppet för bokning** säger du hur långt fram gäster kan boka, och med **Undantag** stänger du ett datum.\nTillbaka på **Bordsbokning** fyller du i **Bokningssida** med logotyp, färg och texter och slår sedan på **Publicerad**."
+          },
+          "bookingDates": {
+            "question": "Hur väljer jag vilka datum gäster kan boka?",
+            "answer": "Öppna rummets **Bokningsinställningar** och leta upp **Öppet för bokning**. Ange en **Första dag gäster kan boka**, till exempel när säsongen börjar, och en **Sista dag gäster kan boka**. Rensa ett datum med dess kryss.\nVill du hellre ha ett fönster som flyttar sig med kalendern fyller du i **öppet så här många dagar framåt**, till exempel 90. Då kan gäster alltid boka från idag och så många dagar framåt. Lämna det tomt så bestämmer varje sittning själv."
           },
           "phoneBooking": {
             "question": "Hur tar jag en telefonbokning?",

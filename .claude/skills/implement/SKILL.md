@@ -31,7 +31,7 @@ Decide before you build. The test is how many independent pieces there are, not 
 - **You own the rest:** integration, the parity and isolation tests, `pnpm check`, the commit and the push.
 
 ## 4. Build by kind of work
-- **Feature:** core first, adapters in the same change (ADR 0003). Order: Prisma schema and migration → core operation(s) → GraphQL, REST, MCP → web (`web-surfaces.ts`) and generative UI (`tool-ui-registry.ts`) → i18n (sv and en) → seed data → docs.
+- **Feature:** core first, adapters in the same change (ADR 0003). Order: Prisma schema and migration → core operation(s) → GraphQL, REST, MCP → web (`web-surfaces.ts`) and generative UI (`tool-ui-registry.ts`) → i18n (sv and en) → seed data → docs → `/support` and `/developers`.
 - **Bugfix:** write the smallest failing test first and see it fail for the reported reason. Fix the root cause minimally, then show the same test passes.
 - **Tech debt:** no behaviour change. Existing tests pass unmodified.
 - **Test:** tests only, no production code.
@@ -47,6 +47,7 @@ Decide before you build. The test is how many independent pieces there are, not 
 - **Lists:** paginate or search server-side, no N+1.
 - **UI text:** through next-intl, the same keys in `sv.json` and `en.json`. No domain words in code: behaviour comes from org data (ADR 0021).
 - **Docs:** a domain change updates `docs/domain-model.md` and `docs/artifacts/domain-model.html` together.
+- **Support pages:** anything a user sees that is new or changed adds or edits its question under `support.topics` in `packages/i18n/messages/{sv,en}/support.json` (a bigger flow also updates `support.guides`); API, GraphQL and MCP changes go to `docs.json` for `/developers`. Only what is built, never a Proposed ADR. Before committing, check that every UI label named in an answer exists. Say in the report which questions you added or edited, or why none.
 - **Seed data:** work that adds or changes data or behaviour updates the demo seed (`packages/core/src/seed/demo/`, `docs/demo-seed.md`), or has a reason for no seed change.
 - **Out of scope:** never fix it here. Tell the user in the report.
 
@@ -64,4 +65,4 @@ Decide before you build. The test is how many independent pieces there are, not 
 - Remove the worktree from the main checkout: `pnpm wt:rm <name> --delete-branch`. It drops both databases and frees the port block. When you stop without pushing, keep the worktree and tell the user its path.
 
 ## 8. Report
-In a few lines, tell the user: the commit and its PR link, what changed, whether the worktree was removed, what was verified, which subagents you used for what.
+In a few lines, tell the user: the commit and its PR link, what changed, the support questions added or edited, whether the worktree was removed, what was verified, which subagents you used for what.
