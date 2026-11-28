@@ -25,8 +25,10 @@ const BLANKED = [
 /**
  * Parallel test files per package. Each test makes its own organization, so files share no data;
  * with 3 connections per worker, the database packages Turbo runs at once stay below Postgres' 100.
+ * CI runs every database package at once on a few cores: four workers each starved the heavy tests
+ * (the demo seed passed 180 s), so CI gets two.
  */
-export const TEST_MAX_WORKERS = 4;
+export const TEST_MAX_WORKERS = process.env.CI ? 2 : 4;
 
 export function loadTestEnv(): void {
   loadRootEnv();
