@@ -5,6 +5,7 @@ import {
   createQuote,
   declineQuote,
   expireQuote,
+  getQuoteLink,
   type QuoteCreateInput,
   type QuoteDto,
   type QuoteIdInput,
@@ -14,6 +15,7 @@ import {
   sendQuote,
   updateQuote,
 } from "@bibi/core";
+import type { QuoteSendInput } from "@bibi/core/schemas";
 import type { ActionResult } from "@/lib/action-result";
 import { runOperation } from "@/server/run-operation";
 import { toActionResult } from "@/server/to-action-result";
@@ -38,8 +40,21 @@ export async function reviseQuoteAction({ id }: QuoteIdInput): Promise<ActionRes
   return toActionResult({ result: await runOperation({ operation: reviseQuote, input: { id } }) });
 }
 
-export async function sendQuoteAction({ id }: QuoteIdInput): Promise<ActionResult<QuoteDto>> {
-  return toActionResult({ result: await runOperation({ operation: sendQuote, input: { id } }) });
+/** Sends the quote (ADR 0124): `notify` false skips the email, the link is then shared by hand. */
+export async function sendQuoteAction({
+  id,
+  notify,
+}: QuoteSendInput): Promise<ActionResult<QuoteDto>> {
+  return toActionResult({
+    result: await runOperation({ operation: sendQuote, input: { id, notify } }),
+  });
+}
+
+/** The customer's quote page link, for staff to copy (`quote:write`). */
+export async function getQuoteLinkAction({
+  id,
+}: QuoteIdInput): Promise<ActionResult<{ url: string | null }>> {
+  return toActionResult({ result: await runOperation({ operation: getQuoteLink, input: { id } }) });
 }
 
 export async function acceptQuoteAction({ id }: QuoteIdInput): Promise<ActionResult<QuoteDto>> {

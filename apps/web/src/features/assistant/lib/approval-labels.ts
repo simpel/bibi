@@ -92,6 +92,8 @@ export const FIELD_KEYS = [
   "statusId",
   "reason",
   "archiveRetentionDays",
+  "quoteValidityDays",
+  "notify",
   ...PEOPLE_FIELD_KEYS,
   ...PIPELINE_FIELD_KEYS,
   ...MONEY_FIELD_KEYS,

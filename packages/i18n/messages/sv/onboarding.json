@@ -300,6 +300,27 @@
       "saved": "Arkivperioden har sparats.",
       "readOnly": "Du kan se den här inställningen men inte ändra den."
     },
+    "quoteValidity": {
+      "label": "Offerter är giltiga i (dagar)",
+      "hint": "Hur länge en skickad offert kan besvaras, från 1 till 90 dagar. Det är standard när du skickar en offert utan datum och det längsta du kan välja. Kunden får en påminnelse två dagar innan den går ut.",
+      "saved": "Offertens giltighet har sparats.",
+      "readOnly": "Du kan se inställningen men inte ändra den."
+    },
+    "brand": {
+      "description": "Din logotyp, dina färger och dina kontaktuppgifter på bokningssidan, offertsidan, betalsidan och i mejl till kunder.",
+      "logo": "Logotyp",
+      "logoHint": "Visas överst på publika sidor och i mejl.",
+      "cover": "Omslagsbild",
+      "coverHint": "En bred bild ovanför innehållet på publika sidor.",
+      "accent": "Accentfärg",
+      "accentHint": "En hexfärg som #1a56db. Den måste vara tillräckligt mörk för att synas mot vitt.",
+      "accentTooLight": "Färgen är för ljus för att synas mot vitt. Välj en mörkare.",
+      "phone": "Kontakttelefon",
+      "email": "Kontaktmejl",
+      "contactHint": "Kunder ser dem när de har frågor.",
+      "saved": "Varumärket har sparats.",
+      "readOnly": "Du kan se varumärket men inte ändra det."
+    },
     "readOnly": "Du kan se de här inställningarna men inte ändra dem."
   },
   "hours": {

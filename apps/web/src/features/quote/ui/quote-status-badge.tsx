@@ -9,6 +9,7 @@ const COLOR: Record<QuoteStatus, string> = {
   DECLINED: "var(--destructive)",
   EXPIRED: "var(--muted-foreground)",
   SUPERSEDED: "var(--muted-foreground)",
+  CHANGES_REQUESTED: "var(--warning)",
 };
 
 export type QuoteStatusBadgeProps = { status: QuoteStatus };

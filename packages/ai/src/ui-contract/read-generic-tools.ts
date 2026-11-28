@@ -15,6 +15,8 @@ export const READ_GENERIC_UI_TOOLS: Readonly<Record<string, string>> = {
   item_summary:
     "item counts per type for one venue; the venue page shows them as its items summary; " +
     "JSON in chat",
+  quote_link:
+    "the customer's quote page link of a sent version; the quote page shows it as a copy button; JSON in chat",
   skill_export: "SKILL.md text; shown as code/JSON",
   order_export: "versioned JSON document for handover; shown as code/JSON",
   customer_findSimilar:

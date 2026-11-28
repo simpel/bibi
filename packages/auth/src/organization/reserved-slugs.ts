@@ -13,6 +13,9 @@ export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
   "pay",
   // The guest booking pages (ADR 0119).
   "book",
+  // The customer's quote page and the brand's public images (ADR 0124).
+  "quote",
+  "brand",
   "site",
   "support",
   "developers",

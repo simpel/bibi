@@ -3,14 +3,11 @@ import { ok, type Result } from "../../errors/result";
 import { defineOperation } from "../../operations/define-operation";
 import type { OperationContext } from "../../operations/types";
 import { invalid } from "../../shared/errors";
-import { checkImageKey } from "../file/image-key";
 import { checkReadable } from "../order/order-rules";
-import { contrastOnWhite, MIN_ACCENT_CONTRAST } from "./contrast";
 import {
   type BookingPageDto,
   BookingPageGetInputSchema,
   BookingPageSchema,
-  type BookingPageUpdateInput,
   BookingPageUpdateInputSchema,
 } from "./schema";
 
@@ -21,13 +18,8 @@ const texts = ({ value }: { value: unknown }): BookingPageDto["intro"] => {
 
 const EMPTY: BookingPageDto = {
   slug: null,
-  logoKey: null,
-  coverKey: null,
-  accentColor: null,
   intro: {},
   policy: {},
-  contactPhone: null,
-  contactEmail: null,
   embedOrigins: [],
   published: false,
   guestListIds: [],
@@ -44,39 +36,16 @@ export const toPageDto = ({ row }: { row: PageRow | null }): BookingPageDto =>
   row
     ? {
         slug: row.slug,
-        logoKey: row.logoKey,
-        coverKey: row.coverKey,
-        accentColor: row.accentColor,
         intro: texts({ value: row.intro }),
         policy: texts({ value: row.policy }),
-        contactPhone: row.contactPhone,
-        contactEmail: row.contactEmail,
         embedOrigins: row.embedOrigins,
         published: row.published,
         guestListIds: (row.guestLists ?? []).map((list) => list.vocabularyId),
       }
     : EMPTY;
 
-type CheckInput = {
-  context: Pick<OperationContext, "actor">;
-  input: BookingPageUpdateInput;
-  current: BookingPageDto;
-  slug: string | null;
-};
-
-/** Images are the caller's uploads, the accent is readable and a published page has a slug. */
-function checkPage({ context, input, current, slug }: CheckInput): Result<true> {
-  for (const [path, key, was] of [
-    ["logoKey", input.logoKey, current.logoKey],
-    ["coverKey", input.coverKey, current.coverKey],
-  ] as const) {
-    const image = checkImageKey({ context, key, current: was, path });
-    if (!image.ok) return image;
-  }
-  if (input.accentColor && contrastOnWhite({ hex: input.accentColor }) < MIN_ACCENT_CONTRAST) {
-    const message = "The colour is too light to read on white; pick a darker one";
-    return invalid({ message, issues: [{ path: "accentColor", message }] });
-  }
+/** A saved page has an address. */
+function checkSlug({ slug }: { slug: string | null }): Result<true> {
   if (!slug) {
     const message = "Give the page an address (slug) first";
     return invalid({ message, issues: [{ path: "slug", message }] });
@@ -126,8 +95,9 @@ export const getBookingPage = defineOperation({
   name: "bookingPage.get",
   kind: "query",
   description:
-    "The organization's public booking page (ADR 0119): address, logo, cover, accent colour, " +
-    "texts in sv and en, contact details, sites allowed to embed it and whether it is published.",
+    "The organization's public booking page (ADR 0119): address, texts in sv and en, sites " +
+    "allowed to embed it, guest lists and whether it is published. Its logo, cover, accent " +
+    "colour and contact details are the organization's brand (organizationProfile.get).",
   input: BookingPageGetInputSchema,
   output: BookingPageSchema,
   permission: "diningSetup:read",
@@ -141,10 +111,10 @@ export const updateBookingPage = defineOperation({
   name: "bookingPage.update",
   kind: "command",
   description:
-    "Edit the booking page: address (slug, unique across Bibi, required on the first save; a slug in use is CONFLICT), logo and cover (keys from " +
-    "file.upload), accent colour (refused under 4.5:1 contrast on white), texts, contact " +
-    "details, embed origins, published and guestListIds (the lists whose values guests count, e.g. " +
-    "Allergens). Omitted fields are unchanged.",
+    "Edit the booking page: address (slug, unique across Bibi, required on the first save; a " +
+    "slug in use is CONFLICT), texts, embed origins, published and guestListIds (the lists " +
+    "whose values guests count, e.g. Allergens). Logo, cover, accent colour and contact " +
+    "details are the brand: organizationProfile.update. Omitted fields are unchanged.",
   input: BookingPageUpdateInputSchema,
   output: BookingPageSchema,
   permission: "diningSetup:write",
@@ -152,7 +122,7 @@ export const updateBookingPage = defineOperation({
     const row = await context.db.bookingPage.findFirst({ include: PAGE_INCLUDE });
     const before = toPageDto({ row });
     const slug = input.slug ?? before.slug;
-    const checked = checkPage({ context, input, current: before, slug });
+    const checked = checkSlug({ slug });
     if (!checked.ok) return checked;
     const { guestListIds, ...fields } = input;
     const lists = await checkGuestLists({ context, ids: guestListIds });

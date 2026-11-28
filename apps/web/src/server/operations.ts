@@ -7,9 +7,10 @@ import {
   registerOperations,
   setExtract,
   setFileStore,
+  setQuoteMailer,
   setReservationMailer,
 } from "@bibi/core";
-import { sendReservationMail } from "@bibi/mail";
+import { sendQuoteMail, sendReservationMail } from "@bibi/mail";
 import { getStorage } from "@bibi/storage";
 import { embed } from "./embed";
 
@@ -28,6 +29,8 @@ export function ensureOperations(): readonly AnyOperation[] {
   setFileStore({ store: getStorage() });
   // Guests get their table booking mails through this port (ADR 0119).
   setReservationMailer({ mailer: sendReservationMail });
+  // The order contact gets the quote link and reminder through this port (ADR 0124).
+  setQuoteMailer({ mailer: sendQuoteMail });
   // `orderDraft.fromMessage` reads text through this port (ADR 0084).
   // Built once per process; the setters stay per call because each bundle may hold its own core.
   holder.__bibiWebExtract ??= createAppExtract();

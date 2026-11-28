@@ -76,7 +76,7 @@ export function PaymentPageCard({
   const amount = money({ minor: payment.amountMinor, currency: payment.currency });
   const showAmount = outcome !== "expired" && outcome !== "unavailable";
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full">
       <CardHeader>
         <CardTitle className="text-2xl">{t(TITLE_KEY[outcome], values)}</CardTitle>
         <CardDescription>{t(DESCRIPTION_KEY[outcome], values)}</CardDescription>

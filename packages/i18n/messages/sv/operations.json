@@ -198,7 +198,8 @@
       "noEvent": "Ingen händelse (flyttas för hand)",
       "events": {
         "QUOTE_SENT": "När en offert skickas",
-        "QUOTE_ACCEPTED": "När en offert godkänns"
+        "QUOTE_ACCEPTED": "När en offert godkänns",
+        "QUOTE_CHANGES_REQUESTED": "När en kund begär ändringar av en offert"
       }
     }
   },
@@ -680,7 +681,8 @@
       "ORDER_STATUS_CHANGED": "Statusändring",
       "PAYMENT_RECEIVED": "Betalning",
       "COMMENT_ADDED": "Kommentar",
-      "COMMENT_MENTIONED": "Omnämnande"
+      "COMMENT_MENTIONED": "Omnämnande",
+      "QUOTE_ANSWERED": "Offertsvar"
     },
     "messages": {
       "ASSIGNED": "{actor} gjorde dig ansvarig för #{reference}",
@@ -694,7 +696,11 @@
       "COMMENT_REPLIED": "{actor} svarade på #{reference}: {excerpt}",
       "COMMENT_REPLIED_LINE": "{actor} svarade på {line} i #{reference}: {excerpt}",
       "COMMENT_MENTIONED": "{actor} nämnde dig på #{reference}: {excerpt}",
-      "COMMENT_MENTIONED_LINE": "{actor} nämnde dig på {line} i #{reference}: {excerpt}"
+      "COMMENT_MENTIONED_LINE": "{actor} nämnde dig på {line} i #{reference}: {excerpt}",
+      "QUOTE_ANSWERED": "Kunden har svarat på offert v{version} på #{reference}",
+      "QUOTE_ANSWERED_ACCEPTED": "Kunden godkände offert v{version} på #{reference}",
+      "QUOTE_ANSWERED_CHANGES_REQUESTED": "Kunden begärde ändringar av offert v{version} på #{reference}: {excerpt}",
+      "QUOTE_ANSWERED_DECLINED": "Kunden tackade nej till offert v{version} på #{reference}: {excerpt}"
     },
     "someone": "Någon",
     "aRunSheet": "ett körschema",
@@ -708,6 +714,7 @@
       "PAYMENT_RECEIVED": "När en betalning kommer in på en bokning jag ansvarar för eller följer",
       "COMMENT_ADDED": "När någon kommenterar en order jag ansvarar för, följer eller har skapat",
       "COMMENT_MENTIONED": "När någon nämner mig i en kommentar",
+      "QUOTE_ANSWERED": "När en kund svarar på en offert på en order jag ansvarar för eller följer",
       "turnedOn": "Notiser påslagna",
       "turnedOff": "Notiser avstängda"
     },

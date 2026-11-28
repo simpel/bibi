@@ -116,9 +116,9 @@ export type CreateTestQuoteInput = Ctx &
     validUntil?: Date | null;
   };
 
-/** A quote valid for 30 days. */
+/** A quote valid for 5 days (within the default 7 quote validity days, ADR 0124). */
 export async function createTestQuote({ context, ...input }: CreateTestQuoteInput) {
-  const validUntil = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+  const validUntil = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000);
   return unwrap({
     result: await execute({ operation: createQuote, input: { validUntil, ...input }, context }),
   });

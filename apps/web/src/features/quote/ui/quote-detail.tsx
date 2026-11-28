@@ -9,6 +9,7 @@ import { FactList } from "@/components/typed-fields/fact-list";
 import { quoteRoute } from "@/lib/routes";
 import { handleLoadError } from "@/server/load-error";
 import { loadQuotePage, type QuotePageData } from "../load-quote-page";
+import { loadQuoteSendInfo } from "../load-quote-send-info";
 import { QuoteBody } from "./quote-body";
 import { QuoteStatusBadge } from "./quote-status-badge";
 
@@ -38,6 +39,7 @@ export async function QuoteDetail({ locale, id }: QuoteDetailProps) {
   const [t, page] = await Promise.all([getTranslations("quote"), loadQuotePage({ id })]);
   if (!page.ok) return <ErrorState errorKey={handleLoadError({ error: page.error, locale })} />;
   const { quote, versions, ownerId, members, can } = page.value;
+  const sendInfo = await loadQuoteSendInfo({ orderId: quote.orderId });
   return (
     <div className="grid gap-6">
       <CrumbName href={quoteRoute({ id })} name={t("title", { version: quote.version })} />
@@ -49,6 +51,7 @@ export async function QuoteDetail({ locale, id }: QuoteDetailProps) {
         quote={quote}
         versions={versions}
         can={can}
+        sendInfo={sendInfo}
         facts={<FactList facts={quoteFacts({ quote, ownerId, members, t })} />}
       />
     </div>

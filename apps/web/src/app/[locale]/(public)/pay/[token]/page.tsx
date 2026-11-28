@@ -1,6 +1,7 @@
 import { resolveLocale } from "@bibi/i18n";
 import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BrandShell } from "@/components/public/brand-shell";
 import { PaymentPageCard } from "@/features/payment/ui/payment-page-card";
 import { pageTitle } from "@/lib/page-metadata";
 import { loadPublicPayment } from "@/server/load-public-payment";
@@ -39,12 +40,18 @@ export default async function PayPage({ params, searchParams }: PayPageProps) {
   const { checkout } = await searchParams;
   const [payment, numbers] = await Promise.all([loadPublicPayment({ token }), getNumberFormat()]);
   if (!payment) notFound();
+  const t = await getTranslations("payment.public");
   return (
-    <PaymentPageCard
-      payment={payment}
-      token={token}
-      returning={checkout === "success"}
-      numbers={numbers}
-    />
+    <BrandShell
+      brand={payment.brand}
+      title={t("title", { organization: payment.organizationName })}
+    >
+      <PaymentPageCard
+        payment={payment}
+        token={token}
+        returning={checkout === "success"}
+        numbers={numbers}
+      />
+    </BrandShell>
   );
 }

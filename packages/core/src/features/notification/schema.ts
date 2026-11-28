@@ -8,6 +8,7 @@ export const NOTIFICATION_KINDS = [
   "PAYMENT_RECEIVED",
   "COMMENT_ADDED",
   "COMMENT_MENTIONED",
+  "QUOTE_ANSWERED",
 ] as const;
 export const NotificationKindSchema = z.enum(NOTIFICATION_KINDS);
 export type NotificationKind = z.infer<typeof NotificationKindSchema>;
@@ -29,9 +30,17 @@ export const NotificationDataSchema = z.object({
     .describe("PAYMENT_RECEIVED: money arrived on a payment already paid (give it back or keep)"),
   lineId: z.string().nullable().optional().describe("COMMENT_*: the line; null = the order"),
   lineName: z.string().nullable().optional().describe("COMMENT_*: the line's name then"),
-  excerpt: z.string().optional().describe("COMMENT_*: the comment's first 140 characters"),
+  excerpt: z
+    .string()
+    .optional()
+    .describe("COMMENT_*: the comment's first 140 characters; QUOTE_ANSWERED: the customer's"),
   commentId: z.string().optional().describe("COMMENT_*: the comment (comment.get)"),
   reply: z.boolean().optional().describe("COMMENT_*: the comment answers another one"),
+  quoteVersion: z.number().int().optional().describe("QUOTE_ANSWERED: the version answered"),
+  quoteStatus: z
+    .string()
+    .optional()
+    .describe("QUOTE_ANSWERED: ACCEPTED, CHANGES_REQUESTED or DECLINED (ADR 0124)"),
   taskTypeName: z.string().optional().describe("Task subject: the task's type then"),
   taskDueAt: z
     .string()

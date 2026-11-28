@@ -1,7 +1,7 @@
-import { getDb } from "@bibi/db";
 import { ok } from "../../errors/result";
 import { defineOperation } from "../../operations/define-operation";
 import { notFound } from "../../shared/errors";
+import { loadBrand, toPublicBrand } from "../organization-profile/brand";
 import { routedMethods } from "./payment-preconditions";
 import { publicDocument } from "./public-document";
 import { PublicPaymentInputSchema, PublicPaymentSchema } from "./schema";
@@ -33,11 +33,8 @@ export const getPublicPaymentOperation = defineOperation({
       where: { id: payment.orderId },
       select: { reference: true },
     });
-    const organization = await getDb().organization.findUnique({
-      where: { id: row.organizationId },
-      select: { name: true },
-    });
-    if (!order || !organization) return notFound({ entity: "Payment" });
+    const brand = await loadBrand({ context });
+    if (!order) return notFound({ entity: "Payment" });
     const document = await publicDocument({ context, payment: row });
     // A payment has no expiry of its own: an attempt that lapsed (Swish in minutes, a card
     // checkout in a day) only ends that attempt, and the next click starts a fresh one.
@@ -47,7 +44,8 @@ export const getPublicPaymentOperation = defineOperation({
     const methods = open && routes.ok ? routes.value.map((route) => route.method) : [];
     return ok({
       value: {
-        organizationName: organization.name,
+        organizationName: brand.organizationName,
+        brand: toPublicBrand({ brand, organizationId: context.organizationId }),
         orderReference: order.reference,
         method: payment.method,
         methods,

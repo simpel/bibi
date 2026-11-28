@@ -15,6 +15,8 @@ enum TransitionGate {
 enum StatusEvent {
   QUOTE_SENT
   QUOTE_ACCEPTED
+  /// The customer asked for changes on the quote page (ADR 0124).
+  QUOTE_CHANGES_REQUESTED
 }
 
 /// Order status – an organization's own status, e.g. Lead, Quote sent or Lost. Exactly one active

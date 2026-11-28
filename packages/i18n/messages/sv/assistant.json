@@ -169,6 +169,8 @@
         "timeZone": "Tidszon",
         "domainJoin": "Gå med via e-postdomän",
         "archiveRetentionDays": "Arkivperiod (dagar)",
+        "quoteValidityDays": "Offertens giltighet (dagar)",
+        "notify": "Mejla kunden",
         "openDaysAhead": "Öppet för bokning (dagar framåt)",
         "openFrom": "Öppet för bokning från",
         "openUntil": "Öppen för bokning till",

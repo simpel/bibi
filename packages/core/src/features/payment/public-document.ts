@@ -19,19 +19,32 @@ type Deduction = PublicPaymentTotals["deductions"][number];
 
 type ToDocumentInput = { rows: OrderLine[]; stored: Stored; deductions?: Deduction[] };
 
-/** The frozen lines nested under their parents, stripped to what the document showed. */
-function toDocument({ rows, stored, deductions = [] }: ToDocumentInput): PublicDocument {
+export type PublicLineRow = { row: OrderLine; line: PublicPaymentLine };
+
+/**
+ * The frozen lines nested under their parents, each with what a customer document shows. The
+ * quote page also reads the row (its alternative group, ADR 0124); the payment page only `line`.
+ */
+export function publicLines({ rows }: { rows: readonly OrderLine[] }): PublicLineRow[] {
   const present = new Set(rows.map((row) => row.lineId));
   const nested = nestUnderParents({
-    rows,
+    rows: [...rows],
     keys: (row) => ({ id: row.lineId, parentId: row.parentLineId }),
   });
-  const lines = nested.map((row) => ({
-    ...{ name: row.name, quantity: row.quantity, unitPriceMinor: row.unitPriceMinor },
-    ...{ discountPercent: row.discountPercent.toNumber(), vatRatePercent: row.vatRatePercent },
-    ...{ totalExclVatMinor: row.totalExclVatMinor, role: row.role, inTotal: row.inTotal },
-    subLine: row.parentLineId !== null && present.has(row.parentLineId),
+  return nested.map((row) => ({
+    row,
+    line: {
+      ...{ name: row.name, quantity: row.quantity, unitPriceMinor: row.unitPriceMinor },
+      ...{ discountPercent: row.discountPercent.toNumber(), vatRatePercent: row.vatRatePercent },
+      ...{ totalExclVatMinor: row.totalExclVatMinor, role: row.role, inTotal: row.inTotal },
+      subLine: row.parentLineId !== null && present.has(row.parentLineId),
+    },
   }));
+}
+
+/** The frozen lines stripped to what the document showed, with its stored totals. */
+function toDocument({ rows, stored, deductions = [] }: ToDocumentInput): PublicDocument {
+  const lines = publicLines({ rows }).map(({ line }) => line);
   const { totalExclVatMinor, totalInclVatMinor } = stored;
   const vatMinor = totalInclVatMinor - totalExclVatMinor;
   const from = totalIsFrom({ lines: rows });

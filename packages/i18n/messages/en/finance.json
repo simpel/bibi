@@ -442,8 +442,8 @@
     "formDescription": "Set the validity and the terms. The lines are the order's own: add and price them on the order.",
     "created": "The quote has been created.",
     "saved": "The quote has been saved.",
-    "send": "Mark as sent",
-    "sent": "The quote has been marked as sent.",
+    "send": "Send quote",
+    "sent": "The quote has been sent.",
     "accept": "Mark as accepted",
     "accepted": "The quote has been accepted.",
     "choose": "Customer chose this version",
@@ -458,7 +458,7 @@
     "restoreToOrder": "Restore to the order",
     "restoreTitle": "Restore quote v{version} to the order",
     "confirm": {
-      "send": "Mark version {version} as sent to the customer? The order's lines are frozen into it, it can no longer be edited, and older sent versions are marked as replaced. The customer can still choose one of those.",
+      "send": "Send version {version} to the customer? The order's lines are frozen into it, it can no longer be edited, and older sent versions are marked as replaced.",
       "accept": "Record that the customer accepted version {version}? The order moves on if the pipeline has a status for it.",
       "decline": "Record that the customer declined version {version}?",
       "expire": "Expire version {version}? The customer can no longer accept it.",
@@ -471,7 +471,8 @@
       "ACCEPTED": "Accepted",
       "DECLINED": "Declined",
       "EXPIRED": "Expired",
-      "SUPERSEDED": "Replaced"
+      "SUPERSEDED": "Replaced",
+      "CHANGES_REQUESTED": "Changes requested"
     },
     "changes": {
       "ADDED": "New",
@@ -484,7 +485,9 @@
       "status": "Status",
       "validUntil": "Valid until",
       "terms": "Terms",
-      "salesOwner": "Salesperson (from the order)"
+      "salesOwner": "Salesperson (from the order)",
+      "validUntilHint": "Leave empty for {days} days from sending, the longest a quote can be valid.",
+      "validUntilTooLate": "Too late: a quote is valid for at most {days} days."
     },
     "totals": {
       "exclVat": "Total excl. VAT",
@@ -528,7 +531,8 @@
         "SUPERSEDED": "Replaced by a newer version",
         "ACCEPTED": "Accepted",
         "DECLINED": "Declined",
-        "EXPIRED": "Expired"
+        "EXPIRED": "Expired",
+        "CHANGES_REQUESTED": "The customer asked for changes"
       },
       "details": {
         "DRAFT": "Valid until {validUntil} once sent.",
@@ -537,7 +541,9 @@
         "lapsed": "It is no longer valid.",
         "ACCEPTED": "Accepted {date}.",
         "DECLINED": "Marked as declined {date}.",
-        "EXPIRED": "Expired {date}."
+        "EXPIRED": "Expired {date}.",
+        "CHANGES_REQUESTED": "Asked for changes {date}. Create a new version to answer.",
+        "acceptedOnPage": "Accepted by {name} on the quote page {date}."
       },
       "questions": {
         "DRAFT": "Ready to send it to the customer?",
@@ -546,7 +552,22 @@
       },
       "openCurrent": "Open version {version}",
       "accepted": "Accepted",
-      "declined": "Declined"
+      "declined": "Declined",
+      "customerMessage": {
+        "CHANGES_REQUESTED": "What the customer asked for",
+        "DECLINED": "Reason for declining"
+      },
+      "copyLink": "Copy link",
+      "linkCopied": "The link has been copied.",
+      "linkFailed": "The link could not be copied.",
+      "noLink": "This quote has no link yet."
+    },
+    "sentWithoutEmail": "The quote is marked as sent. No email went out: copy the link and share it yourself.",
+    "sendOptions": {
+      "notify": "Email the customer",
+      "notifyTo": "A link to the quote goes to {email}.",
+      "notifyNoEmail": "The order has no contact with an email address, so no email goes out. After sending, copy the link and share it yourself.",
+      "notifyUnknown": "A link to the quote goes to the order's contact, if it has an email address."
     }
   },
   "payment": {
@@ -816,6 +837,85 @@
     "VISMA": {
       "name": "Spiris (Visma eEkonomi)",
       "description": "Accounting and invoicing. Invoices are raised in Spiris, and payments booked there are mirrored back to Bibi."
+    }
+  },
+  "quotePage": {
+    "metaTitle": "Quote from {organization}",
+    "title": "Quote from {organization}",
+    "reference": "Quote #{reference}, version {version}",
+    "forContact": "For {name}",
+    "buyerReference": "Your reference: {reference}",
+    "validUntil": "Valid until {date}",
+    "lines": "What the quote includes",
+    "addOn": "Add-on",
+    "option": "Option",
+    "quantity": "{quantity} pcs",
+    "quantityPrice": "{quantity} × {price}",
+    "discount": "−{percent} %",
+    "notInTotal": "Not included",
+    "choose": "Choose one: {name}",
+    "totalExclVat": "Total excl. VAT",
+    "vat": "VAT",
+    "totalInclVat": "Total incl. VAT",
+    "from": "from {amount}",
+    "terms": "Terms",
+    "acceptTitle": "Accept the quote",
+    "acceptDescription": "Type your full name and confirm the terms. {organization} is told as soon as you accept.",
+    "nameLabel": "Your full name",
+    "termsLabel": "I accept the terms of this quote",
+    "accept": "Accept quote",
+    "pickAll": "Choose one option in every group first.",
+    "changes": "Ask for changes",
+    "changesTitle": "Ask for changes",
+    "changesDescription": "Tell {organization} what you would like changed. They will send a new version.",
+    "messageLabel": "What would you like changed?",
+    "changesSend": "Send request",
+    "decline": "Decline",
+    "declineTitle": "Decline the quote",
+    "declineDescription": "Do you want to decline this quote? You can tell {organization} why, if you like.",
+    "reasonLabel": "Reason (optional)",
+    "declineConfirm": "Decline quote",
+    "outcome": {
+      "accepted": {
+        "title": "Thank you, the quote is accepted",
+        "description": "{organization} has been told. Accepted by {name} on {date}."
+      },
+      "changesRequested": {
+        "title": "Your request has been sent",
+        "description": "{organization} will come back with a new version."
+      },
+      "declined": {
+        "title": "The quote is declined",
+        "description": "{organization} has been told."
+      },
+      "expired": {
+        "title": "This quote has expired",
+        "description": "It was valid until {date}. Contact {organization} for a new quote."
+      },
+      "superseded": {
+        "title": "A newer version was sent",
+        "description": "{organization} has sent a newer version of this quote.",
+        "open": "Open the newer version",
+        "none": "Contact {organization} for the latest version."
+      }
+    },
+    "yourMessage": "Your message",
+    "yourReason": "Your reason",
+    "errors": {
+      "conflict": "This quote has already been answered or replaced. Reload the page to see where it stands.",
+      "validation": "Check what you filled in and try again.",
+      "generic": "Something went wrong. Try again in a moment."
+    },
+    "contact": {
+      "call": "Call {phone}",
+      "email": "Email {email}"
+    },
+    "poweredBy": "Powered by Bibi",
+    "logoAlt": "{organization} logo",
+    "done": {
+      "accepted": "The quote is accepted.",
+      "changes": "Your request has been sent.",
+      "declined": "The quote is declined."
     }
   }
 }

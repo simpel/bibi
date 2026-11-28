@@ -53,6 +53,7 @@ describe("public payment page lookup", () => {
     });
     expect(Object.keys(view).sort()).toEqual([
       "amountMinor",
+      "brand",
       "currency",
       "expiresAt",
       "lines",

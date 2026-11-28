@@ -38,6 +38,7 @@ export const SALES_NAMES = [
   "quote.expire",
   "quote.reopen",
   "quote.get",
+  "quote.link",
   "quote.list",
   "quote.revise",
   "quote.send",

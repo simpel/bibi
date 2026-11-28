@@ -1,13 +1,13 @@
-import { getDb } from "@bibi/db";
 import { ok } from "../../errors/result";
 import { defineOperation } from "../../operations/define-operation";
 import { notFound } from "../../shared/errors";
 import { PAGE_INCLUDE, toPageDto } from "../booking-page/operations";
+import { loadBrand } from "../organization-profile/brand";
 import { loadGuestLists } from "./guest-lists";
 import { PublicBookingPageSchema, PublicPageInputSchema } from "./public-schema";
 
 /**
- * The published booking page as guests see it (ADR 0119): branding, texts and the dining rooms
+ * The published booking page as guests see it (ADR 0119): the brand (ADR 0124), texts and the dining rooms
  * that have a sitting. Run by the public page as SYSTEM after the slug pinned the organization.
  */
 export const publicBookingPage = defineOperation({
@@ -26,11 +26,8 @@ export const publicBookingPage = defineOperation({
     });
     if (!row) return notFound({ entity: "Booking page" });
     const page = toPageDto({ row });
-    const [organization, rooms, sittings] = await Promise.all([
-      getDb().organization.findUnique({
-        where: { id: context.organizationId },
-        select: { name: true },
-      }),
+    const [brand, rooms, sittings] = await Promise.all([
+      loadBrand({ context }),
       context.db.diningRoom.findMany({
         select: { itemId: true, slug: true, item: { select: { name: true } } },
       }),
@@ -42,16 +39,13 @@ export const publicBookingPage = defineOperation({
       largest.set(s.roomItemId, Math.max(largest.get(s.roomItemId) ?? 0, s.maxOnlineParty));
     return ok({
       value: {
-        organizationName: organization?.name ?? "",
+        organizationName: brand.organizationName,
         slug: row.slug,
-        hasLogo: page.logoKey !== null,
-        hasCover: page.coverKey !== null,
-        ...{ accentColor: page.accentColor, intro: page.intro, policy: page.policy },
-        ...{
-          contactPhone: page.contactPhone,
-          contactEmail: page.contactEmail,
-          embedOrigins: page.embedOrigins,
-        },
+        hasLogo: brand.logoKey !== null,
+        hasCover: brand.coverKey !== null,
+        ...{ accentColor: brand.accentColor, intro: page.intro, policy: page.policy },
+        ...{ contactPhone: brand.contactPhone, contactEmail: brand.contactEmail },
+        embedOrigins: page.embedOrigins,
         needLists,
         rooms: rooms
           .filter((room) => largest.has(room.itemId))

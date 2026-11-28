@@ -7,6 +7,7 @@ import { formatClock } from "../../time/format-clock";
 import { formatDate } from "../../time/format-date";
 import { FALLBACK_TIME_ZONE } from "../../time/time-zone";
 import { toPageDto } from "../booking-page/operations";
+import { brandImageUrl, loadBrand } from "../organization-profile/brand";
 import { getReservationMailer, type ReservationMailKind } from "./mail-port";
 import { loadRoom } from "./room-day";
 
@@ -50,9 +51,10 @@ export async function mailGuest({
     },
   });
   if (!mailer || !row?.bookerEmail || !row.bookerName) return ok({ value: true });
-  const [room, page] = await Promise.all([
+  const [room, page, brand] = await Promise.all([
     loadRoom({ context, roomItemId: row.roomItemId }),
     context.db.bookingPage.findFirst({}),
+    loadBrand({ context }),
   ]);
   const timeZone = room.ok ? room.value.timeZone : FALLBACK_TIME_ZONE;
   const locale = row.locale === "en" ? "en" : "sv";
@@ -64,12 +66,14 @@ export async function mailGuest({
     to: row.bookerEmail,
     restaurant: {
       name: row.room.name,
-      ...(branding.accentColor ? { accentColor: branding.accentColor } : {}),
-      ...(branding.contactPhone ? { phone: branding.contactPhone } : {}),
-      ...(branding.contactEmail ? { email: branding.contactEmail } : {}),
+      ...(brand.accentColor ? { accentColor: brand.accentColor } : {}),
+      ...(brand.contactPhone ? { phone: brand.contactPhone } : {}),
+      ...(brand.contactEmail ? { email: brand.contactEmail } : {}),
       ...(branding.policy[locale] ? { policy: branding.policy[locale] } : {}),
-      ...(branding.logoKey && branding.slug
-        ? { logoUrl: `${getEnv().WEB_ORIGIN}/book/${branding.slug}/logo` }
+      ...(brand.logoKey
+        ? {
+            logoUrl: brandImageUrl({ organizationId: context.organizationId, kind: "logo" }),
+          }
         : {}),
     },
     reservation: {

@@ -300,6 +300,27 @@
       "saved": "The archive period has been saved.",
       "readOnly": "You can view this setting but not change it."
     },
+    "quoteValidity": {
+      "label": "Quotes are valid for (days)",
+      "hint": "How long a sent quote can be answered, from 1 to 90 days. It is the default when you send a quote without a date, and the longest you can choose. The customer gets a reminder two days before it runs out.",
+      "saved": "The quote validity has been saved.",
+      "readOnly": "You can view this setting but not change it."
+    },
+    "brand": {
+      "description": "Your logo, colours and contact details on the booking page, the quote page, the payment page and in customer emails.",
+      "logo": "Logo",
+      "logoHint": "Shown at the top of public pages and in emails.",
+      "cover": "Cover image",
+      "coverHint": "A wide picture above the content on public pages.",
+      "accent": "Accent colour",
+      "accentHint": "A hex colour such as #1a56db. It must be dark enough to read on white.",
+      "accentTooLight": "The colour is too light to read on white. Pick a darker one.",
+      "phone": "Contact phone",
+      "email": "Contact email",
+      "contactHint": "Customers see these when they have questions.",
+      "saved": "The brand has been saved.",
+      "readOnly": "You can view the brand but not change it."
+    },
     "readOnly": "You can view these settings but not change them."
   },
   "hours": {

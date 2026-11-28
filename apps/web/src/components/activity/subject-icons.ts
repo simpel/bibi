@@ -48,6 +48,7 @@ const NOTIFICATION_SUBJECTS: Record<NotificationKind, Subject> = {
   PAYMENT_RECEIVED: "payment",
   COMMENT_ADDED: "comment",
   COMMENT_MENTIONED: "mention",
+  QUOTE_ANSWERED: "quote",
 };
 
 const TASK_SUBJECTS: Record<MyWorkTaskKind, Subject> = {

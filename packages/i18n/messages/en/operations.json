@@ -198,7 +198,8 @@
       "noEvent": "No event (entered by hand)",
       "events": {
         "QUOTE_SENT": "When a quote is sent",
-        "QUOTE_ACCEPTED": "When a quote is accepted"
+        "QUOTE_ACCEPTED": "When a quote is accepted",
+        "QUOTE_CHANGES_REQUESTED": "When a customer asks for changes to a quote"
       }
     }
   },
@@ -680,7 +681,8 @@
       "ORDER_STATUS_CHANGED": "Status change",
       "PAYMENT_RECEIVED": "Payment",
       "COMMENT_ADDED": "Comment",
-      "COMMENT_MENTIONED": "Mention"
+      "COMMENT_MENTIONED": "Mention",
+      "QUOTE_ANSWERED": "Quote answer"
     },
     "messages": {
       "ASSIGNED": "{actor} assigned you to #{reference}",
@@ -694,7 +696,11 @@
       "COMMENT_REPLIED": "{actor} replied on #{reference}: {excerpt}",
       "COMMENT_REPLIED_LINE": "{actor} replied on {line} in #{reference}: {excerpt}",
       "COMMENT_MENTIONED": "{actor} mentioned you on #{reference}: {excerpt}",
-      "COMMENT_MENTIONED_LINE": "{actor} mentioned you on {line} in #{reference}: {excerpt}"
+      "COMMENT_MENTIONED_LINE": "{actor} mentioned you on {line} in #{reference}: {excerpt}",
+      "QUOTE_ANSWERED": "The customer answered quote v{version} on #{reference}",
+      "QUOTE_ANSWERED_ACCEPTED": "The customer accepted quote v{version} on #{reference}",
+      "QUOTE_ANSWERED_CHANGES_REQUESTED": "The customer asked for changes to quote v{version} on #{reference}: {excerpt}",
+      "QUOTE_ANSWERED_DECLINED": "The customer declined quote v{version} on #{reference}: {excerpt}"
     },
     "someone": "Someone",
     "aRunSheet": "a run sheet",
@@ -708,6 +714,7 @@
       "PAYMENT_RECEIVED": "When a payment is received on an order I answer for or follow",
       "COMMENT_ADDED": "When someone comments on an order I answer for, follow or created",
       "COMMENT_MENTIONED": "When someone mentions me in a comment",
+      "QUOTE_ANSWERED": "When a customer answers a quote on an order I answer for or follow",
       "turnedOn": "Notifications turned on",
       "turnedOff": "Notifications turned off"
     },

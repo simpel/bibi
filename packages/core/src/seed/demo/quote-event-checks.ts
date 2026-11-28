@@ -4,7 +4,11 @@ import type { DemoOrg } from "./types";
 
 export type CheckDemoQuoteEventsInput = { context: ExecuteContext; org: DemoOrg };
 
-const STATUS = { QUOTE_SENT: "SENT", QUOTE_ACCEPTED: "ACCEPTED" } as const;
+const STATUS = {
+  QUOTE_SENT: "SENT",
+  QUOTE_ACCEPTED: "ACCEPTED",
+  QUOTE_CHANGES_REQUESTED: "CHANGES_REQUESTED",
+} as const;
 
 /**
  * ADR 0043: an order in a status with a quote event got there through its quote, which is SENT for

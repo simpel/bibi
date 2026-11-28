@@ -1,8 +1,8 @@
 import { getEnv } from "@bibi/config";
-import { setReservationMailer } from "@bibi/core";
+import { setQuoteMailer, setReservationMailer } from "@bibi/core";
 import { createSystemLogSink, getDb } from "@bibi/db";
 import { getLogger, initLogger, installProcessHandlers } from "@bibi/logger";
-import { sendReservationMail } from "@bibi/mail";
+import { sendQuoteMail, sendReservationMail } from "@bibi/mail";
 import { createBoss } from "./create-boss";
 import { JOBS } from "./jobs";
 import { startProviderStreams } from "./provider-streams";
@@ -14,6 +14,8 @@ initLogger({ service: "worker", sinks: [logSink] });
 installProcessHandlers({ exitOnUncaught: true });
 // Reservation reminders and system cancellations mail guests through this port (ADR 0119).
 setReservationMailer({ mailer: sendReservationMail });
+// Quote reminders mail the order's contact a link to the quote page (ADR 0124).
+setQuoteMailer({ mailer: sendQuoteMail });
 
 async function main(): Promise<void> {
   const boss = createBoss();

@@ -2,13 +2,15 @@ import { describe, expect, it } from "vitest";
 import { checkQuoteTransition, QUOTE_STATUSES, type QuoteStatus } from "../src/index";
 import { errorCode } from "./helpers";
 
-/** Every move the quote's state machine allows (ADR 0022, 0116); every other pair is a CONFLICT. */
+/** Every move the quote's state machine allows (ADR 0022, 0116, 0124); every other pair is a CONFLICT. */
 const ALLOWED: ReadonlyArray<readonly [QuoteStatus, QuoteStatus]> = [
   ["DRAFT", "SENT"],
   ["SENT", "ACCEPTED"],
   ["SENT", "DECLINED"],
   ["SENT", "EXPIRED"],
   ["SENT", "SUPERSEDED"],
+  // The customer asks for changes on the quote page (ADR 0124).
+  ["SENT", "CHANGES_REQUESTED"],
   ["SUPERSEDED", "ACCEPTED"],
   ["SUPERSEDED", "DECLINED"],
   ["SUPERSEDED", "EXPIRED"],
@@ -33,8 +35,8 @@ describe("quote transitions (ADR 0022)", () => {
     },
   );
 
-  it("covers all 36 pairs", () => {
-    expect(ALL_PAIRS).toHaveLength(36);
+  it("covers all 49 pairs", () => {
+    expect(ALL_PAIRS).toHaveLength(49);
     expect(ALL_PAIRS.filter(isAllowed)).toHaveLength(ALLOWED.length);
   });
 });

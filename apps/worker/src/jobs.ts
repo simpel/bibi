@@ -5,6 +5,7 @@ import { paymentRefundRetryJob } from "./jobs/payment-refund-retry";
 import { providerPollJob } from "./jobs/provider-poll";
 import { pseudonymiseAuditLogJob } from "./jobs/pseudonymise-audit-log";
 import { purgeArchivesJob } from "./jobs/purge-archives";
+import { expireOverdueQuotesJob, remindQuotesJob } from "./jobs/quote-jobs";
 import { refreshIntegrationsJob } from "./jobs/refresh-integrations";
 import { remindReservationsJob } from "./jobs/remind-reservations";
 
@@ -18,4 +19,6 @@ export const JOBS: readonly JobDefinition[] = [
   purgeArchivesJob,
   eraseReservationBookersJob,
   remindReservationsJob,
+  remindQuotesJob,
+  expireOverdueQuotesJob,
 ];

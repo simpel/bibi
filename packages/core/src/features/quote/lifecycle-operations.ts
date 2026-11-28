@@ -1,10 +1,8 @@
 import { defineOperation } from "../../operations/define-operation";
 import { notFound } from "../../shared/errors";
-import { chooseOnAccept } from "../alternative-group/choose-on-accept";
-import { prepareSupersededAccept } from "./accept-superseded";
-import { moveOnQuoteEvent } from "./move-on-event";
+import { nowOf } from "../../time/now";
+import { recordAcceptance } from "./accept-flow";
 import { moveQuote } from "./move-quote";
-import { loadOpenOrder } from "./quote-rules";
 import {
   QuoteAcceptInputSchema,
   QuoteIdInputSchema,
@@ -12,7 +10,6 @@ import {
   type QuoteStatus,
 } from "./schema";
 import { loadQuote } from "./to-quote-dto";
-import { checkQuoteTransition } from "./transitions";
 
 type CloseInput = { name: string; to: QuoteStatus; description: string };
 
@@ -69,23 +66,11 @@ export const acceptQuote = defineOperation({
   handler: async ({ input: { id, chosenLineIds = [] }, context }) => {
     const before = await loadQuote({ context, id });
     if (!before) return notFound({ entity: "Quote" });
-    const allowed = checkQuoteTransition({ from: before.quoteStatus, to: "ACCEPTED" });
-    if (!allowed.ok) return allowed;
-    const order = await loadOpenOrder({ context, orderId: before.orderId });
-    if (!order.ok) return order;
-    const prepared = await prepareSupersededAccept({ context, quote: before });
-    if (!prepared.ok) return prepared;
-    const chosen = await chooseOnAccept({ context, orderId: before.orderId, chosenLineIds });
-    if (!chosen.ok) return chosen;
     const extra = {
       acceptedBy: context.actor.userId,
-      acceptedAt: new Date(),
+      acceptedAt: nowOf({ context }),
       acceptanceMethod: "MANUAL",
     } as const;
-    const accepted = await moveQuote({ context, before, to: "ACCEPTED", extra });
-    if (!accepted.ok) return accepted;
-    const event = "QUOTE_ACCEPTED";
-    const moved = await moveOnQuoteEvent({ context, orderId: before.orderId, event });
-    return moved.ok ? accepted : moved;
+    return recordAcceptance({ context, before, chosenLineIds, extra });
   },
 });

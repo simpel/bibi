@@ -1,6 +1,6 @@
 import type { OperationContext } from "../../operations/types";
 import { FALLBACK_TIME_ZONE } from "../../time/time-zone";
-import { DEFAULT_ARCHIVE_RETENTION_DAYS } from "./retention";
+import { DEFAULT_ARCHIVE_RETENTION_DAYS, DEFAULT_QUOTE_VALIDITY_DAYS } from "./retention";
 import type { OrganizationProfileDto } from "./schema";
 
 export const ORGANIZATION_PROFILE_SELECT = {
@@ -19,6 +19,10 @@ export const ORGANIZATION_PROFILE_SELECT = {
   emailDomain: true,
   domainJoin: true,
   archiveRetentionDays: true,
+  quoteValidityDays: true,
+  logoKey: true,
+  coverKey: true,
+  accentColor: true,
 } as const;
 
 /** What `organizationProfile.get` returns before the row exists (a query never creates it). */
@@ -38,6 +42,10 @@ export const EMPTY_ORGANIZATION_PROFILE: OrganizationProfileDto = {
   emailDomain: null,
   domainJoin: true,
   archiveRetentionDays: DEFAULT_ARCHIVE_RETENTION_DAYS,
+  quoteValidityDays: DEFAULT_QUOTE_VALIDITY_DAYS,
+  logoKey: null,
+  coverKey: null,
+  accentColor: null,
 };
 
 export type LoadOrganizationProfileInput = { context: Pick<OperationContext, "db"> };

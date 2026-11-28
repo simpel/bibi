@@ -6,6 +6,7 @@ import { Link } from "@/lib/navigation";
 import { quoteRoute } from "@/lib/routes";
 import type { QuoteAbilities } from "./quote-abilities";
 import { QuoteNextStepActions } from "./quote-next-step-actions";
+import type { QuoteSendInfo } from "./quote-send-info";
 
 export type QuoteNextStepProps = {
   quote: QuoteDto;
@@ -13,6 +14,7 @@ export type QuoteNextStepProps = {
   current: QuoteDto;
   can: QuoteAbilities;
   format: DateTimeFormat;
+  sendInfo: QuoteSendInfo;
 };
 
 type Texts = Awaited<ReturnType<typeof getTranslations<"quote.nextStep">>>;
@@ -23,13 +25,19 @@ function detail({ quote, t, format }: { quote: QuoteDto; t: Texts; format: DateT
   const validUntil = day({ instant: quote.validUntil });
   const changed = day({ instant: quote.statusChangedAt });
   const valid = quote.validUntil !== null && quote.validUntil > quote.statusChangedAt;
+  const accepted = quote.acceptedAt ?? quote.statusChangedAt;
+  const onPage = quote.acceptanceMethod === "CUSTOMER_LINK" && quote.acceptedByName;
   const details: Record<QuoteStatus, string> = {
     DRAFT: t("details.DRAFT", { validUntil }),
     SENT: t("details.SENT", { sent: changed, validUntil }),
     SUPERSEDED: valid ? t("details.SUPERSEDED", { validUntil }) : t("details.lapsed"),
-    ACCEPTED: t("details.ACCEPTED", {
-      date: day({ instant: quote.acceptedAt ?? quote.statusChangedAt }),
-    }),
+    ACCEPTED: onPage
+      ? t("details.acceptedOnPage", {
+          name: quote.acceptedByName ?? "",
+          date: day({ instant: accepted }),
+        })
+      : t("details.ACCEPTED", { date: day({ instant: accepted }) }),
+    CHANGES_REQUESTED: t("details.CHANGES_REQUESTED", { date: changed }),
     DECLINED: t("details.DECLINED", { date: changed }),
     EXPIRED: t("details.EXPIRED", { date: changed }),
   };
@@ -44,11 +52,26 @@ function question({ quote, can, t }: { quote: QuoteDto; can: QuoteAbilities; t: 
   return null;
 }
 
+/** What the customer wrote on the quote page: the changes asked for, or why they declined. */
+function CustomerMessage({ quote, t }: { quote: QuoteDto; t: Texts }) {
+  const status = quote.quoteStatus;
+  if (!quote.customerMessage) return null;
+  if (status !== "CHANGES_REQUESTED" && status !== "DECLINED") return null;
+  return (
+    <figure className="grid gap-1 rounded-md border bg-muted/40 p-3">
+      <figcaption className="text-sm text-muted-foreground">
+        {t(`customerMessage.${status}`)}
+      </figcaption>
+      <blockquote className="whitespace-pre-wrap break-words">{quote.customerMessage}</blockquote>
+    </figure>
+  );
+}
+
 /**
  * Where the quote stands and the one question that matters now, answered with buttons; the
  * rare commands are quiet links under them. Replaces a row of header buttons on the quote.
  */
-export async function QuoteNextStep({ quote, current, can, format }: QuoteNextStepProps) {
+export async function QuoteNextStep({ quote, current, can, format, sendInfo }: QuoteNextStepProps) {
   const t = await getTranslations("quote.nextStep");
   const ask = question({ quote, can, t });
   const replaced = current.id !== quote.id;
@@ -69,8 +92,9 @@ export async function QuoteNextStep({ quote, current, can, format }: QuoteNextSt
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-3">
+        <CustomerMessage quote={quote} t={t} />
         {ask ? <p className="font-medium">{ask}</p> : null}
-        <QuoteNextStepActions quote={quote} can={can} />
+        <QuoteNextStepActions quote={quote} can={can} sendInfo={sendInfo} />
       </CardContent>
     </Card>
   );

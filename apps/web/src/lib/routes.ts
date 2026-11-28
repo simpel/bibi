@@ -55,6 +55,7 @@ export const ROUTES = {
   admin: "/admin",
   adminGeneral: "/admin/general",
   adminArchive: "/admin/archive",
+  adminBrand: "/admin/brand",
   adminMembers: "/admin/members",
   adminBilling: "/admin/billing",
   adminTypes: "/admin/types",

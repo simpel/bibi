@@ -7,6 +7,7 @@ import { quoteRoute } from "@/lib/routes";
 import { can, getCallerAbilities } from "@/server/caller-abilities";
 import { handleLoadError } from "@/server/load-error";
 import { runOperation } from "@/server/run-operation";
+import { loadQuoteSendInfo } from "../load-quote-send-info";
 import { CreateQuoteButton } from "./create-quote-button";
 import { currentQuote, quoteAbilities } from "./quote-abilities";
 import { QuoteBody } from "./quote-body";
@@ -24,9 +25,10 @@ export type OrderQuotesProps = {
  * Hidden for callers who may not read quotes.
  */
 export async function OrderQuotes({ locale, order, statuses }: OrderQuotesProps) {
-  const [t, abilities, quotes] = await Promise.all([
+  const [t, abilities, sendInfo, quotes] = await Promise.all([
     getTranslations("quote"),
     getCallerAbilities(),
+    loadQuoteSendInfo({ orderId: order.id }),
     runOperation({ operation: listQuotes, input: { orderId: order.id, limit: 100 } }),
   ]);
   if (!quotes.ok) {
@@ -42,7 +44,9 @@ export async function OrderQuotes({ locale, order, statuses }: OrderQuotesProps)
       <section className="grid grid-cols-1 gap-4">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-xl">{t("singular")}</h2>
-          {canWrite && open ? <CreateQuoteButton orderId={order.id} /> : null}
+          {canWrite && open ? (
+            <CreateQuoteButton orderId={order.id} validityDays={sendInfo.validityDays} />
+          ) : null}
         </div>
         <p className="text-sm text-muted-foreground">{t("empty")}</p>
       </section>
@@ -65,7 +69,7 @@ export async function OrderQuotes({ locale, order, statuses }: OrderQuotesProps)
         </h2>
         <QuoteStatusBadge status={current.quoteStatus} />
       </div>
-      <QuoteBody quote={current} versions={items} can={quoteCan} />
+      <QuoteBody quote={current} versions={items} can={quoteCan} sendInfo={sendInfo} />
     </section>
   );
 }

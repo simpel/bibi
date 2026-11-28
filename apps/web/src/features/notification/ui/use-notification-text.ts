@@ -13,6 +13,20 @@ function commentKey({ notification }: { notification: NotificationLike }) {
   return data.lineName ? "COMMENT_ADDED_LINE" : kind;
 }
 
+const QUOTE_ANSWER_KEYS = {
+  ACCEPTED: "QUOTE_ANSWERED_ACCEPTED",
+  CHANGES_REQUESTED: "QUOTE_ANSWERED_CHANGES_REQUESTED",
+  DECLINED: "QUOTE_ANSWERED_DECLINED",
+} as const;
+
+/** The sentence of a customer's answer to a quote (ADR 0124); a plain one for an unknown answer. */
+function quoteAnswerKey({ status }: { status: string | undefined }) {
+  if (status === "ACCEPTED" || status === "CHANGES_REQUESTED" || status === "DECLINED") {
+    return QUOTE_ANSWER_KEYS[status];
+  }
+  return "QUOTE_ANSWERED";
+}
+
 /**
  * A notification's sentence and its order line, from the snapshot it carries (ADR 0094): what
  * happened, and `#12 Title` of the order at the time, or a task's type and time (ADR 0117).
@@ -25,13 +39,14 @@ export function useNotificationText() {
     const { data } = notification;
     const reference = data.orderReference ?? "";
     const key = data.overpaid ? "PAYMENT_OVERPAID" : commentKey({ notification });
+    const quoteKey = quoteAnswerKey({ status: data.quoteStatus });
     const task = data.taskTypeName ?? "";
-    const message = t(`messages.${key}`, {
+    const message = t(`messages.${notification.kind === "QUOTE_ANSWERED" ? quoteKey : key}`, {
       actor: data.actorName ?? t("someone"),
       task,
       reference,
       runSheet: data.runSheetName ?? t("aRunSheet"),
-      version: data.runSheetVersion ?? 1,
+      version: data.quoteVersion ?? data.runSheetVersion ?? 1,
       from: data.fromStatus ?? t("noStatus"),
       to: data.toStatus ?? t("noStatus"),
       line: data.lineName ?? "",

@@ -146,6 +146,26 @@
             "question": "Stämmer bokningen fortfarande med offerten jag skickade?",
             "answer": "Titta på **Offererat** under bokningens rubrik: där står summan på offerten du senast skickade. Ovanför står **Stämmer med offert v2** när inget har ändrats sedan dess, annars hur många ändringar det finns. Klicka på summan för att öppna offerten. Klicka på **Versioner** under **Program** och sedan på **Visa ändringar** på offertens version för att se dem, och återställ den om du vill ha tillbaka bokningen som den var.\nOm kunden vill ha en äldre offert efter att du skickat en nyare, öppna den under **Andra versioner** längst ner i **Offert & betalning**. Klicka på **Gör till aktuell** för att arbeta från den igen utan att godkänna den, eller på **Kunden valde den här versionen** om kunden redan har sagt ja. I båda fallen går bokningen tillbaka till det offerten erbjöd.\nKortet under siffrorna visar alltid var offerten står och frågar vad du ska göra härnäst, till exempel **Vad sa kunden?** med **Godkänd** och **Avböjd**. Mindre vanliga åtgärder, som att skapa en ny version eller låta offerten gå ut, är länkar under det."
           },
+          "quoteByLink": {
+            "question": "Hur godkänner en kund en offert?",
+            "answer": "Öppna offerten och välj **Skicka offerten**. Kunden får ett mejl med en länk till offertsidan, där hen kan godkänna, begära ändringar eller tacka nej.\nFör att godkänna skriver kunden sitt fullständiga namn och kryssar i villkoren. Har offerten alternativ väljer kunden ett i varje grupp först. Ni får besked så fort kunden svarat, och ordern flyttas vidare om er pipeline har en status för det."
+          },
+          "quoteWithoutEmail": {
+            "question": "Kan jag skicka en offert utan mejl och dela länken själv?",
+            "answer": "Ja. Avmarkera **Mejla kunden** i fönstret när du skickar. Offerten markeras som skickad och inget mejl går iväg. Har orderns kontakt ingen e-postadress skickas inget mejl heller.\nEfter att du skickat väljer du **Kopiera länk** på offerten och delar den själv, till exempel i ett meddelande. Den som har länken kan svara på offerten, så dela den bara med kunden."
+          },
+          "quoteChanges": {
+            "question": "Vad händer när en kund begär ändringar av en offert?",
+            "answer": "Offerten visar **Ändringar begärda** med kundens meddelande, och den som ansvarar för ordern får besked. Den versionen är slutgiltig: välj **Skapa ny version**, justera ordern och skicka den igen.\nKundens gamla länk visar då att en nyare version har skickats och länkar till den."
+          },
+          "quoteValidity": {
+            "question": "Hur länge gäller en offert, och får kunden en påminnelse?",
+            "answer": "Lämnar du datumet tomt när du skickar gäller offerten lika många dagar som står under **Administration**, **Allmänt**, **Offerter är giltiga i**. Det börjar på 7 dagar och du kan välja 1 till 90. Du kan inte välja ett senare datum än så.\nKunden får en påminnelse två dagar innan offerten går ut, och sedan går den ut. Gäller offerten två dagar eller kortare skickas ingen påminnelse."
+          },
+          "brand": {
+            "question": "Var ställer jag in vår logotyp och våra färger?",
+            "answer": "Öppna **Administration**, **Varumärke**. Ladda upp er logotyp och en omslagsbild, välj en accentfärg och lägg till den e-post och det telefonnummer som kunderna ska se. Färgen måste vara mörk nog för att synas mot vitt.\nDe används på er bokningssida, offertsidan, betalsidan och i mejl till kunder."
+          },
           "createFromBoard": {
             "question": "Kan jag skapa en order direkt från tavlan?",
             "answer": "Ja. Längst ner i kolumnen där nya ordrar hamnar finns + Skapa bokning. Den öppnar samma sida som Skapa bokning i menyn, och ordern hamnar i den första kolumnen."

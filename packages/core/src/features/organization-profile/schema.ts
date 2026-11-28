@@ -22,6 +22,19 @@ export const ArchiveRetentionDaysSchema = z
       "and orders with money are never deleted (ADR 0118)",
   );
 
+/** Days a sent quote is valid by default and at most (ADR 0124): 1 to 90, 7 by default. */
+export const QuoteValidityDaysSchema = z
+  .number()
+  .int()
+  .min(1)
+  .max(90)
+  .describe(
+    "Days a sent quote stays valid (1 to 90): the default validity when a quote is sent " +
+      "without one, and the longest one allowed",
+  );
+
+const ImageKeySchema = z.string().trim().min(1).max(512);
+
 /** The organization's own facts (ADR 0061): setup status, legal and contact data, address. */
 export const OrganizationProfileSchema = z.object({
   id: z.string().nullable().describe("null until the profile row exists"),
@@ -46,6 +59,13 @@ export const OrganizationProfileSchema = z.object({
     .boolean()
     .describe("Domain join on: takes effect only while emailDomain is set (ADR 0078)"),
   archiveRetentionDays: ArchiveRetentionDaysSchema,
+  quoteValidityDays: QuoteValidityDaysSchema,
+  logoKey: z
+    .string()
+    .nullable()
+    .describe("Brand logo on public pages and customer emails (ADR 0124); read with file.get"),
+  coverKey: z.string().nullable().describe("Brand cover image on public pages; read with file.get"),
+  accentColor: z.string().nullable().describe("Brand accent colour #rrggbb; null = the default"),
 });
 
 export const OrganizationProfileGetInputSchema = z.object({});
@@ -67,6 +87,14 @@ export const OrganizationProfileUpdateFieldsSchema = z.object({
     "IANA zone, e.g. Europe/Stockholm: changes how times display and are entered, never a stored time",
   ),
   archiveRetentionDays: ArchiveRetentionDaysSchema.optional(),
+  quoteValidityDays: QuoteValidityDaysSchema.optional(),
+  logoKey: ImageKeySchema.nullish().describe("Key from file.upload; null removes the logo"),
+  coverKey: ImageKeySchema.nullish().describe("Key from file.upload; null removes the cover"),
+  accentColor: z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}$/, "A colour as #rrggbb")
+    .nullish()
+    .describe("Refused when it has less than 4.5:1 contrast on white; null = the default"),
 });
 
 /** The postal code must match the country's format (`shared/postal-code.ts`). */

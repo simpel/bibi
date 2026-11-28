@@ -13,12 +13,10 @@ import {
   expireQuoteAction,
   reopenQuoteAction,
   reviseQuoteAction,
-  sendQuoteAction,
 } from "../actions";
 
 /** The quote's status and version commands, by their i18n key under `quote`. */
 export const QUOTE_COMMANDS = {
-  send: { action: sendQuoteAction, done: "sent", confirm: "confirm.send" },
   accept: { action: acceptQuoteAction, done: "accepted", confirm: "confirm.accept" },
   /** Accepting a SUPERSEDED quote: the customer chose an older version (ADR 0116). */
   choose: { action: acceptQuoteAction, done: "accepted", confirm: "confirm.choose" },

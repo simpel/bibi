@@ -4,6 +4,7 @@ import { listDiningServices } from "../../features/dining-service/operations";
 import { getLayout } from "../../features/floor-plan/layout-operations";
 import { getFloorPlan } from "../../features/floor-plan/plan-operations";
 import { listItems } from "../../features/item/read-operations";
+import { getOrganizationProfile } from "../../features/organization-profile/operations";
 import { listReservations } from "../../features/reservation/read-operations";
 import { listTableCombinations } from "../../features/table-combination/operations";
 import type { ExecuteContext } from "../../operations/context";
@@ -90,6 +91,11 @@ async function checkRoom({
   const page = await execute({ operation: getBookingPage, input: {}, context });
   if (dining.page && (!page.ok || !page.value.published || page.value.slug !== org.slug)) {
     failures.push(`${org.slug}: the booking page is not published`);
+  }
+  const profile = await execute({ operation: getOrganizationProfile, input: {}, context });
+  const brand = profile.ok ? profile.value : null;
+  if (dining.page && brand?.accentColor !== dining.page.accentColor) {
+    failures.push(`${org.slug}: the brand has no accent colour (ADR 0124)`);
   }
   const day = 86_400_000;
   const reservations = await execute({

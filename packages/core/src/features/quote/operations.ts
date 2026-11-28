@@ -4,6 +4,7 @@ import { notFound } from "../../shared/errors";
 import { pageArgs } from "../../shared/page-input";
 import { paginate } from "../../shared/paginate";
 import { acceptQuote, declineQuote, expireQuote } from "./lifecycle-operations";
+import { getQuoteLink } from "./link-operation";
 import { reopenQuote } from "./reopen-operation";
 import {
   QuoteIdInputSchema,
@@ -21,7 +22,8 @@ export const listQuotes = defineOperation({
   kind: "query",
   description:
     "List the organization's quotes, newest first, with their lines. Filter by order (its " +
-    "versions) or status (DRAFT, SENT, ACCEPTED, DECLINED, EXPIRED).",
+    "versions) or status (DRAFT, SENT, ACCEPTED, DECLINED, EXPIRED, SUPERSEDED, " +
+    "CHANGES_REQUESTED).",
   input: QuoteListInputSchema,
   output: QuoteListOutputSchema,
   permission: "quote:read",
@@ -66,4 +68,5 @@ export const quoteOperations = [
   declineQuote,
   expireQuote,
   reopenQuote,
+  getQuoteLink,
 ];

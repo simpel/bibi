@@ -1,5 +1,6 @@
 import { err, ok, type Result } from "../../errors/result";
 import { createLine, updateLine } from "../../features/line/write-operations";
+import type { StatusEvent } from "../../features/order-status/schema";
 import { acceptQuote } from "../../features/quote/lifecycle-operations";
 import { sendQuote } from "../../features/quote/send-operation";
 import { createQuote } from "../../features/quote/write-operations";
@@ -10,9 +11,6 @@ import { chosenLineIds } from "./seed-alternatives";
 import { missing } from "./seed-fields";
 
 type QuoteInput = { context: ExecuteContext; order: DemoOrder; orderId: string; now?: Date };
-
-/** 30 days after the run: the quote's last day to accept. */
-const validUntilOf = ({ now }: { now: Date }) => new Date(now.getTime() + 30 * 24 * 3_600_000);
 
 /**
  * ADR 0052: what a quote charges is a line. The order gets an untimed line of the `order.quote`
@@ -33,19 +31,20 @@ async function ensureQuoteLine({ context, order, orderId }: QuoteInput): Promise
   return created.ok ? ok({ value: true }) : created;
 }
 
-/** Adds the quote's line if needed, creates the quote and sends it; returns the quote id. */
-export async function createSentQuote({
-  now = new Date(),
-  ...rest
-}: QuoteInput): Promise<Result<string>> {
+/**
+ * Adds the quote's line if needed, creates the quote and sends it without mailing the contact;
+ * returns the quote id.
+ */
+export async function createSentQuote({ ...rest }: QuoteInput): Promise<Result<string>> {
   const { context, orderId } = rest;
   const line = await ensureQuoteLine(rest);
   if (!line.ok) return line;
-  const input = { orderId, validUntil: validUntilOf({ now }) };
+  // No validity: sending gives the organization's quote validity days (ADR 0124).
+  const input = { orderId };
   const quote = await execute({ operation: createQuote, input, context });
   if (!quote.ok) return quote;
   const id = quote.value.id;
-  const sent = await execute({ operation: sendQuote, input: { id }, context });
+  const sent = await execute({ operation: sendQuote, input: { id, notify: false }, context });
   return sent.ok ? ok({ value: id }) : err({ error: sent.error });
 }
 
@@ -62,7 +61,7 @@ async function changeAfterQuote({ context, order, orderId }: QuoteInput): Promis
 
 export type SeedOrderQuoteInput = QuoteInput & {
   /** The quote event of the status the order belongs in. */
-  event: "QUOTE_SENT" | "QUOTE_ACCEPTED";
+  event: StatusEvent;
 };
 
 /**
@@ -77,7 +76,7 @@ export async function seedOrderQuote({
 }: SeedOrderQuoteInput): Promise<Result<true>> {
   const sent = await createSentQuote(rest);
   if (!sent.ok) return sent;
-  if (event === "QUOTE_SENT") return changeAfterQuote(rest);
+  if (event !== "QUOTE_ACCEPTED") return changeAfterQuote(rest);
   const { context, orderId, order } = rest;
   const alternatives = order.alternatives ?? [];
   const chosen = await chosenLineIds({ context, orderId, alternatives });

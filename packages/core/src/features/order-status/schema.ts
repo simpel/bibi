@@ -9,12 +9,13 @@ export const STATUS_FLAGS = ["entry", "closes", "invoiceable", "tasks"] as const
 export type StatusFlag = (typeof STATUS_FLAGS)[number];
 
 /** The quote events that can move an order into a status (ADR 0043). */
-export const STATUS_EVENTS = ["QUOTE_SENT", "QUOTE_ACCEPTED"] as const;
+export const STATUS_EVENTS = ["QUOTE_SENT", "QUOTE_ACCEPTED", "QUOTE_CHANGES_REQUESTED"] as const;
 export const StatusEventSchema = z.enum(STATUS_EVENTS);
 export type StatusEvent = z.infer<typeof StatusEventSchema>;
 
 const EventSchema = StatusEventSchema.nullable().describe(
-  "Quote event that moves orders into this status (QUOTE_SENT or QUOTE_ACCEPTED); null for none. " +
+  "Quote event that moves orders into this status (QUOTE_SENT, QUOTE_ACCEPTED or " +
+    "QUOTE_CHANGES_REQUESTED, ADR 0124); null for none. " +
     "At most one status per event; a status with an event is not entered by hand",
 );
 

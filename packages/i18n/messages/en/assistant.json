@@ -169,6 +169,8 @@
         "timeZone": "Time zone",
         "domainJoin": "Join by email domain",
         "archiveRetentionDays": "Archive period (days)",
+        "quoteValidityDays": "Quote validity (days)",
+        "notify": "Email the customer",
         "openDaysAhead": "Open for booking (days ahead)",
         "openFrom": "Open for booking from",
         "openUntil": "Open for booking until",

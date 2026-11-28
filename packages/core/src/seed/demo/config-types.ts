@@ -206,7 +206,10 @@ export type DemoDining = {
   /** Guests the seeded reservations rotate through, and list values for need counts. */
   guests: readonly { name: string; phone: string }[];
   needs: readonly { list: string; value: string }[];
-  /** The organization's one booking page (its address is the organization's slug); set on one room. */
+  /**
+   * The organization's one booking page (its address is the organization's slug); set on one
+   * room. The accent colour and contact details are saved as the organization's brand (ADR 0124).
+   */
   page?: {
     accentColor: string;
     intro: { sv: string; en: string };

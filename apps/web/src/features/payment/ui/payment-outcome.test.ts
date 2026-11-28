@@ -4,6 +4,10 @@ import { paymentOutcome, pickableMethods } from "./payment-outcome";
 
 const base: PublicPaymentDto = {
   organizationName: "Venue",
+  brand: {
+    ...{ organizationName: "Venue", logoUrl: null, coverUrl: null, accentColor: null },
+    ...{ contactEmail: null, contactPhone: null },
+  },
   orderReference: 1,
   method: "CARD",
   methods: ["CARD"],

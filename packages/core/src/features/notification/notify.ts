@@ -26,6 +26,7 @@ const NEEDS: Record<NotificationKind, readonly Permission[]> = {
   PAYMENT_RECEIVED: ["order:read", "payment:read"],
   COMMENT_ADDED: ["order:read", "comment:read"],
   COMMENT_MENTIONED: ["order:read", "comment:read"],
+  QUOTE_ANSWERED: ["order:read", "quote:read"],
 };
 
 /** A task's notification (no order) needs the task instead of the order (ADR 0117). */

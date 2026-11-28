@@ -271,7 +271,8 @@
     },
     "layouts": "Layouts",
     "floorPlan": "Floor plan",
-    "archive": "Archive"
+    "archive": "Archive",
+    "brand": "Brand"
   },
   "shell": {
     "mainNavigation": "Main navigation",
@@ -654,6 +655,10 @@
           "label": "Archive period",
           "keywords": "archive retention days delete permanently keep archived records"
         },
+        "quoteValidity": {
+          "label": "Quote validity",
+          "keywords": "quote offer valid days expire reminder"
+        },
         "members": {
           "label": "Members",
           "keywords": "people users roles invite permissions"
@@ -745,6 +750,10 @@
         "archivedRecords": {
           "label": "Archived records",
           "keywords": "archive archived restore delete permanently recover deleted records trash"
+        },
+        "brand": {
+          "label": "Brand",
+          "keywords": "logo cover image accent colour contact email phone public pages booking quote payment"
         }
       }
     }

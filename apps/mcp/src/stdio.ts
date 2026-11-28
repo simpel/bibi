@@ -1,10 +1,10 @@
 import { createAppExtract } from "@bibi/ai/extract";
 import { resolveExecuteContext } from "@bibi/auth";
 import { getEnv } from "@bibi/config";
-import { setExtract, setFileStore, setReservationMailer } from "@bibi/core";
+import { setExtract, setFileStore, setQuoteMailer, setReservationMailer } from "@bibi/core";
 import { createSystemLogSink } from "@bibi/db";
 import { getLogger, initLogger, installProcessHandlers } from "@bibi/logger";
-import { sendReservationMail } from "@bibi/mail";
+import { sendQuoteMail, sendReservationMail } from "@bibi/mail";
 import { getStorage } from "@bibi/storage";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { embed } from "./embed";
@@ -21,6 +21,7 @@ installProcessHandlers({ exitOnUncaught: true });
 setExtract({ extract: createAppExtract() });
 setFileStore({ store: getStorage() });
 setReservationMailer({ mailer: sendReservationMail });
+setQuoteMailer({ mailer: sendQuoteMail });
 
 async function main(): Promise<void> {
   const apiKey = getEnv().BIBI_API_KEY;

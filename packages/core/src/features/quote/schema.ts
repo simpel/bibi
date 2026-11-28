@@ -6,6 +6,8 @@ import { OrderLineSchema } from "./order-line-schema";
 /**
  * The quote's fixed status (ADR 0022); the allowed moves are in `transitions.ts`. SUPERSEDED: a
  * newer version was sent, still acceptable until its validity passes (ADR 0116).
+ * CHANGES_REQUESTED: the customer asked for changes on the quote page, final for the version
+ * (ADR 0124).
  */
 export const QUOTE_STATUSES = [
   "DRAFT",
@@ -14,11 +16,12 @@ export const QUOTE_STATUSES = [
   "DECLINED",
   "EXPIRED",
   "SUPERSEDED",
+  "CHANGES_REQUESTED",
 ] as const;
 export const QuoteStatusSchema = z.enum(QUOTE_STATUSES);
 
-/** How an acceptance was recorded; staff entry is the only way so far (ADR 0022). */
-export const ACCEPTANCE_METHODS = ["MANUAL"] as const;
+/** How an acceptance was recorded: by staff, or by the customer on the quote page (ADR 0124). */
+export const ACCEPTANCE_METHODS = ["MANUAL", "CUSTOMER_LINK"] as const;
 export const AcceptanceMethodSchema = z.enum(ACCEPTANCE_METHODS);
 
 /** How a line differs from the previous version of the quote. */
@@ -62,7 +65,24 @@ export const QuoteSchema = z.object({
   statusChangedAt: z.date(),
   acceptedBy: z.string().nullable().describe("User id of who recorded the acceptance"),
   acceptedAt: z.date().nullable().describe("When the acceptance was recorded"),
-  acceptanceMethod: AcceptanceMethodSchema.nullable().describe("How the acceptance was recorded"),
+  acceptanceMethod: AcceptanceMethodSchema.nullable().describe(
+    "How the acceptance was recorded: MANUAL by staff, CUSTOMER_LINK on the quote page",
+  ),
+  acceptedByName: z
+    .string()
+    .nullable()
+    .describe("CUSTOMER_LINK: the name the customer typed to accept (ADR 0124)"),
+  customerMessage: z
+    .string()
+    .nullable()
+    .describe(
+      "The customer's message from the quote page: the changes asked for (CHANGES_REQUESTED) " +
+        "or the reason for declining (DECLINED); null when none",
+    ),
+  reminderSentAt: z
+    .date()
+    .nullable()
+    .describe("When the customer was reminded before validUntil; null = not yet"),
   lines: z
     .array(QuoteLineSchema)
     .describe("A DRAFT: the order's priced lines now (live). Sent: the frozen snapshot"),
@@ -106,6 +126,24 @@ export const QuoteUpdateInputSchema = z.object({ id: z.string().min(1), ...Quote
 
 export const QuoteIdInputSchema = z.object({ id: z.string().min(1) });
 
+export const QuoteSendInputSchema = z.object({
+  id: z.string().min(1),
+  notify: z
+    .boolean()
+    .optional()
+    .describe(
+      "true (default): email the order's contact a link to the quote page (ADR 0124); false: " +
+        "send without email and share the link from quote.link",
+    ),
+});
+
+export const QuoteLinkSchema = z.object({
+  url: z
+    .string()
+    .nullable()
+    .describe("The customer's quote page; null on a DRAFT (it gets a link when sent)"),
+});
+
 export const QuoteAcceptInputSchema = z.object({
   id: z.string().min(1),
   chosenLineIds: z
@@ -131,11 +169,13 @@ export const QuoteListOutputSchema = z.object({
 });
 
 export type QuoteStatus = z.infer<typeof QuoteStatusSchema>;
+export type AcceptanceMethod = z.infer<typeof AcceptanceMethodSchema>;
 export type LineChange = z.infer<typeof LineChangeSchema>;
 export type QuoteLineDto = z.infer<typeof QuoteLineSchema>;
 export type QuoteDto = z.infer<typeof QuoteSchema>;
 export type QuoteCreateInput = z.infer<typeof QuoteCreateInputSchema>;
 export type QuoteUpdateInput = z.infer<typeof QuoteUpdateInputSchema>;
 export type QuoteIdInput = z.infer<typeof QuoteIdInputSchema>;
+export type QuoteSendInput = z.infer<typeof QuoteSendInputSchema>;
 export type QuoteAcceptInput = z.infer<typeof QuoteAcceptInputSchema>;
 export type QuoteListInput = z.infer<typeof QuoteListInputSchema>;

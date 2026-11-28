@@ -15,11 +15,17 @@ import {
   quoteFormSchema,
 } from "./quote-form-schema";
 
-export type UseQuoteFormInput = { target: QuoteFormTarget; quote?: QuoteDto; onDone: () => void };
+export type UseQuoteFormInput = {
+  target: QuoteFormTarget;
+  quote?: QuoteDto;
+  validityDays: number | null;
+  onDone: () => void;
+};
 
 /** `quote.create` (then opens the quote) or `quote.update` of a draft's validity and terms. */
-export function useQuoteForm({ target, quote, onDone }: UseQuoteFormInput) {
+export function useQuoteForm({ target, quote, validityDays, onDone }: UseQuoteFormInput) {
   const t = useTranslations("quote");
+  const tf = useTranslations("quote.fields");
   const common = useTranslations("common");
   const router = useRouter();
   const form = useForm<QuoteFormValues, unknown, QuoteFormOutput>({
@@ -31,6 +37,13 @@ export function useQuoteForm({ target, quote, onDone }: UseQuoteFormInput) {
     action: ({ values }) =>
       "id" in values ? updateQuoteAction({ input: values }) : createQuoteAction({ input: values }),
     messages: { pending: common("saving"), success: quote ? t("saved") : t("created") },
+    // The cap is the organization's validity (ADR 0124): say it on the field, not "invalid".
+    onError: ({ error }) => {
+      const tooLate = error.issues.some(({ path }) => path === "validUntil");
+      if (tooLate && validityDays !== null) {
+        form.setError("validUntil", { message: tf("validUntilTooLate", { days: validityDays }) });
+      }
+    },
     onSuccess: ({ value }) => {
       onDone();
       if (quote) router.refresh();

@@ -34,6 +34,14 @@ model OrganizationProfile {
   /// Owned (ADR 0118): days an archived record is kept before the retention job deletes it, set
   /// by an admin. 1 to 180 (CHECK in the migration), 90 by default.
   archiveRetentionDays Int    @default(90)
+  /// Owned (ADR 0124): days a sent quote stays valid by default, and the most it may be valid.
+  /// 1 to 90 (CHECK in the migration), 7 by default.
+  quoteValidityDays    Int    @default(7)
+  /// Owned (ADR 0124): the brand on every public page and customer email. Storage keys (ADR 0063).
+  logoKey        String?
+  coverKey       String?
+  /// Owned (ADR 0124): `#rrggbb`, refused under 4.5:1 contrast on white.
+  accentColor    String?
   status         RecordStatus @default(ACTIVE)
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt

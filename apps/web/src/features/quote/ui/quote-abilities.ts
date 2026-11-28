@@ -12,6 +12,8 @@ export type QuoteAbilities = {
   restore: boolean;
   /** A still valid SUPERSEDED quote can be set as the current version again (`quote.reopen`). */
   reopen: boolean;
+  /** `quote:write` on a SENT quote: copy its customer link to share it by hand (ADR 0124). */
+  copyLink: boolean;
 };
 
 export type QuoteAbilitiesInput = {
@@ -47,6 +49,7 @@ export function quoteAbilities({
     revise: canEdit && revisable,
     restore: canRestore && from !== "DRAFT" && !superseded && quote.versionId !== null,
     reopen: canEdit && superseded && valid,
+    copyLink: canEdit && from === "SENT",
   };
 }
 

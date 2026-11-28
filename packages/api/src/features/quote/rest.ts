@@ -3,6 +3,7 @@ import { restRoute } from "../../rest-route";
 export const quoteRoutes = [
   restRoute({ operation: "quote.list", method: "GET", path: "/quotes" }),
   restRoute({ operation: "quote.get", method: "GET", path: "/quotes/{id}" }),
+  restRoute({ operation: "quote.link", method: "GET", path: "/quotes/{id}/link" }),
   restRoute({ operation: "quote.create", method: "POST", path: "/quotes" }),
   restRoute({ operation: "quote.update", method: "PATCH", path: "/quotes/{id}" }),
   restRoute({ operation: "quote.revise", method: "POST", path: "/quotes/{id}/versions" }),

@@ -65,6 +65,13 @@ async function checkMove({ context, before, from, to, reason, trigger }: CheckMo
   return { lines, blockers };
 }
 
+/** What would block the move, checked as `moveOrder` checks it; empty when it can go. */
+export async function moveBlockers({ context, before, to, reason, trigger }: MoveOrderInput) {
+  const from = await loadFrom({ context, id: before.statusId });
+  const { blockers } = await checkMove({ context, before, from, to, reason, trigger });
+  return blockers;
+}
+
 /**
  * The one place an order's status changes (ADR 0043, 0044, 0054, 0067). The move is atomic: the
  * transition, its gates and the line moves the status grid implies are checked first and

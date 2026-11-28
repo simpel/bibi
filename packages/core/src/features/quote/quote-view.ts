@@ -62,7 +62,9 @@ export type ToQuoteDtoInput = {
  * stored totals. Both are marked against the previous version; an ACCEPTED quote also against
  * the order's lines now.
  */
-export function toQuoteDto({ row: { lines: rows, ...quote }, previous, live }: ToQuoteDtoInput) {
+export function toQuoteDto({ row, previous, live }: ToQuoteDtoInput) {
+  // The page token is the customer's credential: never in a DTO, audit row or tool result.
+  const { lines: rows, publicToken: _token, ...quote } = row;
   const draft = quote.quoteStatus === "DRAFT";
   const own = draft ? [...(live ?? [])] : rows.map((row) => toOrderLineDto({ row }));
   const { totalExclVatMinor, totalInclVatMinor } = draft ? quoteTotals({ lines: own }) : quote;

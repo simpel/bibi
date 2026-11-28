@@ -442,8 +442,8 @@
     "formDescription": "Ange giltighet och villkor. Raderna hör till bokningen: lägg till och prissätt dem på bokningen.",
     "created": "Offerten har skapats.",
     "saved": "Offerten har sparats.",
-    "send": "Markera som skickad",
-    "sent": "Offerten har markerats som skickad.",
+    "send": "Skicka offerten",
+    "sent": "Offerten har skickats.",
     "accept": "Markera som godkänd",
     "accepted": "Offerten har godkänts.",
     "choose": "Kunden valde den här versionen",
@@ -458,7 +458,7 @@
     "restoreToOrder": "Återställ bokningen",
     "restoreTitle": "Återställ bokningen till offert v{version}",
     "confirm": {
-      "send": "Markera version {version} som skickad till kunden? Bokningens rader fryses i den, den kan inte längre redigeras och äldre skickade versioner markeras som ersatta. Kunden kan fortfarande välja en av dem.",
+      "send": "Skicka version {version} till kunden? Orderns rader fryses i den, den kan inte längre ändras och äldre skickade versioner markeras som ersatta.",
       "accept": "Registrera att kunden godkände version {version}? Bokningen flyttas om pipelinen har en bokningsstatus för det.",
       "decline": "Registrera att kunden avböjde version {version}?",
       "expire": "Låta version {version} gå ut? Kunden kan inte längre acceptera den.",
@@ -471,7 +471,8 @@
       "ACCEPTED": "Accepterad",
       "DECLINED": "Avböjd",
       "EXPIRED": "Utgången",
-      "SUPERSEDED": "Ersatt"
+      "SUPERSEDED": "Ersatt",
+      "CHANGES_REQUESTED": "Ändringar begärda"
     },
     "changes": {
       "ADDED": "Ny",
@@ -484,7 +485,9 @@
       "status": "Status",
       "validUntil": "Giltig till",
       "terms": "Villkor",
-      "salesOwner": "Säljare (från bokningen)"
+      "salesOwner": "Säljare (från bokningen)",
+      "validUntilHint": "Lämna tomt för {days} dagar från att offerten skickas, det längsta en offert kan gälla.",
+      "validUntilTooLate": "För sent: en offert gäller högst {days} dagar."
     },
     "totals": {
       "exclVat": "Summa exkl. moms",
@@ -528,7 +531,8 @@
         "SUPERSEDED": "Ersatt av en nyare version",
         "ACCEPTED": "Godkänd",
         "DECLINED": "Avböjd",
-        "EXPIRED": "Har gått ut"
+        "EXPIRED": "Har gått ut",
+        "CHANGES_REQUESTED": "Kunden vill ha ändringar"
       },
       "details": {
         "DRAFT": "Giltig till {validUntil} när den skickats.",
@@ -537,7 +541,9 @@
         "lapsed": "Den är inte längre giltig.",
         "ACCEPTED": "Godkänd {date}.",
         "DECLINED": "Markerad som avböjd {date}.",
-        "EXPIRED": "Gick ut {date}."
+        "EXPIRED": "Gick ut {date}.",
+        "CHANGES_REQUESTED": "Begärde ändringar {date}. Skapa en ny version för att svara.",
+        "acceptedOnPage": "Godkänd av {name} på offertsidan {date}."
       },
       "questions": {
         "DRAFT": "Redo att skicka den till kunden?",
@@ -546,7 +552,22 @@
       },
       "openCurrent": "Öppna version {version}",
       "accepted": "Godkänd",
-      "declined": "Avböjd"
+      "declined": "Avböjd",
+      "customerMessage": {
+        "CHANGES_REQUESTED": "Det här ville kunden ändra",
+        "DECLINED": "Anledning till nej"
+      },
+      "copyLink": "Kopiera länk",
+      "linkCopied": "Länken har kopierats.",
+      "linkFailed": "Länken kunde inte kopieras.",
+      "noLink": "Offerten har ingen länk än."
+    },
+    "sentWithoutEmail": "Offerten är markerad som skickad. Inget mejl skickades: kopiera länken och dela den själv.",
+    "sendOptions": {
+      "notify": "Mejla kunden",
+      "notifyTo": "En länk till offerten skickas till {email}.",
+      "notifyNoEmail": "Ordern har ingen kontakt med e-postadress, så inget mejl skickas. Kopiera länken efter att du skickat och dela den själv.",
+      "notifyUnknown": "En länk till offerten skickas till orderns kontakt, om den har en e-postadress."
     }
   },
   "payment": {
@@ -816,6 +837,85 @@
     "VISMA": {
       "name": "Spiris (Visma eEkonomi)",
       "description": "Bokföring och fakturering. Fakturor skapas i Spiris och betalningar som bokförs där speglas tillbaka till Bibi."
+    }
+  },
+  "quotePage": {
+    "metaTitle": "Offert från {organization}",
+    "title": "Offert från {organization}",
+    "reference": "Offert #{reference}, version {version}",
+    "forContact": "Till {name}",
+    "buyerReference": "Er referens: {reference}",
+    "validUntil": "Giltig till {date}",
+    "lines": "Det här ingår i offerten",
+    "addOn": "Tillval",
+    "option": "Alternativ",
+    "quantity": "{quantity} st",
+    "quantityPrice": "{quantity} × {price}",
+    "discount": "−{percent} %",
+    "notInTotal": "Ingår inte",
+    "choose": "Välj ett: {name}",
+    "totalExclVat": "Totalt exkl. moms",
+    "vat": "Moms",
+    "totalInclVat": "Totalt inkl. moms",
+    "from": "från {amount}",
+    "terms": "Villkor",
+    "acceptTitle": "Godkänn offerten",
+    "acceptDescription": "Skriv ditt fullständiga namn och bekräfta villkoren. {organization} får besked direkt när du godkänner.",
+    "nameLabel": "Ditt fullständiga namn",
+    "termsLabel": "Jag godkänner villkoren i den här offerten",
+    "accept": "Godkänn offerten",
+    "pickAll": "Välj ett alternativ i varje grupp först.",
+    "changes": "Begär ändringar",
+    "changesTitle": "Begär ändringar",
+    "changesDescription": "Berätta för {organization} vad du vill ändra. De skickar en ny version.",
+    "messageLabel": "Vad vill du ändra?",
+    "changesSend": "Skicka förfrågan",
+    "decline": "Tacka nej",
+    "declineTitle": "Tacka nej till offerten",
+    "declineDescription": "Vill du tacka nej till den här offerten? Du kan berätta för {organization} varför, om du vill.",
+    "reasonLabel": "Anledning (frivilligt)",
+    "declineConfirm": "Tacka nej",
+    "outcome": {
+      "accepted": {
+        "title": "Tack, offerten är godkänd",
+        "description": "{organization} har fått besked. Godkänd av {name} den {date}."
+      },
+      "changesRequested": {
+        "title": "Din förfrågan har skickats",
+        "description": "{organization} återkommer med en ny version."
+      },
+      "declined": {
+        "title": "Offerten är avböjd",
+        "description": "{organization} har fått besked."
+      },
+      "expired": {
+        "title": "Offerten har gått ut",
+        "description": "Den var giltig till {date}. Kontakta {organization} för en ny offert."
+      },
+      "superseded": {
+        "title": "En nyare version har skickats",
+        "description": "{organization} har skickat en nyare version av den här offerten.",
+        "open": "Öppna den nyare versionen",
+        "none": "Kontakta {organization} för den senaste versionen."
+      }
+    },
+    "yourMessage": "Ditt meddelande",
+    "yourReason": "Din anledning",
+    "errors": {
+      "conflict": "Offerten har redan besvarats eller ersatts. Ladda om sidan för att se hur det ser ut nu.",
+      "validation": "Kontrollera det du fyllt i och försök igen.",
+      "generic": "Något gick fel. Försök igen om en stund."
+    },
+    "contact": {
+      "call": "Ring {phone}",
+      "email": "Mejla {email}"
+    },
+    "poweredBy": "Drivs av Bibi",
+    "logoAlt": "{organization} logotyp",
+    "done": {
+      "accepted": "Offerten är godkänd.",
+      "changes": "Din förfrågan har skickats.",
+      "declined": "Offerten är avböjd."
     }
   }
 }

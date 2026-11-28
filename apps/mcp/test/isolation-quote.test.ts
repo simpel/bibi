@@ -18,6 +18,7 @@ describe("cross-organization isolation: quotes", () => {
     const id = quote.data.id;
     for (const [name, args] of [
       ["quote_get", { id }],
+      ["quote_link", { id }],
       ["quote_update", { id, terms: "Hacked" }],
       ["quote_revise", { id }],
       ["quote_send", { id }],

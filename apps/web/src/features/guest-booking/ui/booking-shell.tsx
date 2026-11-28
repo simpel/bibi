@@ -4,6 +4,7 @@ import { Wordmark } from "@bibi/ui";
 import { MailIcon, PhoneIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties, ReactNode } from "react";
+import { PUBLIC_BRANDED, PUBLIC_PLAIN } from "@/components/public/brand-theme";
 
 export type BookingShellProps = {
   /** Null when the organization has no published page (a manage link still works). */
@@ -21,16 +22,6 @@ export type BookingShellProps = {
   children: ReactNode;
 };
 
-// The page's accent replaces the primary colour on this page only (ADR 0119). Core refuses an
-// accent under 4.5:1 against white, so white text on it always reads.
-const BRANDED =
-  "[--primary:var(--brand)] [--primary-foreground:white] [--ring:var(--brand)] dark:[--ring:var(--brand)]";
-
-// A guest page carries the venue's look, not Bibi's: plain white, light always, plain sans-serif
-// headings. The venue's accent is the only colour.
-const PLAIN =
-  "[color-scheme:light] [--background:white] [--foreground:oklch(0.2_0_0)] [--card:white] [--popover:white] [--muted:oklch(0.97_0_0)] [--muted-foreground:oklch(0.45_0_0)] [--accent:oklch(0.97_0_0)] [--accent-foreground:oklch(0.2_0_0)] [--border:oklch(0.91_0_0)] [--input:oklch(0.87_0_0)] [&_h1]:font-sans [&_h2]:font-sans [&_h3]:font-sans";
-
 /** A guest page's frame: the venue's cover, logo and name on plain white, contact and "Powered by Bibi" below. */
 export async function BookingShell({ page, title, children }: BookingShellProps) {
   const t = await getTranslations("guestBooking");
@@ -42,7 +33,7 @@ export async function BookingShell({ page, title, children }: BookingShellProps)
   return (
     <div
       style={style}
-      className={`fixed inset-0 overflow-y-auto bg-white text-foreground ${PLAIN} ${accent ? BRANDED : ""}`}
+      className={`fixed inset-0 overflow-y-auto bg-white text-foreground ${PUBLIC_PLAIN} ${accent ? PUBLIC_BRANDED : ""}`}
     >
       <div className="mx-auto flex min-h-full w-full max-w-lg flex-col px-5 py-8 sm:py-12">
         {page?.hasCover ? (

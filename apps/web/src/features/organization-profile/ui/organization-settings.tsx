@@ -8,11 +8,12 @@ import { handleLoadError } from "@/server/load-error";
 import { runOperation } from "@/server/run-operation";
 import { ArchiveRetentionForm } from "./archive-retention-form";
 import { DomainJoinForm } from "./domain-join-form";
+import { QuoteValidityForm } from "./quote-validity-form";
 import { TimeZoneForm } from "./time-zone-form";
 
 export type OrganizationSettingsProps = { locale: Locale; show: ReadonlySet<AdminSectionId> };
 
-/** `/admin/general`: the organization's time zone (ADR 0064), domain join (ADR 0078) and archive retention (ADR 0118). */
+/** `/admin/general`: the organization's time zone (ADR 0064), domain join (ADR 0078) and archive retention (ADR 0118) and quote validity (ADR 0124). */
 export async function OrganizationSettings({ locale, show }: OrganizationSettingsProps) {
   const [abilities, profile] = await Promise.all([
     getCallerAbilities(),
@@ -31,6 +32,9 @@ export async function OrganizationSettings({ locale, show }: OrganizationSetting
         {show.has("archiveRetention") ? (
           <AdminSection section="archiveRetention">{error}</AdminSection>
         ) : null}
+        {show.has("quoteValidity") ? (
+          <AdminSection section="quoteValidity">{error}</AdminSection>
+        ) : null}
       </>
     );
   }
@@ -48,6 +52,9 @@ export async function OrganizationSettings({ locale, show }: OrganizationSetting
       ) : null}
       {show.has("archiveRetention") ? (
         <ArchiveRetentionForm days={profile.value.archiveRetentionDays} canEdit={canEdit} />
+      ) : null}
+      {show.has("quoteValidity") ? (
+        <QuoteValidityForm days={profile.value.quoteValidityDays} canEdit={canEdit} />
       ) : null}
     </>
   );

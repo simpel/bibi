@@ -203,17 +203,13 @@ describe("table booking setup (ADR 0119)", () => {
     const page = unwrap({
       result: await update({
         slug,
-        accentColor: "#1c3f6e",
         intro: { sv: "Lunch på vardagar", en: "Lunch on weekdays" },
         embedOrigins: ["https://www.worldofvolvo.com"],
         published: true,
       }),
     });
     expect(page).toMatchObject({ slug, published: true, intro: { en: "Lunch on weekdays" } });
-    expect(errorCode({ result: await update({ accentColor: "#ffee88" }) })).toBe("VALIDATION");
-    expect(errorCode({ result: await update({ logoKey: "someone-else/logo" }) })).toBe(
-      "VALIDATION",
-    );
+    // The logo, cover and colour are the organization's brand now (ADR 0124).
     expect(errorCode({ result: await update({ embedOrigins: ["http://insecure.example"] }) })).toBe(
       "VALIDATION",
     );

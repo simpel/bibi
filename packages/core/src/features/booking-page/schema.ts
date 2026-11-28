@@ -8,16 +8,14 @@ const LocaleTexts = z
   })
   .describe("Text per language: sv and en");
 
-/** The organization's public booking page (ADR 0119), lightly white-labelled. */
+/**
+ * The organization's public booking page (ADR 0119). Its logo, cover, accent colour and contact
+ * details are the organization's brand (`organizationProfile`, ADR 0124).
+ */
 export const BookingPageSchema = z.object({
   slug: z.string().nullable().describe("The page's part of /book/<slug>/<room>; null = not set up"),
-  logoKey: z.string().nullable().describe("Read the logo with file.get"),
-  coverKey: z.string().nullable().describe("Read the cover image with file.get"),
-  accentColor: z.string().nullable().describe("#rrggbb; null = the default"),
   intro: LocaleTexts,
   policy: LocaleTexts,
-  contactPhone: z.string().nullable(),
-  contactEmail: z.string().nullable(),
   embedOrigins: z.array(z.string()).describe("Https origins allowed to embed the page"),
   published: z.boolean().describe("Guests see the page only when published"),
   guestListIds: z
@@ -39,29 +37,8 @@ const Origin = z
 export const BookingPageUpdateInputSchema = z
   .object({
     slug: SlugSchema.describe("Unique across Bibi"),
-    logoKey: z
-      .string()
-      .trim()
-      .min(1)
-      .max(512)
-      .nullable()
-      .describe("Key from file.upload; null removes"),
-    coverKey: z
-      .string()
-      .trim()
-      .min(1)
-      .max(512)
-      .nullable()
-      .describe("Key from file.upload; null removes"),
-    accentColor: z
-      .string()
-      .regex(/^#[0-9a-fA-F]{6}$/, "A colour as #rrggbb")
-      .nullable()
-      .describe("Refused when it has less than 4.5:1 contrast on white"),
     intro: LocaleTexts,
     policy: LocaleTexts,
-    contactPhone: z.string().trim().max(40).nullable(),
-    contactEmail: z.string().trim().email().max(200).nullable(),
     embedOrigins: z.array(Origin).max(10),
     published: z.boolean(),
     guestListIds: z

@@ -6,6 +6,8 @@ enum NotificationKind {
   PAYMENT_RECEIVED
   COMMENT_ADDED
   COMMENT_MENTIONED
+  /// The customer answered a quote on the quote page (ADR 0124).
+  QUOTE_ANSWERED
 }
 
 /// Notification (ADR 0094) – tells one member (`recipientUserId`) that something in the organization

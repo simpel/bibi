@@ -62,6 +62,12 @@ export const BOOKING_NAMESPACES = [
   "country",
 ] as const satisfies readonly MessageNamespace[];
 
+/** Namespaces required by client components under `(public)/quote`: the customer's quote page. */
+export const QUOTE_NAMESPACES = [
+  ...ROOT_NAMESPACES,
+  "quotePage",
+] as const satisfies readonly MessageNamespace[];
+
 /** Namespaces belonging exclusively to non-`(app)` surfaces that are never shipped to `(app)` clients. */
 export const NON_APP_NAMESPACES = [
   "admin",
@@ -70,6 +76,7 @@ export const NON_APP_NAMESPACES = [
   "site",
   "support",
   "guestBooking",
+  "quotePage",
 ] as const satisfies readonly MessageNamespace[];
 
 const nonAppSet = new Set<string>(NON_APP_NAMESPACES);

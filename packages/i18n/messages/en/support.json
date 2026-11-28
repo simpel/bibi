@@ -146,6 +146,26 @@
             "question": "Does the order still match the quote I sent?",
             "answer": "Look at **Quoted** under the order's title: it shows the sum of the quote you last sent. Above it, it says **Matches quote v2** when nothing has changed since then, or how many changes there are. Click the sum to open the quote. Click **Versions** under **Program** and then **Show changes** on the quote's version to see them, and restore it if you want the order back the way it was.\nIf the customer wants an older quote after you sent a newer one, open it from **Other versions** at the bottom of **Quote & payments**. Click **Set as current** to make it the quote you are working from again without accepting it, or **Customer chose this version** if they have already said yes. Either way the order goes back to what that quote offered.\nThe card under the numbers always says where the quote stands and asks what to do next, such as **What did the customer say?** with **Accepted** and **Declined**. Less common actions, like creating a new version or letting the quote expire, are links under it."
           },
+          "quoteByLink": {
+            "question": "How does a customer accept a quote?",
+            "answer": "Open the quote and choose **Send quote**. Your customer gets an email with a link to the quote page, where they can accept it, ask for changes or decline.\nTo accept, they type their full name and tick the terms. If the quote has options, they pick one in each group first. You are notified as soon as they answer, and the order moves on if your pipeline has a status for it."
+          },
+          "quoteWithoutEmail": {
+            "question": "Can I send a quote without an email and share the link myself?",
+            "answer": "Yes. In the send window, untick **Email the customer**. The quote is marked as sent and nothing is mailed. If the order's contact has no email address, no email goes out either.\nAfter sending, choose **Copy link** on the quote and share it yourself, for example in a message. Anyone with the link can answer the quote, so only share it with your customer."
+          },
+          "quoteChanges": {
+            "question": "What happens when a customer asks for changes to a quote?",
+            "answer": "The quote shows **Changes requested** with the customer's message, and the person who answers for the order is notified. That version is final: choose **Create new version**, adjust the order and send it again.\nThe customer's old link then says that a newer version was sent, and links to it."
+          },
+          "quoteValidity": {
+            "question": "How long is a quote valid, and does the customer get a reminder?",
+            "answer": "If you leave the date empty when you send, the quote is valid for the number of days set under **Administration**, **General**, **Quotes are valid for**. It starts at 7 days and you can choose 1 to 90. You can't pick a later date than that.\nThe customer gets one reminder two days before it runs out, and then the quote expires. A validity of two days or less gets no reminder."
+          },
+          "brand": {
+            "question": "Where do I set our logo and colours?",
+            "answer": "Open **Administration**, **Brand**. Upload your logo and a cover image, pick an accent colour and add the contact email and phone your customers should see. The colour must be dark enough to read on white.\nThey are used on your booking page, the quote page, the payment page and in emails to customers."
+          },
           "createFromBoard": {
             "question": "Can I create an order from the pipeline board?",
             "answer": "Yes. At the bottom of the column where new orders start there is + Create order. It opens the same page as Create order in the menu, and the order lands in that first column."

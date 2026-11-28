@@ -50,7 +50,8 @@ export const proxy = createProxy({ intl: createMiddleware(routing) });
 
 export const config = {
   // Everything except API routes, MCP (`/mcp`, `/health`, ADR 0104), a booking page's images
-  // (`/book/<slug>/logo|cover`, linked from mails, ADR 0119), Next internals and files with an
+  // (`/book/<slug>/logo|cover`, linked from mails, ADR 0119), the brand's images (`/brand/<id>/logo|cover`,
+  // ADR 0124), Next internals and files with an
   // extension (incl. .well-known).
-  matcher: ["/((?!api|_next|_vercel|mcp$|health$|book/[^/]+/(?:logo|cover)$|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|_vercel|mcp$|health$|(?:book|brand)/[^/]+/(?:logo|cover)$|.*\\..*).*)"],
 };

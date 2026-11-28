@@ -2,7 +2,7 @@ import { ok, type Result } from "../../errors/result";
 import { authorize } from "../../operations/authorize";
 import type { OperationContext } from "../../operations/types";
 import { changeOrderStatus } from "../order/change-status-operation";
-import { moveOrder } from "../order/move-order";
+import { moveBlockers, moveOrder } from "../order/move-order";
 import { loadOrder } from "../order/to-order-dto";
 import { loadMoveRule } from "../order-status/move-rule";
 import type { StatusEvent } from "../order-status/schema";
@@ -11,6 +11,11 @@ export type MoveOnEventInput = {
   context: OperationContext;
   orderId: string;
   event: StatusEvent;
+  /**
+   * The customer answered on the quote page (ADR 0124): a move the organization's rules block
+   * (a gate, a line collision) is skipped instead of failing the customer's answer.
+   */
+  skipBlocked?: boolean;
 };
 
 /**
@@ -24,6 +29,7 @@ export async function moveOnQuoteEvent({
   context,
   orderId,
   event,
+  skipBlocked = false,
 }: MoveOnEventInput): Promise<Result<true>> {
   const to = await context.db.orderStatus.findFirst({ where: { event } });
   const before = await loadOrder({ context, id: orderId });
@@ -34,6 +40,10 @@ export async function moveOnQuoteEvent({
   }
   const allowed = authorize({ operation: changeOrderStatus, context });
   if (!allowed.ok) return allowed;
-  const moved = await moveOrder({ context, before, to, trigger: "QUOTE_EVENT" });
+  const trigger = "QUOTE_EVENT";
+  if (skipBlocked && (await moveBlockers({ context, before, to, trigger })).length > 0) {
+    return ok({ value: true });
+  }
+  const moved = await moveOrder({ context, before, to, trigger });
   return moved.ok ? ok({ value: true }) : moved;
 }

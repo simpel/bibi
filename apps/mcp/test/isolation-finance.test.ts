@@ -11,7 +11,7 @@ describe("cross-organization isolation: financials", () => {
     const a = await connect({ context: testContext() });
     const b = await connect({ context: testContext() });
     const secret = await seedQuoteBasis({ client: a });
-    const args = { orderId: secret.orderId, validUntil: "2099-12-01T00:00:00.000Z" };
+    const args = { orderId: secret.orderId };
     const quote = await call({ client: a, name: "quote_create", args });
     for (const name of ["quote_send", "quote_accept"]) {
       const moved = await call({ client: a, name, args: { id: quote.data.id } });

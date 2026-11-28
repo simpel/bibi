@@ -7,6 +7,7 @@ import {
   GitBranchIcon,
   ListIcon,
   type LucideIcon,
+  PaletteIcon,
   PlugIcon,
   ReceiptIcon,
   ShapesIcon,
@@ -21,6 +22,7 @@ import { ADMIN_SECTIONS, type AdminSectionId } from "./admin-sections";
 /** Labels (`nav.*`) of the administration pages. */
 export type AdminKey =
   | "general"
+  | "brand"
   | "archive"
   | "members"
   | "planBilling"
@@ -69,8 +71,9 @@ export const ADMIN_GROUPS: readonly AdminGroup[] = [
         key: "general",
         icon: Building2Icon,
         href: ROUTES.adminGeneral,
-        ids: ["timeZone", "domainJoin", "archiveRetention", "inboxAddress"],
+        ids: ["timeZone", "domainJoin", "archiveRetention", "quoteValidity", "inboxAddress"],
       }),
+      page({ key: "brand", icon: PaletteIcon, href: ROUTES.adminBrand, ids: ["brand"] }),
       page({
         key: "archive",
         icon: ArchiveIcon,

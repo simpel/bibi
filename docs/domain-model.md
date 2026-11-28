@@ -572,7 +572,7 @@ A new organization starts with the fixed access roles (`member`, `manager`, `adm
 **Attributes**
 - version number (`version`, 1 for the order's first quote, then +1) and the version it was made from (`previousId`)
 - valid until (`validUntil`, required to send)
-- status (`quoteStatus`): `DRAFT → SENT → ACCEPTED`, `DECLINED`, `EXPIRED` or `SUPERSEDED` (a newer version was sent; still acceptable until its validity passes, ADR 0116); only a `DRAFT` can be edited
+- status (`quoteStatus`): `DRAFT → SENT → ACCEPTED`, `DECLINED`, `EXPIRED`, `SUPERSEDED` (a newer version was sent; still acceptable until its validity passes, ADR 0116) or `CHANGES_REQUESTED` (the customer asked for changes on the quote page; final for this version, ADR 0124); only a `DRAFT` can be edited
 - order version (`versionId`, snapshot, set by `quote.send`): the order's content it was sent as (ADR 0116)
 - lines (a `DRAFT`: the order's priced lines, live; sent: the frozen order lines)
 - total excl. and incl. VAT (`totalExclVatMinor`, `totalInclVatMinor`, the sums of the lines that count; stored when sent). Of an alternative group only the chosen option counts, or until then the cheapest; `totalIsFrom` (derived from the lines) then marks the totals as "from" prices (ADR 0052)
@@ -580,7 +580,11 @@ A new organization starts with the fixed access roles (`member`, `manager`, `adm
 - terms text
 - assignment (the order's; the quote has none of its own)
 - statusChangedAt
-- acceptedBy, acceptedAt, acceptanceMethod (`MANUAL` now, later `BANKID` and `LINK`) – set by `quote.accept`
+- acceptedBy, acceptedAt, acceptanceMethod (`MANUAL` by staff through `quote.accept`; `CUSTOMER_LINK` when the customer accepts on the quote page; later `BANKID`) – `acceptedBy` is set only for `MANUAL`
+- acceptedByName (owned, set by `quote.publicAccept`): the name the customer typed to accept
+- customerMessage (owned, set once by the customer's answer on the quote page): the changes asked for, or the reason for declining; null when none was given
+- publicToken (unique, set by `quote.send`): the token of the customer's page `/quote/<token>` (ADR 0124); never in a DTO. `quote.link` returns the page's URL to staff
+- reminderSentAt (owned, set by the reminder job): when the reminder before `validUntil` went out, at most once per version (ADR 0124)
 
 **Relations**
 - `N:1` Order is answered by this
@@ -590,7 +594,7 @@ A new organization starts with the fixed access roles (`member`, `manager`, `adm
 
 > ★ Versions with change markers against the previous one: each line is `ADDED`, `CHANGED` (with the changed properties) or `UNCHANGED`, paired with the previous version's lines by the order line they price (`lineId`), and the lines the version dropped are listed as removed. `quote.update` changes validity and terms only; prices and quantities are changed on the lines (`line.update`). `quote.accept` stores the acceptance and fires the `QUOTE_ACCEPTED` status event. A quote can also be built directly from items, and "Save as bundle" then creates a customer-specific item.
 
-> Operations (`quote:write` to change, `quote:read` to read): `quote.list|get`, `quote.create` (version 1 of an open order that has no quote), `quote.update` (validity, terms and lines of a `DRAFT`; lines replace the set, `lineId` keeps a line's snapshot), `quote.revise` (a new `DRAFT` version of the latest, non-draft, non-accepted version), `quote.send` (needs lines and a future validity; the order moves into the status with the `QUOTE_SENT` event, and older `SENT` versions become `SUPERSEDED`), `quote.accept` (from `SENT`, or a still valid `SUPERSEDED` quote: the customer chose an older version, so the order is first restored to its version and the newer `SENT` quote is declined, ADR 0116; stores `acceptedBy`, `acceptedAt` and `acceptanceMethod` `MANUAL`, creates no other record; `chosenLineIds` records the customer's pick per alternative group first, as `alternativeGroup.choose` does; the order moves into the status with the `QUOTE_ACCEPTED` event), `quote.decline` and `quote.expire` (from `SENT` or `SUPERSEDED`). The transition table lives in `features/quote/transitions.ts`; a disallowed move is `CONFLICT`. A quote event moves the order as the acting user (`order:write` is needed), only when the organization has an active status with that `event` and allows the move from the order's status; a blocked move (reason, assignee, line collision) fails the send or accept without any change. A status with an `event` cannot be entered by `order.changeStatus` or as the target of a status archive. Archiving a status clears its `event`; importing a template never takes an event from a status that has it.
+> Operations (`quote:write` to change, `quote:read` to read): `quote.list|get`, `quote.create` (version 1 of an open order that has no quote), `quote.update` (validity, terms and lines of a `DRAFT`; lines replace the set, `lineId` keeps a line's snapshot), `quote.revise` (a new `DRAFT` version of the latest, non-draft, non-accepted version), `quote.send` (needs lines and a future validity; the order moves into the status with the `QUOTE_SENT` event, and older `SENT` versions become `SUPERSEDED`), `quote.accept` (from `SENT`, or a still valid `SUPERSEDED` quote: the customer chose an older version, so the order is first restored to its version and the newer `SENT` quote is declined, ADR 0116; stores `acceptedBy`, `acceptedAt` and `acceptanceMethod` `MANUAL`, creates no other record; `chosenLineIds` records the customer's pick per alternative group first, as `alternativeGroup.choose` does; the order moves into the status with the `QUOTE_ACCEPTED` event), `quote.decline` and `quote.expire` (from `SENT` or `SUPERSEDED`). `quote.send` also takes `notify` (default true: the order's contact is emailed the quote page link) and `validUntil` at most `OrganizationProfile.quoteValidityDays` ahead (an empty one becomes the end of that day). New (ADR 0124): `quote.link` (`quote:write`, the page's URL); the customer's answers on the quote page only, by token, as public operations: `quote.publicView`, `quote.publicAccept`, `quote.publicRequestChanges` (moves the quote to `CHANGES_REQUESTED` and fires the `QUOTE_CHANGES_REQUESTED` event) and `quote.publicDecline`; each answer notifies the order's assignee and followers (`QUOTE_ANSWERED`). SYSTEM jobs: `quote.sendReminders` (hourly, once per version, two days before `validUntil`) and `quote.expireOverdue` (hourly, `SENT` and `SUPERSEDED` past `validUntil`). The transition table lives in `features/quote/transitions.ts`; a disallowed move is `CONFLICT`. A quote event moves the order as the acting user (`order:write` is needed), only when the organization has an active status with that `event` and allows the move from the order's status; a blocked move (reason, assignee, line collision) fails the send or accept without any change. A status with an `event` cannot be entered by `order.changeStatus` or as the target of a status archive. Archiving a status clears its `event`; importing a template never takes an event from a status that has it.
 
 ### Order version
 
@@ -857,7 +861,9 @@ All owned. Operations: `reservation.*` (`reservation:read|write|delete`); public
 One table held for `[startsAt, endsAt)`: for a reservation (`RESERVATION`, `reservationId` set) or a staff block (`BLOCK`: nobody books; `ONLINE_ONLY`: guests do not). Owned; `note` on blocks. ★ Active holds on one table may not overlap: an exclusion constraint (`btree_gist`) like `Occupancy`; core maps a violation to `CONFLICT`. Released holds are `ARCHIVED`. A whole-room block is a manual `Occupancy` on the room.
 
 ### BookingPage (`BookingPage`)
-The organization's public booking page, lightly white-labelled. One per organization. Owned: `slug` (unique), `logoKey` and `coverKey` (storage keys, ADR 0063), `accentColor` (contrast ≥ 4.5:1 on white), intro and policy per locale (`sv`, `en`), contact phone and email, `embedOrigins` (https origins; plain strings, ADR 0056 allows values that are not ids), `published`, and its guest lists (`BookingPageList` join rows: the lists whose values guests count, in order). `bookingPage.get|update` (`diningSetup:*`).
+The organization's public booking page, lightly white-labelled. One per organization. Owned: `slug` (unique), intro and policy per locale (`sv`, `en`), `embedOrigins` (https origins; plain strings, ADR 0056 allows values that are not ids), `published`, and its guest lists (`BookingPageList` join rows: the lists whose values guests count, in order). `bookingPage.get|update` (`diningSetup:*`).
+
+> **Deprecated (ADR 0124):** `logoKey`, `coverKey`, `accentColor`, `contactPhone` and `contactEmail` are no longer read or written; the brand and public contact details are on `OrganizationProfile`. The columns are dropped in a later release (expand/contract, ADR 0013).
 
 ### Changes on existing entities
 - A layout's seated pieces are tables once a sitting uses it; `FloorElement.label` is the table number.
@@ -1328,7 +1334,7 @@ Replaced as a set by `priceList.setItems`; refused while the list has a general 
 
 **Attributes**
 - recipient (owned): the member it is for; every read and write is filtered on the caller, so another member's notification is `NOT_FOUND`
-- kind (owned): `ASSIGNED`, `RUN_SHEET_SENT`, `ORDER_STATUS_CHANGED`, `PAYMENT_RECEIVED`, `COMMENT_ADDED` and `COMMENT_MENTIONED` (ADR 0115: a mention to the mentioned member; otherwise to the order's assignees, followers and creator and a reply's parent author, never the author; the snapshot holds the line and the first 140 characters, shown with `comment:read`)
+- kind (owned): `ASSIGNED`, `RUN_SHEET_SENT`, `ORDER_STATUS_CHANGED`, `PAYMENT_RECEIVED`, `QUOTE_ANSWERED` (a customer's accept, request for changes or decline on the quote page, ADR 0124; the snapshot holds the version and the answer), `COMMENT_ADDED` and `COMMENT_MENTIONED` (ADR 0115: a mention to the mentioned member; otherwise to the order's assignees, followers and creator and a reply's parent author, never the author; the snapshot holds the line and the first 140 characters, shown with `comment:read`)
 - actor (owned): who caused it; null for the system
 - order, run sheet, payment, task (owned, foreign keys; `orderId` is null for a task without an order, ADR 0117)
 - data (snapshot, ADR 0051): the order's number and title, the old and new status, the run sheet and version, the amount and currency at the time; for a task its type's name and due time (`taskTypeName`, `taskDueAt`, null without a due time, shown with `task:read`)
@@ -1516,7 +1522,9 @@ Replaced as a set by `priceList.setItems`; refused while the list has a general 
 - setupStatus (`PENDING`, `COMPLETED` or `SKIPPED`)
 - legalName, orgNumber
 - streetAddress, postalCode, city, country (default `SE`)
-- website, contactEmail, contactPhone
+- website, contactEmail, contactPhone (the public contact details on the booking, quote and payment pages and in customer emails, ADR 0124)
+- logoKey, coverKey (owned, storage keys, ADR 0063), accentColor (owned, `#rrggbb`, refused under 4.5:1 contrast on white): the brand on every public page and customer email (ADR 0124)
+- quoteValidityDays (owned, 1 to 90, default 7; ADR 0124): the default validity of a sent quote and the longest one allowed
 - timeZone (owned, IANA name, required; existing rows backfilled `Europe/Stockholm`; ADR 0064): the zone of order-level times and the default of every venue, read only through `effectiveTimeZone`. Editable in `/admin/general`.
 - emailDomain (owned, lowercase, optional; [ADR 0078](decisions/0078-domain-join.md)): the work email domain whose verified users are offered to join as members. Never typed in: taken from the creator's verified email at creation, and from the admin who turns domain join on (their own domain replaces the stored one). Public mail providers never count.
 - domainJoin (owned, default on; ADR 0078): the admin's switch. It takes effect only while emailDomain is set.

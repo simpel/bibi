@@ -271,7 +271,8 @@
     },
     "layouts": "Möbleringar",
     "floorPlan": "Planritning",
-    "archive": "Arkiv"
+    "archive": "Arkiv",
+    "brand": "Varumärke"
   },
   "shell": {
     "mainNavigation": "Huvudnavigering",
@@ -654,6 +655,10 @@
           "label": "Arkivperiod",
           "keywords": "arkiv arkivera spara dagar radera permanent behålla arkiverade poster"
         },
+        "quoteValidity": {
+          "label": "Offertens giltighet",
+          "keywords": "offert giltig giltighet dagar gå ut påminnelse"
+        },
         "members": {
           "label": "Medlemmar",
           "keywords": "personer användare roller bjud in behörigheter"
@@ -745,6 +750,10 @@
         "archivedRecords": {
           "label": "Arkiverade poster",
           "keywords": "arkiv arkiverade återställ radera permanent ta bort poster papperskorg"
+        },
+        "brand": {
+          "label": "Varumärke",
+          "keywords": "logotyp logga omslag bild accentfärg färg kontakt mejl telefon publika sidor bokning offert betalning"
         }
       }
     }

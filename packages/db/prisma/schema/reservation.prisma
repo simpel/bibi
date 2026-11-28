@@ -282,10 +282,10 @@ model BookingPage {
   organizationId String            @unique
   /// The first part of the public address `/book/<slug>/<room>`; unique across organizations.
   slug           String            @unique
-  /// Storage keys (ADR 0063), like `avatarKey`.
+  /// Deprecated (ADR 0124): the brand moved to `OrganizationProfile`. No longer read or written;
+  /// dropped in a later release (expand/contract, ADR 0013). The same holds for the contact fields.
   logoKey        String?
   coverKey       String?
-  /// `#rrggbb`, refused under 4.5:1 contrast on white.
   accentColor    String?
   intro          Json              @default("{}")
   policy         Json              @default("{}")

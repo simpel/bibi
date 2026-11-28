@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { PAYMENT_METHODS, PROVIDER_KEYS } from "../../providers/provider-keys";
 import { PageInputShape } from "../../shared/page-input";
+import { PublicBrandSchema } from "../organization-profile/public-brand-schema";
 import { PublicPaymentLineSchema, PublicPaymentTotalsSchema } from "./public-document-schema";
 import { PublicTokenSchema } from "./public-token";
 
@@ -146,6 +147,7 @@ export const PublicPaymentInputSchema = z.object({
 /** What the customer sees on the public page: no customer or order details (ADR 0028). */
 export const PublicPaymentSchema = z.object({
   organizationName: z.string(),
+  brand: PublicBrandSchema.describe("The organization's brand on the page (ADR 0124)"),
   orderReference: z.number().int(),
   method: PaymentMethodSchema,
   methods: z

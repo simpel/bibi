@@ -48,6 +48,7 @@ const SEGMENT_KEYS: Record<string, CrumbLabelKey> = {
   skills: "skills",
   admin: "admin",
   general: "general",
+  brand: "brand",
   types: "types",
   lists: "lists",
   layouts: "layouts",

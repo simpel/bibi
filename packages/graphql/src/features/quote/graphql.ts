@@ -4,6 +4,7 @@ import {
   declineQuote,
   expireQuote,
   getQuote,
+  getQuoteLink,
   listQuotes,
   type OrderDto,
   type OrderLineDto,
@@ -11,12 +12,14 @@ import {
   type QuoteDto,
   type QuoteLineDto,
   QuoteLineSchema,
+  QuoteLinkSchema,
   QuoteSchema,
   reopenQuote,
   reviseQuote,
   sendQuote,
   updateQuote,
 } from "@bibi/core";
+import type { z } from "zod";
 import { builder } from "../../schema/builder";
 import { fieldFromOperation, mutationFromOperation } from "../../schema/from-operation";
 import { objectFromSchema } from "../../schema/object-from-schema";
@@ -47,6 +50,13 @@ export const QuoteRef = objectFromSchema<QuoteDto>({
     "priced lines live and sending freezes them (ADR 0052). Fixed status DRAFT → SENT → " +
     "ACCEPTED, DECLINED, EXPIRED or SUPERSEDED (a newer version was sent, ADR 0116). It uses the order's owner, none of its own.",
 });
+type QuoteLinkDto = z.infer<typeof QuoteLinkSchema>;
+
+const QuoteLinkRef = objectFromSchema<QuoteLinkDto>({
+  name: "QuoteLink",
+  schema: QuoteLinkSchema,
+  description: "The customer's quote page link of a sent quote version (null on a DRAFT).",
+});
 const QuotePageRef = pageType({ name: "QuotePage", item: QuoteRef });
 
 builder.objectFields(QuoteRef, (t) => ({
@@ -74,6 +84,7 @@ builder.objectFields(QuoteRef, (t) => ({
 
 fieldFromOperation({ operation: listQuotes, type: QuotePageRef, name: "quotes" });
 fieldFromOperation({ operation: getQuote, type: QuoteRef, name: "quote" });
+fieldFromOperation({ operation: getQuoteLink, type: QuoteLinkRef, name: "quoteLink" });
 for (const operation of [
   createQuote,
   updateQuote,

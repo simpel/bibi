@@ -5,6 +5,8 @@ export type AdminSectionId =
   | "timeZone"
   | "domainJoin"
   | "archiveRetention"
+  | "quoteValidity"
+  | "brand"
   | "inboxAddress"
   | "archivedRecords"
   | "members"
@@ -38,6 +40,8 @@ export const ADMIN_SECTIONS: Record<AdminSectionId, { anchor: string; permission
   timeZone: { anchor: "time-zone", permission: "configuration:read" },
   domainJoin: { anchor: "domain-join", permission: "configuration:read" },
   archiveRetention: { anchor: "archive-retention", permission: "configuration:read" },
+  quoteValidity: { anchor: "quote-validity", permission: "configuration:read" },
+  brand: { anchor: "brand", permission: "configuration:read" },
   inboxAddress: { anchor: "inbox-address", permission: "configuration:read" },
   // The rows are gated per kind in core (ADR 0118).
   archivedRecords: { anchor: "archived", permission: "self:read" },
