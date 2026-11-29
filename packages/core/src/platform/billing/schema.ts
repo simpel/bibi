@@ -148,3 +148,70 @@ export const BillingFinancialsSchema = z.object({
   error: z.string().nullable().optional(),
 });
 export type BillingFinancialsDto = z.infer<typeof BillingFinancialsSchema>;
+
+/** One side of a subscription: as Stripe holds it, or as Bibi's billing row mirrors it. */
+export const SubscriptionSideSchema = z.object({
+  status: z.string().nullable(),
+  interval: BillingIntervalSchema.nullable(),
+  extraSeats: z.number().int(),
+  currentPeriodEnd: z.date().nullable(),
+  cancelAtPeriodEnd: z.boolean(),
+});
+export type SubscriptionSide = z.infer<typeof SubscriptionSideSchema>;
+
+export const SUBSCRIPTION_FIELDS = [
+  "subscription",
+  "status",
+  "interval",
+  "extraSeats",
+  "currentPeriodEnd",
+  "cancelAtPeriodEnd",
+] as const;
+export const SubscriptionFieldSchema = z.enum(SUBSCRIPTION_FIELDS);
+
+/** A field where Stripe and Bibi disagree; a pull copies Stripe's value, a later push Bibi's. */
+export const SubscriptionDifferenceSchema = z.object({
+  field: SubscriptionFieldSchema,
+  stripe: z.string().nullable(),
+  bibi: z.string().nullable(),
+});
+export type SubscriptionDifference = z.infer<typeof SubscriptionDifferenceSchema>;
+
+/** One Stripe subscription beside the organization and billing row it belongs to. */
+export const BillingSubscriptionRowSchema = z.object({
+  subscriptionId: z.string(),
+  customerId: z.string(),
+  customerEmail: z.string().nullable(),
+  organization: z.object({ id: z.string(), name: z.string(), slug: z.string() }).nullable(),
+  stripe: SubscriptionSideSchema,
+  bibi: SubscriptionSideSchema.extend({ subscriptionId: z.string().nullable() }).nullable(),
+  differences: z.array(SubscriptionDifferenceSchema),
+});
+export type BillingSubscriptionRow = z.infer<typeof BillingSubscriptionRowSchema>;
+
+export const BillingSubscriptionListOutputSchema = z.object({
+  configured: z.boolean(),
+  /** More than the page cap: the list stops early. */
+  truncated: z.boolean(),
+  items: z.array(BillingSubscriptionRowSchema),
+});
+
+export const BillingSubscriptionSyncInputSchema = z.object({
+  direction: z
+    .enum(["pull"])
+    .default("pull")
+    .describe("pull: copy Stripe onto Bibi. A push (Bibi onto Stripe) comes with granted seats."),
+  subscriptionId: z
+    .string()
+    .min(1)
+    .optional()
+    .describe("One subscription (`sub_...`); every subscription when absent"),
+});
+
+export const BillingSubscriptionSyncOutputSchema = z.object({
+  updated: z.number().int(),
+  unchanged: z.number().int(),
+  /** No organization found for the subscription. */
+  unmatched: z.number().int(),
+  failed: z.number().int(),
+});

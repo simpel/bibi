@@ -31,6 +31,12 @@ export type BillingSubscription = {
   seatQuantity: number;
 };
 
+/** A subscription from the account-wide list, with the customer's email for the superadmin. */
+export type ListedSubscription = BillingSubscription & { customerEmail: string | null };
+
+/** Every subscription in Bibi's Stripe account; `truncated` when the page cap was reached. */
+export type SubscriptionList = { items: ListedSubscription[]; truncated: boolean };
+
 export type SetSeatsInput = { subscriptionId: string; quantity: number };
 
 /** One of the plan's Stripe prices, as stored there: minor units excluding VAT, lower-case currency. */
@@ -51,6 +57,8 @@ export type BillingGateway = {
   getSubscription(input: { subscriptionId: string }): Promise<Result<BillingSubscription>>;
   /** The customer's newest subscription in any status, or null when there is none. */
   findSubscription(input: { customerId: string }): Promise<Result<BillingSubscription | null>>;
+  /** Every subscription in Bibi's Stripe account, in any status, newest first. */
+  listSubscriptions(): Promise<Result<SubscriptionList>>;
   /** Sets the seat item's quantity (adds or removes the item), prorated. */
   setSeats(input: SetSeatsInput): Promise<Result<true>>;
   /** The configured prices as Stripe holds them, or null while billing is not configured. */

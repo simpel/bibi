@@ -55,6 +55,13 @@ export function createMemoryBillingGateway(): MemoryBillingGateway {
         value:
           [...gateway.subscriptions.values()].find((sub) => sub.customerId === customerId) ?? null,
       }),
+    listSubscriptions: async () => {
+      const items = [...gateway.subscriptions.values()].map((sub) => ({
+        ...sub,
+        customerEmail: null,
+      }));
+      return ok({ value: { items, truncated: false } });
+    },
     setSeats: async ({ subscriptionId, quantity }) => {
       gateway.seats.push({ subscriptionId, quantity });
       const found = gateway.subscriptions.get(subscriptionId);

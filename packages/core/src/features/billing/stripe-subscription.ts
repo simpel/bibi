@@ -13,20 +13,24 @@ const ItemSchema = z.object({
   price: z.object({ id: z.string() }),
 });
 
-const SubscriptionSchema = z.object({
+export const SubscriptionSchema = z.object({
   id: z.string(),
-  customer: z.union([z.string(), z.object({ id: z.string() })]),
+  customer: z.union([
+    z.string(),
+    z.object({ id: z.string(), email: z.string().nullable().optional() }),
+  ]),
   status: z.string(),
   cancel_at_period_end: z.boolean().default(false),
   metadata: z.record(z.string(), z.string()).default({}),
   items: z.object({ data: z.array(ItemSchema) }),
 });
-type StripeSubscription = z.infer<typeof SubscriptionSchema>;
+export type StripeSubscription = z.infer<typeof SubscriptionSchema>;
 
 const fromUnix = ({ seconds }: { seconds: number | undefined }) =>
   seconds ? new Date(seconds * 1000) : null;
 
-function toSubscription({ raw, keys }: { raw: StripeSubscription; keys: BillingKeys }) {
+/** A raw Stripe subscription as Bibi reads it, with its seat item. */
+export function toSubscription({ raw, keys }: { raw: StripeSubscription; keys: BillingKeys }) {
   const items = raw.items.data;
   const base = items.find(
     (item) => item.price.id === keys.prices.baseMonthly || item.price.id === keys.prices.baseYearly,

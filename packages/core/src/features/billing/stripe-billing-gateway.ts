@@ -9,6 +9,7 @@ import type { BillingGateway, CreateBillingCheckoutInput } from "./gateway";
 import { billingStripeRequest } from "./stripe-billing-request";
 import { readPlanPrices } from "./stripe-plan-prices";
 import { findCustomerSubscription, readSubscription, writeSeats } from "./stripe-subscription";
+import { listAllSubscriptions } from "./stripe-subscription-list";
 
 /** One customer per organization; changed details within Stripe's 24 h make a new key. */
 type CustomerKeyInput = { organizationId: string; name: string; email?: string | undefined };
@@ -80,6 +81,7 @@ export const stripeBillingGateway: BillingGateway = {
     }),
   findSubscription: ({ customerId }) =>
     withBillingKeys({ run: (keys) => findCustomerSubscription({ keys, customerId }) }),
+  listSubscriptions: () => withBillingKeys({ run: (keys) => listAllSubscriptions({ keys }) }),
   setSeats: ({ subscriptionId, quantity }) =>
     withBillingKeys({ run: (keys) => writeSeats({ keys, subscriptionId, quantity }) }),
   getPrices: async () => {

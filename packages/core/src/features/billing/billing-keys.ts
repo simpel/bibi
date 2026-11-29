@@ -10,7 +10,7 @@ export async function withBillingKeys<T>({ run }: WithBillingKeysInput<T>): Prom
   if (!keys.ok) return err({ error: keys.error });
   if (!keys.value) {
     const message =
-      "Bibi billing is not configured (a superadmin sets it up in /mothership/billing).";
+      "Bibi billing is not configured (a superadmin sets it up in /mothership/stripe).";
     return err({ error: new AppError({ code: "UNAVAILABLE", message }) });
   }
   return run(keys.value);

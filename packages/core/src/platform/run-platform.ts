@@ -26,6 +26,9 @@ export async function runPlatformQuery({
   return parseWith({ schema: operation.output, data: result.value, side: "output" });
 }
 
+const transactionOptions = ({ operation }: { operation: AnyPlatformOperation }) =>
+  operation.transactionTimeoutMs ? { timeout: operation.transactionTimeoutMs } : undefined;
+
 /** Handler, output validation and audit rows (`PLATFORM_SCOPE`) commit or roll back together. */
 export async function runPlatformCommand({
   operation,
@@ -47,7 +50,7 @@ export async function runPlatformCommand({
       const data = auditRows({ organizationId: PLATFORM_SCOPE, operation, actor, changes, output });
       await tx.auditLog.createMany({ data });
       return output;
-    });
+    }, transactionOptions({ operation }));
     return ok({ value });
   } catch (error) {
     if (error instanceof Rollback) return error.result;

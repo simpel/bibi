@@ -41,6 +41,8 @@ export type PlatformOperationDefinition<I extends z.ZodType, O extends z.ZodType
   handler(args: PlatformHandlerInput<z.infer<I>>): Promise<Result<z.input<O>>>;
   /** Entity type for audit rows; defaults to the name prefix. */
   entityType?: string;
+  /** A command's transaction timeout when it waits on outside services (Prisma's default: 5 s). */
+  transactionTimeoutMs?: number;
 };
 
 export type PlatformOperation<
