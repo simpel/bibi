@@ -646,7 +646,7 @@
           }
         },
         "money": {
-          "title": "Money",
+          "title": "Payments and invoicing",
           "items": {
             "accounting": "Fortnox or Spiris (Visma eEkonomi) raises and books every invoice",
             "swish": "Swish and card through your own accounts",

@@ -646,7 +646,7 @@
           }
         },
         "money": {
-          "title": "Pengar",
+          "title": "Betalning och fakturering",
           "items": {
             "accounting": "Fortnox eller Spiris (Visma eEkonomi) skapar och bokför varje faktura",
             "swish": "Swish och kort via era egna konton",
