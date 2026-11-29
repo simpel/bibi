@@ -1,5 +1,16 @@
 # Changelog
 
+## [7.0.1](https://github.com/simpel/bibi/compare/@bibi/core-v7.0.0...@bibi/core-v7.0.1) (2026-11-29)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.1.2
+    * @bibi/db bumped to 5.0.1
+    * @bibi/logger bumped to 0.2.2
+
 ## [7.0.0](https://github.com/simpel/bibi/compare/@bibi/core-v6.0.0...@bibi/core-v7.0.0) (2026-11-28)
 
 

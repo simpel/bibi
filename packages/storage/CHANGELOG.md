@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.11](https://github.com/simpel/bibi/compare/@bibi/storage-v0.2.10...@bibi/storage-v0.2.11) (2026-11-29)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.1.2
+    * @bibi/core bumped to 7.0.1
+    * @bibi/logger bumped to 0.2.2
+
 ## [0.2.10](https://github.com/simpel/bibi/compare/@bibi/storage-v0.2.9...@bibi/storage-v0.2.10) (2026-11-28)
 
 

@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.2.1](https://github.com/simpel/bibi/compare/@bibi/mail-v1.2.0...@bibi/mail-v1.2.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* CI runs tests in four shards, each on its own runner and Postgres ([5870634](https://github.com/simpel/bibi/commit/5870634d758b55b85f2362240b8a0c9716bf3b78))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.1.2
+    * @bibi/core bumped to 7.0.1
+    * @bibi/i18n bumped to 5.1.1
+    * @bibi/logger bumped to 0.2.2
+
 ## [1.2.0](https://github.com/simpel/bibi/compare/@bibi/mail-v1.1.0...@bibi/mail-v1.2.0) (2026-11-28)
 
 
