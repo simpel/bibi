@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.1.2](https://github.com/simpel/bibi/compare/@bibi/ai-v6.1.1...@bibi/ai-v6.1.2) (2026-11-29)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/auth bumped to 1.2.2
+    * @bibi/core bumped to 7.1.0
+
 ## [6.1.1](https://github.com/simpel/bibi/compare/@bibi/ai-v6.1.0...@bibi/ai-v6.1.1) (2026-11-29)
 
 

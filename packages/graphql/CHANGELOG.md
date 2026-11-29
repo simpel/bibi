@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.1.2](https://github.com/simpel/bibi/compare/@bibi/graphql-v4.1.1...@bibi/graphql-v4.1.2) (2026-11-29)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/core bumped to 7.1.0
+
 ## [4.1.1](https://github.com/simpel/bibi/compare/@bibi/graphql-v4.1.0...@bibi/graphql-v4.1.1) (2026-11-29)
 
 
