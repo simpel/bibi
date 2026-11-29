@@ -506,7 +506,8 @@
       "heading": "Hela besöket. Ett system.",
       "lead": "Turen, lunchen, mötesrummet och kvällens bord delar kalender och listor. Kunden betalar med Swish, kort eller faktura, och pengarna går till er Fortnox eller Visma.",
       "seePrice": "Se priset",
-      "trialNote": "{trialDays} dagar gratis, sedan {amount} i månaden exkl. moms. Inget säljsamtal, ingen demo."
+      "trialNote": "{trialDays} dagar gratis, sedan {amount} i månaden exkl. moms. Inget säljsamtal, ingen demo.",
+      "offer": "Lanseringserbjudande: {firstYear} % rabatt första året"
     },
     "highlights": {
       "overview": {
@@ -551,11 +552,15 @@
       "amount": "{amount}",
       "unit": "i månaden, exkl. moms",
       "facts": {
-        "firstYear": "Lanseringserbjudande: {firstYear} % rabatt första året när ni betalar årsvis",
         "trial": "{trialDays} dagar gratis",
         "seats": "{seats} platser ingår",
         "extraSeats": "Fler platser för {seatAmount} i månaden styck",
-        "yearly": "{discount} % rabatt vid årsbetalning"
+        "yearly": "<b>{discount} %</b> rabatt vid årsbetalning"
+      },
+      "offer": {
+        "label": "Lanseringserbjudande",
+        "amount": "−{firstYear} %",
+        "text": "på hela första året när ni betalar årsvis"
       }
     },
     "cta": {

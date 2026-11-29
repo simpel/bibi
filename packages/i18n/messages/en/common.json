@@ -506,7 +506,8 @@
       "heading": "The whole visit. One system.",
       "lead": "The tour, the lunch, the meeting room and tonight's tables share one calendar and the same lists. The customer pays by Swish, card or invoice, and the money goes to your Fortnox or Visma.",
       "seePrice": "See the price",
-      "trialNote": "{trialDays} days free, then {amount} a month excl. VAT. No sales call, no demo needed."
+      "trialNote": "{trialDays} days free, then {amount} a month excl. VAT. No sales call, no demo needed.",
+      "offer": "Launch offer: {firstYear} % off your first year"
     },
     "highlights": {
       "overview": {
@@ -551,11 +552,15 @@
       "amount": "{amount}",
       "unit": "a month, excl. VAT",
       "facts": {
-        "firstYear": "Launch offer: {firstYear} % off your first year when you pay yearly",
         "trial": "{trialDays} days free",
         "seats": "{seats} seats included",
         "extraSeats": "More seats at {seatAmount} a month each",
-        "yearly": "{discount} % off when you pay yearly"
+        "yearly": "<b>{discount} %</b> off when you pay yearly"
+      },
+      "offer": {
+        "label": "Launch offer",
+        "amount": "−{firstYear} %",
+        "text": "off your whole first year when you pay yearly"
       }
     },
     "cta": {

@@ -2,6 +2,7 @@ import { Button, PageContainer } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
 import { SiteActions } from "./site-actions";
 import { SiteHighlights } from "./site-highlights";
+import { SiteLaunchOfferPill } from "./site-launch-offer";
 import { getSitePlanText } from "./site-plan-text";
 
 export type SiteHeroProps = { locale: string; appUrl: string };
@@ -13,6 +14,7 @@ export async function SiteHero({ locale, appUrl }: SiteHeroProps) {
     <section aria-labelledby="hero-title" className="border-b bg-muted/40">
       <PageContainer className="grid gap-12 pt-28 pb-16 sm:pt-36 sm:pb-24">
         <div className="grid max-w-3xl gap-6">
+          <SiteLaunchOfferPill />
           <p className="text-sm font-medium text-primary">{t("eyebrow")}</p>
           <h1
             id="hero-title"

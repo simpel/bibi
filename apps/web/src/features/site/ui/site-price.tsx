@@ -2,10 +2,11 @@ import { PageContainer } from "@bibi/ui";
 import { Check } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { SiteActions } from "./site-actions";
+import { SiteLaunchOfferCard } from "./site-launch-offer";
 import { getSitePlanText } from "./site-plan-text";
 import { SiteSectionHeading } from "./site-section-heading";
 
-const FACTS = ["firstYear", "trial", "seats", "extraSeats", "yearly"] as const;
+const FACTS = ["trial", "seats", "extraSeats", "yearly"] as const;
 
 export type SitePriceProps = { locale: string; appUrl: string };
 
@@ -28,6 +29,7 @@ export async function SitePrice({ locale, appUrl }: SitePriceProps) {
           lead={t("lead")}
         />
         <div className="grid gap-6 rounded-2xl border bg-card p-6 shadow-lg sm:p-10">
+          <SiteLaunchOfferCard />
           <p className="grid gap-1">
             <span className="font-serif text-5xl tabular-nums sm:text-6xl">
               {t("amount", values)}
@@ -38,7 +40,12 @@ export async function SitePrice({ locale, appUrl }: SitePriceProps) {
             {facts.map((fact) => (
               <li key={fact} className="flex gap-3">
                 <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
-                <span>{t(`facts.${fact}`, values)}</span>
+                <span>
+                  {t.rich(`facts.${fact}`, {
+                    ...values,
+                    b: (chunks) => <strong className="font-semibold">{chunks}</strong>,
+                  })}
+                </span>
               </li>
             ))}
           </ul>
