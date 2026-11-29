@@ -8,24 +8,63 @@ const GROUPS = [
   {
     key: "sales",
     Icon: Handshake,
-    items: ["packages", "quotes", "holds", "boards", "tasks", "inbox", "versions"],
+    items: [
+      "groups.sales.items.packages",
+      "groups.sales.items.quotes",
+      "groups.sales.items.holds",
+      "groups.sales.items.boards",
+      "groups.sales.items.tasks",
+      "groups.sales.items.inbox",
+      "groups.sales.items.versions",
+    ],
   },
   {
     key: "money",
     Icon: Wallet,
-    items: ["accounting", "swish", "deposits", "refunds", "transfers", "reference"],
+    items: [
+      "groups.money.items.accounting",
+      "groups.money.items.swish",
+      "groups.money.items.deposits",
+      "groups.money.items.refunds",
+      "groups.money.items.transfers",
+      "groups.money.items.reference",
+    ],
   },
   {
     key: "day",
     Icon: CalendarDays,
-    items: ["layouts", "lists", "runSheets", "comments", "follow", "search"],
+    items: [
+      "groups.day.items.layouts",
+      "groups.day.items.lists",
+      "groups.day.items.runSheets",
+      "groups.day.items.comments",
+      "groups.day.items.follow",
+      "groups.day.items.search",
+    ],
   },
   {
     key: "restaurant",
     Icon: UtensilsCrossed,
-    items: ["page", "manage", "phone", "walkIns", "noShows", "needs"],
+    items: [
+      "groups.restaurant.items.page",
+      "groups.restaurant.items.manage",
+      "groups.restaurant.items.phone",
+      "groups.restaurant.items.walkIns",
+      "groups.restaurant.items.noShows",
+      "groups.restaurant.items.needs",
+    ],
   },
-  { key: "team", Icon: Settings2, items: ["config", "roles", "hours", "api", "languages"] },
+  {
+    key: "team",
+    Icon: Settings2,
+    items: [
+      "groups.team.items.config",
+      "groups.team.items.roles",
+      "groups.team.items.hours",
+      "groups.team.items.api",
+      "groups.team.items.languages",
+    ],
+  },
 ] as const;
 
 /** The closing feature list before the price: everything Bibi does beyond the four main sections. */
@@ -53,7 +92,7 @@ export async function SiteMore() {
                 {items.map((item) => (
                   <li key={item} className="flex gap-2.5">
                     <Check aria-hidden className="mt-1 size-4 shrink-0 text-primary" />
-                    <span className="text-pretty">{t(`groups.${key}.items.${item}`)}</span>
+                    <span className="text-pretty">{t(item)}</span>
                   </li>
                 ))}
               </ul>
