@@ -16,19 +16,6 @@ export async function updateBillingConfigAction({
   return toActionResult({ result: await runPlatformOperation({ operation, input }) });
 }
 
-export type SyncCounts = { updated: number; unchanged: number; unmatched: number; failed: number };
-
-export type SyncSubscriptionsActionInput = { subscriptionId?: string };
-
-/** Copies one subscription, or all of them, from Stripe onto the organizations' billing. */
-export async function syncSubscriptionsAction({
-  subscriptionId,
-}: SyncSubscriptionsActionInput): Promise<ActionResult<SyncCounts>> {
-  const operation = platformOperations().syncBillingSubscriptions;
-  const input = { direction: "pull" as const, ...(subscriptionId ? { subscriptionId } : {}) };
-  return toActionResult({ result: await runPlatformOperation({ operation, input }) });
-}
-
 export type ProductSyncResult = { updated: number; missing: string[] };
 
 /** Takes each product's current price from Stripe, the source of truth. */

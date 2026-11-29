@@ -123,7 +123,7 @@
     },
     "organizations": {
       "title": "Organizations",
-      "description": "Every organization registered on Bibi, its state, trial and subscription.",
+      "description": "Every organization on the platform, and every subscription in Stripe beside the organization it belongs to.",
       "empty": "No organizations yet.",
       "columns": {
         "name": "Organization",
@@ -312,7 +312,7 @@
     },
     "stripe": {
       "title": "Stripe",
-      "description": "Bibi's own Stripe account: setup, balances, payments and every subscription.",
+      "description": "Bibi's finances in Stripe: paid subscriptions and seats, products and prices, balance and payments.",
       "subscriptions": {
         "title": "Subscriptions",
         "description": "Every subscription in Stripe beside the organization it belongs to. Stripe is the source of truth: sync copies status, interval, period and extra seats onto Bibi, the same way the webhook does.",
@@ -366,6 +366,12 @@
       "activity": {
         "title": "Balance and recent payments",
         "description": "Money in Bibi's Stripe account: what can be paid out now, what is still on its way in, and the latest payments and invoices."
+      },
+      "stats": {
+        "paidSubscriptions": "Paid subscriptions",
+        "extraSeats": "Extra seats paid for",
+        "extraSeatsHint": "Billed each month",
+        "chartTitle": "Paid subscriptions per month"
       }
     }
   }

@@ -12,11 +12,11 @@ import { StripeBalances } from "./stripe-balances";
 import { StripeInvoicesTable } from "./stripe-invoices-table";
 import { StripeSettingsDialog } from "./stripe-settings-dialog";
 import { StripeTransactionsTable } from "./stripe-transactions-table";
-import { SubscriptionsSection } from "./subscriptions-section";
+import { SubscriptionStatsSection } from "./subscription-stats-section";
 
 export type StripeAdminViewProps = { locale: Locale };
 
-/** `/mothership/stripe`: Bibi's own Stripe account: products, subscriptions, then balance and payments. */
+/** `/mothership/stripe`: Bibi's finances in Stripe: subscriptions and seats, products, balance and payments. */
 export async function StripeAdminView({ locale }: StripeAdminViewProps) {
   const ops = platformOperations();
   const [t, config, financials] = await Promise.all([
@@ -44,10 +44,10 @@ export async function StripeAdminView({ locale }: StripeAdminViewProps) {
     <div className="grid gap-6">
       {header}
       <DeferredSection>
-        <ProductsSection locale={locale} />
+        <SubscriptionStatsSection locale={locale} />
       </DeferredSection>
       <DeferredSection>
-        <SubscriptionsSection locale={locale} />
+        <ProductsSection locale={locale} />
       </DeferredSection>
       {financials.value.configured ? (
         <section className="grid gap-3">

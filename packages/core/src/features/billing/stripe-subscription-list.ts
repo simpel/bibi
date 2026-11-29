@@ -36,7 +36,11 @@ export async function listAllSubscriptions({
     if (!parsed.success) return stripeBadResponse({ what: "subscription list" });
     for (const raw of parsed.data.data) {
       const { subscription } = toSubscription({ raw, keys });
-      items.push({ ...subscription, customerEmail: emailOf(raw) });
+      items.push({
+        ...{ ...subscription, customerEmail: emailOf(raw) },
+        startedAt: raw.start_date ? new Date(raw.start_date * 1000) : null,
+        endedAt: raw.ended_at ? new Date(raw.ended_at * 1000) : null,
+      });
     }
     after = parsed.data.data.at(-1)?.id;
     if (!parsed.data.has_more || !after) return ok({ value: { items, truncated: false } });

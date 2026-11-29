@@ -242,3 +242,15 @@ export const BillingProductSyncOutputSchema = z.object({
   /** Products Stripe has no active price for (lookup key); Bibi keeps its current one. */
   missing: z.array(BillingProductSchema.shape.key),
 });
+
+export const BillingSubscriptionStatsSchema = z.object({
+  configured: z.boolean(),
+  paidSubscriptions: z.number().int(),
+  extraSeats: z.number().int().describe("Extra seats billed each month on paying subscriptions"),
+  months: z.array(
+    z.object({
+      month: z.string().describe("YYYY-MM, UTC"),
+      paidSubscriptions: z.number().int(),
+    }),
+  ),
+});

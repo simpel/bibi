@@ -32,7 +32,12 @@ export type BillingSubscription = {
 };
 
 /** A subscription from the account-wide list, with the customer's email for the superadmin. */
-export type ListedSubscription = BillingSubscription & { customerEmail: string | null };
+export type ListedSubscription = BillingSubscription & {
+  customerEmail: string | null;
+  /** When the subscription began (its trial included) and ended; for the history chart. */
+  startedAt: Date | null;
+  endedAt: Date | null;
+};
 
 /** Every subscription in Bibi's Stripe account; `truncated` when the page cap was reached. */
 export type SubscriptionList = { items: ListedSubscription[]; truncated: boolean };

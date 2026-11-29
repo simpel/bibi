@@ -76,3 +76,30 @@ export function RevenueByTypeChart({
     />
   );
 }
+
+export type CountByMonthRow = { label: string; point: ChartPoint };
+
+export type CountByMonthChartProps = {
+  label: string;
+  categoryLabel: string;
+  valueLabel: string;
+  months: CountByMonthRow[];
+};
+
+/** A count per month (subscriptions, members), as columns. */
+export function CountByMonthChart({
+  label,
+  categoryLabel,
+  valueLabel,
+  months,
+}: CountByMonthChartProps) {
+  return (
+    <BarSeriesChart
+      label={label}
+      categoryLabel={categoryLabel}
+      series={[{ label: valueLabel }]}
+      rows={months.map(({ label, point }) => ({ label, points: [point] }))}
+      orientation="columns"
+    />
+  );
+}

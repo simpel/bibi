@@ -21,6 +21,8 @@ export const SubscriptionSchema = z.object({
   ]),
   status: z.string(),
   cancel_at_period_end: z.boolean().default(false),
+  start_date: z.number().optional(),
+  ended_at: z.number().nullable().optional(),
   metadata: z.record(z.string(), z.string()).default({}),
   items: z.object({ data: z.array(ItemSchema) }),
 });

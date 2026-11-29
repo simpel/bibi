@@ -10,10 +10,12 @@ import { definePlatformOperation } from "../define-platform-operation";
 import {
   BillingSubscriptionListOutputSchema,
   type BillingSubscriptionRow,
+  BillingSubscriptionStatsSchema,
   BillingSubscriptionSyncInputSchema,
   BillingSubscriptionSyncOutputSchema,
 } from "./schema";
 import { toSubscriptionRows } from "./subscription-rows";
+import { subscriptionStats } from "./subscription-stats";
 
 export const listBillingSubscriptions = definePlatformOperation({
   name: "billingSubscription.list",
@@ -31,6 +33,27 @@ export const listBillingSubscriptions = definePlatformOperation({
     if (!listed.ok) return listed;
     const items = await toSubscriptionRows({ db: context.db, items: listed.value.items });
     return ok({ value: { configured: true, truncated: listed.value.truncated, items } });
+  },
+});
+
+export const getBillingSubscriptionStats = definePlatformOperation({
+  name: "billingSubscription.stats",
+  kind: "query",
+  description:
+    "Paying subscriptions and their extra seats now, and paid subscriptions per month for the " +
+    "last year, read from Stripe.",
+  input: z.object({}),
+  output: BillingSubscriptionStatsSchema,
+  handler: async () => {
+    const gateway = getBillingGateway();
+    if (!(await gateway.isConfigured())) {
+      const empty = { paidSubscriptions: 0, extraSeats: 0, months: [] };
+      return ok({ value: { configured: false, ...empty } });
+    }
+    const listed = await gateway.listSubscriptions();
+    if (!listed.ok) return listed;
+    const stats = subscriptionStats({ items: listed.value.items, now: new Date() });
+    return ok({ value: { configured: true, ...stats } });
   },
 });
 

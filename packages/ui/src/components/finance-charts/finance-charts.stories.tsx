@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MoneyByMonthChart } from "./money-by-month-chart";
-import { AgingChart, ForwardBookedChart, RevenueByTypeChart } from "./single-series-charts";
+import {
+  AgingChart,
+  CountByMonthChart,
+  ForwardBookedChart,
+  RevenueByTypeChart,
+} from "./single-series-charts";
 
 const point = (value: number) => ({ value, text: `${value.toLocaleString("sv-SE")},00 kr` });
 
@@ -44,6 +49,15 @@ function Demo() {
         months={[
           { label: "apr 26", point: point(40000) },
           { label: "maj 26", point: point(65000) },
+        ]}
+      />
+      <CountByMonthChart
+        label="Paid subscriptions per month"
+        categoryLabel="Month"
+        valueLabel="Paid subscriptions"
+        months={[
+          { label: "okt 26", point: { value: 3, text: "3" } },
+          { label: "nov 26", point: { value: 5, text: "5" } },
         ]}
       />
       <RevenueByTypeChart

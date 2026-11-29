@@ -5,6 +5,7 @@ import type {
   BillingGateway,
   BillingSubscription,
   CreateBillingCheckoutInput,
+  ListedSubscription,
   PlanPrices,
 } from "./gateway";
 import { BILLING_PLAN } from "./plan";
@@ -19,7 +20,10 @@ export type MemoryBillingGateway = BillingGateway & {
   checkouts: CreateBillingCheckoutInput[];
   seats: { subscriptionId: string; quantity: number }[];
   /** What Stripe would hold; tests put a subscription here to mimic a finished checkout. */
-  subscriptions: Map<string, BillingSubscription>;
+  subscriptions: Map<
+    string,
+    BillingSubscription & Partial<Pick<ListedSubscription, "startedAt" | "endedAt">>
+  >;
   configured: boolean;
   /** What Stripe's prices hold; null mimics billing that is not configured. */
   prices: PlanPrices | null;
@@ -59,6 +63,8 @@ export function createMemoryBillingGateway(): MemoryBillingGateway {
       const items = [...gateway.subscriptions.values()].map((sub) => ({
         ...sub,
         customerEmail: null,
+        startedAt: sub.startedAt ?? null,
+        endedAt: sub.endedAt ?? null,
       }));
       return ok({ value: { items, truncated: false } });
     },

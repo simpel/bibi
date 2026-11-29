@@ -123,7 +123,7 @@
     },
     "organizations": {
       "title": "Organisationer",
-      "description": "Alla organisationer registrerade på Bibi, deras status, provperiod och abonnemang.",
+      "description": "Alla organisationer på plattformen, och varje abonnemang i Stripe bredvid organisationen det hör till.",
       "empty": "Inga organisationer än.",
       "columns": {
         "name": "Organisation",
@@ -312,7 +312,7 @@
     },
     "stripe": {
       "title": "Stripe",
-      "description": "Bibis eget Stripe-konto: inställningar, saldon, betalningar och alla abonnemang.",
+      "description": "Bibis ekonomi i Stripe: betalda abonnemang och platser, produkter och priser, saldo och betalningar.",
       "subscriptions": {
         "title": "Abonnemang",
         "description": "Varje abonnemang i Stripe bredvid organisationen det hör till. Stripe är sanningen: synk kopierar status, intervall, period och extra platser till Bibi, på samma sätt som webhooken.",
@@ -366,6 +366,12 @@
       "activity": {
         "title": "Saldo och senaste betalningar",
         "description": "Pengar på Bibis Stripe-konto: vad som kan betalas ut nu, vad som fortfarande är på väg in och de senaste betalningarna och fakturorna."
+      },
+      "stats": {
+        "paidSubscriptions": "Betalda abonnemang",
+        "extraSeats": "Betalda extra platser",
+        "extraSeatsHint": "Faktureras varje månad",
+        "chartTitle": "Betalda abonnemang per månad"
       }
     }
   }
