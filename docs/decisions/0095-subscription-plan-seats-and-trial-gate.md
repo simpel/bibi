@@ -5,8 +5,13 @@
 - **Amends:** 0091 (env config, the placeholder price and "no gating yet")
 - **Related:** 0015, 0058, 0078, 0087, 0094
 
+## Amendment (the user, 2026-11-29): launch price
+- The plan drops to 4 990 SEK a month excl. VAT, yearly 53 880 SEK (10 % off). Why: a venue running a conference system and a restaurant booking system pays about 6 000–11 500 SEK a month for both (`docs/market/venue-competitors.md`); Bibi enters at about half.
+- Launch offer: a first subscription paid yearly gets 50 % off its first invoice, through a Stripe coupon with a fixed id (`bibi_first_year_50`, duration once) that `billingConfig.update` creates with the prices. An organization that subscribed before never gets it again.
+- Seats, trial and the gate are unchanged.
+
 ## Context
-- Pricing is decided: one plan, 9 990 SEK a month excl. VAT, or yearly with 10 % off. Ten seats are included and extra seats cost 49 SEK a month, always monthly.
+- Pricing is decided: one plan, 9 990 SEK a month excl. VAT, or yearly with 10 % off (since 2026-11-29: 4 990 SEK, see the amendment). Ten seats are included and extra seats cost 49 SEK a month, always monthly.
 - A new organization gets 14 days free without payment details. After that the app is closed until an admin pays.
 - Bibi is not live, so no organization needs migrating.
 

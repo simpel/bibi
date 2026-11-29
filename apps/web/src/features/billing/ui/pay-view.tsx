@@ -27,7 +27,11 @@ async function AdminPay({ locale, returnTo, inTrial }: AdminPayProps) {
   if (!billing.ok)
     return <ErrorState errorKey={handleLoadError({ error: billing.error, locale })} />;
   const { prices, seats } = billing.value;
-  const texts = await planTexts({ prices, includedSeats: seats.included });
+  const texts = await planTexts({
+    prices,
+    includedSeats: seats.included,
+    firstSubscription: billing.value.subscriptionStatus === null,
+  });
   return (
     <WelcomeStepFrame
       title={t(inTrial ? "trialTitle" : "adminTitle")}

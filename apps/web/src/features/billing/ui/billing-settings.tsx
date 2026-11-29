@@ -37,7 +37,11 @@ export async function BillingSettings({ locale, show }: BillingSettingsProps) {
   }
   const canEdit = can({ abilities, permission: "billing:write" });
   const { prices, seats } = billing.value;
-  const texts = await planTexts({ prices, includedSeats: seats.included });
+  const texts = await planTexts({
+    prices,
+    includedSeats: seats.included,
+    firstSubscription: billing.value.subscriptionStatus === null,
+  });
   return (
     <>
       {show.has("plan") ? (

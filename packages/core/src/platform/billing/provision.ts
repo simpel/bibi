@@ -3,6 +3,7 @@ import { sealSecret } from "../../crypto/secret-box";
 import { ok } from "../../errors/result";
 import type { PlatformHandlerContext } from "../types";
 import { type ConfigData, loadConfigRow } from "./config-store";
+import { provisionCoupon } from "./provision-coupon";
 import {
   createPortalConfiguration,
   createWebhookEndpoint,
@@ -47,6 +48,8 @@ export async function provisionStripe({ context, secretKey }: ProvisionInput) {
   const row = await loadConfigRow(context);
   const prices = await provisionPrices({ secretKey, productId: row?.productId ?? null });
   if (!prices.ok) return prices;
+  const coupon = await provisionCoupon({ secretKey });
+  if (!coupon.ok) return coupon;
   const data: ConfigData = { ...prices.value };
   if (!row?.portalConfigId) {
     const portal = await createPortalConfiguration({ secretKey });

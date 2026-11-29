@@ -32,6 +32,7 @@ describe("loadPlanPrices", () => {
       yearlyDiscountPercent: 15,
       includedSeats: BILLING_PLAN.includedSeats,
       trialDays: BILLING_PLAN.trialDays,
+      firstYearPercentOff: BILLING_PLAN.firstYearPercentOff,
     });
   });
 

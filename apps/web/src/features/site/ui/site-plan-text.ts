@@ -12,6 +12,8 @@ export type SitePlanText = {
   discount: string;
   seats: string;
   trialDays: string;
+  /** The launch offer off the first yearly invoice, e.g. `50`. */
+  firstYear: string;
   /** False when Stripe's yearly price gives no discount: the fact is left out. */
   hasYearlyDiscount: boolean;
 };
@@ -36,6 +38,7 @@ export const getSitePlanText = cache(async (): Promise<SitePlanText> => {
     discount: numbers.number({ value: plan.yearlyDiscountPercent, maximumFractionDigits: 0 }),
     seats: numbers.number({ value: plan.includedSeats }),
     trialDays: numbers.number({ value: plan.trialDays }),
+    firstYear: numbers.number({ value: plan.firstYearPercentOff }),
     hasYearlyDiscount: plan.yearlyDiscountPercent > 0,
   };
 });

@@ -551,6 +551,7 @@
       "amount": "{amount}",
       "unit": "i månaden, exkl. moms",
       "facts": {
+        "firstYear": "Lanseringserbjudande: {firstYear} % rabatt första året när ni betalar årsvis",
         "trial": "{trialDays} dagar gratis",
         "seats": "{seats} platser ingår",
         "extraSeats": "Fler platser för {seatAmount} i månaden styck",

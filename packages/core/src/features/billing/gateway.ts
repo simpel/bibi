@@ -11,6 +11,8 @@ export type CreateBillingCheckoutInput = {
   extraSeats: number;
   /** The rest of Bibi's trial, so paying early charges nothing before it ends. */
   trialEnd: Date | null;
+  /** The launch offer: the first yearly invoice gets the coupon (never subscribed before). */
+  firstYearOffer: boolean;
   successUrl: string;
   cancelUrl: string;
 };

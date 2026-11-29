@@ -51,7 +51,7 @@ describe("checkout and the subscription (ADR 0095 §3, §4, §8)", () => {
     unwrap({ result: await checkout({ context }) });
     const [one, two] = billing.gateway().checkouts;
     expect(one?.customerId).toBe(two?.customerId);
-    expect(one).toMatchObject({ interval: "YEAR", extraSeats: 0 });
+    expect(one).toMatchObject({ interval: "YEAR", extraSeats: 0, firstYearOffer: true });
     expect(one?.trialEnd).toBeInstanceOf(Date);
     expect(one?.successUrl).toContain("/billing/pay/done?returnTo=%2Forders");
   });

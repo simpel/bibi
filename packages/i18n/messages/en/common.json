@@ -551,6 +551,7 @@
       "amount": "{amount}",
       "unit": "a month, excl. VAT",
       "facts": {
+        "firstYear": "Launch offer: {firstYear} % off your first year when you pay yearly",
         "trial": "{trialDays} days free",
         "seats": "{seats} seats included",
         "extraSeats": "More seats at {seatAmount} a month each",

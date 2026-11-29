@@ -13,6 +13,8 @@ export type PlanPriceFacts = {
   yearlyDiscountPercent: number;
   includedSeats: number;
   trialDays: number;
+  /** The launch offer off the first yearly invoice, in whole percent (from the code, not Stripe). */
+  firstYearPercentOff: number;
 };
 
 /** Prices change rarely; a change in Stripe reaches the page within this time. */
@@ -35,6 +37,7 @@ function toFacts({ currency, baseMonthlyMinor, baseYearlyMinor, seatMonthlyMinor
     ...{ currency, baseMonthlyMinor, baseYearlyMinor, seatMonthlyMinor, yearlyDiscountPercent },
     includedSeats: BILLING_PLAN.includedSeats,
     trialDays: BILLING_PLAN.trialDays,
+    firstYearPercentOff: BILLING_PLAN.firstYearPercentOff,
   };
 }
 

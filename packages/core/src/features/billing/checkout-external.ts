@@ -35,13 +35,18 @@ async function ensureCustomer({ context }: { context: Context }): Promise<Result
 }
 
 /** Another tab or admin may have paid since the row was read: Stripe is asked, not the row. */
-async function liveSubscription({ customerId }: { customerId: string }): Promise<Result<true>> {
+/** Also says whether the customer ever subscribed: only a first subscription gets the offer. */
+async function liveSubscription({
+  customerId,
+}: {
+  customerId: string;
+}): Promise<Result<{ firstSubscription: boolean }>> {
   const found = await getBillingGateway().findSubscription({ customerId });
   if (!found.ok) return err({ error: found.error });
   if (found.value && !isTerminalStatus(found.value)) {
     return conflict({ message: "Already subscribed: open the billing portal or refresh" });
   }
-  return ok({ value: true });
+  return ok({ value: { firstSubscription: found.value === null } });
 }
 
 /**
@@ -65,6 +70,7 @@ export async function checkoutExternal({
     interval: input.interval,
     extraSeats: row?.extraSeats ?? 0,
     trialEnd: access.state === "TRIAL" ? access.trialEndsAt : null,
+    firstYearOffer: live.value.firstSubscription,
     ...urls,
   });
   if (!session.ok) return err({ error: session.error });

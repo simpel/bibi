@@ -5,7 +5,7 @@ import { SiteActions } from "./site-actions";
 import { getSitePlanText } from "./site-plan-text";
 import { SiteSectionHeading } from "./site-section-heading";
 
-const FACTS = ["trial", "seats", "extraSeats", "yearly"] as const;
+const FACTS = ["firstYear", "trial", "seats", "extraSeats", "yearly"] as const;
 
 export type SitePriceProps = { locale: string; appUrl: string };
 

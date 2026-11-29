@@ -99,7 +99,7 @@ describe("checkout params (ADR 0095 §4)", () => {
   const now = new Date("2026-11-03T12:00:00Z");
   const input = {
     ...{ organizationId: "org", customerId: "cus", interval: "MONTH" as const, extraSeats: 2 },
-    ...{ successUrl: "https://x/ok", cancelUrl: "https://x/no" },
+    ...{ successUrl: "https://x/ok", cancelUrl: "https://x/no", firstYearOffer: true },
   };
 
   it("starts with the rest of the trial, anchors a short rest, and adds monthly seats only", () => {
@@ -127,5 +127,13 @@ describe("checkout params (ADR 0095 §4)", () => {
       now,
     });
     expect(yearly.line_items).toEqual([{ price: "price_y", quantity: 1 }]);
+    expect(yearly.discounts).toEqual([{ coupon: "bibi_first_year_50" }]);
+    expect(long.discounts).toBeUndefined();
+    const again = checkoutParams({
+      input: { ...input, interval: "YEAR", trialEnd: null, firstYearOffer: false },
+      keys,
+      now,
+    });
+    expect(again.discounts).toBeUndefined();
   });
 });

@@ -12,12 +12,12 @@ Segment: venues that sell conferences with coffee breaks, food and rooms (e.g. W
 | VisBook | NO/SE | ? | ? | ? | ? | ✓ | ? | ~ | ? | ? | ? | Revenue-based |
 | Caspeco | SE | – | ✓ | ? | ? | ✓ | ? | ~ | ✓ | ✓ | ✓ | Fixed monthly fee |
 | MeetingPackage | FI | – | ✓ | ✓ | ✓ | ✓ | ? | ? | ✓ | ? | – | ~€350/venue/month (G2) |
-| Proposales | SE | ~ | ✓ | ✓ | ~ | ✓ | ? | ? | – | ? | – | From SEK 2,990/month |
+| Proposales | SE | ~ | ✓ | ✓ | ~ | ✓ | ? | ? | – | ? | – | €199/month + €40 per extra user (2025, now unpublished) |
 | Event Temple | CA | ✓ | ✓ | ✓ | ~ | ? | ~ | ~ | ✓ | ? | – | From $249/month |
 | Mews Events | NL | ~ | ✓ | ? | ~ | ? | ? | ✓ | ~ | ? | ? | Requires Mews PMS |
 | Amadeus Delphi | ES | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ~ | ? | ? | Not published |
 | Oracle OPERA SEM | US | ✓ | ✓ | ? | ? | ✓ | ? | ✓ | ? | ? | ? | Not published |
-| Venjue | DK | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ? | ? | – | 0/445/895 DKK/month |
+| Venjue | DK | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ? | ? | – | 0/495/995/1 995 DKK/month (yearly 445/895/1 745) |
 | Tripleseat | US | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ? | – | Not published |
 | Perfect Venue | US | ✓ | ✓ | ✓ | ~ | ✓ | ? | ✓ | ✓ | – | – | $0/199/299/month |
 | Momentus | US | ✓ | ✓ | ✓ | ? | ✓ | ? | ✓ | ✓ | ? | ? | Enterprise quote |

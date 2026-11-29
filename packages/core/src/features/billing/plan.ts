@@ -3,9 +3,11 @@ export const BILLING_PLAN = {
   currency: "sek",
   trialDays: 14,
   includedSeats: 10,
-  baseMonthlyMinor: 999_000,
-  /** 12 months with 10 % off. */
-  baseYearlyMinor: 10_789_200,
+  baseMonthlyMinor: 499_000,
+  /** 12 months with 10 % off, rounded to 4 490 a month. */
+  baseYearlyMinor: 5_388_000,
+  /** Off the first yearly invoice for an organization that never subscribed (launch offer). */
+  firstYearPercentOff: 50,
   /** Per extra seat and month, on every plan, never discounted. */
   seatMonthlyMinor: 4_900,
 } as const;
@@ -16,6 +18,9 @@ export const BILLING_LOOKUP_KEYS = {
   baseYearly: "bibi_base_yearly",
   seatMonthly: "bibi_seat_monthly",
 } as const;
+
+/** The launch offer's Stripe coupon, by a fixed id: `billingConfig.update` creates it once. */
+export const BILLING_FIRST_YEAR_COUPON = "bibi_first_year_50";
 
 /** How long `billing.remindAdmins` waits before mailing the admins again. */
 export const REMIND_INTERVAL_MS = 60 * 60 * 1000;

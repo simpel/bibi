@@ -1,6 +1,7 @@
 import type { FormParams } from "../../providers/stripe/stripe-form-request";
 import type { BillingKeys } from "./billing-config";
 import type { CreateBillingCheckoutInput } from "./gateway";
+import { BILLING_FIRST_YEAR_COUPON } from "./plan";
 
 /** Stripe wants a Checkout trial to end at least two days out. */
 const MIN_TRIAL_MS = 2 * 24 * 60 * 60 * 1000 + 60_000;
@@ -33,7 +34,12 @@ export function checkoutParams({ input, keys, now = new Date() }: CheckoutParams
       : [];
   const trial = trialParams({ trialEnd: input.trialEnd, now });
   const metadata = { organizationId: input.organizationId };
+  const offer =
+    input.interval === "YEAR" && input.firstYearOffer
+      ? { discounts: [{ coupon: BILLING_FIRST_YEAR_COUPON }] }
+      : {};
   return {
+    ...offer,
     mode: "subscription",
     customer: input.customerId,
     client_reference_id: input.organizationId,
