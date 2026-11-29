@@ -67,7 +67,7 @@ const GROUPS = [
   },
 ] as const;
 
-/** The closing feature list before the price: everything Bibi does beyond the four main sections. */
+/** The last block before the footer: everything Bibi does beyond the four main sections. */
 export async function SiteMore() {
   const t = await getTranslations("site.more");
   return (

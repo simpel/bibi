@@ -13,7 +13,7 @@ type SitePageProps = { locale: string; appUrl: string };
 /**
  * The public front page, for everyone. It reads the session only to pick the buttons.
  * Story: the whole visit in one system (hero) → three promises → four sections (the visit, the day, the restaurant, the assistant)
- * → everything else → price → start.
+ * → price → start → everything else.
  */
 export async function SitePage({ locale, appUrl }: SitePageProps) {
   const t = await getTranslations("site");
@@ -23,9 +23,9 @@ export async function SitePage({ locale, appUrl }: SitePageProps) {
       <main>
         <SiteHero locale={locale} appUrl={appUrl} />
         <SiteFeatures />
-        <SiteMore />
         <SitePrice locale={locale} appUrl={appUrl} />
         <SiteCta locale={locale} appUrl={appUrl} />
+        <SiteMore />
       </main>
       <footer className="border-t py-6 text-sm text-muted-foreground">
         <PageContainer className="flex flex-wrap items-center justify-between gap-4">
