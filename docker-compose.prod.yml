@@ -51,8 +51,6 @@ x-app-env: &app-env
   TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
   TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
   TURNSTILE_ORIGIN: ${TURNSTILE_ORIGIN:-}
-  UMAMI_ORIGIN: ${UMAMI_ORIGIN:-}
-  UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
   # ADR 0031: logs ship to Better Stack when both are set.
   BETTER_STACK_HOST: ${BETTER_STACK_HOST:-}
   BETTER_STACK_SOURCE_TOKEN: ${BETTER_STACK_SOURCE_TOKEN:-}
@@ -176,65 +174,9 @@ services:
       AWS_ACCESS_KEY_ID: ${BACKUP_S3_ACCESS_KEY:?set BACKUP_S3_ACCESS_KEY}
       AWS_SECRET_ACCESS_KEY: ${BACKUP_S3_SECRET_KEY:?set BACKUP_S3_SECRET_KEY}
       AWS_DEFAULT_REGION: ${BACKUP_S3_REGION:-eu-central}
-      # Umami's own database is dumped too (docker/backup/backup.sh), into bibi/umami/.
-      UMAMI_PGHOST: umami-db
-      UMAMI_PGUSER: umami
-      UMAMI_PGPASSWORD: ${UMAMI_DB_PASSWORD:?set UMAMI_DB_PASSWORD}
-      UMAMI_PGDATABASE: umami
     depends_on:
       postgres: { condition: service_healthy }
-      umami-db: { condition: service_healthy }
-    logging: *logging
-
-  # Product analytics (docs/specs/analytics.md): self-hosted Umami with its own small Postgres, so
-  # its load never touches Bibi's database or its connection budget. Coolify domain, on `umami`:
-  # https://stats.<domain>:3000. Use a hex or alphanumeric UMAMI_DB_PASSWORD (it sits in a URL).
-  umami-db:
-    image: postgres:17-alpine
-    restart: unless-stopped
-    mem_limit: 192m
-    command:
-      - postgres
-      - -c
-      - shared_buffers=32MB
-      - -c
-      - work_mem=4MB
-      - -c
-      - max_connections=20
-    environment:
-      POSTGRES_USER: umami
-      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD:?set UMAMI_DB_PASSWORD}
-      POSTGRES_DB: umami
-    volumes:
-      - umami-data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-    logging: *logging
-
-  umami:
-    image: ghcr.io/umami-software/umami:3.5.0
-    restart: unless-stopped
-    mem_limit: 384m
-    environment:
-      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD:?set UMAMI_DB_PASSWORD}@umami-db:5432/umami
-      APP_SECRET: ${UMAMI_APP_SECRET:?set UMAMI_APP_SECRET}
-      DISABLE_TELEMETRY: "1"
-      NODE_OPTIONS: --max-old-space-size=288
-    expose:
-      - "3000"
-    depends_on:
-      umami-db: { condition: service_healthy }
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/api/heartbeat >/dev/null"]
-      interval: 10s
-      timeout: 3s
-      retries: 5
-      start_period: 60s
     logging: *logging
 
 volumes:
   postgres-data:
-  umami-data:

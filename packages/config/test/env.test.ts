@@ -108,21 +108,6 @@ describe("parseEnv storage", () => {
     );
   });
 
-  it("leaves analytics off when unset and wants the Umami origin and website id together", () => {
-    expect(parseEnv({ source: { ...base, UMAMI_ORIGIN: "" } }).UMAMI_ORIGIN).toBeUndefined();
-    expect(() =>
-      parseEnv({ source: { ...base, UMAMI_ORIGIN: "https://stats.heybibi.se" } }),
-    ).toThrow(/UMAMI_WEBSITE_ID/);
-    expect(() => parseEnv({ source: { ...base, UMAMI_WEBSITE_ID: "site" } })).toThrow(
-      /UMAMI_WEBSITE_ID/,
-    );
-    const both = { UMAMI_ORIGIN: "https://stats.heybibi.se", UMAMI_WEBSITE_ID: "site" };
-    expect(parseEnv({ source: { ...base, ...both } }).UMAMI_WEBSITE_ID).toBe("site");
-    expect(() =>
-      parseEnv({ source: { ...base, ...both, UMAMI_ORIGIN: "https://stats.heybibi.se/api" } }),
-    ).toThrow(/origin/);
-  });
-
   it("rejects an origin with a path or trailing slash", () => {
     for (const value of ["https://mcp.heybibi.se/mcp", "https://app.heybibi.se/"]) {
       expect(() => parseEnv({ source: { ...base, MCP_ORIGIN: value } })).toThrow();

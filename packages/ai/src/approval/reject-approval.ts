@@ -1,5 +1,5 @@
 import type { EmbedFn } from "@bibi/core";
-import { ok, type Result, trackEvent } from "@bibi/core";
+import { ok, type Result } from "@bibi/core";
 import type { UserContext } from "../server/resolve-user";
 import { recordApprovalDecision } from "./record-approval-decision";
 
@@ -23,13 +23,6 @@ export async function rejectApproval({
   toolCallId,
   operation,
 }: RejectApprovalInput): Promise<Result<{ recorded: boolean }>> {
-  trackEvent({
-    event: "assistant.mutation.rejected",
-    organizationId: user.organizationId,
-    userId: user.actor.userId,
-    actorType: "user",
-    ...(operation ? { props: { operation } } : {}),
-  });
   if (!conversationId) return ok({ value: { recorded: false } });
   const note = await recordApprovalDecision({
     user,

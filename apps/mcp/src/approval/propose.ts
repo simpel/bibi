@@ -9,7 +9,6 @@ import {
   ok,
   previewChange,
   type Result,
-  trackEvent,
 } from "@bibi/core";
 import type { McpToolMeta } from "../tools/meta";
 import { toJsonValue } from "../tools/results";
@@ -87,13 +86,6 @@ export async function proposeApproval({
     secret,
   });
   const summary = await summarize({ meta, operation, input, context });
-  trackEvent({
-    event: "assistant.mutation.proposed",
-    organizationId: context.organizationId,
-    userId,
-    actorType: "ai",
-    props: { operation: operation.name },
-  });
   return ok({
     value: {
       status: "approval_required",

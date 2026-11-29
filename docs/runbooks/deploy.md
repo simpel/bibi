@@ -12,7 +12,7 @@ The server is small (2 vCPU, 4 GB RAM, 19 GB disk) and runs Coolify, its proxy, 
 
 - **Small images.** `docker/Dockerfile` ships only the files each app loads: web is Next's standalone output (it serves MCP too), the worker is traced by `docker/trace.mjs`, migrate is `packages/db` with the Prisma CLI. A release is about 1 GB of images (it was about 6 GB). Never copy `node_modules` or `.next/cache` into a runtime stage.
 - **Docker cleanup** (Coolify > Servers > localhost > Docker cleanup): frequency `0 3 * * *`, trigger **Run on every schedule**, threshold `80`. Keep **Delete unused volumes** off (the database lives in a volume). Coolify keeps the last images of each application for its own rollback; older SHAs are pulled again from GHCR by the Rollback workflow. If the page says "Docker cleanup may be stalled", run `docker exec coolify php artisan cleanup:redis --clear-locks` on the server and press **Run Cleanup**.
-- **Memory limits.** Every service in `docker-compose.prod.yml` has a `mem_limit`, and Node's heap (`NODE_OPTIONS=--max-old-space-size`) sits at about 75 % of it. Postgres is tuned for the box with `command:` flags; raise `max_connections` with the pools (`DATABASE_POOL_MAX`). Umami adds 576m (`umami` 384m, `umami-db` 192m); if the box swaps or a container is OOM-killed, check `free -m` first and move analytics to its own server before raising limits.
+- **Memory limits.** Every service in `docker-compose.prod.yml` has a `mem_limit`, and Node's heap (`NODE_OPTIONS=--max-old-space-size`) sits at about 75 % of it. Postgres is tuned for the box with `command:` flags; raise `max_connections` with the pools (`DATABASE_POOL_MAX`).
 - **Swap.** The server has a 2 GB swapfile so a spike is slow instead of fatal: `fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile`, add `/swapfile none swap sw 0 0` to `/etc/fstab`, and set `vm.swappiness=10` in `/etc/sysctl.d/99-swap.conf`. Check `df -h /` first: on a nearly full disk `fallocate` fails halfway and leaves a broken file that takes the last free space.
 - **Journal size.** `SystemMaxUse=200M` under `[Journal]` in `/etc/systemd/journald.conf.d/size.conf`, then `systemctl restart systemd-journald`.
 - **Alerts.** Coolify > Notifications (email): server disk usage, container status changes and failed deployments. The web health checks do not touch the database, so a dead Postgres shows up only as an unhealthy container or a crash-looping worker; these alerts are what catch it. Backups alert through `BACKUP_HEARTBEAT_URL` (`docs/operations/backup-and-restore.md`).
@@ -23,17 +23,6 @@ The first release without the `mcp` service removes that container, and its `mcp
 1. Open the resource's `web` service and add `https://mcp.<domain>:3330` to its domains. Keep `MCP_ORIGIN=https://mcp.<domain>`: OAuth grants are bound to it, so connected MCP clients keep working.
 2. Save and redeploy from the Rollback workflow with the release's SHA, then check `https://mcp.<domain>/health` and `https://mcp.<domain>/.well-known/oauth-protected-resource`.
 3. Delete the old `-mcp` package from GHCR once no rollback target needs it.
-
-## Analytics (Umami, once)
-Product analytics (`docs/specs/analytics.md`) runs as the `umami` and `umami-db` services of the same resource. Set the secrets in Coolify **before** the first deploy that has them: `docker-compose.prod.yml` refuses to start without `UMAMI_DB_PASSWORD` and `UMAMI_APP_SECRET`, and that stops the whole deploy.
-1. Generate both with `openssl rand -hex 32` and add them as secrets in Coolify (`UMAMI_DB_PASSWORD`, `UMAMI_APP_SECRET`). Hex only: the password sits in a URL.
-2. DNS: an A record for `stats.<domain>` to the server. In the resource's `umami` service add the domain `https://stats.<domain>:3000`.
-3. Deploy. Open `https://stats.<domain>`, sign in as `admin` / `umami` and change the password at once (Settings > Profile).
-4. Websites > Add website (name `Bibi`, domain `app.<domain>`). Copy its id from the website's settings.
-5. In Coolify set `UMAMI_ORIGIN=https://stats.<domain>` and `UMAMI_WEBSITE_ID=<id>`, then redeploy. Until both are set the app sends nothing.
-6. Check: sign in to Bibi and create an order, then open the website's **Events** tab in Umami (`order.created`). Build the funnels from `docs/specs/analytics.md` under Reports > Funnels.
-
-Umami is backed up with the database: nightly dumps in `bibi/umami/` next to `bibi/db/` (`docs/operations/backup-and-restore.md`).
 
 ## Stuck deployment
 Coolify runs one deployment per resource at a time. If a deployment's build container dies, its status can stay `in_progress` and every later deploy queues behind it: the resource header keeps showing "Deploying…" and Environment Variables show "Changes pending". The deploy job then fails at "No earlier Coolify deployment is still running" and names the deployment.
@@ -55,7 +44,7 @@ Images on GHCR are public, so the server needs no registry login. A new image na
 
 1. **Hetzner Cloud Firewall** (Console > Firewalls), applied to the server. Inbound: TCP 22, 80 and 443 from anywhere. Nothing else: 8000, 6001, 6002 (Coolify) stay closed. SSH is open because GitHub's runners have no fixed IPs; it accepts keys only, `fail2ban` is on, and the `deploy` key can only forward to `localhost:8000`.
 2. **Bootstrap the server** from your Mac: `scp tools/server/bootstrap.sh root@<ip>:` then `ssh root@<ip> bash bootstrap.sh` (about 5 minutes). At the end it prints `DEPLOY_HOST`, `DEPLOY_SSH_KEY` (once) and `DEPLOY_SSH_KNOWN_HOSTS`.
-3. **DNS**: A records to the server's public IPv4 for `app.`, `mcp.`, `stats.` (Umami, see "Analytics"), the apex and `www.` of the public domain (`heybibi.se`), and for the apex and `www.` of the redirect domain (`heybibi.tech`).
+3. **DNS**: A records to the server's public IPv4 for `app.`, `mcp.`, the apex and `www.` of the public domain (`heybibi.se`), and for the apex and `www.` of the redirect domain (`heybibi.tech`).
 4. **Coolify** (`ssh -L 8000:localhost:8000 -L 6001:localhost:6001 -L 6002:localhost:6002 root@<ip>`, then http://localhost:8000; 6001 and 6002 carry the live log updates): create the admin account, turn on 2FA, keep the instance URL empty.
    - New project `bibi` > New resource > Public repository `https://github.com/simpel/bibi`, branch `main`, build pack *Docker Compose*, compose file `/docker-compose.prod.yml`.
    - Domains (ADR 0073, 0104), all on `web` (the port is the container port): `https://app.<domain>:3330`, `https://mcp.<domain>:3330`, `https://<domain>:3330`, `https://www.<domain>:3330`, `https://<tld2>:3330` and `https://www.<tld2>:3330`, where `<tld2>` is the redirect domain. The app redirects those to the right host, but each needs its own certificate. Set `PUBLIC_ORIGIN=https://<domain>` (the apex) next to `WEB_ORIGIN`; unset, the app serves everything on one host.

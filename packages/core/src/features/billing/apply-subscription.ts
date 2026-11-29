@@ -1,9 +1,7 @@
 import { getLogger } from "@bibi/logger";
-import { trackEvent } from "../../analytics/track-event";
 import type { OperationContext } from "../../operations/types";
 import type { BillingSubscription } from "./gateway";
 import type { BillingRow } from "./load-billing";
-import { subscriptionEventOf } from "./subscription-event";
 import { isTerminalStatus } from "./subscription-status";
 
 type ApplyInput = {
@@ -64,9 +62,5 @@ export async function applySubscription({ context, subscription }: ApplyInput): 
     update: next,
   });
   context.recordChange({ entityId: after.id, before, after });
-  const event = subscriptionEventOf({ before, after });
-  if (event) {
-    trackEvent({ ...event, organizationId: context.organizationId, actorType: "system" });
-  }
   return true;
 }

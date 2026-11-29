@@ -93,12 +93,6 @@ TURNSTILE_SITE_KEY=
 TURNSTILE_SECRET_KEY=
 TURNSTILE_ORIGIN=https://challenges.cloudflare.com
 
-# --- Product analytics (self-hosted Umami, docs/specs/analytics.md) ---
-# Origin and website id together. Unset: analytics are off (events are dropped).
-# Local: `docker compose --profile analytics up -d`, Umami at http://localhost:3334 (admin / umami).
-UMAMI_ORIGIN=
-UMAMI_WEBSITE_ID=
-
 # --- Logging (ADR 0014, 0031) ---
 # trace|debug|info|warn|error|fatal|silent (default info, silent in tests); json|pretty.
 # LOG_LEVEL=info

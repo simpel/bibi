@@ -5,7 +5,6 @@ import { organization } from "better-auth/plugins";
 import { beforeCreateOrganizationHook } from "../organization/before-create-hook";
 import { accessControl, orgRoles } from "../permissions";
 import { assertFixedRole } from "./check-member-roles";
-import { memberJoinedHook } from "./member-joined-hook";
 import { prefillMemberHook } from "./prefill-member-hook";
 import { provisionOrganizationHook } from "./provision-organization-hook";
 
@@ -33,7 +32,7 @@ export function organizationPlugin({ db }: { db: Db }) {
       },
       // A new member's contact here starts from their own profile (ADR 0072).
       afterAddMember: prefillMemberHook,
-      afterAcceptInvitation: memberJoinedHook,
+      afterAcceptInvitation: prefillMemberHook,
       // Better Auth lets the creator bypass its own `member:update` check here, so the
       // endpoint is closed outright: roles are assigned via core `member.assignRole` (audited).
       beforeUpdateMemberRole: async () => closed({ operation: "member.assignRole" }),

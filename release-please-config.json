@@ -19,10 +19,6 @@
       "release-type": "node",
       "component": "@bibi/ai"
     },
-    "packages/analytics": {
-      "release-type": "node",
-      "component": "@bibi/analytics"
-    },
     "packages/api": {
       "release-type": "node",
       "component": "@bibi/api"
