@@ -513,9 +513,9 @@
         "title": "Allt som händer, i en vy",
         "body": "Turer, luncher, mötesrum och bord i en kalender, med status och ansvarig för varje bokning."
       },
-      "lists": {
-        "title": "Era egna listor, räknade för varje team",
-        "body": "Allergier, koster, utrustning: era listor räknas per besök och skickas som körschema till den som ansvarar."
+      "finance": {
+        "title": "Från offert till betalt",
+        "body": "Skicka en offert eller en betallänk, ta betalt med Swish eller kort och fakturera via er Fortnox eller Visma. Även förskott, återbetalningar och kreditfakturor."
       },
       "assistant": {
         "title": "Fråga assistenten",

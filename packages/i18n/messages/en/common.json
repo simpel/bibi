@@ -513,9 +513,9 @@
         "title": "Everything going on, in one view",
         "body": "Tours, lunches, meeting rooms and tables on one calendar, with the status of every order and who is responsible."
       },
-      "lists": {
-        "title": "Your own lists, counted for every team",
-        "body": "Allergies, diets, equipment: your lists are counted per visit and sent as a run sheet to whoever is responsible."
+      "finance": {
+        "title": "From quote to paid",
+        "body": "Send a quote or a payment link, take Swish or card, and invoice through your Fortnox or Visma. Deposits, refunds and credit notes too."
       },
       "assistant": {
         "title": "Ask the assistant",

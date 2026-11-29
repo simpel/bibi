@@ -1,15 +1,15 @@
-import { LayoutDashboard, ListChecks, MessagesSquare } from "lucide-react";
+import { LayoutDashboard, MessagesSquare, Receipt } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 /** Photos in `public/site/`, 1200 × 896. Decorative: the card's title says what they show. */
 const HIGHLIGHTS = [
   { key: "overview", Icon: LayoutDashboard, photo: "/site/experience.webp" },
-  { key: "lists", Icon: ListChecks, photo: "/site/kitchen.webp" },
-  { key: "assistant", Icon: MessagesSquare, photo: "/site/money.webp" },
+  { key: "finance", Icon: Receipt, photo: "/site/money.webp" },
+  { key: "assistant", Icon: MessagesSquare, photo: "/site/kitchen.webp" },
 ] as const;
 
-/** The hero's three main promises: the overview, your own lists, the assistant. */
+/** The hero's three main promises: the overview, the money, the assistant. */
 export async function SiteHighlights() {
   const t = await getTranslations("site.highlights");
   return (
