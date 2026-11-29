@@ -2,7 +2,7 @@
   "admin": {
     "billing": {
       "title": "Billing",
-      "description": "Bibi's own Stripe account, balances, financial data and subscription setup.",
+      "description": "Bibi's own revenue: products, active subscriptions and monthly recurring revenue.",
       "settingsAction": "Stripe settings",
       "financials": {
         "title": "Financial overview",
@@ -156,7 +156,8 @@
       "organizations": "Organizations",
       "billing": "Billing",
       "logs": "System log",
-      "aiModels": "AI models"
+      "aiModels": "AI models",
+      "stripe": "Stripe"
     },
     "logs": {
       "title": "System log",
@@ -308,6 +309,46 @@
       "warn": "Warning",
       "error": "Error",
       "fatal": "Fatal"
+    },
+    "stripe": {
+      "title": "Stripe",
+      "description": "Bibi's own Stripe account: setup, balances, payments and every subscription.",
+      "subscriptions": {
+        "title": "Subscriptions",
+        "description": "Every subscription in Stripe beside the organization it belongs to. Sync copies Stripe onto Bibi, the same way the webhook does.",
+        "syncAll": "Sync all from Stripe",
+        "sync": "Sync",
+        "syncing": "Syncing with Stripe…",
+        "synced": "Synced: {updated} updated, {unchanged} already in step, {unmatched} without an organization, {failed} failed.",
+        "empty": "No subscriptions in Stripe yet.",
+        "notConfigured": "Save a Stripe key in Stripe settings to see the subscriptions.",
+        "truncated": "Showing the first 1 000 subscriptions.",
+        "unmatched": "No organization",
+        "inSync": "In step",
+        "differs": "Differs",
+        "differsHint": "Differs in: {fields}",
+        "columns": {
+          "organization": "Organization",
+          "customer": "Customer",
+          "interval": "Interval",
+          "status": "Stripe status",
+          "sync": "Sync",
+          "periodEnd": "Period ends",
+          "seats": "Extra seats"
+        },
+        "interval": {
+          "MONTH": "Monthly",
+          "YEAR": "Yearly"
+        },
+        "fields": {
+          "subscription": "subscription",
+          "status": "status",
+          "interval": "interval",
+          "extraSeats": "extra seats",
+          "currentPeriodEnd": "period end",
+          "cancelAtPeriodEnd": "cancelling"
+        }
+      }
     }
   }
 }

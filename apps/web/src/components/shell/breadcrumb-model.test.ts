@@ -121,5 +121,9 @@ describe("buildCrumbs", () => {
       { href: "/mothership", labelKey: "platformAdmin" },
       { href: "/mothership/billing", labelKey: "billing" },
     ]);
+    expect(buildCrumbs({ pathname: "/mothership/stripe" })).toEqual([
+      { href: "/mothership", labelKey: "platformAdmin" },
+      { href: "/mothership/stripe", labelKey: "stripe" },
+    ]);
   });
 });

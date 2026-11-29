@@ -272,7 +272,8 @@
     "layouts": "Möbleringar",
     "floorPlan": "Planritning",
     "archive": "Arkiv",
-    "brand": "Varumärke"
+    "brand": "Varumärke",
+    "stripe": "Stripe"
   },
   "shell": {
     "mainNavigation": "Huvudnavigering",

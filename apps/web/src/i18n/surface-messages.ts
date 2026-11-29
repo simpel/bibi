@@ -51,6 +51,7 @@ export const MOTHERSHIP_NAMESPACES = [
   "admin",
   "auth",
   "billing",
+  "nav",
   "shell",
 ] as const satisfies readonly MessageNamespace[];
 

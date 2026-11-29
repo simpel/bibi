@@ -272,7 +272,8 @@
     "layouts": "Layouts",
     "floorPlan": "Floor plan",
     "archive": "Archive",
-    "brand": "Brand"
+    "brand": "Brand",
+    "stripe": "Stripe"
   },
   "shell": {
     "mainNavigation": "Main navigation",

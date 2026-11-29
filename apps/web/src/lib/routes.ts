@@ -79,6 +79,7 @@ export const ROUTES = {
   mothership: "/mothership",
   mothershipOrganizations: "/mothership/organizations",
   mothershipBilling: "/mothership/billing",
+  mothershipStripe: "/mothership/stripe",
   mothershipLogs: "/mothership/logs",
   mothershipAiModels: "/mothership/ai-models",
   adminLogs: "/mothership/logs",

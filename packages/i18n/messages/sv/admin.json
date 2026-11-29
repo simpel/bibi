@@ -2,7 +2,7 @@
   "admin": {
     "billing": {
       "title": "Fakturering",
-      "description": "Bibis eget Stripe-konto, saldon, ekonomisk data och abonnemangsinställningar.",
+      "description": "Bibis egna intäkter: produkter, aktiva abonnemang och månatliga intäkter.",
       "settingsAction": "Stripe-inställningar",
       "financials": {
         "title": "Ekonomisk översikt",
@@ -156,7 +156,8 @@
       "organizations": "Organisationer",
       "billing": "Fakturering",
       "logs": "Systemlogg",
-      "aiModels": "AI-modeller"
+      "aiModels": "AI-modeller",
+      "stripe": "Stripe"
     },
     "logs": {
       "title": "Systemlogg",
@@ -308,6 +309,46 @@
       "warn": "Varning",
       "error": "Fel",
       "fatal": "Kritiskt"
+    },
+    "stripe": {
+      "title": "Stripe",
+      "description": "Bibis eget Stripe-konto: inställningar, saldon, betalningar och alla abonnemang.",
+      "subscriptions": {
+        "title": "Abonnemang",
+        "description": "Varje abonnemang i Stripe bredvid organisationen det hör till. Synka kopierar Stripe till Bibi, på samma sätt som webhooken.",
+        "syncAll": "Synka allt från Stripe",
+        "sync": "Synka",
+        "syncing": "Synkar med Stripe…",
+        "synced": "Synkat: {updated} uppdaterade, {unchanged} redan i fas, {unmatched} utan organisation, {failed} misslyckades.",
+        "empty": "Inga abonnemang i Stripe än.",
+        "notConfigured": "Spara en Stripe-nyckel under Stripe-inställningar för att se abonnemangen.",
+        "truncated": "Visar de första 1 000 abonnemangen.",
+        "unmatched": "Ingen organisation",
+        "inSync": "I fas",
+        "differs": "Skiljer sig",
+        "differsHint": "Skiljer sig i: {fields}",
+        "columns": {
+          "organization": "Organisation",
+          "customer": "Kund",
+          "interval": "Intervall",
+          "status": "Status i Stripe",
+          "sync": "Synk",
+          "periodEnd": "Perioden slutar",
+          "seats": "Extra platser"
+        },
+        "interval": {
+          "MONTH": "Månadsvis",
+          "YEAR": "Årsvis"
+        },
+        "fields": {
+          "subscription": "abonnemang",
+          "status": "status",
+          "interval": "intervall",
+          "extraSeats": "extra platser",
+          "currentPeriodEnd": "periodens slut",
+          "cancelAtPeriodEnd": "uppsägning"
+        }
+      }
     }
   }
 }

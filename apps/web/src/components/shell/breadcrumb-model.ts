@@ -25,6 +25,7 @@ export type CrumbLabelKey =
   | "logs"
   | "aiModels"
   | "platformAdmin"
+  | "stripe"
   | "support"
   | "developers";
 
@@ -73,6 +74,7 @@ const SEGMENT_KEYS: Record<string, CrumbLabelKey> = {
   organizations: "organizations",
   logs: "logs",
   "ai-models": "aiModels",
+  stripe: "stripe",
   support: "support",
   developers: "developers",
   new: "new",

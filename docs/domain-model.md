@@ -1653,7 +1653,7 @@ Replaced as a set by `priceList.setItems`; refused while the list has a general 
 **Relations**
 - `1:1` Organization has one (`organizationId`, unique)
 
-> Operations: `billing.get`, `billing.listSeatRequests` (`billing:read`), `billing.access` (every member), `billing.startCheckout`, `billing.openPortal` (`billing:write`, never the AI), `billing.sync`, `billing.update`, `billing.approveSeat`, `billing.rejectSeat` (`billing:write`) and `billing.remindAdmins` (every member, mails the admins at most once an hour), on every surface. The SYSTEM-only `billing.applySignal` runs from `POST /api/webhooks/stripe-billing`. When access is required, every page leads to `/:org/billing/pay?returnTo=…`. Bibi's Stripe key, webhook secret and price ids are platform data (`BillingConfig`), set by a superadmin in `/mothership/billing`.
+> Operations: `billing.get`, `billing.listSeatRequests` (`billing:read`), `billing.access` (every member), `billing.startCheckout`, `billing.openPortal` (`billing:write`, never the AI), `billing.sync`, `billing.update`, `billing.approveSeat`, `billing.rejectSeat` (`billing:write`) and `billing.remindAdmins` (every member, mails the admins at most once an hour), on every surface. The SYSTEM-only `billing.applySignal` runs from `POST /api/webhooks/stripe-billing`. When access is required, every page leads to `/:org/billing/pay?returnTo=…`. Bibi's Stripe key, webhook secret and price ids are platform data (`BillingConfig`), set by a superadmin in `/mothership/stripe`, which also lists every subscription in Stripe beside its organization and pulls them in (`billingSubscription.list`, `billingSubscription.sync`, Stripe → Bibi; a push for granted seats comes later).
 
 ### ProviderConnection (`ProviderConnection`)
 
