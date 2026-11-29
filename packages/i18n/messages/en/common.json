@@ -527,9 +527,14 @@
         "title": "The whole visit in one order",
         "body": "Book the guided tour, lunch and a room for the group in one step. Send a quote the customer accepts on a link, or a payment link for Swish or card."
       },
+      "day": {
+        "eyebrow": "The day",
+        "title": "The whole day on one page",
+        "body": "The group's tour, their lunch and tonight's restaurant sit side by side, each with its own status, so everyone sees the same day."
+      },
       "restaurant": {
         "eyebrow": "The restaurant",
-        "title": "Tonight's tables beside the day's groups",
+        "title": "Tonight's tables, booked on your own page",
         "body": "Guests book on your own page and land on the floor plan next to the day's visits, and they change or cancel from the link in their email."
       },
       "assistant": {

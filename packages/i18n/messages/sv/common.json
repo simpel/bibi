@@ -527,9 +527,14 @@
         "title": "Hela besöket i en bokning",
         "body": "Boka guidad tur, lunch och en lokal för gruppen i ett steg. Skicka en offert som kunden godkänner via en länk, eller en betallänk för Swish eller kort."
       },
+      "day": {
+        "eyebrow": "Dagen",
+        "title": "Hela dagen på en sida",
+        "body": "Gruppens tur, lunchen och kvällens restaurang ligger sida vid sida, var och en med sin status, så att alla ser samma dag."
+      },
       "restaurant": {
         "eyebrow": "Restaurangen",
-        "title": "Kvällens bord bredvid dagens grupper",
+        "title": "Kvällens bord, bokade på er egen sida",
         "body": "Gästerna bokar på er egen sida och hamnar på planritningen bredvid dagens besök, och de ändrar eller avbokar själva via länken i mejlet."
       },
       "assistant": {
