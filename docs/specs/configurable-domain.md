@@ -11,7 +11,7 @@ Current behaviour, checked against the code. Why: ADR 0021, 0026. Direction (par
 - **Run sheets**: the organization defines the run sheet (`RunSheetDefinition`: which item types and fields, which vocabularies' requirements, which responsibility it goes to) and each order gets versioned run sheets (`RunSheet`, changes marked ★).
 - **Layouts** (`SetupLayout`, per room, not an organization list): each room has its own layouts (Cinema, U-table, Mingle) with capacity and setup and teardown minutes (ADR 0103, `docs/specs/floor-plans-and-layouts.md`). The shared `Setup` list is retired.
 - Order statuses, line states and the grid are configured the same way (`docs/specs/orders-statuses-and-states.md`). Access is fixed presets (`docs/specs/permissions.md`).
-- New organizations start empty. Templates (`templates/vocabularies/eu-14-allergens`, `templates/configuration/conference-venue`) are ordinary data created through ordinary operations; they can be changed freely and imports are idempotent. The assistant can suggest a configuration and the user approves.
+- New organizations start empty. Templates (the ready-made lists in `templates/vocabularies/`, `templates/configuration/conference-venue`) are ordinary data created through ordinary operations; they can be changed freely and imports are idempotent. The assistant can suggest a configuration and the user approves.
 
 ## Field values
 - Values are JSON on the row (`Item.fields`) under the field's `key`, generated from the name ("Area m²" → `area_m2`) or given at creation. The key never changes and is unique per type, including archived fields, so a rename moves no values.

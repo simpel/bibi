@@ -15,7 +15,7 @@ export const listVocabularies = defineOperation({
   name: "vocabulary.list",
   kind: "query",
   description:
-    "List the organization's own word lists (e.g. Allergener, Kost, Hamn) with their values. " +
+    "List the organization's own word lists (e.g. Diet, Accessibility needs, Equipment) with their values. " +
     "Choice fields and requirements pick values from these lists.",
   input: VocabularyListInputSchema,
   output: VocabularyListOutputSchema,

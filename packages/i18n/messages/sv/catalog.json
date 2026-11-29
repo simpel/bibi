@@ -541,7 +541,7 @@
   "vocabulary": {
     "singular": "Lista",
     "plural": "Listor",
-    "listDescription": "Egna ordlistor, t.ex. allergener eller dresscode, som fält och behov pekar på.",
+    "listDescription": "Egna ordlistor, t.ex. kost, tillgänglighetsbehov eller utrustning, som fält och behov pekar på.",
     "create": "Skapa lista",
     "edit": "Byt namn",
     "createDescription": "Namnge listan och lägg gärna till de första värdena.",
@@ -552,10 +552,39 @@
     "created": "Listan har skapats.",
     "updated": "Listan har uppdaterats.",
     "empty": "Inga listor ännu.",
-    "emptyDescription": "Skapa en lista eller importera EU:s 14 allergener.",
+    "emptyDescription": "Skapa en lista eller importera en färdig, till exempel kost eller tillgänglighetsbehov.",
     "saving": "Sparar lista…",
     "archiving": "Arkiverar lista…",
-    "importTemplate": "Importera EU:s 14 allergener",
+    "importTemplate": "Importera en färdig lista",
+    "importTemplateDescription": "Välj en lista att utgå från. Den blir er egen lista, och ni kan döpa om den och ändra värdena.",
+    "importAction": "Importera",
+    "templateImported": "Redan skapad",
+    "templateGroups": {
+      "food": "Mat och dryck",
+      "access": "Tillgänglighet och språk",
+      "resources": "Utrustning och personal",
+      "visits": "Besök och grupper",
+      "hospitality": "Boende och servering"
+    },
+    "templateDescriptions": {
+      "eu-14-allergens": "EU:s 14 deklarerade allergener, för kök.",
+      "diet": "Vegansk, halal och andra val som inte är allergier.",
+      "main-course-choice": "Hur många som vill ha kött, fisk eller vegetariskt på en middag med fast meny.",
+      "accessibility-needs": "Rullstolsanvändare, hörselslinga, nivåfria vägar med mera.",
+      "assisted-evacuation": "Hur många som behöver hjälp att lämna byggnaden, för brandskyddsansvariga.",
+      "languages": "Språk för visning, tolk eller material.",
+      "av-equipment": "Mikrofoner, talarstol, projektor och annan utrustning att förbereda.",
+      "staffing-needs": "Värdar, guider, tekniker och annan personal ett event behöver.",
+      "age-groups": "Barn, ungdomar, vuxna och seniorer, för guidekvoter och aktiviteter.",
+      "audio-guides": "Vilka versioner av ljudguide besökare behöver.",
+      "school-visit-needs": "Vad en skolklass behöver: medföljare, lunch, plats för ytterkläder.",
+      "activity-add-ons": "Tillval en grupp kan lägga till i ett besök.",
+      "arrival": "Hur gästerna kommer och vilken parkering de behöver.",
+      "bed-types": "Sängar för anläggningar med rum att övernatta i.",
+      "occasion": "Vad bordet firar, så att teamet kan förbereda sig.",
+      "drink-package": "Dryckerna en grupp har valt.",
+      "service-flags": "Små saker serveringen ska förbereda, som barnstol eller tårta."
+    },
     "importing": "Importerar lista…",
     "imported": "Listan {name} har skapats.",
     "valueCount": "{count, plural, one {# värde} other {# värden}}",
@@ -642,7 +671,7 @@
         "action": "Skapa behovstyp"
       },
       "list": {
-        "description": "Det finns ingen lista att räkna mot än. Skapa en lista först, till exempel allergenerna.",
+        "description": "Det finns ingen lista att räkna mot än. Skapa en lista först, till exempel kost eller tillgänglighetsbehov.",
         "action": "Skapa lista"
       },
       "askAdmin": "Be en administratör att ställa in det."
@@ -893,7 +922,7 @@
       "embedOrigins": "Webbplatser som får bädda in sidan",
       "embedOriginsHint": "En adress per rad, börja med https:// och ange ingen sökväg.",
       "guestLists": "Listor gästerna kan ange",
-      "guestListsHint": "Allergener: gästen anger hur många som behöver varje värde, aldrig vilka.",
+      "guestListsHint": "Gästen anger hur många i sällskapet som behöver varje värde, aldrig vilka. Passar kost och tillgänglighet.",
       "guestListsNone": "Skapa först en lista under Listor.",
       "published": "Publicerad",
       "publishedOn": "Bokningssidan är publicerad",

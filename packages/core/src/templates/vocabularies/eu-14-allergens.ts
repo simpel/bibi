@@ -4,6 +4,7 @@ import type { VocabularyTemplate } from "./vocabulary-template";
 export const euAllergensTemplate: VocabularyTemplate = {
   key: "eu-14-allergens",
   name: "Allergens",
+  group: "food",
   values: [
     "Gluten",
     "Crustaceans",

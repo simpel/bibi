@@ -541,7 +541,7 @@
   "vocabulary": {
     "singular": "List",
     "plural": "Lists",
-    "listDescription": "Your own word lists, e.g. allergens or dress code, that fields and requirements point to.",
+    "listDescription": "Your own word lists, e.g. diets, accessibility needs or equipment, that fields and requirements point to.",
     "create": "Create list",
     "edit": "Rename",
     "createDescription": "Name the list and optionally add the first values.",
@@ -552,10 +552,39 @@
     "created": "The list has been created.",
     "updated": "The list has been updated.",
     "empty": "No lists yet.",
-    "emptyDescription": "Create a list or import the EU's 14 allergens.",
+    "emptyDescription": "Create a list or import a ready-made one, such as diets or accessibility needs.",
     "saving": "Saving list…",
     "archiving": "Archiving list…",
-    "importTemplate": "Import the EU's 14 allergens",
+    "importTemplate": "Import a ready-made list",
+    "importTemplateDescription": "Pick a list to start from. It becomes your own list, and you can rename it and change its values.",
+    "importAction": "Import",
+    "templateImported": "Already created",
+    "templateGroups": {
+      "food": "Food and drink",
+      "access": "Access and language",
+      "resources": "Equipment and staff",
+      "visits": "Visits and groups",
+      "hospitality": "Stays and dining"
+    },
+    "templateDescriptions": {
+      "eu-14-allergens": "The EU's 14 declared allergens, for kitchens.",
+      "diet": "Vegan, halal and other choices that are not allergies.",
+      "main-course-choice": "How many want meat, fish or vegetarian at a set dinner.",
+      "accessibility-needs": "Wheelchair users, hearing loop, step-free routes and more.",
+      "assisted-evacuation": "How many need help to leave the building, for the fire marshals.",
+      "languages": "Tour, interpreter or material language.",
+      "av-equipment": "Microphones, lectern, projector and other gear to prepare.",
+      "staffing-needs": "Hosts, guides, technicians and other staff an event needs.",
+      "age-groups": "Children, youth, adults and seniors, for guide ratios and activities.",
+      "audio-guides": "Which audio guide versions visitors need.",
+      "school-visit-needs": "What a school class needs: aides, lunch, coat storage.",
+      "activity-add-ons": "Extras a group can add to a visit.",
+      "arrival": "How guests arrive and what parking they need.",
+      "bed-types": "Beds for venues with rooms to stay in.",
+      "occasion": "What a table is celebrating, so the team can prepare.",
+      "drink-package": "The drinks a group has chosen.",
+      "service-flags": "Small things the floor should prepare, like a high chair or a cake."
+    },
     "importing": "Importing list…",
     "imported": "The list {name} has been created.",
     "valueCount": "{count, plural, one {# value} other {# values}}",
@@ -642,7 +671,7 @@
         "action": "Create requirement type"
       },
       "list": {
-        "description": "There is no list to count against yet. Create a list first, for example the allergens.",
+        "description": "There is no list to count against yet. Create a list first, for example diets or accessibility needs.",
         "action": "Create list"
       },
       "askAdmin": "Ask an admin to set it up."
@@ -893,7 +922,7 @@
       "embedOrigins": "Websites that may embed the page",
       "embedOriginsHint": "One address per line, starting with https:// and with no path.",
       "guestLists": "Lists guests can count",
-      "guestListsHint": "Allergens: guests note how many need each value, never who.",
+      "guestListsHint": "Guests note how many in their party need each value, never who. Suits diets and accessibility.",
       "guestListsNone": "Create a list under Lists first.",
       "published": "Published",
       "publishedOn": "Booking page published",

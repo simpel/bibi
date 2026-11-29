@@ -2,7 +2,7 @@ import type { DemoConfig } from "../../config-types";
 
 /** Lindholmen's lists and layout setup minutes (`docs/demo-seed.md`, Configuration). */
 export const lindholmenLists: Pick<DemoConfig, "listTemplates" | "lists" | "layoutMinutes"> = {
-  listTemplates: ["eu-14-allergens"],
+  listTemplates: ["eu-14-allergens", "av-equipment", "languages"],
   lists: [
     { name: "Diet", values: ["Vegetarian", "Vegan", "Halal", "Pork-free"] },
     { name: "Severity", values: ["Intolerance", "Allergy", "Anaphylaxis"] },

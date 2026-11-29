@@ -1,8 +1,8 @@
 import type { DemoConfig, DemoItem } from "../../config-types";
 
-/** Vingaleden's configuration (`docs/demo-seed.md`): no food lists, no allergens. */
+/** Vingaleden's configuration (`docs/demo-seed.md`): no food lists, no allergens; ready-made lists for languages and age groups. */
 export const vingaledenConfig: Omit<DemoConfig, "items" | "venue" | "venueHours" | "checks"> = {
-  listTemplates: [],
+  listTemplates: ["languages", "age-groups"],
   lists: [
     { name: "Harbor", values: ["Saltholmen", "Lilla Bommen", "Styrsö Bratten", "Vrångö"] },
     { name: "Accessibility", values: ["Wheelchair", "Walker", "Stroller"] },

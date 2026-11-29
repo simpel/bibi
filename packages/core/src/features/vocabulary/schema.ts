@@ -25,7 +25,7 @@ export const VocabularySchema = z.object({
 const NameSchema = z.string().trim().min(1).max(100);
 
 export const VocabularyCreateInputSchema = z.object({
-  name: NameSchema.describe("List name as staff see it, e.g. Allergener or Hamn"),
+  name: NameSchema.describe("List name as staff see it, e.g. Diet or Accessibility needs"),
   values: z.array(NameSchema).max(200).optional().describe("Initial values, in order"),
 });
 
@@ -62,7 +62,9 @@ export const VocabularyArchiveValueInputSchema = z.object({
 export const VocabularyImportTemplateInputSchema = z.object({
   template: z
     .enum(VOCABULARY_TEMPLATE_KEYS)
-    .describe("eu-14-allergens: the list Allergener with EU's 14 allergens"),
+    .describe(
+      "Key of a ready-made list, e.g. eu-14-allergens (EU's 14 allergens), diet or accessibility-needs",
+    ),
 });
 
 export type VocabularyDto = z.infer<typeof VocabularySchema>;

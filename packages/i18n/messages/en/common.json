@@ -412,7 +412,7 @@
       },
       "list": {
         "title": "List",
-        "description": "A value list, such as allergens or equipment."
+        "description": "A value list, such as diets, accessibility needs or equipment."
       },
       "responsibility": {
         "title": "Responsibility",
@@ -676,7 +676,7 @@
             "phone": "Phone bookings and seating on arrival",
             "walkIns": "Tables held back for walk-ins",
             "noShows": "No-shows and late arrivals",
-            "needs": "Guests tell you about allergies when they book"
+            "needs": "Guests tell you what they need when they book"
           }
         },
         "team": {
@@ -748,7 +748,7 @@
         },
         "lists": {
           "label": "Lists",
-          "keywords": "allergens diets needs requirements values word list"
+          "keywords": "allergens diets accessibility languages equipment needs requirements values word list"
         },
         "priceLists": {
           "label": "Price lists",

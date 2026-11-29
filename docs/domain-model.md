@@ -223,7 +223,7 @@ A new organization starts with the fixed access roles (`member`, `manager`, `adm
 
 ### Vocabulary (`Vocabulary`) and VocabularyValue (`VocabularyValue`)
 
-*MVP* · The organization's own word lists, e.g. Allergens, Diet, Accessibility or Dress code. The template "EU's 14 allergens" can be imported via `vocabulary.importTemplate`.
+*MVP* · The organization's own word lists, e.g. Diet, Accessibility needs, AV and equipment or Dress code. Seventeen ready-made lists can be imported via `vocabulary.importTemplate`, grouped as food and drink (EU's 14 allergens, diet, main course choice), access and language (accessibility needs, assisted evacuation, languages), equipment and staff (AV equipment, staffing needs), visits and groups (age groups, audio guides, school visit needs, activity add-ons, arrival) and stays and dining (bed types, occasion, drink package, service flags). An import creates an ordinary list and is refused when a list of that name exists.
 
 **Attributes**
 - vocabulary: name — unique

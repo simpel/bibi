@@ -412,7 +412,7 @@
       },
       "list": {
         "title": "Lista",
-        "description": "En värdelista, till exempel allergener eller utrustning."
+        "description": "En värdelista, till exempel kost, tillgänglighetsbehov eller utrustning."
       },
       "responsibility": {
         "title": "Ansvar",
@@ -676,7 +676,7 @@
             "phone": "Telefonbokningar och placering vid ankomst",
             "walkIns": "Bord som hålls för drop-in",
             "noShows": "Uteblivna gäster och sena ankomster",
-            "needs": "Gästerna berättar om allergier när de bokar"
+            "needs": "Gästerna berättar vad de behöver när de bokar"
           }
         },
         "team": {
@@ -748,7 +748,7 @@
         },
         "lists": {
           "label": "Listor",
-          "keywords": "allergener kost behov värden ordlista"
+          "keywords": "allergener kost tillgänglighet språk utrustning behov värden ordlista"
         },
         "priceLists": {
           "label": "Prislistor",

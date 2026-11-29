@@ -10,6 +10,7 @@ import {
   updateVocabularyValue,
   type VocabularyCreateInput,
   type VocabularyDto,
+  type VocabularyTemplateKey,
 } from "@bibi/core";
 import type { ActionResult } from "@/lib/action-result";
 import { runOperation } from "@/server/run-operation";
@@ -18,6 +19,7 @@ import { toActionResult } from "@/server/to-action-result";
 export type CreateVocabularyActionInput = { input: VocabularyCreateInput };
 export type RenameVocabularyActionInput = { id: string; name: string };
 export type ArchiveVocabularyActionInput = { id: string };
+export type ImportVocabularyTemplateActionInput = { template: VocabularyTemplateKey };
 export type AddValueActionInput = { vocabularyId: string; name: string };
 export type RenameValueActionInput = { id: string; name: string };
 export type ArchiveValueActionInput = { id: string };
@@ -43,9 +45,11 @@ export async function archiveVocabularyAction({
   return toActionResult({ result: await runOperation({ operation: archiveVocabulary, input }) });
 }
 
-/** Imports the "EU:s 14 allergener" list template as an ordinary, editable list. */
-export async function importAllergensAction(): Promise<ActionResult<VocabularyDto>> {
-  const input = { template: "eu-14-allergens" } as const;
+/** Imports a ready-made list as an ordinary, editable list; refused when the name exists. */
+export async function importVocabularyTemplateAction({
+  template,
+}: ImportVocabularyTemplateActionInput): Promise<ActionResult<VocabularyDto>> {
+  const input = { template };
   return toActionResult({
     result: await runOperation({ operation: importVocabularyTemplate, input }),
   });

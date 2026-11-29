@@ -86,7 +86,7 @@ export const importVocabularyTemplate = defineOperation({
   name: "vocabulary.importTemplate",
   kind: "command",
   description:
-    "Import a list template (e.g. eu-14-allergens) as an ordinary, editable list. " +
+    "Import a ready-made list (e.g. diet, accessibility-needs, eu-14-allergens) as an ordinary, editable list. " +
     "Refused if a list with the template's name exists.",
   input: VocabularyImportTemplateInputSchema,
   output: VocabularySchema,

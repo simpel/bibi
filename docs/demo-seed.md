@@ -127,6 +127,8 @@ Seeded in part 2 via `responsibility.create` as SYSTEM, after the item types. Fo
 | Vocabulary | Values |
 |---|---|
 | Allergens | Imported template "EU 14 allergens": Gluten, Crustaceans, Eggs, Fish, Peanuts, Soy, Milk, Tree nuts, Celery, Mustard, Sesame, Sulphur dioxide/sulphites, Lupin, Molluscs |
+| AV and equipment | Imported template: Handheld microphone, Headset microphone, Lectern microphone, Lectern, Flipchart, Projector, Video conference kit |
+| Languages | Imported template: Swedish, English, German, French, Spanish, Mandarin, Arabic |
 | Diet | Vegetarian, Vegan, Halal, Pork-free |
 | Severity | Intolerance, Allergy, Anaphylaxis |
 | Accessibility | Wheelchair, Hearing loop, Guide dog |
@@ -497,6 +499,8 @@ Fixed roles (ADR 0034).
 | Accessibility | Wheelchair, Walker, Stroller |
 | Life jacket | Child under 15 kg, Child 15–40 kg |
 | Certification | Ship officer class VIII, Boat license |
+| Languages | Imported template: Swedish, English, German, French, Spanish, Mandarin, Arabic |
+| Age groups | Imported template: Child (under 7), Child (7-12), Youth (13-17), Adult, Senior (65+) |
 
 ### Layout setup minutes
 Layouts belong to boats (see Catalog); setup minutes by layout name: Seated 10, Standing 5, Deck reception 20.
