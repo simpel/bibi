@@ -21,14 +21,22 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # The cache skips typecheck in packages unchanged since the last run.
-      - uses: actions/cache@v6
+      # The cache skips typecheck in packages unchanged since the last run. It is saved even when the
+      # job fails: otherwise one red run leaves the next with no cache, it typechecks everything and
+      # runs out of memory, and every run after it starts cold too.
+      - uses: actions/cache/restore@v6
         with:
           path: .turbo/cache
           key: turbo-check-${{ github.sha }}
           restore-keys: turbo-check-
-      # --continue reports every failing task, not only the first.
-      - run: pnpm exec turbo run lint check:structure typecheck --continue
+      # --continue reports every failing task, not only the first. Each tsc over core's types takes
+      # gigabytes; more than two at once ran the runner out of memory (exit 137, lost runner).
+      - run: pnpm exec turbo run lint check:structure typecheck --continue --concurrency=2
+      - uses: actions/cache/save@v6
+        if: ${{ !cancelled() }}
+        with:
+          path: .turbo/cache
+          key: turbo-check-${{ github.sha }}
 
   test:
     # Every database package on one runner and one Postgres starved them all: whichever test was
