@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 /** Photos in `public/site/`, 1200 × 896. Decorative: the card's title says what they show. */
 const HIGHLIGHTS = [
-  { key: "visit", Icon: Route, photo: "/site/visit.webp" },
+  { key: "visit", Icon: Route, photo: "/site/experience.webp" },
   { key: "money", Icon: Wallet, photo: "/site/money.webp" },
   { key: "kitchen", Icon: ChefHat, photo: "/site/kitchen.webp" },
 ] as const;
