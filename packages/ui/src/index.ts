@@ -126,6 +126,7 @@ export * from "./components/phone-input/phone-country-picker";
 export * from "./components/phone-input/phone-format";
 export * from "./components/phone-input/phone-input";
 export * from "./components/popover/popover";
+export * from "./components/progress-ring/progress-ring";
 export * from "./components/provider-logo/provider-logo";
 export * from "./components/qr-code/qr-code";
 export * from "./components/questionnaire/questionnaire";

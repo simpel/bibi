@@ -107,6 +107,7 @@ export const ORG_SCOPED_MODELS = new Set<string>([
   "Notification",
   "NotificationPreference",
   "NeedsYouDismissal",
+  "SetupChecklistMark",
   "Member",
   "Invitation",
   "Apikey",

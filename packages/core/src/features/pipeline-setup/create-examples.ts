@@ -99,6 +99,10 @@ export async function createExamples({
   if (!types.ok) return types;
   const customer = await exampleCustomer({ context, customer: input.customer, types: types.value });
   if (!customer.ok) return customer;
+  // The setup checklist tells the examples apart from the venue's own orders (spec: setup-checklist).
+  await context.db.organizationProfile.updateMany({
+    data: { exampleCustomerId: customer.value.customerId },
+  });
   const party = { ...customer.value, assigneeId: await callerAsAssignee({ context }) };
   const timeZone = (await loadZoneOfVenue({ context }))({ venue: null });
   const advanceTo = await exampleAdvanceStatusId({ context });

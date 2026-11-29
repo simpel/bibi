@@ -89,6 +89,11 @@ export const customerKind: LifecycleKind = {
     await deleteRecordDependents({ context, ids });
     await hardDelete({ context }).contact.deleteMany({ where: { id: { in: ids } } });
     await deleteRecordRows({ context, ids });
+    // The welcome flow's example customer: the setup checklist forgets it (spec: setup-checklist).
+    await context.db.organizationProfile.updateMany({
+      where: { exampleCustomerId: id },
+      data: { exampleCustomerId: null },
+    });
     await hardDelete({ context }).customer.delete({ where: { id } });
   },
   archived: ({ context, before }) =>

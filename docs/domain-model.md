@@ -1514,6 +1514,18 @@ Replaced as a set by `priceList.setItems`; refused while the list has a general 
 
 > A staff item without a link stays valid (external staff). The link of an archived item is kept but hidden and does not count as a position.
 
+### SetupChecklistMark (`SetupChecklistMark`)
+
+*MVP* · A mark set by hand on the setup checklist ([spec](specs/setup-checklist.md)): a step ticked off as done or skipped, or the checklist hidden for one member. The steps themselves are derived on read by `setupChecklist.get`; undoing a mark deletes the row.
+
+**Attributes**
+- step (owned, a step key, or `checklist` for `HIDDEN`)
+- mark (owned: `DONE`, `SKIPPED` or `HIDDEN`)
+- member (owned; null for an organization step, shared by everyone; one row per step and member)
+
+**Relations**
+- `N:0..1` is set by → User
+
 ### OrganizationProfile (`OrganizationProfile`)
 
 *MVP* · The organization's own facts and where it is in its first setup ([ADR 0061](decisions/0061-welcome-flow-without-ai.md)). One row per organization, created `PENDING` with it.
@@ -1529,6 +1541,7 @@ Replaced as a set by `priceList.setItems`; refused while the list has a general 
 - emailDomain (owned, lowercase, optional; [ADR 0078](decisions/0078-domain-join.md)): the work email domain whose verified users are offered to join as members. Never typed in: taken from the creator's verified email at creation, and from the admin who turns domain join on (their own domain replaces the stored one). Public mail providers never count.
 - domainJoin (owned, default on; ADR 0078): the admin's switch. It takes effect only while emailDomain is set.
 - archiveRetentionDays (owned, 1 to 180, default 90; [ADR 0118](decisions/0118-deleting-archived-records.md)): how long an archived record with its own page is kept before the nightly job deletes it. Admins only: `organizationProfile.get|update` (`configuration:write` to change).
+- exampleCustomerId (owned, optional; [spec](specs/setup-checklist.md)): the example customer the welcome flow created with its example orders, so the setup checklist tells them apart. Set by `pipelineSetup.createExamples`, cleared when that customer is deleted.
 
 > **Target (ADR 0064):** the zone is chosen when the organization is created (`/welcome/new`).
 
@@ -1876,5 +1889,6 @@ English is used everywhere in code and docs. Swedish appears only in UI translat
 | HoursException | Avvikande tider |
 | UserSettings | Användarinställningar |
 | OrganizationProfile | Organisationsprofil |
+| SetupChecklistMark | Markering i kom igång-listan |
 | SystemLog | Systemlogg |
 | AiSetting | AI-inställning |

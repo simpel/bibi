@@ -404,5 +404,98 @@
     "cellLabel": "{status}: {type}",
     "cellSets": "När en bokning går in i {status} flyttas rader av {type} till {state}.",
     "cellKeeps": "Rader av {type} behåller sin status."
+  },
+  "setupChecklist": {
+    "title": "Kom igång",
+    "description": "Några saker att ställa in så att Bibi fungerar för er verksamhet.",
+    "progress": "{completed} av {total} klara",
+    "showPanel": "Visa kom igång-listan, {completed} av {total} klara",
+    "hidePanel": "Dölj kom igång-listan, {completed} av {total} klara",
+    "minutes": "Cirka {minutes} min",
+    "done": "Klart",
+    "skipped": "Överhoppat",
+    "stepActions": "Mer för {step}",
+    "markDone": "Markera som klart",
+    "skip": "Hoppa över",
+    "undo": "Ångra",
+    "marked": "Listan är uppdaterad",
+    "hide": "Dölj listan",
+    "hiddenDone": "Listan är dold. Visa den igen från kontomenyn.",
+    "show": "Visa kom igång-listan",
+    "shownDone": "Listan visas",
+    "groups": {
+      "VENUE": "Er verksamhet",
+      "TABLES": "Bordsbokning",
+      "TEAM": "Teamet",
+      "MONEY": "Betalningar och fakturering",
+      "FIRST_USE": "Första riktiga bokningen",
+      "PERSONAL": "Bara för dig"
+    },
+    "steps": {
+      "brand": {
+        "title": "Lägg till logga och företagsuppgifter",
+        "description": "Visas på offerter, betalsidor och mejl till kunder."
+      },
+      "rooms": {
+        "title": "Lägg till lokaler med möbleringar",
+        "description": "Lokaler med kapacitet och möbleringar kan bokas i bokningar."
+      },
+      "prices": {
+        "title": "Lägg till artiklar med priser",
+        "description": "Sätt pris på minst tre artiklar, så räknar bokningarna ihop sig själva."
+      },
+      "statuses": {
+        "title": "Gå igenom era bokningsstatusar",
+        "description": "Kontrollera att stegen en bokning går igenom stämmer med hur ni jobbar."
+      },
+      "sittings": {
+        "title": "Lägg till en sittning",
+        "description": "Välj när gäster kan boka bord och med vilken möblering."
+      },
+      "bookingPage": {
+        "title": "Publicera er bokningssida",
+        "description": "Där bokar, ändrar och avbokar gäster sina bord."
+      },
+      "invite": {
+        "title": "Bjud in teamet",
+        "description": "Kollegor får egen inloggning och ser bokningarna de jobbar med."
+      },
+      "accounting": {
+        "title": "Koppla Fortnox eller Visma",
+        "description": "Fakturor och förskott skapas och bokförs i ert ekonomisystem."
+      },
+      "payments": {
+        "title": "Koppla kort- eller Swishbetalning",
+        "description": "Kunder betalar med kort eller Swish via en betallänk."
+      },
+      "plan": {
+        "title": "Välj er Bibi-plan",
+        "description": "Välj månads- eller årsbetalning innan provperioden tar slut."
+      },
+      "lists": {
+        "title": "Lägg upp era egna listor",
+        "description": "Till exempel allergener eller koster, som räknas på bokningar och körscheman."
+      },
+      "firstOrder": {
+        "title": "Skapa er första bokning",
+        "description": "Exempelbokningarna räknas inte. Skapa en egen."
+      },
+      "runSheet": {
+        "title": "Skicka ett körschema",
+        "description": "Skicka en boknings körschema till ett ansvar, till exempel köket."
+      },
+      "examples": {
+        "title": "Ta bort exempelbokningarna",
+        "description": "Arkivera exempelkunden, så följer bokningarna med."
+      },
+      "workingHours": {
+        "title": "Ange dina arbetstider",
+        "description": "Kollegor ser när du jobbar."
+      },
+      "assistant": {
+        "title": "Prova assistenten",
+        "description": "Fråga om era bokningar eller låt den skapa ett utkast åt dig."
+      }
+    }
   }
 }

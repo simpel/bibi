@@ -1,0 +1,27 @@
+/// What a member chose by hand on the setup checklist (spec: setup-checklist). `DONE` and
+/// `SKIPPED` tick a step off that its data does not show as done; `HIDDEN` (step `checklist`
+/// only) hides the whole checklist for one member.
+enum SetupChecklistMarkKind {
+  DONE
+  SKIPPED
+  HIDDEN
+}
+
+/// One manual mark on the setup checklist (spec: setup-checklist). Owned: written only by
+/// `setupChecklist.markStep` and `setupChecklist.setHidden`; undoing a mark deletes the row.
+/// `userId` is null for an organization step (shared by everyone) and set for a personal step
+/// and for `HIDDEN`. One row per organization, user and step: two partial unique indexes in the
+/// migration `setup_checklist`, since Prisma cannot express them (nulls are distinct).
+model SetupChecklistMark {
+  id             String                 @id @default(cuid(2))
+  organizationId String
+  userId         String?
+  /// A step key from core's `SETUP_STEP_KEYS`, or `checklist` for `HIDDEN`.
+  step           String
+  mark           SetupChecklistMarkKind
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+  createdBy      String?
+
+  @@index([organizationId, userId])
+}

@@ -360,6 +360,8 @@
         "inboundMessage_delete": "Delete message",
         "notification_delete": "Delete notifications",
         "myWork_dismissTask": "Dismiss a Needs you task",
+        "setupChecklist_markStep": "Tick off a setup step",
+        "setupChecklist_setHidden": "Hide or show the setup checklist",
         "organizationProfile_update": "Edit the organization's details",
         "order_archive": "Archive order",
         "task_restore": "Restore task",

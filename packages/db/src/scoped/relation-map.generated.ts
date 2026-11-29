@@ -227,6 +227,10 @@ export const RELATIONS: RelationMap = {
       "target": "Reservation",
       "list": true
     },
+    "exampleFor": {
+      "target": "OrganizationProfile",
+      "list": true
+    },
     "record": {
       "target": "Record",
       "list": false
@@ -1420,6 +1424,12 @@ export const RELATIONS: RelationMap = {
     "invitations": {
       "target": "Invitation",
       "list": true
+    }
+  },
+  "OrganizationProfile": {
+    "exampleCustomer": {
+      "target": "Customer",
+      "list": false
     }
   },
   "Payment": {

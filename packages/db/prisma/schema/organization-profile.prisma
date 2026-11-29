@@ -42,10 +42,15 @@ model OrganizationProfile {
   coverKey       String?
   /// Owned (ADR 0124): `#rrggbb`, refused under 4.5:1 contrast on white.
   accentColor    String?
+  /// Owned (spec: setup-checklist): the example customer the welcome flow created with its
+  /// example orders, so the setup checklist tells them apart; null without examples. Set by
+  /// `pipelineSetup.createExamples`, cleared by the customer's delete.
+  exampleCustomerId String?
   status         RecordStatus @default(ACTIVE)
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
   createdBy      String?
+  exampleCustomer Customer?   @relation(fields: [exampleCustomerId, organizationId], references: [id, organizationId], onDelete: Restrict)
 
   @@index([emailDomain])
 }

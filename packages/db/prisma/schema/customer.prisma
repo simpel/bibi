@@ -52,6 +52,8 @@ model Customer {
   priceLists           PriceList[]
   tasks                Task[]
   reservations         Reservation[]
+  /// The organization profile naming it the welcome flow's example customer.
+  exampleFor           OrganizationProfile[]
   /// The supertable row this record extends (ADR 0056).
   record               Record       @relation(fields: [id, organizationId], references: [id, organizationId])
 

@@ -134,6 +134,7 @@ export * from "./features/run-sheet/list-schema";
 export * from "./features/run-sheet/schema";
 export * from "./features/run-sheet-definition/schema";
 export * from "./features/settings/schema";
+export * from "./features/setup-checklist/schema";
 export * from "./features/skill/schema";
 export * from "./features/status-grid/schema";
 export * from "./features/table-block/schema";

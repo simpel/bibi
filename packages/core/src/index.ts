@@ -160,6 +160,8 @@ export * from "./features/run-sheet-definition/deletion-operations";
 export * from "./features/run-sheet-definition/read-operations";
 export * from "./features/run-sheet-definition/write-operations";
 export * from "./features/settings/operations";
+export * from "./features/setup-checklist/operations";
+export * from "./features/setup-checklist/schema";
 export * from "./features/skill/deletion-operations";
 export * from "./features/skill/lifecycle-operations";
 export * from "./features/skill/operations";
@@ -235,3 +237,4 @@ export { type IndexEntityInput, type IndexEntityOutcome, indexEntity } from "./s
 export { createIndexingHook } from "./search/indexing-hook";
 export { type CreateSearchOperationInput, createSearchOperation } from "./search/search-operation";
 export * from "./self-operations";
+export * from "./templates/vocabularies/vocabulary-templates";

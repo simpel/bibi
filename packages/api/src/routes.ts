@@ -60,6 +60,7 @@ import { responsibilityRoutes } from "./features/responsibility/rest";
 import { runSheetRoutes } from "./features/run-sheet/rest";
 import { runSheetDefinitionRoutes } from "./features/run-sheet-definition/rest";
 import { settingsRoutes } from "./features/settings/rest";
+import { setupChecklistRoutes } from "./features/setup-checklist/rest";
 import { skillRoutes } from "./features/skill/rest";
 import { statusGridRoutes } from "./features/status-grid/rest";
 import { tableBlockRoutes } from "./features/table-block/rest";
@@ -80,6 +81,7 @@ const boardRoutes = [
   ...settingsRoutes,
   ...dashboardRoutes,
   ...myWorkRoutes,
+  ...setupChecklistRoutes,
   ...archiveRoutes,
   ...orderVersionRoutes,
   ...financeRoutes,

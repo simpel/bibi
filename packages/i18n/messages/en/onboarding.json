@@ -404,5 +404,98 @@
     "cellLabel": "{status}: {type}",
     "cellSets": "When an order enters {status}, lines of {type} move to {state}.",
     "cellKeeps": "Lines of {type} keep their state."
+  },
+  "setupChecklist": {
+    "title": "Get started",
+    "description": "A few things to set up so Bibi works for your venue.",
+    "progress": "{completed} of {total} done",
+    "showPanel": "Show setup checklist, {completed} of {total} done",
+    "hidePanel": "Hide setup checklist, {completed} of {total} done",
+    "minutes": "About {minutes} min",
+    "done": "Done",
+    "skipped": "Skipped",
+    "stepActions": "More for {step}",
+    "markDone": "Mark as done",
+    "skip": "Skip",
+    "undo": "Undo",
+    "marked": "Checklist updated",
+    "hide": "Hide checklist",
+    "hiddenDone": "Checklist hidden. Show it again from your account menu.",
+    "show": "Show setup checklist",
+    "shownDone": "Checklist shown",
+    "groups": {
+      "VENUE": "Your venue",
+      "TABLES": "Table booking",
+      "TEAM": "Team",
+      "MONEY": "Payments and invoicing",
+      "FIRST_USE": "First real use",
+      "PERSONAL": "Just for you"
+    },
+    "steps": {
+      "brand": {
+        "title": "Add your logo and company details",
+        "description": "Shown on quotes, payment pages and emails to customers."
+      },
+      "rooms": {
+        "title": "Add rooms with layouts",
+        "description": "Rooms with a capacity and layouts can be booked on orders."
+      },
+      "prices": {
+        "title": "Add items with prices",
+        "description": "Price at least three items, so orders add up by themselves."
+      },
+      "statuses": {
+        "title": "Look over your order statuses",
+        "description": "Check that the steps an order moves through match how you work."
+      },
+      "sittings": {
+        "title": "Add a sitting",
+        "description": "Choose when guests can book a table and with which layout."
+      },
+      "bookingPage": {
+        "title": "Publish your booking page",
+        "description": "Guests book, change and cancel their tables there."
+      },
+      "invite": {
+        "title": "Invite your team",
+        "description": "Colleagues get their own login and see the orders they work on."
+      },
+      "accounting": {
+        "title": "Connect Fortnox or Visma",
+        "description": "Invoices and deposits are raised and booked in your accounting system."
+      },
+      "payments": {
+        "title": "Connect card or Swish payments",
+        "description": "Customers pay by card or Swish from a payment link."
+      },
+      "plan": {
+        "title": "Choose your Bibi plan",
+        "description": "Pick monthly or yearly before the free trial ends."
+      },
+      "lists": {
+        "title": "Set up your own lists",
+        "description": "For example allergens or dietary needs, counted on orders and run sheets."
+      },
+      "firstOrder": {
+        "title": "Create your first order",
+        "description": "The example orders don't count. Create one of your own."
+      },
+      "runSheet": {
+        "title": "Send a run sheet",
+        "description": "Send an order's run sheet to a responsibility, for example the kitchen."
+      },
+      "examples": {
+        "title": "Remove the example orders",
+        "description": "Archive the example customer, and its orders go with it."
+      },
+      "workingHours": {
+        "title": "Set your working hours",
+        "description": "Colleagues see when you work."
+      },
+      "assistant": {
+        "title": "Try the assistant",
+        "description": "Ask about your orders or let it draft one for you."
+      }
+    }
   }
 }

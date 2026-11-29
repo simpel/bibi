@@ -52,6 +52,7 @@ export const HARD_DELETE_MODELS = new Set<string>([
   "Notification",
   "NotificationPreference",
   "NeedsYouDismissal",
+  "SetupChecklistMark",
   "Apikey",
   "OauthGrantRevocation",
   "RevenueAccount",

@@ -140,6 +140,7 @@ export const CREATED_BY_MODELS = new Set<string>([
   "Notification",
   "NotificationPreference",
   "NeedsYouDismissal",
+  "SetupChecklistMark",
   "OauthGrantRevocation",
 ]);
 

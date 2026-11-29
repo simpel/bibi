@@ -2,6 +2,8 @@
 export const SELF_OPERATION_KEYS = [
   "notification_delete",
   "myWork_dismissTask",
+  "setupChecklist_markStep",
+  "setupChecklist_setHidden",
   "skill_create",
   "skill_update",
   "skill_publish",

@@ -13,6 +13,7 @@ import { AppPinnedBookings } from "@/features/calendar/ui/app-pinned-bookings";
 import { loadNeedsYou } from "@/features/my-work/load-needs-you";
 import { loadLiveCounts } from "@/features/notification/load-live-counts";
 import { loadHasDiningRooms } from "@/features/reservation/load-has-dining-rooms";
+import { loadSetupChecklist } from "@/features/setup-checklist/load-setup-checklist";
 import { loadUserPreferences } from "@/features/user-preference/load";
 import { welcomePath } from "@/features/welcome/lib/welcome-step";
 import { mustWelcomeFirst } from "@/features/welcome/load-welcome-gate";
@@ -45,6 +46,8 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
   // Only decide which sidebar links show (ADR 0036); `/admin/*` and `/admin` check again.
   // Needs you is read once, for the notification panel and the My work badge.
   const needsYou = loadNeedsYou();
+  // Streamed to the top bar's ring and the user menu (spec: setup-checklist).
+  const setupChecklist = loadSetupChecklist();
   const counts = loadLiveCounts({ needsYou }).catch(() => ({
     unread: 0,
     inboxOpen: null,
@@ -74,6 +77,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
             user={{ name, email }}
             counts={counts}
             needsYou={needsYou}
+            setupChecklist={setupChecklist}
             trial={trial}
             access={{
               canConfigure: canOpenAdmin({ permissions: abilities.permissions }),

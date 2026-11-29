@@ -47,6 +47,7 @@ import { responsibilityOperations } from "./features/responsibility/operations";
 import { runSheetOperations } from "./features/run-sheet/operations";
 import { runSheetDefinitionOperations } from "./features/run-sheet-definition/operations";
 import { settingsOperations } from "./features/settings/operations";
+import { setupChecklistOperations } from "./features/setup-checklist/operations";
 import { skillOperations } from "./features/skill/operations";
 import { statusGridOperations } from "./features/status-grid/operations";
 import { tableBlockOperations } from "./features/table-block/operations";
@@ -67,6 +68,7 @@ const pipelineGroupOperations = [
   ...pipelineOperations,
   ...dashboardOperations,
   ...myWorkOperations,
+  ...setupChecklistOperations,
   ...orderVersionOperations,
   ...pipelineSetupOperations,
   ...changeSetOperations,

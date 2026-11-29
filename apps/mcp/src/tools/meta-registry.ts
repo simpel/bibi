@@ -53,6 +53,7 @@ import { responsibilityMcpTools } from "../features/responsibility/mcp";
 import { runSheetMcpTools } from "../features/run-sheet/mcp";
 import { runSheetDefinitionMcpTools } from "../features/run-sheet-definition/mcp";
 import { settingsMcpTools } from "../features/settings/mcp";
+import { setupChecklistMcpTools } from "../features/setup-checklist/mcp";
 import { skillMcpTools } from "../features/skill/mcp";
 import { statusGridMcpTools } from "../features/status-grid/mcp";
 import { tableBlockMcpTools } from "../features/table-block/mcp";
@@ -84,6 +85,7 @@ const boardMcpTools = [
   ...settingsMcpTools,
   ...dashboardMcpTools,
   ...myWorkMcpTools,
+  ...setupChecklistMcpTools,
   ...archiveMcpTools,
   ...orderVersionMcpTools,
   ...financeMcpTools,

@@ -360,6 +360,8 @@
         "inboundMessage_delete": "Ta bort meddelande",
         "notification_delete": "Ta bort notiser",
         "myWork_dismissTask": "Avfärda en uppgift i Behöver dig",
+        "setupChecklist_markStep": "Bocka av ett steg i kom igång-listan",
+        "setupChecklist_setHidden": "Dölj eller visa kom igång-listan",
         "organizationProfile_update": "Ändra organisationens uppgifter",
         "order_archive": "Arkivera bokning",
         "task_restore": "Återställ uppgift",

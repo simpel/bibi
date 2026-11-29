@@ -48,6 +48,7 @@ import "../features/settings/graphql";
 import "../features/dashboard/graphql";
 import "../features/archive/graphql";
 import "../features/my-work/graphql";
+import "../features/setup-checklist/graphql";
 import "../features/order-version/graphql";
 import "../features/finance/graphql";
 import "../features/quote/graphql";
