@@ -34,6 +34,7 @@ export function issueMessageKey({
 }: IssueFacts): IssueMessageKey {
   if (code === "custom" && params?.key === "invalidPostalCode") return "invalidPostalCode";
   if (code === "custom" && params?.key === "inPast") return "inPast";
+  if (code === "custom" && params?.key === "required") return "required";
   if (code === "invalid_format") return format === "email" ? "invalidEmail" : "invalid";
   if (code === "invalid_type") return expected === "number" ? "invalidNumber" : "required";
   if (code === "too_big") return origin === "string" ? "tooLong" : "tooBig";

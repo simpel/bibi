@@ -29,6 +29,7 @@ export type OrganizationFormProps = {
 export function OrganizationForm({ org, name, defaults, canCreateVenue }: OrganizationFormProps) {
   const t = useTranslations("welcome");
   const common = useTranslations("common");
+  const brand = useTranslations("organizationSettings.brand");
   const router = useRouter();
   const form = useForm<OrganizationStepValues, unknown, OrganizationStepOutput>({
     mode: "onBlur",
@@ -39,6 +40,12 @@ export function OrganizationForm({ org, name, defaults, canCreateVenue }: Organi
     form,
     action: ({ values }) => saveOrganizationStep({ values, name }),
     messages: { pending: common("saving"), success: t("saved") },
+    // Core refuses a colour under 4.5:1 on white: say so on the field, not "invalid".
+    onError: ({ error }) => {
+      if (error.issues.some(({ path }) => path === "accentColor")) {
+        form.setError("accentColor", { message: brand("accentTooLight") });
+      }
+    },
     onSuccess: () => router.push(welcomePath({ step: "setup/kind" }), { org }),
   });
   return (

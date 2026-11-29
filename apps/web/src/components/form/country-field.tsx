@@ -21,6 +21,8 @@ export type CountryFieldProps<V extends FieldValues, O> = {
   required?: boolean;
   disabled?: boolean;
   className?: string;
+  /** Called with the chosen ISO code after the form value changes. */
+  onCountryChange?: (input: { code: string }) => void;
 };
 
 /**
@@ -28,7 +30,7 @@ export type CountryFieldProps<V extends FieldValues, O> = {
  * Binds the 2-letter ISO 3166-1 alpha-2 code (e.g. "SE") to the form state.
  */
 export function CountryField<V extends FieldValues, O>(props: CountryFieldProps<V, O>) {
-  const { name, label, required, disabled, className } = props;
+  const { name, label, required, disabled, className, onCountryChange } = props;
   const control = props.control ?? props.form?.control;
   if (!control) {
     throw new Error("CountryField requires either 'form' or 'control' prop");
@@ -65,7 +67,10 @@ export function CountryField<V extends FieldValues, O>(props: CountryFieldProps<
             <Combobox
               options={options}
               value={String(field.value ?? "").toUpperCase()}
-              onValueChange={field.onChange}
+              onValueChange={(code) => {
+                field.onChange(code);
+                onCountryChange?.({ code });
+              }}
               placeholder={t("placeholder")}
               searchPlaceholder={t("search")}
               emptyText={t("empty")}

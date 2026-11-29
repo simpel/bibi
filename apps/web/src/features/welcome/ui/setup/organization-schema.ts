@@ -16,8 +16,24 @@ export type OrganizationStepValues = {
   website: string;
   contactEmail: string;
   contactPhone: string;
+  logoKey: string;
+  coverKey: string;
+  accentColor: string;
   alsoVenue: boolean;
 };
+
+/** Every field on the step must be filled in before the flow moves on. */
+const REQUIRED_FIELDS = [
+  "legalName",
+  "orgNumber",
+  "streetAddress",
+  "postalCode",
+  "city",
+  "website",
+  "contactEmail",
+  "contactPhone",
+  "logoKey",
+] as const;
 
 const blankToNull = ({ value }: { value: string }) => (value.trim() === "" ? null : value);
 
@@ -26,7 +42,20 @@ const blankToNull = ({ value }: { value: string }) => (value.trim() === "" ? nul
  * venue". Empty inputs become null before core's rules run.
  */
 export const OrganizationStepSchema = formSchema({
-  schema: OrganizationProfileUpdateInputSchema.extend({ alsoVenue: z.boolean() }),
+  schema: OrganizationProfileUpdateInputSchema.extend({ alsoVenue: z.boolean() }).superRefine(
+    (value, ctx) => {
+      for (const field of REQUIRED_FIELDS) {
+        if (value[field] == null || value[field] === "") {
+          ctx.addIssue({
+            code: "custom",
+            path: [field],
+            message: "required",
+            params: { key: "required" },
+          });
+        }
+      }
+    },
+  ),
   toInput: ({ values }: { values: OrganizationStepValues }) => {
     const { alsoVenue, country, ...texts } = values;
     const nulls = Object.fromEntries(
@@ -54,6 +83,9 @@ export function organizationDefaults({
     website: profile.website ?? "",
     contactEmail: profile.contactEmail ?? "",
     contactPhone: profile.contactPhone ?? "",
+    logoKey: profile.logoKey ?? "",
+    coverKey: profile.coverKey ?? "",
+    accentColor: profile.accentColor ?? "",
     alsoVenue: true,
   };
 }

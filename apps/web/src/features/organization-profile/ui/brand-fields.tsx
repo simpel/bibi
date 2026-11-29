@@ -10,7 +10,7 @@ import {
   VisualTile,
 } from "@bibi/ui";
 import { useTranslations } from "next-intl";
-import type { UseFormReturn } from "react-hook-form";
+import type { FieldValues, Path, PathValue, UseFormReturn } from "react-hook-form";
 import { ImageUploadField } from "@/components/form/image-upload-field";
 import { TextField } from "@/components/form/text-field";
 import { fileUrl } from "@/lib/file-url";
@@ -20,12 +20,19 @@ export type BrandFormApi = UseFormReturn<BrandFormValues, unknown, BrandFormOutp
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
-function AccentField({ form }: { form: BrandFormApi }) {
+/** The accent colour input with a swatch; `name` is a text field of the form holding "#rrggbb". */
+export function AccentField<V extends FieldValues>({
+  form,
+  name,
+}: {
+  form: UseFormReturn<V, unknown, unknown>;
+  name: Path<V>;
+}) {
   const t = useTranslations("organizationSettings.brand");
   return (
     <FormController
       control={form.control}
-      name="accentColor"
+      name={name}
       render={({ field }) => (
         <FormItem>
           <FormLabel>{t("accent")}</FormLabel>
@@ -33,7 +40,9 @@ function AccentField({ form }: { form: BrandFormApi }) {
             <FormControl>
               <Input {...field} className="max-w-40" placeholder="#1a56db" autoComplete="off" />
             </FormControl>
-            {HEX.test(field.value) ? <ColorSwatch size="md" color={field.value} /> : null}
+            {HEX.test(String(field.value)) ? (
+              <ColorSwatch size="md" color={String(field.value)} />
+            ) : null}
           </div>
           <FormDescription>{t("accentHint")}</FormDescription>
           <FormMessage />
@@ -43,22 +52,44 @@ function AccentField({ form }: { form: BrandFormApi }) {
   );
 }
 
-function ImageField({ form, name }: { form: BrandFormApi; name: "logoKey" | "coverKey" }) {
+export type ImageFieldProps<V extends FieldValues> = {
+  form: UseFormReturn<V, unknown, unknown>;
+  /** A text field of the form holding the stored image key ("" = none). */
+  name: Path<V>;
+  kind: "logo" | "cover";
+  required?: boolean;
+};
+
+/** Upload, replace or remove the brand's logo or cover (ADR 0124). */
+export function ImageField<V extends FieldValues>({
+  form,
+  name,
+  kind,
+  required,
+}: ImageFieldProps<V>) {
   const t = useTranslations("organizationSettings.brand");
-  const imageKey = form.watch(name);
+  const imageKey = String(form.watch(name) ?? "");
+  const error = form.getFieldState(name, form.formState).error?.message;
   return (
     <fieldset className="grid gap-2">
       <legend className="mb-1 text-sm font-medium">
-        {t(name === "logoKey" ? "logo" : "cover")}
+        {t(kind)}
+        {required ? <span className="ml-0.5 text-destructive">*</span> : null}
       </legend>
       <div className="flex items-start gap-4">
         {imageKey ? <VisualTile size="lg" src={fileUrl({ key: imageKey })} /> : null}
         <ImageUploadField
           imageKey={imageKey}
-          onChange={(key) => form.setValue(name, key, { shouldDirty: true })}
-          hint={t(name === "logoKey" ? "logoHint" : "coverHint")}
+          onChange={(key) =>
+            form.setValue(name, key as PathValue<V, Path<V>>, {
+              shouldDirty: true,
+              shouldValidate: true,
+            })
+          }
+          hint={t(kind === "logo" ? "logoHint" : "coverHint")}
         />
       </div>
+      {error ? <p className="text-sm text-destructive">{error}</p> : null}
     </fieldset>
   );
 }
@@ -68,9 +99,9 @@ export function BrandFields({ form }: { form: BrandFormApi }) {
   const t = useTranslations("organizationSettings.brand");
   return (
     <>
-      <ImageField form={form} name="logoKey" />
-      <ImageField form={form} name="coverKey" />
-      <AccentField form={form} />
+      <ImageField form={form} name="logoKey" kind="logo" />
+      <ImageField form={form} name="coverKey" kind="cover" />
+      <AccentField form={form} name="accentColor" />
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField form={form} name="contactPhone" label={t("phone")} type="tel" />
         <TextField form={form} name="contactEmail" label={t("email")} type="email" />
