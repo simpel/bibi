@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.0](https://github.com/simpel/bibi/compare/@bibi/config-v1.1.2...@bibi/config-v1.2.0) (2026-11-29)
+
+
+### Features
+
+* an analytics package with a Umami adapter and UMAMI_ORIGIN and UMAMI_WEBSITE_ID in config ([b5dcd2a](https://github.com/simpel/bibi/commit/b5dcd2a8535bfc0376cd574d16ff864ddb80ab03))
+* execute emits allowlisted product events to analytics (orders, payments, reservations, guest page views) ([c8eed6f](https://github.com/simpel/bibi/commit/c8eed6f660531ae1c1359989cba523e011b27b71))
+
+
+### Reverts
+
+* take the Umami analytics out of main until it has its own PR ([31db6c8](https://github.com/simpel/bibi/commit/31db6c83b0d528e95932b6cdcd404063986b4f0c))
+
 ## [1.1.2](https://github.com/simpel/bibi/compare/@bibi/config-v1.1.1...@bibi/config-v1.1.2) (2026-11-29)
 
 

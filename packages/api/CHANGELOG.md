@@ -1,5 +1,23 @@
 # Changelog
 
+## [4.2.0](https://github.com/simpel/bibi/compare/@bibi/api-v4.1.2...@bibi/api-v4.2.0) (2026-11-29)
+
+
+### Features
+
+* a setup checklist behind a progress ring in the top bar ([8cd4a97](https://github.com/simpel/bibi/commit/8cd4a971db6742745bd8e6b2982cfa5211bc4681))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/core bumped to 7.2.0
+    * @bibi/logger bumped to 0.2.3
+  * devDependencies
+    * @bibi/config bumped to 1.2.0
+    * @bibi/db bumped to 5.1.0
+
 ## [4.1.2](https://github.com/simpel/bibi/compare/@bibi/api-v4.1.1...@bibi/api-v4.1.2) (2026-11-29)
 
 
