@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.2.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.1.1...@bibi/i18n-v5.2.0) (2026-11-29)
+
+
+### Features
+
+* launch price 4 990 SEK a month, and 50 % off a first subscription's first yearly invoice ([b610a3a](https://github.com/simpel/bibi/commit/b610a3a3389700330fe7087ef9e063a687aaf9cb))
+* the landing hero leads with three promises (visit, money, kitchen); the restaurant moves down ([b17c78f](https://github.com/simpel/bibi/commit/b17c78fe8812747f5d6f6368d886bebf46f32215))
+* the landing page sells the whole visit, from guided tour to dinner, in one system ([8ffa2b5](https://github.com/simpel/bibi/commit/8ffa2b53d6faa6ea8b6c6164fc40d73597139bad))
+
 ## [5.1.1](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.1.0...@bibi/i18n-v5.1.1) (2026-11-29)
 
 

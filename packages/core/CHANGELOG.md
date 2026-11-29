@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.1.0](https://github.com/simpel/bibi/compare/@bibi/core-v7.0.1...@bibi/core-v7.1.0) (2026-11-29)
+
+
+### Features
+
+* launch price 4 990 SEK a month, and 50 % off a first subscription's first yearly invoice ([b610a3a](https://github.com/simpel/bibi/commit/b610a3a3389700330fe7087ef9e063a687aaf9cb))
+
 ## [7.0.1](https://github.com/simpel/bibi/compare/@bibi/core-v7.0.0...@bibi/core-v7.0.1) (2026-11-29)
 
 

@@ -1,5 +1,37 @@
 # Changelog
 
+## [6.2.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.1.1...@bibi/web-v6.2.0) (2026-11-29)
+
+
+### Features
+
+* launch price 4 990 SEK a month, and 50 % off a first subscription's first yearly invoice ([b610a3a](https://github.com/simpel/bibi/commit/b610a3a3389700330fe7087ef9e063a687aaf9cb))
+* the hero's three highlight cards each lead with a photo ([822e122](https://github.com/simpel/bibi/commit/822e1228499410c5309d964da300e694ad779e3e))
+* the landing hero leads with three promises (visit, money, kitchen); the restaurant moves down ([b17c78f](https://github.com/simpel/bibi/commit/b17c78fe8812747f5d6f6368d886bebf46f32215))
+* the landing page sells the whole visit, from guided tour to dinner, in one system ([8ffa2b5](https://github.com/simpel/bibi/commit/8ffa2b53d6faa6ea8b6c6164fc40d73597139bad))
+* the whole-visit hero card shows the experience itself ([e23cb2b](https://github.com/simpel/bibi/commit/e23cb2b66c9e87a87cb5729064869d7451121b2f))
+
+
+### Bug Fixes
+
+* add the hero's highlight cards, left out of b17c78fe ([bd4df33](https://github.com/simpel/bibi/commit/bd4df331259b6a4b0077f6dba8dd93bddf926d72))
+* serve the experience photo under a new name, past the image cache of the old one ([c651ed7](https://github.com/simpel/bibi/commit/c651ed77a380dad7e5a1f25ee78b4dd539aa8625))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.1.2
+    * @bibi/api bumped to 4.1.2
+    * @bibi/auth bumped to 1.2.2
+    * @bibi/core bumped to 7.1.0
+    * @bibi/graphql bumped to 4.1.2
+    * @bibi/i18n bumped to 5.2.0
+    * @bibi/mail bumped to 1.2.2
+    * @bibi/mcp bumped to 6.1.2
+    * @bibi/storage bumped to 0.2.12
+
 ## [6.1.1](https://github.com/simpel/bibi/compare/@bibi/web-v6.1.0...@bibi/web-v6.1.1) (2026-11-29)
 
 
