@@ -6,7 +6,6 @@ export type SiteHeaderProps = { locale: string; appUrl: string };
 
 const LINKS = [
   { id: "visit", label: "visit" },
-  { id: "lists", label: "lists" },
   { id: "restaurant", label: "restaurant" },
   { id: "assistant", label: "assistant" },
   { id: "price", label: "price" },

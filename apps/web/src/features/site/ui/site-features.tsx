@@ -2,18 +2,16 @@ import { PageContainer } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
 import { AssistantMockup } from "./mockups/assistant-mockup";
 import { DayMockup } from "./mockups/day-mockup";
-import { NeedsMockup } from "./mockups/needs-mockup";
 import { OrderMockup } from "./mockups/order-mockup";
 import { SiteFeatureBlock } from "./site-feature-block";
 
 const FEATURES = [
   { key: "visit", visual: <OrderMockup /> },
-  { key: "lists", visual: <NeedsMockup /> },
   { key: "restaurant", visual: <DayMockup /> },
   { key: "assistant", visual: <AssistantMockup /> },
 ] as const;
 
-/** The four main messages, one section each: a short headline, one line and one picture. */
+/** The three main messages, one section each: a short headline, one line and one picture. */
 export async function SiteFeatures() {
   const t = await getTranslations("site.features");
   return (

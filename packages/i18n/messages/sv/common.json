@@ -496,7 +496,6 @@
     "nav": {
       "label": "Avsnitt",
       "visit": "Besök",
-      "lists": "Köket",
       "restaurant": "Restaurang",
       "assistant": "Assistent",
       "price": "Pris"
@@ -527,11 +526,6 @@
         "eyebrow": "Gruppbesök och möten",
         "title": "Hela besöket i en bokning",
         "body": "Boka guidad tur, lunch och en lokal för gruppen i ett steg. Skicka en offert som kunden godkänner via en länk, eller en betallänk för Swish eller kort."
-      },
-      "lists": {
-        "eyebrow": "Era listor",
-        "title": "Era egna listor, räknade åt köket",
-        "body": "Kost, allergener eller något helt eget räknas per besök och hamnar i körschemat. Bara antal, utan personuppgifter om gästerna."
       },
       "restaurant": {
         "eyebrow": "Restaurangen",

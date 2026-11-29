@@ -496,7 +496,6 @@
     "nav": {
       "label": "Sections",
       "visit": "Visits",
-      "lists": "Kitchen",
       "restaurant": "Restaurant",
       "assistant": "Assistant",
       "price": "Price"
@@ -527,11 +526,6 @@
         "eyebrow": "Group visits and meetings",
         "title": "The whole visit in one order",
         "body": "Book the guided tour, lunch and a room for the group in one step. Send a quote the customer accepts on a link, or a payment link for Swish or card."
-      },
-      "lists": {
-        "eyebrow": "Your lists",
-        "title": "Your own lists, counted for the kitchen",
-        "body": "Diets, allergens or anything of your own are counted per visit and end up on the run sheet. Counts only, with no personal data about guests."
       },
       "restaurant": {
         "eyebrow": "The restaurant",
