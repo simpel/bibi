@@ -627,6 +627,68 @@
         "approve": "Godkänn",
         "decline": "Avslå"
       }
+    },
+    "more": {
+      "eyebrow": "Allt annat",
+      "title": "Allt som finns i Bibi",
+      "lead": "Allt ingår, för alla.",
+      "groups": {
+        "sales": {
+          "title": "Bokning och försäljning",
+          "items": {
+            "packages": "Paket för de vanligaste förfrågningarna",
+            "quotes": "Offerter som godkänns via länk, med påminnelser",
+            "holds": "Preliminära och fasta bokningar med sista datum",
+            "boards": "Egna pipelinetavlor, delade med teamet",
+            "tasks": "Uppgifter som visningar, med lokalerna hållna",
+            "inbox": "Bokningsmejl direkt in i inkorgen",
+            "versions": "Varje version av en bokning, och vägen tillbaka"
+          }
+        },
+        "money": {
+          "title": "Pengar",
+          "items": {
+            "accounting": "Fortnox eller Spiris (Visma eEkonomi) skapar och bokför varje faktura",
+            "swish": "Swish och kort via era egna konton",
+            "deposits": "Förskott som förskottsfakturor",
+            "refunds": "Återbetalningar, kreditfakturor och makulerade betallänkar",
+            "transfers": "Banköverföringar som registreras för hand",
+            "reference": "Företag eller privat, med köparens referens"
+          }
+        },
+        "day": {
+          "title": "Dagen och lokalerna",
+          "items": {
+            "layouts": "Ritade möbleringar med kapacitet och ställtid",
+            "lists": "Egna listor, räknade per besök",
+            "runSheets": "Versionerade körscheman till köket, utskrivna eller exporterade",
+            "comments": "Kommentarer och omnämnanden på bokningar och rader",
+            "follow": "Följ bokningar som du inte själv arbetar med",
+            "search": "Sparade sökningar bland bokningar och kunder"
+          }
+        },
+        "restaurant": {
+          "title": "Restaurangen",
+          "items": {
+            "page": "En bokningssida med er logga och era färger",
+            "manage": "Gästerna ändrar eller avbokar via mejlet",
+            "phone": "Telefonbokningar och placering vid ankomst",
+            "walkIns": "Bord som hålls för drop-in",
+            "noShows": "Uteblivna gäster och sena ankomster",
+            "needs": "Gästerna berättar om allergier när de bokar"
+          }
+        },
+        "team": {
+          "title": "Teamet och inställningarna",
+          "items": {
+            "config": "Egna typer, fält, statusar och begrepp",
+            "roles": "Roller, med behörighet finjusterad per person",
+            "hours": "Arbetstider per person",
+            "api": "REST-API, GraphQL och MCP för era egna verktyg",
+            "languages": "Svenska och engelska"
+          }
+        }
+      }
     }
   },
   "adminArea": {

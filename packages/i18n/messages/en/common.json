@@ -627,6 +627,68 @@
         "approve": "Approve",
         "decline": "Decline"
       }
+    },
+    "more": {
+      "eyebrow": "Everything else",
+      "title": "Everything in Bibi",
+      "lead": "All of it is included, for every venue.",
+      "groups": {
+        "sales": {
+          "title": "Sales and booking",
+          "items": {
+            "packages": "Packages for the requests you get most",
+            "quotes": "Quotes accepted on a link, with reminders",
+            "holds": "Soft and hard holds with an expiry date",
+            "boards": "Pipeline boards of your own, shared with the team",
+            "tasks": "Tasks such as site visits, with the rooms held",
+            "inbox": "Booking mail straight into the inbox",
+            "versions": "Every version of an order, and a way back"
+          }
+        },
+        "money": {
+          "title": "Money",
+          "items": {
+            "accounting": "Fortnox or Spiris (Visma eEkonomi) raises and books every invoice",
+            "swish": "Swish and card through your own accounts",
+            "deposits": "Deposits as prepayment invoices",
+            "refunds": "Refunds, credit notes and cancelled payment links",
+            "transfers": "Bank transfers recorded by hand",
+            "reference": "Business or private, with the buyer's reference"
+          }
+        },
+        "day": {
+          "title": "The day and the rooms",
+          "items": {
+            "layouts": "Drawn room layouts with capacity and setup time",
+            "lists": "Your own lists, counted per visit",
+            "runSheets": "Versioned run sheets to the kitchen, printed or exported",
+            "comments": "Comments and mentions on orders and lines",
+            "follow": "Follow orders you are not working on",
+            "search": "Saved searches across orders and customers"
+          }
+        },
+        "restaurant": {
+          "title": "The restaurant",
+          "items": {
+            "page": "A booking page in your own logo and colours",
+            "manage": "Guests change or cancel from their email",
+            "phone": "Phone bookings and seating on arrival",
+            "walkIns": "Tables held back for walk-ins",
+            "noShows": "No-shows and late arrivals",
+            "needs": "Guests tell you about allergies when they book"
+          }
+        },
+        "team": {
+          "title": "Your team and setup",
+          "items": {
+            "config": "Your own types, fields, statuses and words",
+            "roles": "Roles, with access fine-tuned per person",
+            "hours": "Working hours per person",
+            "api": "REST API, GraphQL and MCP for your own tools",
+            "languages": "Swedish and English"
+          }
+        }
+      }
     }
   },
   "adminArea": {
