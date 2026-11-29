@@ -22,6 +22,8 @@ export function trackEvent({
 }: TrackEventInput): void {
   try {
     const surface = getLogContext()?.surface;
+    // The seed and cleanup scripts are not usage: they never reach analytics.
+    if (surface === "cli") return;
     void getAnalytics()
       .track({ event, organizationId, userId: userId ?? undefined, surface, actorType, props })
       .catch(() => undefined);

@@ -62,6 +62,19 @@ describe("operation analytics", () => {
     ]);
   });
 
+  it("emits nothing from CLI scripts such as the demo seed", async () => {
+    await runWithLogContext({
+      context: { surface: "cli" },
+      fn: () =>
+        execute({
+          operation: named({ name: "order.create" }),
+          input: {},
+          context: testContext(),
+        }),
+    });
+    expect(memory.events).toEqual([]);
+  });
+
   it("emits nothing for a rejected command or an operation that is not listed", async () => {
     const context = testContext();
     await execute({ operation: named({ name: "order.create", fail: true }), input: {}, context });
