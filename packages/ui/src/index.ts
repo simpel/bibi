@@ -43,6 +43,7 @@ export * from "./components/chart/chart";
 export { Checkbox, type CheckboxProps } from "./components/checkbox/checkbox";
 export * from "./components/choice-card/choice-card";
 export * from "./components/collapsible/collapsible";
+export * from "./components/color-picker/color-picker";
 export * from "./components/color-swatch/color-swatch";
 export { Combobox, type ComboboxProps } from "./components/combobox/combobox";
 export type { ComboboxOption } from "./components/combobox/combobox-groups";

@@ -1,26 +1,24 @@
 import {
-  ColorSwatch,
+  ColorPicker,
   FormControl,
   FormController,
   FormDescription,
   FormItem,
   FormLabel,
   FormMessage,
-  Input,
   VisualTile,
 } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import type { FieldValues, Path, PathValue, UseFormReturn } from "react-hook-form";
+import { EmailField } from "@/components/form/email-field";
 import { ImageUploadField } from "@/components/form/image-upload-field";
-import { TextField } from "@/components/form/text-field";
+import { PhoneField } from "@/components/form/phone-field";
 import { fileUrl } from "@/lib/file-url";
 import type { BrandFormOutput, BrandFormValues } from "./brand-form-schema";
 
 export type BrandFormApi = UseFormReturn<BrandFormValues, unknown, BrandFormOutput>;
 
-const HEX = /^#[0-9a-fA-F]{6}$/;
-
-/** The accent colour input with a swatch; `name` is a text field of the form holding "#rrggbb". */
+/** The accent colour picker; `name` is a text field of the form holding "#rrggbb" ("" = none). */
 export function AccentField<V extends FieldValues>({
   form,
   name,
@@ -36,14 +34,18 @@ export function AccentField<V extends FieldValues>({
       render={({ field }) => (
         <FormItem>
           <FormLabel>{t("accent")}</FormLabel>
-          <div className="flex items-center gap-3">
-            <FormControl>
-              <Input {...field} className="max-w-40" placeholder="#1a56db" autoComplete="off" />
-            </FormControl>
-            {HEX.test(String(field.value)) ? (
-              <ColorSwatch size="md" color={String(field.value)} />
-            ) : null}
-          </div>
+          <FormControl>
+            <ColorPicker
+              value={String(field.value ?? "")}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              name={field.name}
+              placeholder={t("accentPick")}
+              hexLabel={t("accentHex")}
+              clearLabel={t("accentClear")}
+              className="w-fit min-w-40"
+            />
+          </FormControl>
           <FormDescription>{t("accentHint")}</FormDescription>
           <FormMessage />
         </FormItem>
@@ -103,8 +105,8 @@ export function BrandFields({ form }: { form: BrandFormApi }) {
       <ImageField form={form} name="coverKey" kind="cover" />
       <AccentField form={form} name="accentColor" />
       <div className="grid gap-4 sm:grid-cols-2">
-        <TextField form={form} name="contactPhone" label={t("phone")} type="tel" />
-        <TextField form={form} name="contactEmail" label={t("email")} type="email" />
+        <PhoneField form={form} name="contactPhone" label={t("phone")} />
+        <EmailField form={form} name="contactEmail" label={t("email")} />
       </div>
       <p className="-mt-4 text-xs text-muted-foreground">{t("contactHint")}</p>
     </>
