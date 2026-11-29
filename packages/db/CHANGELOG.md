@@ -1,5 +1,36 @@
 # Changelog
 
+## [5.0.0](https://github.com/simpel/bibi/compare/@bibi/db-v4.0.0...@bibi/db-v5.0.0) (2026-11-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* drop the booking page's brand columns, and the demo brand lives on the organization
+
+### Features
+
+* customers accept, ask for changes or decline a quote by link, and the brand moves to the organization ([85f5007](https://github.com/simpel/bibi/commit/85f50072f75cf1e7ddd7a9b4bc3df083a69d60ff))
+* table booking gets open-from and days-ahead limits, a calendar operation and a pause for online booking ([21a3cbc](https://github.com/simpel/bibi/commit/21a3cbcffd51e23273acb45a4719e3c5f48c46b5))
+* tasks sit on the pipeline board and move between statuses ([061014d](https://github.com/simpel/bibi/commit/061014dffb0a3393fd3c313b1e6e4eed6ff5d803))
+* texts, docs and exports for tasks on the pipeline and table booking ([361382c](https://github.com/simpel/bibi/commit/361382cfb2f7b18138e856f8b14ecf7c36b39d78))
+
+
+### Bug Fixes
+
+* the relation map is valid TypeScript and lists ProviderConnection in schema order ([d5653f7](https://github.com/simpel/bibi/commit/d5653f7af5c758660b4a6cb9fe9881333f3916a1))
+
+
+### Code Refactoring
+
+* drop the booking page's brand columns, and the demo brand lives on the organization ([d4c233b](https://github.com/simpel/bibi/commit/d4c233bc24b5ada880c7a3fb62bb729226e6e7de))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.1.1
+
 ## [4.0.0](https://github.com/simpel/bibi/compare/@bibi/db-v3.1.0...@bibi/db-v4.0.0) (2026-11-27)
 
 

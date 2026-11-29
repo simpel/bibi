@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/simpel/bibi/compare/@bibi/config-v1.1.0...@bibi/config-v1.1.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* CI runs two test workers per package, so the heavy database tests finish in time ([f5d29fe](https://github.com/simpel/bibi/commit/f5d29feaeb5f5c30c8f5bcf28f815fb50204d227))
+
 ## [1.1.0](https://github.com/simpel/bibi/compare/@bibi/config-v1.0.0...@bibi/config-v1.1.0) (2026-11-27)
 
 

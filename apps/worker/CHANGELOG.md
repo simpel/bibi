@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.2.0](https://github.com/simpel/bibi/compare/@bibi/worker-v2.1.0...@bibi/worker-v2.2.0) (2026-11-28)
+
+
+### Features
+
+* customers accept, ask for changes or decline a quote by link, and the brand moves to the organization ([85f5007](https://github.com/simpel/bibi/commit/85f50072f75cf1e7ddd7a9b4bc3df083a69d60ff))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/auth bumped to 1.2.0
+    * @bibi/config bumped to 1.1.1
+    * @bibi/core bumped to 7.0.0
+    * @bibi/db bumped to 5.0.0
+    * @bibi/logger bumped to 0.2.1
+    * @bibi/mail bumped to 1.2.0
+
 ## [2.1.0](https://github.com/simpel/bibi/compare/@bibi/worker-v2.0.0...@bibi/worker-v2.1.0) (2026-11-27)
 
 

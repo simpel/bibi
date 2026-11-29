@@ -1,5 +1,25 @@
 # Changelog
 
+## [6.1.0](https://github.com/simpel/bibi/compare/@bibi/ai-v6.0.0...@bibi/ai-v6.1.0) (2026-11-28)
+
+
+### Features
+
+* customers accept, ask for changes or decline a quote by link, and the brand moves to the organization ([85f5007](https://github.com/simpel/bibi/commit/85f50072f75cf1e7ddd7a9b4bc3df083a69d60ff))
+* table booking gets open-from and days-ahead limits, a calendar operation and a pause for online booking ([21a3cbc](https://github.com/simpel/bibi/commit/21a3cbcffd51e23273acb45a4719e3c5f48c46b5))
+* tasks sit on the pipeline board and move between statuses ([061014d](https://github.com/simpel/bibi/commit/061014dffb0a3393fd3c313b1e6e4eed6ff5d803))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/auth bumped to 1.2.0
+    * @bibi/config bumped to 1.1.1
+    * @bibi/core bumped to 7.0.0
+    * @bibi/db bumped to 5.0.0
+    * @bibi/logger bumped to 0.2.1
+
 ## [6.0.0](https://github.com/simpel/bibi/compare/@bibi/ai-v5.0.0...@bibi/ai-v6.0.0) (2026-11-27)
 
 
