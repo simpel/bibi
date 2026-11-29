@@ -687,6 +687,9 @@ importers:
 
   packages/core:
     dependencies:
+      '@bibi/analytics':
+        specifier: workspace:*
+        version: link:../analytics
       '@bibi/config':
         specifier: workspace:*
         version: link:../config
