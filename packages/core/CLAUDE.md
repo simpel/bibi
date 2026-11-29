@@ -82,6 +82,11 @@ The parity core: every capability is defined **once** as an operation and then e
 - Stripe goes only through `getBillingGateway()` (tests: `setBillingGateway({ gateway: createMemoryBillingGateway() })`); its key and prices come from the platform row `BillingConfig` (`loadBillingKeys`), never env. Unconfigured, nothing is gated.
 - A new member or invitation takes a seat only through `claimSeat` (in the caller's transaction); seat quantity reaches Stripe only through `syncSeats` in a `followUp`. Access is derived on read (`deriveAccess`), never stored.
 
+## Analytics (`src/analytics/`, spec: `docs/specs/analytics.md`)
+- `execute` emits an event for an operation only if it is in `rules-*.ts` (`operation name → { event, when?, props? }`). Props are coarse primitives, never a DTO, name, email or phone; a test enforces the allowed keys.
+- Anything that is not an operation (auth hooks, billing transitions, the assistant's proposals) calls `trackEvent`. It is fire and forget, never throws, and sends nothing from CLI scripts.
+- Never await analytics, never let it change a `Result`, never add noisy operations (reorders, toggles).
+
 ## Platform operations (ADR 0015)
 - `src/platform/`: `definePlatformOperation` and `executePlatform` with a `PlatformContext` built only by `resolvePlatformContext` in auth. Same chain as `execute`; handlers see only `PlatformDb`. They are **not** registered in the org registry and not in GraphQL, REST or MCP.
 - `resolveAiModel({ feature })` returns the admin's choice (cached 30 s). No default: unchosen → `UNAVAILABLE` and `ai.modelNotConfigured`. New AI feature: an entry in `AI_FEATURES`, `resolveAiModel` where it runs, texts in `admin.aiModels.features`.
