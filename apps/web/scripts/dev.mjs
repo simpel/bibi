@@ -3,12 +3,14 @@ import { existsSync } from "node:fs";
 import { homedir, platform } from "node:os";
 import { join, resolve } from "node:path";
 import nextEnv from "@next/env";
+import { startStripeListen } from "./stripe-listen.mjs";
 
 /**
  * `pnpm dev` for the web app. The scheme comes from `WEB_ORIGIN` in the root `.env`, the one
  * place every process reads (web, worker, scripts), so the OAuth client the worker provisions
  * always matches the origin the server runs on. `https://…` adds `--experimental-https` (Next's
  * mkcert certificate) and trusts mkcert's CA for the server's own calls to itself (MCP, OAuth).
+ * With the Stripe CLI and a key, `stripe listen` runs beside it (`stripe-listen.mjs`).
  */
 nextEnv.loadEnvConfig(resolve(import.meta.dirname, "../../.."));
 
@@ -38,11 +40,16 @@ if (https) {
   }
 }
 
+const stripe = startStripeListen({ env, origin });
 const child = spawn("next", args, { stdio: "inherit", env, shell: platform() === "win32" });
 for (const signal of ["SIGINT", "SIGTERM"]) {
-  process.on(signal, () => child.kill(signal));
+  process.on(signal, () => {
+    stripe?.kill(signal);
+    child.kill(signal);
+  });
 }
 child.on("exit", (code, signal) => {
+  stripe?.kill();
   if (signal) process.kill(process.pid, signal);
   else process.exit(code ?? 0);
 });

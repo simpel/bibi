@@ -63,7 +63,8 @@ WEB_OAUTH_CLIENT_ID=
 # these are Bibi's own app keys. A provider without its keys shows as Unavailable. ---
 # Seals integration tokens at rest (ADR 0087): openssl rand -base64 32. Unset: nothing can connect.
 INTEGRATION_SECRET_KEY=
-# Stripe Connect (ADR 0028), sandbox: sk_test_..., acct_..., and `stripe listen` prints the whsec_.
+# Stripe Connect (ADR 0028), sandbox: sk_test_..., acct_.... `pnpm dev` runs `stripe listen` and uses its whsec_
+# when STRIPE_WEBHOOK_SECRET is empty.
 # The API root is required with the key, and by Bibi's own billing; sandbox and live share it.
 STRIPE_API_BASE_URL=https://api.stripe.com
 STRIPE_SECRET_KEY=
