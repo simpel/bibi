@@ -1,4 +1,4 @@
-import { provisionOrganization } from "@bibi/core";
+import { provisionOrganization, trackEvent } from "@bibi/core";
 import type { Db } from "@bibi/db";
 import { getLogger } from "@bibi/logger";
 import { APIError } from "better-auth/api";
@@ -26,6 +26,10 @@ export function provisionOrganizationHook({ db }: { db: Db }) {
         message: `Organization defaults could not be created: ${result.error.message}`,
       });
     }
+    // The 14 day trial starts with the organization (ADR 0095): one moment, two measurables.
+    const emit = { organizationId, userId: user.id, actorType: "user" };
+    trackEvent({ ...emit, event: "org.created" });
+    trackEvent({ ...emit, event: "trial.started" });
     // The organization works without this; a failed clear is logged, never the creator's error.
     await db.organization
       .update({ where: { id: organization.id }, data: { metadata: null } })
