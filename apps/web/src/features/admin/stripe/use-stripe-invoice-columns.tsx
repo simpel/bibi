@@ -50,7 +50,7 @@ export function useStripeInvoiceColumns(): Column[] {
             header: t("columns.customer"),
             accessorFn: (row) => row.customerName || row.customerEmail || "",
             cell: ({ row }) => (
-              <span className="max-w-[200px] truncate">
+              <span className="block max-w-[200px] truncate">
                 {row.original.customerName || row.original.customerEmail || "–"}
               </span>
             ),

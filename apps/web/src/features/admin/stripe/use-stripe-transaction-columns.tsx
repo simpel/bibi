@@ -34,7 +34,7 @@ export function useStripeTransactionColumns(): Column[] {
             header: t("columns.description"),
             accessorFn: (row) => row.description ?? "",
             cell: ({ row }) => (
-              <span className="max-w-[240px] truncate font-medium">
+              <span className="block max-w-[240px] truncate font-medium">
                 {row.original.description || "–"}
               </span>
             ),
