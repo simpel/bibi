@@ -32,7 +32,7 @@ export const updateBillingConfig = definePlatformOperation({
   kind: "command",
   description:
     "Store the Stripe secret key (and locally the webhook secret), sealed at rest, then set " +
-    "Bibi up in that account: product, prices, Customer Portal and, on https, the webhook.",
+    "Bibi up in that account: product, prices, Customer Portal and, on public https, the webhook.",
   input: BillingConfigUpdateInputSchema,
   output: BillingConfigSchema,
   handler: async ({ input, context }) => {

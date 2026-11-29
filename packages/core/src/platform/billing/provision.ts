@@ -10,20 +10,13 @@ import {
   updateWebhookEndpoint,
 } from "./provision-endpoints";
 import { provisionPrices } from "./provision-prices";
-
-const WEBHOOK_PATH = "/api/webhooks/stripe-billing";
-
-/** The app's own webhook URL when it is https; Stripe calls nothing else (locally: stripe listen). */
-function webhookUrl(): string | null {
-  const url = `${getEnv().WEB_ORIGIN.replace(/\/$/, "")}${WEBHOOK_PATH}`;
-  return url.startsWith("https://") ? url : null;
-}
+import { billingWebhookUrl } from "./webhook-url";
 
 type WebhookInput = { secretKey: string; row: Awaited<ReturnType<typeof loadConfigRow>> };
 
 /** Creates the webhook once, or points the existing one at the app's current URL. */
 async function provisionWebhook({ secretKey, row }: WebhookInput) {
-  const url = webhookUrl();
+  const url = billingWebhookUrl({ origin: getEnv().WEB_ORIGIN });
   if (!url) return ok({ value: {} });
   if (row?.webhookEndpointId && row.webhookSecretSealed) {
     const updated = await updateWebhookEndpoint({ secretKey, id: row.webhookEndpointId, url });
@@ -42,7 +35,7 @@ export type ProvisionInput = { context: PlatformHandlerContext; secretKey: strin
 
 /**
  * Sets Bibi up in the key's Stripe account (ADR 0095 §2): the product and prices by lookup key,
- * the Customer Portal once, and the webhook when the app runs on https. Safe to run again.
+ * the Customer Portal once, and the webhook when Stripe can reach the app (public https). Safe to run again.
  */
 export async function provisionStripe({ context, secretKey }: ProvisionInput) {
   const row = await loadConfigRow(context);
