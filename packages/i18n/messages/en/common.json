@@ -485,8 +485,8 @@
   },
   "site": {
     "brand": "Bibi",
-    "metaTitle": "Bibi – booking for meetings, food and the restaurant",
-    "metaDescription": "One system for meetings, food and drink, and the restaurant's table bookings. {amount} a month excl. VAT, {trialDays} days free.",
+    "metaTitle": "Bibi – the whole visit, from guided tour to dinner",
+    "metaDescription": "One system for group visits, meetings, food and drink, and the restaurant's tables. Swish, card or invoice to your Fortnox or Visma. {amount} a month excl. VAT, {trialDays} days free.",
     "login": "Log in",
     "signUp": "Start free trial",
     "toApp": "To the app",
@@ -495,44 +495,44 @@
     "developersLink": "Developers",
     "nav": {
       "label": "Sections",
-      "meetings": "Meetings",
+      "visit": "Visits",
       "restaurant": "Restaurant",
       "assistant": "Assistant",
       "price": "Price"
     },
     "hero": {
-      "eyebrow": "For venues without a hotel system",
-      "heading": "Meetings, food and the restaurant's tables. One system.",
-      "lead": "The conference, the kitchen and tonight's table bookings share rooms and lists, and the money goes to your Fortnox or Visma.",
+      "eyebrow": "For experience centres, museums and conference venues",
+      "heading": "The whole visit, from guided tour to dinner. One system.",
+      "lead": "The tour, the lunch, the meeting room and tonight's tables share one calendar and the same lists. The customer pays by Swish, card or invoice, and the money goes to your Fortnox or Visma.",
       "seePrice": "See the price",
-      "trialNote": "{trialDays} days free, then {amount} a month excl. VAT. No sales call."
+      "trialNote": "{trialDays} days free, then {amount} a month excl. VAT. No sales call, no demo needed."
     },
     "features": {
-      "meetings": {
-        "eyebrow": "Meetings and conferences",
-        "title": "The whole meeting in one order",
-        "body": "Add the room, lunch and activity in one step, and the customer pays by link or invoice."
+      "visit": {
+        "eyebrow": "Group visits and meetings",
+        "title": "The whole visit in one order",
+        "body": "Book the guided tour, lunch and a room for the group in one step. Send a quote the customer accepts on a link, or a payment link for Swish or card."
       },
       "restaurant": {
         "eyebrow": "The restaurant",
-        "title": "Guests book tables on your page",
-        "body": "Bookings land on the floor plan, and guests change or cancel themselves from the link in their email."
+        "title": "The evening's guests book their own table",
+        "body": "Your own booking page puts guests on the floor plan, beside the day's groups, and they change or cancel from the link in their email."
       },
       "lists": {
         "eyebrow": "Your lists",
         "title": "Your own lists, counted for the kitchen",
-        "body": "Diets, allergens or anything of your own are counted and end up on the run sheet, with no personal data about guests."
+        "body": "Diets, allergens or anything of your own are counted per visit and end up on the run sheet. Counts only, with no personal data about guests."
       },
       "assistant": {
         "eyebrow": "The assistant",
-        "title": "Ask how the evening looks",
+        "title": "Ask how the day looks",
         "body": "The assistant answers and proposes bookings with your permissions, and nothing changes until you approve."
       }
     },
     "price": {
       "eyebrow": "Price",
       "title": "One price, out in the open",
-      "lead": "No sales call and no quote. Pay when you want to continue.",
+      "lead": "No sales call, no demo and no quote. Start today and pay when you want to continue.",
       "amount": "{amount}",
       "unit": "a month, excl. VAT",
       "facts": {
@@ -543,17 +543,17 @@
       }
     },
     "cta": {
-      "title": "Bring the whole house into one system",
+      "title": "Run the whole visit from one system",
       "body": "Start a {trialDays}-day trial and invite your team."
     },
     "mockup": {
       "day": {
         "title": "Friday 4 December",
         "floor": "Kajen, dinner 19:30",
-        "meetings": {
-          "lane": "Meetings",
-          "title": "Kickoff, Northwind",
-          "meta": "The Salon 09:00–16:00 · 24 guests",
+        "visit": {
+          "lane": "Visits",
+          "title": "Study visit, Northwind",
+          "meta": "Guided tour 10:00 · The Salon until 16:00 · 24 guests",
           "status": "Confirmed"
         },
         "food": {
@@ -579,7 +579,7 @@
         }
       },
       "order": {
-        "title": "Kickoff, Northwind",
+        "title": "Study visit, Northwind",
         "status": "Confirmed",
         "room": "The Salon, 09:00–16:00",
         "lunch": "Lunch, fish soup",

@@ -5,12 +5,12 @@ import { FloorPlanDrawing } from "./floor-plan-drawing";
 import { MockupFrame } from "./mockup-frame";
 
 const LANES = [
-  { key: "meetings", bar: "bg-chart-1" },
+  { key: "visit", bar: "bg-chart-1" },
   { key: "food", bar: "bg-chart-2" },
   { key: "restaurant", bar: "bg-chart-4" },
 ] as const;
 
-/** The hero's one-day view: a meeting, its lunch and the restaurant evening in one window. */
+/** The hero's one-day view: a group visit, its lunch and the restaurant evening in one window. */
 export async function DayMockup() {
   const t = await getTranslations("site.mockup.day");
   return (

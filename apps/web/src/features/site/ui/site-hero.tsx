@@ -6,7 +6,7 @@ import { getSitePlanText } from "./site-plan-text";
 
 export type SiteHeroProps = { locale: string; appUrl: string };
 
-/** The thesis: meetings, food and the restaurant's tables in one system, shown as one day. */
+/** The thesis: the whole visit, from guided tour to dinner, in one system, shown as one day. */
 export async function SiteHero({ locale, appUrl }: SiteHeroProps) {
   const [t, plan] = await Promise.all([getTranslations("site.hero"), getSitePlanText()]);
   return (

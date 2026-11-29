@@ -11,7 +11,7 @@ type SitePageProps = { locale: string; appUrl: string };
 
 /**
  * The public front page, for everyone. It reads the session only to pick the buttons.
- * Story: one system (hero) → four messages (meetings, the restaurant, own lists, the assistant)
+ * Story: the whole visit in one system (hero) → four messages (the visit, the restaurant, own lists, the assistant)
  * → price → start.
  */
 export async function SitePage({ locale, appUrl }: SitePageProps) {

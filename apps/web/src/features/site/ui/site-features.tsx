@@ -7,7 +7,7 @@ import { OrderMockup } from "./mockups/order-mockup";
 import { SiteFeatureBlock } from "./site-feature-block";
 
 const FEATURES = [
-  { key: "meetings", visual: <OrderMockup /> },
+  { key: "visit", visual: <OrderMockup /> },
   {
     key: "restaurant",
     visual: (

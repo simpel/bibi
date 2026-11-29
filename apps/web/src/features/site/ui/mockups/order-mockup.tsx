@@ -2,7 +2,7 @@ import { Badge } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
 import { MockupFrame } from "./mockup-frame";
 
-const LINES = ["room", "lunch", "activity"] as const;
+const LINES = ["activity", "lunch", "room"] as const;
 
 export async function OrderMockup() {
   const t = await getTranslations("site.mockup.order");

@@ -5,7 +5,7 @@ import { SiteActions } from "./site-actions";
 export type SiteHeaderProps = { locale: string; appUrl: string };
 
 const LINKS = [
-  { id: "meetings", label: "meetings" },
+  { id: "visit", label: "visit" },
   { id: "restaurant", label: "restaurant" },
   { id: "assistant", label: "assistant" },
   { id: "price", label: "price" },
