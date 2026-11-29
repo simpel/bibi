@@ -1,5 +1,40 @@
 # Changelog
 
+## [7.2.0](https://github.com/simpel/bibi/compare/@bibi/core-v7.1.0...@bibi/core-v7.2.0) (2026-11-29)
+
+
+### Features
+
+* a setup checklist behind a progress ring in the top bar ([8cd4a97](https://github.com/simpel/bibi/commit/8cd4a971db6742745bd8e6b2982cfa5211bc4681))
+* execute emits allowlisted product events to analytics (orders, payments, reservations, guest page views) ([c8eed6f](https://github.com/simpel/bibi/commit/c8eed6f660531ae1c1359989cba523e011b27b71))
+* lists come with seventeen ready-made templates for diets, access, equipment, visits and dining, picked from a grouped import dialog ([fcc0846](https://github.com/simpel/bibi/commit/fcc0846a79d5ba0af309ffcd68543a8de40fd949))
+* self-hosted Umami in Coolify with its own database, backed up nightly, and the analytics spec and runbook ([9cb2600](https://github.com/simpel/bibi/commit/9cb2600cfcce23b3930b2529942fd45e3596980e))
+* sign-up, trial, member joined, subscription and assistant approval events reach analytics ([8a3d445](https://github.com/simpel/bibi/commit/8a3d445e4c6a69f9ad3bd0dd027ede02796a8d49))
+* Stripe is the source of truth for Bibi's prices; the Stripe page syncs products from it ([1e6f992](https://github.com/simpel/bibi/commit/1e6f9921015e2acfa35b6353f3f6c1cac4145711))
+* superadmins list every Stripe subscription beside its organization and pull them into Bibi ([84017cf](https://github.com/simpel/bibi/commit/84017cfbf73446b326833ae9afb809ad5b0f6c68))
+* syncing subscriptions from Stripe also takes their extra seats, so Stripe stays the source of truth ([91ac780](https://github.com/simpel/bibi/commit/91ac780f297741bf58b9fc41bee5cd82ac5999dd))
+* the Stripe page is finance only, with paid subscriptions, extra seats and a monthly chart ([1214660](https://github.com/simpel/bibi/commit/12146605647d367858e0cb38e8e72b0d02e7e7f2))
+
+
+### Bug Fixes
+
+* analytics hook and test helper take one object parameter, as the structure check requires ([12753de](https://github.com/simpel/bibi/commit/12753de548ae4a467c752e45c9ad12dc7b148f96))
+* saving Stripe settings locally no longer registers localhost as a webhook, which Stripe refuses ([fdbb79f](https://github.com/simpel/bibi/commit/fdbb79f6bcd2fee529df31db0203cf1c6c5f82fb))
+
+
+### Reverts
+
+* take the Umami analytics out of main until it has its own PR ([31db6c8](https://github.com/simpel/bibi/commit/31db6c83b0d528e95932b6cdcd404063986b4f0c))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.2.0
+    * @bibi/db bumped to 5.1.0
+    * @bibi/logger bumped to 0.2.3
+
 ## [7.1.0](https://github.com/simpel/bibi/compare/@bibi/core-v7.0.1...@bibi/core-v7.1.0) (2026-11-29)
 
 

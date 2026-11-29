@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.3.0](https://github.com/simpel/bibi/compare/@bibi/auth-v1.2.2...@bibi/auth-v1.3.0) (2026-11-29)
+
+
+### Features
+
+* sign-up, trial, member joined, subscription and assistant approval events reach analytics ([8a3d445](https://github.com/simpel/bibi/commit/8a3d445e4c6a69f9ad3bd0dd027ede02796a8d49))
+
+
+### Bug Fixes
+
+* analytics hook and test helper take one object parameter, as the structure check requires ([12753de](https://github.com/simpel/bibi/commit/12753de548ae4a467c752e45c9ad12dc7b148f96))
+
+
+### Reverts
+
+* take the Umami analytics out of main until it has its own PR ([31db6c8](https://github.com/simpel/bibi/commit/31db6c83b0d528e95932b6cdcd404063986b4f0c))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.2.0
+    * @bibi/core bumped to 7.2.0
+    * @bibi/db bumped to 5.1.0
+    * @bibi/i18n bumped to 5.3.0
+    * @bibi/logger bumped to 0.2.3
+    * @bibi/mail bumped to 1.2.3
+
 ## [1.2.2](https://github.com/simpel/bibi/compare/@bibi/auth-v1.2.1...@bibi/auth-v1.2.2) (2026-11-29)
 
 

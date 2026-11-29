@@ -1,5 +1,35 @@
 # Changelog
 
+## [6.2.0](https://github.com/simpel/bibi/compare/@bibi/mcp-v6.1.2...@bibi/mcp-v6.2.0) (2026-11-29)
+
+
+### Features
+
+* a setup checklist behind a progress ring in the top bar ([8cd4a97](https://github.com/simpel/bibi/commit/8cd4a971db6742745bd8e6b2982cfa5211bc4681))
+* sign-up, trial, member joined, subscription and assistant approval events reach analytics ([8a3d445](https://github.com/simpel/bibi/commit/8a3d445e4c6a69f9ad3bd0dd027ede02796a8d49))
+
+
+### Reverts
+
+* take the Umami analytics out of main until it has its own PR ([31db6c8](https://github.com/simpel/bibi/commit/31db6c83b0d528e95932b6cdcd404063986b4f0c))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.2.0
+    * @bibi/auth bumped to 1.3.0
+    * @bibi/config bumped to 1.2.0
+    * @bibi/core bumped to 7.2.0
+    * @bibi/db bumped to 5.1.0
+    * @bibi/graphql bumped to 4.2.0
+    * @bibi/logger bumped to 0.2.3
+    * @bibi/mail bumped to 1.2.3
+    * @bibi/storage bumped to 0.2.13
+  * devDependencies
+    * @bibi/api bumped to 4.2.0
+
 ## [6.1.2](https://github.com/simpel/bibi/compare/@bibi/mcp-v6.1.1...@bibi/mcp-v6.1.2) (2026-11-29)
 
 

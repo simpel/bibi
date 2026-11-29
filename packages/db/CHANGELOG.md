@@ -1,5 +1,19 @@
 # Changelog
 
+## [5.1.0](https://github.com/simpel/bibi/compare/@bibi/db-v5.0.1...@bibi/db-v5.1.0) (2026-11-29)
+
+
+### Features
+
+* a setup checklist behind a progress ring in the top bar ([8cd4a97](https://github.com/simpel/bibi/commit/8cd4a971db6742745bd8e6b2982cfa5211bc4681))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.2.0
+
 ## [5.0.1](https://github.com/simpel/bibi/compare/@bibi/db-v5.0.0...@bibi/db-v5.0.1) (2026-11-29)
 
 

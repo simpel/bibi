@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.2.0](https://github.com/simpel/bibi/compare/@bibi/ui-v3.1.1...@bibi/ui-v3.2.0) (2026-11-29)
+
+
+### Features
+
+* a setup checklist behind a progress ring in the top bar ([8cd4a97](https://github.com/simpel/bibi/commit/8cd4a971db6742745bd8e6b2982cfa5211bc4681))
+* the brand's accent colour is a real colour picker, and its contact phone and email use the onboarding fields ([a9731f0](https://github.com/simpel/bibi/commit/a9731f0817cbd79ff281fa4805a77375252ad9c0))
+* the setup checklist is a card at the bottom right showing the next step, expanding to all ([e1c24c3](https://github.com/simpel/bibi/commit/e1c24c3e6ccd88bc7e17df3f144988a76a2bcce4))
+* the Stripe page is finance only, with paid subscriptions, extra seats and a monthly chart ([1214660](https://github.com/simpel/bibi/commit/12146605647d367858e0cb38e8e72b0d02e7e7f2))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @bibi/config bumped to 1.2.0
+
 ## [3.1.1](https://github.com/simpel/bibi/compare/@bibi/ui-v3.1.0...@bibi/ui-v3.1.1) (2026-11-29)
 
 

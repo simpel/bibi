@@ -1,5 +1,33 @@
 # Changelog
 
+## [5.3.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.2.0...@bibi/i18n-v5.3.0) (2026-11-29)
+
+
+### Features
+
+* a setup checklist behind a progress ring in the top bar ([8cd4a97](https://github.com/simpel/bibi/commit/8cd4a971db6742745bd8e6b2982cfa5211bc4681))
+* a Stripe page in the mothership lists every subscription beside its organization, with sync ([c985885](https://github.com/simpel/bibi/commit/c985885ec21f791d17a769452a6fec3bbc3f11d0))
+* lists come with seventeen ready-made templates for diets, access, equipment, visits and dining, picked from a grouped import dialog ([fcc0846](https://github.com/simpel/bibi/commit/fcc0846a79d5ba0af309ffcd68543a8de40fd949))
+* Stripe is the source of truth for Bibi's prices; the Stripe page syncs products from it ([1e6f992](https://github.com/simpel/bibi/commit/1e6f9921015e2acfa35b6353f3f6c1cac4145711))
+* syncing subscriptions from Stripe also takes their extra seats, so Stripe stays the source of truth ([91ac780](https://github.com/simpel/bibi/commit/91ac780f297741bf58b9fc41bee5cd82ac5999dd))
+* the all-features block calls its money group Payments and invoicing ([226b945](https://github.com/simpel/bibi/commit/226b94572338474f5eefccfa5a1e67c2a3c47b75))
+* the brand's accent colour is a real colour picker, and its contact phone and email use the onboarding fields ([a9731f0](https://github.com/simpel/bibi/commit/a9731f0817cbd79ff281fa4805a77375252ad9c0))
+* the hero's second card sells the money, from quote to paid, instead of the lists ([089ca96](https://github.com/simpel/bibi/commit/089ca967690eb1f729674ed66d28260f0a5db765))
+* the landing hero speaks to the visitor industry and leads with the overview, your own lists and the assistant ([1e37b27](https://github.com/simpel/bibi/commit/1e37b27dbd0a146bd1748ba3bec0a089ec604981))
+* the landing page drops the lists section and its Kitchen link; lists are a detail, not a headline ([100ce4f](https://github.com/simpel/bibi/commit/100ce4f7eff945f6197505141b03fbcd4493e378))
+* the landing page lists everything else Bibi does, grouped, before the price ([15b0eb2](https://github.com/simpel/bibi/commit/15b0eb2a9e27e664df17b658b0f3f0fc8034152e))
+* the landing page splits the restaurant section into the day and tonight's floor plan, so neither picture runs tall ([290a80f](https://github.com/simpel/bibi/commit/290a80f3b92f0e386ec4c6bbb6fcdd7dc66a5f12))
+* the launch offer pops at the top of the start page and of the price card; the yearly 10 % is bold ([fcb7b89](https://github.com/simpel/bibi/commit/fcb7b891e3ee8d8bc5ea0285ee684218ea56c222))
+* the setup checklist is a card at the bottom right showing the next step, expanding to all ([e1c24c3](https://github.com/simpel/bibi/commit/e1c24c3e6ccd88bc7e17df3f144988a76a2bcce4))
+* the Stripe page is finance only, with paid subscriptions, extra seats and a monthly chart ([1214660](https://github.com/simpel/bibi/commit/12146605647d367858e0cb38e8e72b0d02e7e7f2))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @bibi/config bumped to 1.2.0
+
 ## [5.2.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.1.1...@bibi/i18n-v5.2.0) (2026-11-29)
 
 
