@@ -1,8 +1,13 @@
 import { getLogger } from "@bibi/logger";
 import type { AnalyticsEvent, AnalyticsProvider } from "../analytics-provider";
 
-/** Umami rejects a request without a browser-like User-Agent (server-side sending guide). */
-const USER_AGENT = "Mozilla/5.0 (Server)";
+/**
+ * Umami wants a User-Agent and silently drops events from ones its bot check flags: it answers
+ * `{"beep":"boop"}` with a 200. The docs' "Mozilla/5.0 (Server)" is flagged by v3.5, so this is a
+ * plain browser string, checked against a real instance.
+ */
+const USER_AGENT =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
 const TIMEOUT_MS = 2000;
 
 export type CreateUmamiProviderInput = {
@@ -60,7 +65,12 @@ export function createUmamiProvider({
           body: JSON.stringify(umamiPayload({ event, websiteId, hostname })),
           signal: AbortSignal.timeout(TIMEOUT_MS),
         });
-        if (!response.ok) failed({ event, reason: `status ${response.status}` });
+        if (!response.ok) return failed({ event, reason: `status ${response.status}` });
+        // A 200 with `beep` means the event was dropped as a bot (see USER_AGENT).
+        const body: unknown = await response.json().catch(() => null);
+        if (typeof body === "object" && body !== null && "beep" in body) {
+          failed({ event, reason: "dropped as bot" });
+        }
       } catch (cause) {
         failed({ event, reason: cause instanceof Error ? cause.name : "error" });
       }

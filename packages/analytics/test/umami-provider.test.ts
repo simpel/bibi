@@ -1,13 +1,14 @@
+import { captureLogs } from "@bibi/logger";
 import { describe, expect, it } from "vitest";
 import { createUmamiProvider, umamiPayload } from "../src";
 
 type Call = { url: string; init: RequestInit };
 
-function recordingFetch({ status = 200 }: { status?: number } = {}) {
+function recordingFetch({ status = 200, body = "{}" }: { status?: number; body?: string } = {}) {
   const calls: Call[] = [];
   const fetcher = (async (url: string, init: RequestInit) => {
     calls.push({ url, init });
-    return new Response("{}", { status });
+    return new Response(body, { status });
   }) as unknown as typeof fetch;
   return { calls, fetcher };
 }
@@ -29,7 +30,7 @@ describe("umami provider", () => {
     expect(calls).toHaveLength(1);
     expect(calls[0]?.url).toBe("https://stats.example.test/api/send");
     const headers = calls[0]?.init.headers as Record<string, string>;
-    expect(headers["user-agent"]).toContain("Mozilla/5.0");
+    expect(headers["user-agent"]).toMatch(/^Mozilla\/5\.0 \(.*\) AppleWebKit.*Chrome.*Safari/);
     const body = JSON.parse(String(calls[0]?.init.body));
     expect(body).toEqual({
       type: "event",
@@ -53,6 +54,17 @@ describe("umami provider", () => {
     });
     expect(body.payload.id).toBe("org:org1");
     expect(body.payload.data).toEqual({ orgId: "org1", surface: "system", actor: "system" });
+  });
+
+  it("logs an event Umami dropped as a bot (200 with beep) and still resolves", async () => {
+    const { fetcher } = recordingFetch({ body: '{"beep":"boop"}' });
+    const provider = createUmamiProvider({ ...base, fetcher });
+    const logs = captureLogs();
+    await expect(provider.track({ event: "x.y" })).resolves.toBeUndefined();
+    expect(logs.events({ event: "analytics.failed" }).map((line) => line.reason)).toEqual([
+      "dropped as bot",
+    ]);
+    logs.restore();
   });
 
   it("never rejects: a network error and a non-2xx are dropped", async () => {
