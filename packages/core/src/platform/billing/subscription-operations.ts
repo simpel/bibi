@@ -1,3 +1,4 @@
+import { getDb } from "@bibi/db";
 import { z } from "zod";
 import { AppError } from "../../errors/app-error";
 import { err, ok } from "../../errors/result";
@@ -35,22 +36,39 @@ export const listBillingSubscriptions = definePlatformOperation({
 
 type Outcome = "updated" | "unchanged" | "unmatched" | "failed";
 
+/**
+ * Takes Stripe's extra seats onto the billing row when they differ (Stripe is the source of
+ * truth). Written outside the platform transaction and before the signal, so its seat sync finds
+ * nothing to push back.
+ */
+async function pullSeats({ row }: { row: BillingSubscriptionRow }): Promise<boolean> {
+  const { organization, bibi, stripe } = row;
+  if (!organization || !bibi || bibi.extraSeats === stripe.extraSeats) return false;
+  if (bibi.subscriptionId && bibi.subscriptionId !== row.subscriptionId) return false;
+  await getDb().billingAccount.update({
+    where: { organizationId: organization.id },
+    data: { extraSeats: stripe.extraSeats },
+  });
+  return true;
+}
+
 /** One subscription through the webhook's own path, as SYSTEM in its organization. */
 async function pull({ row }: { row: BillingSubscriptionRow }): Promise<Outcome> {
   if (!row.organization) return "unmatched";
+  const seats = await pullSeats({ row });
   const context = createSystemContext({ organizationId: row.organization.id });
   const input = { subscriptionId: row.subscriptionId };
   const done = await execute({ operation: applyBillingSignal, input, context });
   if (!done.ok) return "failed";
-  return done.value.changed ? "updated" : "unchanged";
+  return done.value.changed || seats ? "updated" : "unchanged";
 }
 
 export const syncBillingSubscriptions = definePlatformOperation({
   name: "billingSubscription.sync",
   kind: "command",
   description:
-    "Copy subscriptions from Stripe onto the organizations' billing, like the webhook does: " +
-    "one subscription, or all of them.",
+    "Copy subscriptions from Stripe (the source of truth) onto the organizations' billing: " +
+    "status, interval, period and extra seats, like the webhook. One subscription, or all.",
   input: BillingSubscriptionSyncInputSchema,
   output: BillingSubscriptionSyncOutputSchema,
   // Each subscription is read back from Stripe in turn; a full sync takes longer than 5 s.

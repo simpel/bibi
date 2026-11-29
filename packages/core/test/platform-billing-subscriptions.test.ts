@@ -80,6 +80,23 @@ describe("billingSubscription.list and .sync (Stripe → Bibi)", () => {
     expect(missing.ok ? null : missing.error.code).toBe("NOT_FOUND");
   });
 
+  it("takes extra seats from Stripe and never pushes Bibi's count back", async () => {
+    const { context, customerId } = await customerOrg();
+    const { organizationId } = context;
+    const sub = { ...subscriptionOf({ organizationId, customerId }), seatQuantity: 3 };
+    billing.gateway().subscriptions.set(sub.subscriptionId, sub);
+    const run = await executePlatform({
+      operation: ops.syncBillingSubscriptions,
+      input: { subscriptionId: sub.subscriptionId },
+      context: admin,
+    });
+    expect(unwrap({ result: run }).updated).toBe(1);
+    const stored = await getDb().billingAccount.findUniqueOrThrow({ where: { organizationId } });
+    expect(stored.extraSeats).toBe(3);
+    const pushed = billing.gateway().seats.filter((s) => s.subscriptionId === sub.subscriptionId);
+    expect(pushed.every((s) => s.quantity === 3)).toBe(true);
+  });
+
   it("is for superadmins only", async () => {
     const someone = createPlatformContext({
       actor: { type: "user", userId: `user_${createId()}` },

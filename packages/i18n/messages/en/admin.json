@@ -315,8 +315,8 @@
       "description": "Bibi's own Stripe account: setup, balances, payments and every subscription.",
       "subscriptions": {
         "title": "Subscriptions",
-        "description": "Every subscription in Stripe beside the organization it belongs to. Sync copies Stripe onto Bibi, the same way the webhook does.",
-        "syncAll": "Sync all from Stripe",
+        "description": "Every subscription in Stripe beside the organization it belongs to. Stripe is the source of truth: sync copies status, interval, period and extra seats onto Bibi, the same way the webhook does.",
+        "syncAll": "Sync subscriptions from Stripe",
         "sync": "Sync",
         "syncing": "Syncing with Stripe…",
         "synced": "Synced: {updated} updated, {unchanged} already in step, {unmatched} without an organization, {failed} failed.",

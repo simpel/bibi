@@ -315,8 +315,8 @@
       "description": "Bibis eget Stripe-konto: inställningar, saldon, betalningar och alla abonnemang.",
       "subscriptions": {
         "title": "Abonnemang",
-        "description": "Varje abonnemang i Stripe bredvid organisationen det hör till. Synka kopierar Stripe till Bibi, på samma sätt som webhooken.",
-        "syncAll": "Synka allt från Stripe",
+        "description": "Varje abonnemang i Stripe bredvid organisationen det hör till. Stripe är sanningen: synk kopierar status, intervall, period och extra platser till Bibi, på samma sätt som webhooken.",
+        "syncAll": "Synka abonnemang från Stripe",
         "sync": "Synka",
         "syncing": "Synkar med Stripe…",
         "synced": "Synkat: {updated} uppdaterade, {unchanged} redan i fas, {unmatched} utan organisation, {failed} misslyckades.",
