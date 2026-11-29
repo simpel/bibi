@@ -28,3 +28,11 @@ export async function syncSubscriptionsAction({
   const input = { direction: "pull" as const, ...(subscriptionId ? { subscriptionId } : {}) };
   return toActionResult({ result: await runPlatformOperation({ operation, input }) });
 }
+
+export type ProductSyncResult = { updated: number; missing: string[] };
+
+/** Takes each product's current price from Stripe, the source of truth. */
+export async function syncProductsAction(): Promise<ActionResult<ProductSyncResult>> {
+  const operation = platformOperations().syncBillingProducts;
+  return toActionResult({ result: await runPlatformOperation({ operation, input: {} }) });
+}

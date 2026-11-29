@@ -6,6 +6,7 @@ import {
   listBillingOrganizations,
   updateBillingOrganization,
 } from "./billing/organization-operations";
+import { listBillingProducts, syncBillingProducts } from "./billing/product-operations";
 import {
   listBillingSubscriptions,
   syncBillingSubscriptions,
@@ -33,6 +34,8 @@ export function createPlatformOperations({ listCompatibleModels }: CreatePlatfor
     updateBillingOrganization,
     listBillingSubscriptions,
     syncBillingSubscriptions,
+    listBillingProducts,
+    syncBillingProducts,
   } as const;
 }
 

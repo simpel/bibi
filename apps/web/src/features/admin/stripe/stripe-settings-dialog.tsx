@@ -13,16 +13,15 @@ import {
 } from "@bibi/ui";
 import { SettingsIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import { BillingConfigForm } from "./billing-config-form";
 
 export type StripeSettingsDialogProps = {
   config: BillingConfigDto;
-  productsNode?: ReactNode;
 };
 
 /** Action button that opens Bibi's platform Stripe settings and prices in a dialog. */
-export function StripeSettingsDialog({ config, productsNode }: StripeSettingsDialogProps) {
+export function StripeSettingsDialog({ config }: StripeSettingsDialogProps) {
   const [open, setOpen] = useState(false);
   const t = useTranslations("admin.billing");
 
@@ -50,7 +49,6 @@ export function StripeSettingsDialog({ config, productsNode }: StripeSettingsDia
         </DialogHeader>
         <div className="grid gap-6 py-2">
           <BillingConfigForm config={config} onSaved={() => setOpen(false)} />
-          {productsNode}
         </div>
       </DialogContent>
     </Dialog>

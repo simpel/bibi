@@ -215,3 +215,30 @@ export const BillingSubscriptionSyncOutputSchema = z.object({
   unmatched: z.number().int(),
   failed: z.number().int(),
 });
+
+/** Whether Bibi uses Stripe's current price for a product (Stripe is the source of truth). */
+export const BillingProductStateSchema = z.enum(["inUse", "newerInStripe", "missingInStripe"]);
+
+/** One of Bibi's products as Stripe prices it, and whether Bibi already uses that price. */
+export const BillingProductRowSchema = z.object({
+  key: BillingProductSchema.shape.key,
+  interval: BillingIntervalSchema,
+  currency: z.string(),
+  stripeMinor: z.number().int().nullable().describe("Stripe's price, excluding VAT"),
+  stripePriceId: z.string().nullable(),
+  usedPriceId: z.string().nullable().describe("The price Bibi charges now"),
+  state: BillingProductStateSchema,
+});
+export type BillingProductRow = z.infer<typeof BillingProductRowSchema>;
+
+export const BillingProductListOutputSchema = z.object({
+  configured: z.boolean(),
+  items: z.array(BillingProductRowSchema),
+});
+
+export const BillingProductSyncOutputSchema = z.object({
+  /** Products whose price Bibi now takes from Stripe anew. */
+  updated: z.number().int(),
+  /** Products Stripe has no active price for (lookup key); Bibi keeps its current one. */
+  missing: z.array(BillingProductSchema.shape.key),
+});

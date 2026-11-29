@@ -348,6 +348,24 @@
           "currentPeriodEnd": "periodens slut",
           "cancelAtPeriodEnd": "uppsägning"
         }
+      },
+      "products": {
+        "title": "Produkter",
+        "description": "Stripe håller Bibis produkter och priser; beloppen här är Stripes, exklusive moms. Synka hämtar varje produkts aktuella pris från Stripe för nya abonnemang.",
+        "state": {
+          "inUse": "Används",
+          "newerInStripe": "Nytt pris i Stripe",
+          "missingInStripe": "Saknas i Stripe"
+        },
+        "syncAction": "Synka produkter från Stripe",
+        "confirmDescription": "Bibi hämtar varje produkts aktuella pris från Stripe. Nya abonnemang betalar det; befintliga abonnemang behåller sitt pris. Stripe ändras inte.",
+        "syncing": "Synkar produkter från Stripe…",
+        "synced": "{updated, plural, =0 {Bibi använder redan Stripes priser.} one {# produkt använder nu Stripes pris.} other {# produkter använder nu Stripes priser.}}",
+        "notConfigured": "Spara en Stripe-nyckel under Stripe-inställningar för att se produkterna."
+      },
+      "activity": {
+        "title": "Saldo och senaste betalningar",
+        "description": "Pengar på Bibis Stripe-konto: vad som kan betalas ut nu, vad som fortfarande är på väg in och de senaste betalningarna och fakturorna."
       }
     }
   }

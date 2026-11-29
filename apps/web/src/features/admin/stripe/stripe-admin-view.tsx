@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/states/page-header";
 import { handleLoadError } from "@/server/load-error";
 import { platformOperations } from "@/server/platform-operations";
 import { runPlatformOperation } from "@/server/run-platform-operation";
-import { PlanProducts } from "./plan-products";
+import { ProductsSection } from "./products-section";
 import { StripeActivityView } from "./stripe-activity-card";
 import { StripeBalances } from "./stripe-balances";
 import { StripeInvoicesTable } from "./stripe-invoices-table";
@@ -16,12 +16,11 @@ import { SubscriptionsSection } from "./subscriptions-section";
 
 export type StripeAdminViewProps = { locale: Locale };
 
-/** `/mothership/stripe`: Bibi's own Stripe account: setup, balances, subscriptions, payments. */
+/** `/mothership/stripe`: Bibi's own Stripe account: products, subscriptions, then balance and payments. */
 export async function StripeAdminView({ locale }: StripeAdminViewProps) {
   const ops = platformOperations();
-  const [t, billing, config, financials] = await Promise.all([
+  const [t, config, financials] = await Promise.all([
     getTranslations("admin.stripe"),
-    getTranslations("admin.billing"),
     runPlatformOperation({ operation: ops.getBillingConfig, input: {} }),
     runPlatformOperation({ operation: ops.getBillingFinancials, input: {} }),
   ]);
@@ -29,14 +28,7 @@ export async function StripeAdminView({ locale }: StripeAdminViewProps) {
     <PageHeader
       title={t("title")}
       description={t("description")}
-      actions={
-        config.ok ? (
-          <StripeSettingsDialog
-            config={config.value}
-            productsNode={<PlanProducts config={config.value} />}
-          />
-        ) : null
-      }
+      actions={config.ok ? <StripeSettingsDialog config={config.value} /> : null}
     />
   );
   if (!config.ok || !financials.ok) {
@@ -51,16 +43,19 @@ export async function StripeAdminView({ locale }: StripeAdminViewProps) {
   return (
     <div className="grid gap-6">
       {header}
-      <StripeBalances financials={financials.value} />
+      <DeferredSection>
+        <ProductsSection locale={locale} />
+      </DeferredSection>
       <DeferredSection>
         <SubscriptionsSection locale={locale} />
       </DeferredSection>
       {financials.value.configured ? (
         <section className="grid gap-3">
           <div>
-            <h2 className="text-base font-semibold">{billing("financials.title")}</h2>
-            <p className="text-sm text-muted-foreground">{billing("financials.description")}</p>
+            <h2 className="text-base font-semibold">{t("activity.title")}</h2>
+            <p className="text-sm text-muted-foreground">{t("activity.description")}</p>
           </div>
+          <StripeBalances financials={financials.value} />
           <StripeActivityView
             transactionsNode={
               <StripeTransactionsTable transactions={financials.value.recentTransactions} />

@@ -348,6 +348,24 @@
           "currentPeriodEnd": "period end",
           "cancelAtPeriodEnd": "cancelling"
         }
+      },
+      "products": {
+        "title": "Products",
+        "description": "Stripe holds Bibi's products and prices; the amounts here are Stripe's, excluding VAT. Sync takes each product's current price from Stripe for new subscriptions.",
+        "state": {
+          "inUse": "In use",
+          "newerInStripe": "New price in Stripe",
+          "missingInStripe": "Missing in Stripe"
+        },
+        "syncAction": "Sync products from Stripe",
+        "confirmDescription": "Bibi takes each product's current price from Stripe. New subscriptions pay it; existing subscriptions keep their price. Stripe is not changed.",
+        "syncing": "Syncing products from Stripe…",
+        "synced": "{updated, plural, =0 {Bibi already uses Stripe's prices.} one {# product now uses Stripe's price.} other {# products now use Stripe's prices.}}",
+        "notConfigured": "Save a Stripe key in Stripe settings to see the products."
+      },
+      "activity": {
+        "title": "Balance and recent payments",
+        "description": "Money in Bibi's Stripe account: what can be paid out now, what is still on its way in, and the latest payments and invoices."
       }
     }
   }

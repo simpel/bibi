@@ -11,10 +11,12 @@ const PriceListSchema = z.object({
   data: z.array(
     z.object({
       ...{ id: z.string(), lookup_key: z.string().nullable(), product: z.string() },
-      unit_amount: z.number().nullable(),
+      ...{ unit_amount: z.number().nullable(), currency: z.string().default("sek") },
+      recurring: z.object({ interval: z.string() }).nullable().optional(),
     }),
   ),
 });
+export type StripeLookupPrice = z.infer<typeof PriceListSchema>["data"][number];
 const IdSchema = z.object({ id: z.string() });
 
 type PriceSpec = {
@@ -24,7 +26,7 @@ type PriceSpec = {
   nickname: string;
 };
 
-const SPECS: Record<keyof typeof BILLING_LOOKUP_KEYS, PriceSpec> = {
+export const PRICE_SPECS: Record<keyof typeof BILLING_LOOKUP_KEYS, PriceSpec> = {
   baseMonthly: {
     ...{ lookupKey: BILLING_LOOKUP_KEYS.baseMonthly, amount: BILLING_PLAN.baseMonthlyMinor },
     ...{ interval: "month", nickname: "Bibi monthly" },
@@ -48,7 +50,10 @@ export type ProvisionedPrices = {
 
 type KeyInput = { secretKey: string };
 
-async function existingPrices({ secretKey }: KeyInput) {
+/** The active prices in Stripe that carry the plan's lookup keys, as Stripe holds them. */
+export async function existingPrices({
+  secretKey,
+}: KeyInput): Promise<Result<StripeLookupPrice[]>> {
   const keys = Object.values(BILLING_LOOKUP_KEYS);
   const listed = await billingStripeRequest({
     ...{ secretKey, method: "GET", path: "/prices" },
@@ -88,8 +93,9 @@ async function createPrice({ secretKey, productId, spec }: CreatePriceInput) {
 }
 
 /**
- * Finds the plan's prices by lookup key and creates what is missing (ADR 0095 §2). A price whose
- * amount no longer matches the plan is replaced: the new one takes over the lookup key.
+ * Finds the plan's prices by lookup key and creates only what is missing (ADR 0095 §2). Stripe is
+ * the source of truth: a price found there is used whatever its amount; the plan's amounts only
+ * seed a new account.
  */
 export async function provisionPrices({
   secretKey,
@@ -104,10 +110,8 @@ export async function provisionPrices({
     productId = product.value;
   }
   const ids: Record<string, string> = {};
-  for (const [name, spec] of Object.entries(SPECS)) {
-    const found = existing.value.find(
-      (price) => price.lookup_key === spec.lookupKey && price.unit_amount === spec.amount,
-    );
+  for (const [name, spec] of Object.entries(PRICE_SPECS)) {
+    const found = existing.value.find((price) => price.lookup_key === spec.lookupKey);
     const id = found ? ok({ value: found.id }) : await createPrice({ secretKey, productId, spec });
     if (!id.ok) return err({ error: id.error });
     ids[name] = id.value;
