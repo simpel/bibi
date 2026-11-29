@@ -1,15 +1,15 @@
-import { ChefHat, Route, Wallet } from "lucide-react";
+import { LayoutDashboard, ListChecks, MessagesSquare } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 /** Photos in `public/site/`, 1200 × 896. Decorative: the card's title says what they show. */
 const HIGHLIGHTS = [
-  { key: "visit", Icon: Route, photo: "/site/experience.webp" },
-  { key: "money", Icon: Wallet, photo: "/site/money.webp" },
-  { key: "kitchen", Icon: ChefHat, photo: "/site/kitchen.webp" },
+  { key: "overview", Icon: LayoutDashboard, photo: "/site/experience.webp" },
+  { key: "lists", Icon: ListChecks, photo: "/site/kitchen.webp" },
+  { key: "assistant", Icon: MessagesSquare, photo: "/site/money.webp" },
 ] as const;
 
-/** The hero's three main promises: the whole visit, the money, the kitchen. */
+/** The hero's three main promises: the overview, your own lists, the assistant. */
 export async function SiteHighlights() {
   const t = await getTranslations("site.highlights");
   return (

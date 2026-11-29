@@ -502,24 +502,24 @@
       "price": "Price"
     },
     "hero": {
-      "eyebrow": "For experience centres, museums and conference venues",
-      "heading": "The whole visit, from guided tour to dinner. One system.",
+      "eyebrow": "For the visitor and hospitality industry, from guided tour to dinner",
+      "heading": "The whole visit. One system.",
       "lead": "The tour, the lunch, the meeting room and tonight's tables share one calendar and the same lists. The customer pays by Swish, card or invoice, and the money goes to your Fortnox or Visma.",
       "seePrice": "See the price",
       "trialNote": "{trialDays} days free, then {amount} a month excl. VAT. No sales call, no demo needed."
     },
     "highlights": {
-      "visit": {
-        "title": "The whole visit in one order",
-        "body": "Guided tour, lunch and the meeting room booked in one step, on one calendar."
+      "overview": {
+        "title": "Everything going on, in one view",
+        "body": "Tours, lunches, meeting rooms and tables on one calendar, with the status of every order and who is responsible."
       },
-      "money": {
-        "title": "Quote, Swish or invoice",
-        "body": "The customer accepts the quote on a link and pays by Swish, card or invoice, booked in your Fortnox or Visma."
+      "lists": {
+        "title": "Your own lists, counted for every team",
+        "body": "Allergies, diets, equipment: your lists are counted per visit and sent as a run sheet to whoever is responsible."
       },
-      "kitchen": {
-        "title": "The kitchen gets the counts",
-        "body": "Your own lists are counted per visit on a run sheet for the kitchen, with no personal data about guests."
+      "assistant": {
+        "title": "Ask the assistant",
+        "body": "Ask what is on tomorrow, book a visit or move a lunch in plain words. Nothing is saved until you approve it."
       }
     },
     "features": {

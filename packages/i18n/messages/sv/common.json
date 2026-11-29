@@ -502,24 +502,24 @@
       "price": "Pris"
     },
     "hero": {
-      "eyebrow": "För upplevelsecenter, museer och konferensgårdar",
-      "heading": "Hela besöket, från guidad tur till middag. I ett system.",
+      "eyebrow": "För besöksnäringen, från guidad tur till middag",
+      "heading": "Hela besöket. Ett system.",
       "lead": "Turen, lunchen, mötesrummet och kvällens bord delar kalender och listor. Kunden betalar med Swish, kort eller faktura, och pengarna går till er Fortnox eller Visma.",
       "seePrice": "Se priset",
       "trialNote": "{trialDays} dagar gratis, sedan {amount} i månaden exkl. moms. Inget säljsamtal, ingen demo."
     },
     "highlights": {
-      "visit": {
-        "title": "Hela besöket i en bokning",
-        "body": "Guidad tur, lunch och mötesrum bokade i ett steg, i en kalender."
+      "overview": {
+        "title": "Allt som händer, i en vy",
+        "body": "Turer, luncher, mötesrum och bord i en kalender, med status och ansvarig för varje bokning."
       },
-      "money": {
-        "title": "Offert, Swish eller faktura",
-        "body": "Kunden godkänner offerten via en länk och betalar med Swish, kort eller faktura, bokfört i er Fortnox eller Visma."
+      "lists": {
+        "title": "Era egna listor, räknade för varje team",
+        "body": "Allergier, koster, utrustning: era listor räknas per besök och skickas som körschema till den som ansvarar."
       },
-      "kitchen": {
-        "title": "Köket får antalen",
-        "body": "Era egna listor räknas per besök i ett körschema till köket, utan personuppgifter om gästerna."
+      "assistant": {
+        "title": "Fråga assistenten",
+        "body": "Fråga vad som händer i morgon, boka ett besök eller flytta en lunch med vanliga ord. Inget sparas förrän ni har godkänt."
       }
     },
     "features": {
