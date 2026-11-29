@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/simpel/bibi/compare/@bibi/config-v1.1.1...@bibi/config-v1.1.2) (2026-11-29)
+
+
+### Bug Fixes
+
+* CI runs tests in four shards, each on its own runner and Postgres ([5870634](https://github.com/simpel/bibi/commit/5870634d758b55b85f2362240b8a0c9716bf3b78))
+
 ## [1.1.1](https://github.com/simpel/bibi/compare/@bibi/config-v1.1.0...@bibi/config-v1.1.1) (2026-11-28)
 
 
