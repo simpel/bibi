@@ -1,12 +1,12 @@
 import { Button, PageContainer } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
-import { DayMockup } from "./mockups/day-mockup";
 import { SiteActions } from "./site-actions";
+import { SiteHighlights } from "./site-highlights";
 import { getSitePlanText } from "./site-plan-text";
 
 export type SiteHeroProps = { locale: string; appUrl: string };
 
-/** The thesis: the whole visit, from guided tour to dinner, in one system, shown as one day. */
+/** The thesis: the whole visit, from guided tour to dinner, in one system, then its three main promises. */
 export async function SiteHero({ locale, appUrl }: SiteHeroProps) {
   const [t, plan] = await Promise.all([getTranslations("site.hero"), getSitePlanText()]);
   return (
@@ -33,7 +33,7 @@ export async function SiteHero({ locale, appUrl }: SiteHeroProps) {
             {t("trialNote", { trialDays: plan.trialDays, amount: plan.amount })}
           </p>
         </div>
-        <DayMockup />
+        <SiteHighlights />
       </PageContainer>
     </section>
   );

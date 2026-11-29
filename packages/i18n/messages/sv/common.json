@@ -496,6 +496,7 @@
     "nav": {
       "label": "Avsnitt",
       "visit": "Besök",
+      "lists": "Köket",
       "restaurant": "Restaurang",
       "assistant": "Assistent",
       "price": "Pris"
@@ -507,21 +508,35 @@
       "seePrice": "Se priset",
       "trialNote": "{trialDays} dagar gratis, sedan {amount} i månaden exkl. moms. Inget säljsamtal, ingen demo."
     },
+    "highlights": {
+      "visit": {
+        "title": "Hela besöket i en bokning",
+        "body": "Guidad tur, lunch och mötesrum bokade i ett steg, i en kalender."
+      },
+      "money": {
+        "title": "Offert, Swish eller faktura",
+        "body": "Kunden godkänner offerten via en länk och betalar med Swish, kort eller faktura, bokfört i er Fortnox eller Visma."
+      },
+      "kitchen": {
+        "title": "Köket får antalen",
+        "body": "Era egna listor räknas per besök i ett körschema till köket, utan personuppgifter om gästerna."
+      }
+    },
     "features": {
       "visit": {
         "eyebrow": "Gruppbesök och möten",
         "title": "Hela besöket i en bokning",
         "body": "Boka guidad tur, lunch och en lokal för gruppen i ett steg. Skicka en offert som kunden godkänner via en länk, eller en betallänk för Swish eller kort."
       },
-      "restaurant": {
-        "eyebrow": "Restaurangen",
-        "title": "Kvällens gäster bokar sitt eget bord",
-        "body": "Er egen bokningssida lägger gästerna på planritningen, bredvid dagens grupper, och de ändrar eller avbokar själva via länken i mejlet."
-      },
       "lists": {
         "eyebrow": "Era listor",
         "title": "Era egna listor, räknade åt köket",
         "body": "Kost, allergener eller något helt eget räknas per besök och hamnar i körschemat. Bara antal, utan personuppgifter om gästerna."
+      },
+      "restaurant": {
+        "eyebrow": "Restaurangen",
+        "title": "Kvällens bord bredvid dagens grupper",
+        "body": "Gästerna bokar på er egen sida och hamnar på planritningen bredvid dagens besök, och de ändrar eller avbokar själva via länken i mejlet."
       },
       "assistant": {
         "eyebrow": "Assistenten",
@@ -601,25 +616,6 @@
         "gluten": "Gluten",
         "nuts": "Nötter",
         "matched": "Matchat mot lunchen och middagens meny"
-      },
-      "bookingPage": {
-        "address": "Boka bord · Kajen",
-        "logo": "K",
-        "venue": "Kajen",
-        "heading": "Boka bord",
-        "party": "Antal gäster",
-        "date": "Datum",
-        "dateValue": "Fredag 4 december",
-        "time": "Tid",
-        "slot1": "19:00",
-        "slot2": "19:30",
-        "slot3": "20:00",
-        "slot4": "20:30",
-        "needs": "Särskilda behov",
-        "need": "Glutenfri",
-        "needCount": "1",
-        "submit": "Boka bord",
-        "powered": "Powered by Bibi"
       },
       "assistant": {
         "title": "Assistenten",

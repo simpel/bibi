@@ -1,22 +1,15 @@
 import { PageContainer } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
 import { AssistantMockup } from "./mockups/assistant-mockup";
-import { BookingPageMockup } from "./mockups/booking-page-mockup";
+import { DayMockup } from "./mockups/day-mockup";
 import { NeedsMockup } from "./mockups/needs-mockup";
 import { OrderMockup } from "./mockups/order-mockup";
 import { SiteFeatureBlock } from "./site-feature-block";
 
 const FEATURES = [
   { key: "visit", visual: <OrderMockup /> },
-  {
-    key: "restaurant",
-    visual: (
-      <div className="mx-auto max-w-sm">
-        <BookingPageMockup />
-      </div>
-    ),
-  },
   { key: "lists", visual: <NeedsMockup /> },
+  { key: "restaurant", visual: <DayMockup /> },
   { key: "assistant", visual: <AssistantMockup /> },
 ] as const;
 

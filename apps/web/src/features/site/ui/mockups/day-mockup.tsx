@@ -10,12 +10,12 @@ const LANES = [
   { key: "restaurant", bar: "bg-chart-4" },
 ] as const;
 
-/** The hero's one-day view: a group visit, its lunch and the restaurant evening in one window. */
+/** The restaurant section's one-day view: a group visit, its lunch and the restaurant evening in one window. */
 export async function DayMockup() {
   const t = await getTranslations("site.mockup.day");
   return (
     <MockupFrame title={t("title")} className="shadow-xl">
-      <div className="grid gap-5 lg:grid-cols-[2fr_3fr] lg:gap-8">
+      <div className="grid gap-5">
         <div className="grid content-start gap-3">
           <span className="font-serif text-lg">{t("title")}</span>
           <ul className="grid gap-2.5">

@@ -496,6 +496,7 @@
     "nav": {
       "label": "Sections",
       "visit": "Visits",
+      "lists": "Kitchen",
       "restaurant": "Restaurant",
       "assistant": "Assistant",
       "price": "Price"
@@ -507,21 +508,35 @@
       "seePrice": "See the price",
       "trialNote": "{trialDays} days free, then {amount} a month excl. VAT. No sales call, no demo needed."
     },
+    "highlights": {
+      "visit": {
+        "title": "The whole visit in one order",
+        "body": "Guided tour, lunch and the meeting room booked in one step, on one calendar."
+      },
+      "money": {
+        "title": "Quote, Swish or invoice",
+        "body": "The customer accepts the quote on a link and pays by Swish, card or invoice, booked in your Fortnox or Visma."
+      },
+      "kitchen": {
+        "title": "The kitchen gets the counts",
+        "body": "Your own lists are counted per visit on a run sheet for the kitchen, with no personal data about guests."
+      }
+    },
     "features": {
       "visit": {
         "eyebrow": "Group visits and meetings",
         "title": "The whole visit in one order",
         "body": "Book the guided tour, lunch and a room for the group in one step. Send a quote the customer accepts on a link, or a payment link for Swish or card."
       },
-      "restaurant": {
-        "eyebrow": "The restaurant",
-        "title": "The evening's guests book their own table",
-        "body": "Your own booking page puts guests on the floor plan, beside the day's groups, and they change or cancel from the link in their email."
-      },
       "lists": {
         "eyebrow": "Your lists",
         "title": "Your own lists, counted for the kitchen",
         "body": "Diets, allergens or anything of your own are counted per visit and end up on the run sheet. Counts only, with no personal data about guests."
+      },
+      "restaurant": {
+        "eyebrow": "The restaurant",
+        "title": "Tonight's tables beside the day's groups",
+        "body": "Guests book on your own page and land on the floor plan next to the day's visits, and they change or cancel from the link in their email."
       },
       "assistant": {
         "eyebrow": "The assistant",
@@ -601,25 +616,6 @@
         "gluten": "Gluten",
         "nuts": "Nuts",
         "matched": "Matched to the lunch and dinner menus"
-      },
-      "bookingPage": {
-        "address": "Book a table · Kajen",
-        "logo": "K",
-        "venue": "Kajen",
-        "heading": "Book a table",
-        "party": "Guests",
-        "date": "Date",
-        "dateValue": "Friday 4 December",
-        "time": "Time",
-        "slot1": "19:00",
-        "slot2": "19:30",
-        "slot3": "20:00",
-        "slot4": "20:30",
-        "needs": "Special needs",
-        "need": "Gluten free",
-        "needCount": "1",
-        "submit": "Book table",
-        "powered": "Powered by Bibi"
       },
       "assistant": {
         "title": "The assistant",
