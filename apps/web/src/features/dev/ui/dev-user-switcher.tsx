@@ -69,7 +69,7 @@ export function DevUserSwitcher({ users, admins, services, currentUserId }: DevU
   const { open, setOpen, pending, switchTo, resetOnboarding, reseed, signOut } =
     useDevSwitcherActions();
   return (
-    <div className="fixed bottom-4 right-4 z-50">
+    <div className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2">
       <DropdownMenu open={open} onOpenChange={setOpen}>
         <DropdownMenuTrigger asChild>
           <Button variant="secondary" size="sm" pending={pending} aria-label={t("switchUser")}>
@@ -77,7 +77,7 @@ export function DevUserSwitcher({ users, admins, services, currentUserId }: DevU
             {t("devUsers")}
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" side="top" className="w-56">
+        <DropdownMenuContent align="center" side="top" className="w-56">
           <DevServiceMenu services={services} />
           <DropdownMenuSeparator />
           <DevAdminMenu

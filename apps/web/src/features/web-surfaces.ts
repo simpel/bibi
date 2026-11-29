@@ -41,11 +41,11 @@ export const WEB_SURFACES: readonly WebSurface[] = [
     route: "*",
     component: "features/my-work/ui/dismiss-task-button.tsx",
   },
-  // The setup checklist: the top bar's ring and the user menu (spec: setup-checklist).
+  // The setup checklist: the card at the bottom right and the user menu (spec: setup-checklist).
   {
     operation: "setupChecklist.get",
     route: "*",
-    component: "features/setup-checklist/ui/setup-checklist-button.tsx",
+    component: "features/setup-checklist/ui/setup-checklist-card.tsx",
   },
   {
     operation: "setupChecklist.markStep",
@@ -55,7 +55,7 @@ export const WEB_SURFACES: readonly WebSurface[] = [
   {
     operation: "setupChecklist.setHidden",
     route: "*",
-    component: "features/setup-checklist/ui/setup-checklist-panel.tsx",
+    component: "features/setup-checklist/ui/setup-checklist-card.tsx",
   },
   { operation: "calendar.range", route: "/calendar" },
   { operation: "orderTemplate.list", route: "/packages" },

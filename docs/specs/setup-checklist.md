@@ -3,16 +3,14 @@
 Current behaviour. Comes after the welcome flow (`welcome.md`, ADR 0061), which stays the only gate before the app. The checklist never blocks anyone. Operations: `setupChecklist.get` (`self:read`, a view read model, ADR 0071), `setupChecklist.markStep` and `setupChecklist.setHidden` (`self:write`).
 
 ## Where it shows
-- **Top bar:** a progress ring left of the bell, with "done/total" inside (e.g. `5/11`). It opens the checklist in a popover anchored under it. Bottom right is the calendar's pinned tray, and a floating box there would cover tap targets on the restaurant touchscreens, so the checklist has no box of its own.
-- The ring is gone once every step is done, or once the member hides it. While hidden and unfinished, the account menu has **Show setup checklist**.
+- **Bottom right:** a floating card over the page. Collapsed it shows "Get started", "n of m done" with a progress bar, and the next open step (the first one not done, in table order). Clicking the header expands it to every step in its groups, with **Hide checklist** at the foot; following a step's link collapses it again.
+- When bookings are pinned from the calendar, their tray sits over the card (the tray is above it); unpinning shows it again.
+- The card is gone once every step is done, or once the member hides it. While hidden and unfinished, the account menu has **Show setup checklist**.
 - The assistant reads the same checklist (`setupChecklist_get`) and can mark steps, with approval.
 
-## Popover
-- Header: a larger ring, "Get started" and one line on what the list is for.
-- Steps in their groups (below). A group with no step for the caller is left out.
-- Each row: its state (open circle, a check when done, a slashed circle when skipped), title, one line on why, then "About n min", "Done" or "Skipped". The row links to the page that does the step and closes the popover.
+## Step rows
+- Each row: its state (open circle, a check when done, a slashed circle when skipped), title, one line on why, then "About n min", "Done" or "Skipped". The row links to the page that does the step.
 - A step its data does not show as done has a ⋯ menu: **Mark as done** and **Skip**, or **Undo** once marked. A step its data shows as done has no menu.
-- Footer: "n of m done" and **Hide checklist**.
 
 ## Steps
 A step is **done** when its data shows it (derived on read, nothing stored) or someone marked it DONE or SKIPPED. A step shows only to callers with its feature's `write`; the personal steps show to every signed-in member.
@@ -46,5 +44,5 @@ A step is **done** when its data shows it (derived on read, nothing stored) or s
 - A mark on a step its data shows as done changes nothing visible; the step stays done when the data stops showing it only if it is marked.
 
 ## Not built
-- The popover does not open by itself after the welcome flow.
-- No celebration when the last step is done: the ring just goes.
+- The card does not open expanded by itself after the welcome flow.
+- No celebration when the last step is done: the card just goes.

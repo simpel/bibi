@@ -6,6 +6,7 @@ import type { TrialCountdown } from "@/features/billing/lib/trial-countdown";
 import { NotificationLiveProvider } from "@/features/notification/ui/notification-live-provider";
 import { NotificationPanel } from "@/features/notification/ui/notification-panel";
 import { NotificationPanelProvider } from "@/features/notification/ui/notification-panel-provider";
+import { SetupChecklistCard } from "@/features/setup-checklist/ui/setup-checklist-card";
 import { SetupChecklistProvider } from "@/features/setup-checklist/ui/setup-checklist-context";
 import { CrumbNamesProvider } from "./crumb-names";
 import { PermissionsProvider } from "./permissions-context";
@@ -61,6 +62,7 @@ export function AppShell({
                     <main className="relative min-w-0 flex-1">{children}</main>
                   </SidebarInset>
                   <NotificationPanel />
+                  <SetupChecklistCard />
                 </SidebarProvider>
               </SetupChecklistProvider>
             </CrumbNamesProvider>
