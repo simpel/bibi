@@ -6,7 +6,7 @@ import { getTranslations } from "next-intl/server";
 const HIGHLIGHTS = [
   { key: "overview", Icon: LayoutDashboard, photo: "/site/overview.webp" },
   { key: "finance", Icon: Receipt, photo: "/site/finance.webp" },
-  { key: "assistant", Icon: MessagesSquare, photo: "/site/kitchen.webp" },
+  { key: "assistant", Icon: MessagesSquare, photo: "/site/assistant.webp" },
 ] as const;
 
 /** The hero's three main promises: the overview, the money, the assistant. */
