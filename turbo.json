@@ -51,6 +51,7 @@
   "globalPassThroughEnv": [
     "DATABASE_URL",
     "TEST_DATABASE_URL",
+    "TEST_MAX_WORKERS",
     "BETTER_AUTH_SECRET",
     "BETTER_AUTH_URL",
     "SMTP_URL",

@@ -6,8 +6,53 @@ on:
 
 jobs:
   check:
+    # Lint, structure and types; no database. Tests run in the `test` shards below.
     if: ${{ !startsWith(github.head_ref, 'release-please--') }}
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://bibi:bibi@localhost:5432/bibi
+      BETTER_AUTH_SECRET: ci-secret-ci-secret-ci-secret-123
+      BETTER_AUTH_URL: http://localhost:3330
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The cache skips typecheck in packages unchanged since the last run.
+      - uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-check-${{ github.sha }}
+          restore-keys: turbo-check-
+      # --continue reports every failing task, not only the first.
+      - run: pnpm exec turbo run lint check:structure typecheck --continue
+
+  test:
+    # Every database package on one runner and one Postgres starved them all: whichever test was
+    # slowest that run timed out (the demo seed, the mail webhook). Each shard gets its own runner
+    # and Postgres; the last shard takes every package the others do not, so a new one is never skipped.
+    if: ${{ !startsWith(github.head_ref, 'release-please--') }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: core
+            filter: --filter=@bibi/core
+            workers: 4
+          - shard: mcp
+            filter: --filter=@bibi/mcp
+            workers: 4
+          - shard: surfaces
+            filter: --filter=@bibi/api --filter=@bibi/graphql --filter=@bibi/auth --filter=@bibi/ai
+            workers: 2
+          - shard: rest
+            filter: --filter=!@bibi/core --filter=!@bibi/mcp --filter=!@bibi/api --filter=!@bibi/graphql --filter=!@bibi/auth --filter=!@bibi/ai
+            workers: 2
+    name: test (${{ matrix.shard }})
     services:
       postgres:
         image: pgvector/pgvector:pg17
@@ -23,6 +68,7 @@ jobs:
       DATABASE_URL: postgresql://bibi:bibi@localhost:5432/bibi
       BETTER_AUTH_SECRET: ci-secret-ci-secret-ci-secret-123
       BETTER_AUTH_URL: http://localhost:3330
+      TEST_MAX_WORKERS: ${{ matrix.workers }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -31,14 +77,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Turbo runs the tasks in parallel; the cache skips typecheck in packages unchanged since the last run.
-      - uses: actions/cache@v6
-        with:
-          path: .turbo/cache
-          key: turbo-check-${{ github.sha }}
-          restore-keys: turbo-check-
-      # Build runs in e2e, storybook in its own job. --continue reports every failing task, not only the first.
-      - run: pnpm exec turbo run lint check:structure typecheck test --continue
+      - run: pnpm exec turbo run test ${{ matrix.filter }} --continue
 
   tools:
     # The time rule has its own tests (no database needed).

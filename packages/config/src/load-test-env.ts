@@ -25,10 +25,12 @@ const BLANKED = [
 /**
  * Parallel test files per package. Each test makes its own organization, so files share no data;
  * with 3 connections per worker, the database packages Turbo runs at once stay below Postgres' 100.
- * CI runs every database package at once on a few cores: four workers each starved the heavy tests
- * (the demo seed passed 180 s), so CI gets two.
+ * CI sets `TEST_MAX_WORKERS` per shard (`.github/workflows/ci.yml`): a package alone on its runner
+ * gets four, a shard of several packages two. Without it: two on CI, four locally.
  */
-export const TEST_MAX_WORKERS = process.env.CI ? 2 : 4;
+const workersFromEnv = Number(process.env.TEST_MAX_WORKERS);
+export const TEST_MAX_WORKERS =
+  Number.isInteger(workersFromEnv) && workersFromEnv > 0 ? workersFromEnv : process.env.CI ? 2 : 4;
 
 export function loadTestEnv(): void {
   loadRootEnv();

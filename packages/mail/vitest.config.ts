@@ -7,5 +7,7 @@ loadTestEnv();
 export default defineConfig({
   test: {
     include: ["test/**/*.test.ts"],
+    // The webhook tests write to the real Postgres; the 5 s default is too tight on CI.
+    testTimeout: 20_000,
   },
 });
