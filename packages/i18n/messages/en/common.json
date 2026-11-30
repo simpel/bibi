@@ -363,7 +363,7 @@
   },
   "createHub": {
     "title": "Create",
-    "description": "Everything you can create. Pick one to start.",
+    "description": "Pick what you want to create.",
     "groups": {
       "work": "Work",
       "catalog": "Catalog",
@@ -486,6 +486,7 @@
   },
   "site": {
     "brand": "Bibi",
+    "skipToContent": "Skip to content",
     "metaTitle": "Bibi – the whole visit, from workshop to dinner",
     "metaDescription": "One system for group visits, meetings, food and drink, and the restaurant's tables. Payments are booked in your accounting software. {amount} a month excl. VAT, {trialDays} days free.",
     "login": "Log in",
@@ -494,13 +495,14 @@
     "footer": "© Bibi",
     "supportLink": "Support",
     "developersLink": "Developers",
+    "accessibilityLink": "Accessibility statement",
+    "legalLink": "Legal information",
     "language": "Language",
     "theme": "Theme",
     "languageSv": "Svenska",
     "languageEn": "English",
-    "themeLight": "Light",
-    "themeDark": "Dark",
-    "themeSystem": "System",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
     "nav": {
       "label": "Sections",
       "visit": "Visits",
@@ -548,7 +550,7 @@
       "assistant": {
         "eyebrow": "The assistant",
         "title": "Ask how the day looks",
-        "body": "The assistant proposes bookings within your permissions."
+        "body": "The assistant answers questions about the day and proposes bookings within your permissions."
       }
     },
     "price": {
@@ -643,7 +645,7 @@
     "more": {
       "eyebrow": "Everything else",
       "title": "Everything in Bibi",
-      "lead": "All of it is included, for every venue.",
+      "lead": "The same monthly price for every feature.",
       "groups": {
         "sales": {
           "title": "Sales and booking",
@@ -660,7 +662,7 @@
         "money": {
           "title": "Payments and invoicing",
           "items": {
-            "accounting": "Fortnox or Spiris (Visma eEkonomi) raises and books every invoice",
+            "accounting": "Fortnox or Spiris raises and books every invoice",
             "swish": "Swish and card through your own accounts",
             "deposits": "Deposits as prepayment invoices",
             "refunds": "Refunds, credit notes and cancelled payment links",
@@ -705,7 +707,7 @@
   },
   "adminArea": {
     "overview": {
-      "description": "Everything your organization sets up in Bibi. Pick a page, or jump straight to a part of it."
+      "description": "Everything your organization sets up in Bibi, with shortcuts to each part."
     },
     "search": {
       "entries": {

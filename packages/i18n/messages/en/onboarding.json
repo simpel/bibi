@@ -410,7 +410,7 @@
   },
   "setupChecklist": {
     "title": "Get started",
-    "description": "A few things to set up so Bibi works for your venue.",
+    "description": "Set these up before you start using Bibi for real.",
     "progress": "{completed} of {total} done",
     "next": "Next step",
     "expand": "Show every step",
@@ -465,7 +465,7 @@
         "description": "Colleagues get their own login and see the orders they work on."
       },
       "accounting": {
-        "title": "Connect Fortnox or Visma",
+        "title": "Connect Fortnox or Spiris",
         "description": "Invoices and deposits are raised and booked in your accounting system."
       },
       "payments": {

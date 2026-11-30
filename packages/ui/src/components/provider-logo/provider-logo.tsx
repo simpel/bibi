@@ -110,7 +110,7 @@ export function VismaLogo({ className, ...props }: ProviderLogoProps) {
       data-slot="visma-logo"
       viewBox="0 0 24 24"
       role="img"
-      aria-label="Visma"
+      aria-label="Spiris"
       className={cn("size-5 shrink-0 fill-current text-foreground", className)}
       {...props}
     >

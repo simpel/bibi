@@ -32,13 +32,13 @@
     },
     "pay": {
       "adminTitle": "Your free trial has ended",
-      "adminDescription": "We hope Bibi has been a good help! Pick a plan to carry on – everything you have set up is right where you left it.",
+      "adminDescription": "Pick a plan to carry on. Everything you have set up is right where you left it.",
       "memberTitle": "Your free trial has ended",
       "memberDescription": "Bibi is paused until an admin in your organization picks a plan. Everything you have done is saved.",
       "remind": "Remind your admin",
       "reminding": "Sending a reminder…",
-      "reminded": "Your admins have been told. Thanks for the nudge!",
-      "alreadyReminded": "Your admins have already been reminded. They'll be with you soon.",
+      "reminded": "Your admins have been told.",
+      "alreadyReminded": "Your admins have already been reminded.",
       "trialTitle": "Pick a plan",
       "trialDescription": "Pay now and keep going without a break. The first charge comes when your free trial ends.",
       "notNow": "Not now"
@@ -594,7 +594,7 @@
       "unavailableTitle": "This payment can no longer be made",
       "unavailableDescription": "Contact {organization} if you think this is wrong.",
       "invoiceDescription": "An invoice has been sent to you. Use the link in it to pay.",
-      "secured": "Payment is handled securely by the payment service.",
+      "secured": "Payment is handled by the payment service.",
       "lines": "What you are paying for",
       "addOn": "Add-on",
       "option": "Option",
@@ -837,7 +837,7 @@
       "description": "Swish for merchants: the customer pays in the Swish app, with a QR code on a computer or straight on the phone."
     },
     "VISMA": {
-      "name": "Spiris (Visma eEkonomi)",
+      "name": "Spiris",
       "description": "Accounting and invoicing. Invoices are raised in Spiris, and payments booked there are mirrored back to Bibi."
     }
   },

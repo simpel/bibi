@@ -1031,7 +1031,7 @@
       "created": "The API key has been created.",
       "secretTitle": "Copy your API key",
       "secretDescription": "This is the only time the key is shown.",
-      "secretOnce": "Store the key somewhere safe now. Bibi only keeps a fingerprint of it and cannot show it again.",
+      "secretOnce": "Store the key somewhere safe. Bibi only keeps a fingerprint of it.",
       "copy": "Copy key",
       "copied": "The key has been copied.",
       "copyFailed": "The key could not be copied. Select it and copy it by hand.",
@@ -1168,7 +1168,7 @@
           }
         },
         "VISMA": {
-          "title": "Connect Spiris (Visma eEkonomi)",
+          "title": "Connect Spiris",
           "intro": "Bibi raises invoices and books payments in your Spiris company. You approve the connection in Spiris.",
           "needs": {
             "1": "A Spiris company that is active and has finished its startup guide. Until then Spiris refuses the connection.",

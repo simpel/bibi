@@ -36,12 +36,18 @@ All user-facing copy adheres to a strict controlled vocabulary and an **Action-F
    - Every key in `messages/sv/<bundle>.json` must exist in `messages/en/<bundle>.json` with identical interpolation tokens (`{name}`, `{count, plural, ...}`).
 
 ## Sentence structure (banned patterns)
-Copy states one concrete thing the reader gets. It does not answer a worry or cover every option. Two patterns are banned, in sv and en, on the public site and in the app:
+Copy states one concrete thing the reader gets. It does not answer a worry or cover every option. Four patterns are banned, in sv and en, on the public site and in the app:
 
 1. **Reassurance by negation:** a promise of absence ("No sales call, no demo", "Nothing changes until you approve"). Say what the user does instead ("You approve every change").
-2. **Enumeration plus consequence clause:** a list of every option followed by "and then" ("Swish, card or invoice, and the money goes to your Fortnox or Visma"). Name the one thing the reader gets ("The customer pays through a link").
+2. **Enumeration plus consequence clause:** a list of every option followed by "and then" ("Swish, card or invoice, and the money goes to your Fortnox or Spiris"). Name the one thing the reader gets ("The customer pays through a link").
+3. **Talk about the page:** a sentence that describes the text itself ("This page says how far we have come", "Här står hur vi hanterar …", "Here you will find …", "Den här guiden använder …"). Start with the content. A statement's scope sentence ("Redogörelsen gäller …") is content and stays.
+
+4. **Filler:** a sentence or clause the reader loses nothing without. It restates the heading or the sentence before, announces what comes next, says something generic ("Varje avsnitt har ett eget syfte", "Allt ingår, för alla"), or praises the product. Test: delete it; if the meaning is unchanged, it stays deleted.
 
 One claim per sentence, stated positively. A list is allowed only where the reader picks from it (a price table, an integrations list).
+
+## Brand names
+The Swedish accounting product is **Spiris** (formerly Visma eEkonomi and Visma Spcs). Copy says Spiris, never "Visma" or "Visma eEkonomi". The code identifier `visma` and the ADRs keep their names.
 
 ## Benefit before procedure
 Copy that sells or introduces says what the reader gets, not the steps the product takes. Lead with the outcome in one short sentence, then at most one sentence of how, in the reader's words.

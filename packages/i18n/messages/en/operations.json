@@ -119,7 +119,7 @@
   "orderStatus": {
     "singular": "Status",
     "plural": "Statuses",
-    "listDescription": "Your own statuses for orders, in board order. The flags decide what the system does. You need one entry status and at least one status that ends the order.",
+    "listDescription": "Your own statuses, in board order. The flags decide what the system does. You need one entry status and at least one status that ends the order.",
     "create": "Create status",
     "edit": "Edit status",
     "createDescription": "Name the status, pick a color and choose what it does.",
@@ -727,7 +727,7 @@
       "title": "Notification"
     },
     "empty": "No notifications yet",
-    "emptyDescription": "Everything that concerns you on orders you answer for or follow shows up here.",
+    "emptyDescription": "Notifications about orders you answer for or follow show up here.",
     "deleteTitle": "Delete {count, plural, one {notification} other {# notifications}}",
     "deleteConfirm": "{count, plural, one {The notification is} other {The notifications are}} deleted for good. This only affects your own notifications.",
     "deleted": "{count, plural, one {Notification deleted} other {# notifications deleted}}"

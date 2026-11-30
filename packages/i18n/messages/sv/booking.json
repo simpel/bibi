@@ -64,7 +64,7 @@
       "pending": "Väntar på betalning",
       "pendingDescription": "Bordet hålls medan handpenningen betalas. Använd betallänken vi mejlade dig.",
       "cancelled": "Din bokning är avbokad",
-      "cancelledDescription": "Bordet är släppt. Du är välkommen att boka igen.",
+      "cancelledDescription": "Bordet är släppt.",
       "past": "Din bokning",
       "pastDescription": "Den här bokningen har passerat.",
       "bookAgain": "Boka igen",

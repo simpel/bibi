@@ -19,6 +19,9 @@ export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
   "site",
   "support",
   "developers",
+  // The public legal pages: legal information and the accessibility statement.
+  "legal",
+  "accessibility",
   "welcome",
   "select-organization",
   "onboarding",

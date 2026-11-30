@@ -410,7 +410,7 @@
   },
   "setupChecklist": {
     "title": "Kom igång",
-    "description": "Några saker att ställa in så att Bibi fungerar för er verksamhet.",
+    "description": "Ställ in det här innan ni börjar använda Bibi på riktigt.",
     "progress": "{completed} av {total} klara",
     "next": "Nästa steg",
     "expand": "Visa alla steg",
@@ -465,7 +465,7 @@
         "description": "Kollegor får egen inloggning och ser bokningarna de jobbar med."
       },
       "accounting": {
-        "title": "Koppla Fortnox eller Visma",
+        "title": "Koppla Fortnox eller Spiris",
         "description": "Fakturor och förskott skapas och bokförs i ert ekonomisystem."
       },
       "payments": {

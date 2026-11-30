@@ -1,0 +1,76 @@
+{
+  "legal": {
+    "back": "Till startsidan",
+    "contactWithEmail": "Skriv till oss på <mail>{email}</mail>.",
+    "contactWithoutEmail": "Kontakta oss via supporten.",
+    "legalPage": {
+      "metaTitle": "Juridisk information",
+      "metaDescription": "Så hanterar Bibi personuppgifter, kakor och villkor.",
+      "title": "Juridisk information",
+      "updated": "Senast uppdaterad 30 november 2026",
+      "intro": "Bibi är ett bokningssystem för anläggningar, och anläggningen ansvarar för uppgifterna om sina kunder och gäster.",
+      "sections": {
+        "data": {
+          "title": "Vilka uppgifter vi behandlar",
+          "body": "Personalen hos era anläggningar har konton i Bibi. För dem behandlar vi namn, e-postadress, roll och inloggningshändelser.\n\nAnläggningen lägger själv in kunder, kontaktpersoner och bokningar. Behov hos gäster, som kost eller tillgänglighet, anges som antal mot anläggningens egna listor och inte som personer. Den som bokar bord lämnar de uppgifter som anläggningens bokningssida frågar efter."
+        },
+        "roles": {
+          "title": "Vem som ansvarar för vad",
+          "body": "Anläggningen är personuppgiftsansvarig för uppgifterna om sina kunder, kontaktpersoner och gäster. Bibi behandlar dem som personuppgiftsbiträde på anläggningens uppdrag.\n\nFör personalens konton och för Bibis egen fakturering är Bibi personuppgiftsansvarig."
+        },
+        "hosting": {
+          "title": "Drift och underleverantörer",
+          "linkLabel": "Hetzners certifieringar",
+          "body": "Bibi körs på Hetzner Cloud i en EU-region. Hetzners datacenter i Tyskland och Finland är certifierade enligt ISO/IEC 27001. Med Hetzner finns ett personuppgiftsbiträdesavtal enligt artikel 28 i GDPR, och behandlingen sker inom EU och EES.\n\nUtskick av e-post sker via en extern e-posttjänst. Betalningar går via anläggningens egna konton hos betalleverantörer och bokföringssystem."
+        },
+        "cookies": {
+          "title": "Kakor",
+          "body": "Kakorna används för inloggning och för att komma ihåg ditt språk och ditt tema."
+        },
+        "rights": {
+          "title": "Dina rättigheter",
+          "body": "Du kan begära tillgång till, rättelse av eller radering av dina uppgifter. Gäller uppgifterna en anläggnings kunder eller gäster kan du vända dig till anläggningen, som ansvarar för dem.\n\nDu kan också lämna klagomål till Integritetsskyddsmyndigheten (IMY)."
+        },
+        "terms": {
+          "title": "Villkor och biträdesavtal",
+          "body": "Avtalet gäller mellan Bibi och anläggningen. Pris och provperiod står på startsidan. Användarvillkor och personuppgiftsbiträdesavtal får du genom att kontakta oss."
+        },
+        "contact": {
+          "title": "Kontakt"
+        }
+      }
+    },
+    "accessibilityPage": {
+      "metaTitle": "Tillgänglighetsredogörelse",
+      "metaDescription": "Hur tillgängligt Bibi är och hur du når oss med synpunkter.",
+      "title": "Tillgänglighetsredogörelse",
+      "updated": "Senast uppdaterad 30 november 2026",
+      "intro": "Bibi ska gå att använda för alla, med tangentbord, skärmläsare och förstoring.",
+      "sections": {
+        "scope": {
+          "title": "Vad redogörelsen gäller",
+          "body": "Redogörelsen gäller Bibis startsida, hjälpsidor och appen som personalen använder. Gästernas bokningssida och betalsidan omfattas också."
+        },
+        "standard": {
+          "title": "Krav och standard",
+          "body": "Kravet följer lag (2023:254) om vissa produkters och tjänsters tillgänglighet och standarden EN 301 549, som motsvarar WCAG 2.1 nivå AA. Vi bygger mot WCAG 2.2 nivå AA."
+        },
+        "status": {
+          "title": "Hur långt vi har kommit",
+          "body": "En extern granskning är ännu inte gjord. Vi testar själva med tangentbord, skärmläsare och automatiska verktyg och rättar det vi hittar.\n\nKända brister anges här när vi har dem."
+        },
+        "feedback": {
+          "title": "Synpunkter och hjälp",
+          "body": "Hittar du något som är svårt att använda, beskriv sidan och vad som inte fungerade. Vi svarar och rättar felet."
+        },
+        "enforcement": {
+          "title": "Om du inte är nöjd med svaret",
+          "body": "Du kan anmäla till Post- och telestyrelsen (PTS), som har tillsyn över lagen."
+        },
+        "contact": {
+          "title": "Kontakt"
+        }
+      }
+    }
+  }
+}

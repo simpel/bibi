@@ -363,7 +363,7 @@
   },
   "createHub": {
     "title": "Skapa",
-    "description": "Allt du kan skapa. Välj något för att börja.",
+    "description": "Välj vad du vill skapa.",
     "groups": {
       "work": "Arbete",
       "catalog": "Katalog",
@@ -486,6 +486,7 @@
   },
   "site": {
     "brand": "Bibi",
+    "skipToContent": "Hoppa till innehållet",
     "metaTitle": "Bibi – hela besöket, från workshop till middag",
     "metaDescription": "Ett system för gruppbesök, möten, mat och dryck och restaurangens bord. Betalningarna bokförs i ert bokföringsprogram. {amount} i månaden exkl. moms, {trialDays} dagar gratis.",
     "login": "Logga in",
@@ -494,13 +495,14 @@
     "footer": "© Bibi",
     "supportLink": "Support",
     "developersLink": "Utvecklare",
+    "accessibilityLink": "Tillgänglighetsredogörelse",
+    "legalLink": "Juridisk information",
     "language": "Språk",
     "theme": "Tema",
     "languageSv": "Svenska",
     "languageEn": "English",
-    "themeLight": "Ljust",
-    "themeDark": "Mörkt",
-    "themeSystem": "System",
+    "themeToLight": "Byt till ljust tema",
+    "themeToDark": "Byt till mörkt tema",
     "nav": {
       "label": "Avsnitt",
       "visit": "Besök",
@@ -548,7 +550,7 @@
       "assistant": {
         "eyebrow": "Assistenten",
         "title": "Fråga hur dagen ser ut",
-        "body": "Assistenten föreslår bokningar utifrån dina behörigheter."
+        "body": "Assistenten svarar på frågor om dagen och föreslår bokningar utifrån dina behörigheter."
       }
     },
     "price": {
@@ -643,7 +645,7 @@
     "more": {
       "eyebrow": "Allt annat",
       "title": "Allt som finns i Bibi",
-      "lead": "Allt ingår, för alla.",
+      "lead": "Samma månadspris för varje funktion.",
       "groups": {
         "sales": {
           "title": "Bokning och försäljning",
@@ -660,7 +662,7 @@
         "money": {
           "title": "Betalning och fakturering",
           "items": {
-            "accounting": "Fortnox eller Spiris (Visma eEkonomi) skapar och bokför varje faktura",
+            "accounting": "Fortnox eller Spiris skapar och bokför varje faktura",
             "swish": "Swish och kort via era egna konton",
             "deposits": "Förskott som förskottsfakturor",
             "refunds": "Återbetalningar, kreditfakturor och makulerade betallänkar",
@@ -705,7 +707,7 @@
   },
   "adminArea": {
     "overview": {
-      "description": "Allt din organisation ställer in i Bibi. Välj en sida, eller gå direkt till en del av den."
+      "description": "Allt din organisation ställer in i Bibi, med genvägar till varje del."
     },
     "search": {
       "entries": {

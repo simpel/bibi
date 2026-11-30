@@ -183,6 +183,7 @@ export { Textarea, type TextareaProps } from "./components/textarea/textarea";
 export * from "./components/time-input/time-input";
 export { Toaster, type ToasterProps, toast } from "./components/toast/toast";
 export * from "./components/tooltip/tooltip";
+export * from "./components/ui-labels/ui-labels";
 export * from "./components/view-switcher/view-switcher";
 export * from "./components/visual-tile/visual-tile";
 export * from "./components/website-input/website-format";

@@ -235,7 +235,7 @@
         "orderStatus_archive": "Arkivera bokningsstatus",
         "orderStatus_reorder": "Ändra ordning på bokningsstatusar",
         "orderStatus_setTransitions": "Ange vart bokningar i en bokningsstatus får flyttas",
-        "orderStatus_setGates": "Ange vad flyttar till en bokningsstatus kräver",
+        "orderStatus_setGates": "Ange vad flytt till en bokningsstatus kräver",
         "orderStatus_importTemplate": "Importera statusmall",
         "entityType_create": "Skapa typ",
         "entityType_update": "Ändra typ",
@@ -767,7 +767,7 @@
         "singular": "Körschema",
         "archived": "Arkiverat",
         "empty": "Inga körscheman hittades.",
-        "open": "Öppna order",
+        "open": "Öppna körscheman",
         "contents": "{types, plural, one {# artikeltyp} other {# artikeltyper}}, {fields, plural, one {# fält} other {# fält}}, {lists, plural, one {# lista} other {# listor}}",
         "columns": {
           "name": "Namn",
@@ -867,10 +867,10 @@
       "comment": {
         "singular": "Kommentar",
         "empty": "Inga kommentarer hittades.",
-        "onOrder": "Gäller hela ordern",
+        "onOrder": "Gäller hela bokningen",
         "onLine": "Gäller en rad",
         "archived": "Borttagen",
-        "openOrder": "Öppna ordern"
+        "openOrder": "Öppna bokningen"
       },
       "task": {
         "empty": "Inga uppgifter hittades.",
@@ -1031,7 +1031,7 @@
       "created": "API-nyckeln har skapats.",
       "secretTitle": "Kopiera din API-nyckel",
       "secretDescription": "Det här är enda gången nyckeln visas.",
-      "secretOnce": "Spara nyckeln på ett säkert ställe nu. Bibi sparar bara ett fingeravtryck av den och kan inte visa den igen.",
+      "secretOnce": "Spara nyckeln på ett säkert ställe. Bibi sparar bara ett fingeravtryck av den.",
       "copy": "Kopiera nyckeln",
       "copied": "Nyckeln har kopierats.",
       "copyFailed": "Nyckeln kunde inte kopieras. Markera den och kopiera den för hand.",
@@ -1168,7 +1168,7 @@
           }
         },
         "VISMA": {
-          "title": "Anslut Spiris (Visma eEkonomi)",
+          "title": "Anslut Spiris",
           "intro": "Bibi skapar fakturor och bokför betalningar i ert Spiris-företag. Ni godkänner anslutningen i Spiris.",
           "needs": {
             "1": "Ett Spiris-företag som är aktivt och har gjort klart sin startguide. Innan dess nekar Spiris anslutningen.",

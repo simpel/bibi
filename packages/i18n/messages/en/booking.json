@@ -64,7 +64,7 @@
       "pending": "Waiting for payment",
       "pendingDescription": "Your table is held while the deposit is paid. Follow the payment link we emailed you.",
       "cancelled": "Your booking is cancelled",
-      "cancelledDescription": "Your table has been released. You are welcome to book again.",
+      "cancelledDescription": "Your table has been released.",
       "past": "Your booking",
       "pastDescription": "This booking has passed.",
       "bookAgain": "Book again",

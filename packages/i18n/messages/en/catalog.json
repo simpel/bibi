@@ -26,13 +26,12 @@
       "defaultVatRatePercent": "VAT (%)"
     },
     "listDescription": "Buildings and sites with items to book.",
-    "emptyDescription": "Create your first venue to get started.",
+    "emptyDescription": "Create your first venue.",
     "archive": "Archive venue",
     "archiveConfirm": "Do you want to archive {name}?",
     "archived": "The venue has been archived.",
     "notFound": "The venue does not exist or is archived.",
-    "createDescription": "Enter details about the venue. You can add items afterwards.",
-    "editDescription": "Change the venue details.",
+    "createDescription": "You can add items afterwards.",
     "columns": {
       "name": "Name",
       "city": "City",
@@ -73,8 +72,6 @@
     "listDescription": "What you sell and book, e.g. rooms, dishes and equipment. The type decides which fields an item has.",
     "create": "Create item",
     "edit": "Edit item",
-    "createDescription": "Pick a type and fill in the details.",
-    "editDescription": "Change the item details.",
     "archive": "Archive item",
     "archiveConfirm": "Do you want to archive the item {name}?",
     "archived": "The item has been archived.",
@@ -367,8 +364,6 @@
     "listDescription": "The headings your item types are sorted under, e.g. Spaces and Food. Items shows one tab per group.",
     "create": "Create group",
     "edit": "Edit group",
-    "createDescription": "Name the group.",
-    "editDescription": "Change the name of the group.",
     "archive": "Archive group",
     "archiveConfirm": "Do you want to archive the group {name}? Its types become ungrouped.",
     "archived": "The group has been archived.",
@@ -545,7 +540,6 @@
     "create": "Create list",
     "edit": "Rename",
     "createDescription": "Name the list and optionally add the first values.",
-    "editDescription": "Change the name of the list.",
     "archive": "Archive list",
     "archiveConfirm": "Do you want to archive the list {name}? This is refused while a field uses it.",
     "archived": "The list has been archived.",
@@ -722,7 +716,7 @@
     "items": {
       "edit": "Item prices",
       "title": "Item prices – {name}",
-      "description": "Agreed prices per item. Saving replaces the whole set.",
+      "description": "Saving replaces every item price in the list.",
       "none": "No item prices yet.",
       "item": "Item",
       "price": "Price (kr)",
@@ -910,7 +904,7 @@
       "6": "Sun"
     },
     "page": {
-      "description": "The page your guests book on. Set its address, look and texts, then publish it.",
+      "description": "Set the address, look and texts, then publish the page.",
       "slug": "Address",
       "slugHint": "Guests find it at {address}.",
       "brandHint": "The logo, cover image, accent colour and contact details come from Brand and are shared by every public page.",
@@ -930,7 +924,7 @@
       "saved": "Booking page saved"
     },
     "rooms": {
-      "description": "The rooms that take table bookings. Open one to set its sittings, tables and how far ahead guests can book.",
+      "description": "Open a room to set its sittings, tables and how far ahead guests can book.",
       "empty": "No room takes table bookings yet",
       "emptyDescription": "Create a dining room to choose a room and give it an address on the booking page.",
       "create": "Create dining room",
@@ -948,7 +942,7 @@
     },
     "itemSection": {
       "title": "Table booking",
-      "explanation": "Let guests book tables in this room. You choose its sittings, tables and how far ahead guests can book next.",
+      "explanation": "Once it is on, you choose the sittings, tables and how far ahead guests can book.",
       "enable": "Take table bookings in this room",
       "dialogDescription": "Pick the word that ends the room's address on your booking page.",
       "slug": "Address word",
@@ -961,7 +955,7 @@
       "reservations": "Reservations"
     },
     "room": {
-      "description": "Table booking settings. Guests book at /{address} on the booking page."
+      "description": "Guests book at /{address} on the booking page."
     },
     "preview": {
       "title": "Booking page preview",

@@ -32,13 +32,13 @@
     },
     "pay": {
       "adminTitle": "Provperioden är slut",
-      "adminDescription": "Vi hoppas att Bibi har varit till hjälp! Välj en plan för att fortsätta – allt ni har satt upp finns kvar precis där ni lämnade det.",
+      "adminDescription": "Välj en plan för att fortsätta. Allt ni har satt upp finns kvar precis där ni lämnade det.",
       "memberTitle": "Provperioden är slut",
       "memberDescription": "Bibi är pausat tills en admin i er organisation väljer en plan. Allt du har gjort är sparat.",
       "remind": "Påminn din admin",
       "reminding": "Skickar en påminnelse…",
-      "reminded": "Era admins har fått veta. Tack för knuffen!",
-      "alreadyReminded": "Era admins har redan blivit påminda. De är snart med er.",
+      "reminded": "Era admins har fått veta.",
+      "alreadyReminded": "Era admins har redan blivit påminda.",
       "trialTitle": "Välj en plan",
       "trialDescription": "Betala nu så fortsätter ni utan avbrott. Första dragningen sker när provperioden är slut.",
       "notNow": "Inte nu"
@@ -594,7 +594,7 @@
       "unavailableTitle": "Betalningen kan inte längre göras",
       "unavailableDescription": "Kontakta {organization} om du tror att det är fel.",
       "invoiceDescription": "En faktura har skickats till dig. Använd länken i den för att betala.",
-      "secured": "Betalningen hanteras säkert av betaltjänsten.",
+      "secured": "Betalningen hanteras av betaltjänsten.",
       "lines": "Det här betalar du för",
       "addOn": "Tillägg",
       "option": "Tillval",
@@ -837,7 +837,7 @@
       "description": "Swish Handel: kunden betalar med Swish-appen, med QR-kod på datorn eller direkt i mobilen."
     },
     "VISMA": {
-      "name": "Spiris (Visma eEkonomi)",
+      "name": "Spiris",
       "description": "Bokföring och fakturering. Fakturor skapas i Spiris och betalningar som bokförs där speglas tillbaka till Bibi."
     }
   },

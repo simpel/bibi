@@ -119,7 +119,7 @@
   "orderStatus": {
     "singular": "Bokningsstatus",
     "plural": "Bokningsstatusar",
-    "listDescription": "Era egna bokningsstatusar för bokningar, i tavlans ordning. Flaggorna avgör vad systemet gör. Ni behöver en startstatus och minst en bokningsstatus som avslutar bokningen.",
+    "listDescription": "Era egna bokningsstatusar, i tavlans ordning. Flaggorna avgör vad systemet gör. Ni behöver en startstatus och minst en bokningsstatus som avslutar bokningen.",
     "create": "Skapa bokningsstatus",
     "edit": "Redigera bokningsstatus",
     "createDescription": "Namnge bokningsstatusen, välj en färg och vad den gör.",
@@ -727,7 +727,7 @@
       "title": "Notis"
     },
     "empty": "Inga notiser än",
-    "emptyDescription": "Här samlas det som berör dig på bokningar du ansvarar för eller följer.",
+    "emptyDescription": "Notiser om bokningar du ansvarar för eller följer dyker upp här.",
     "deleteTitle": "Ta bort {count, plural, one {notisen} other {# notiser}}",
     "deleteConfirm": "{count, plural, one {Notisen tas} other {Notiserna tas}} bort för gott. Det gäller bara dina egna notiser.",
     "deleted": "{count, plural, one {Notisen borttagen} other {# notiser borttagna}}"
