@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.4.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.3.0...@bibi/i18n-v5.4.0) (2026-11-30)
+
+
+### Features
+
+* footer settings and legal pages, filler and wording pass on all copy, Spiris naming, skip link and localized close label ([4856dc2](https://github.com/simpel/bibi/commit/4856dc2246566b3c629dadc97572c6f64db0c456))
+* language and theme switchers in the startpage footer ([7ea7168](https://github.com/simpel/bibi/commit/7ea7168a0bbb31395b95521fe1e3c58b27bbcedc))
+
+
+### Bug Fixes
+
+* copy pass on the translation files and the startpage, no reassurance by negation, no enumeration chains, benefit before procedure ([e6d78b6](https://github.com/simpel/bibi/commit/e6d78b6d57cd280d4e94e628aee245b312d6437d))
+
 ## [5.3.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.2.0...@bibi/i18n-v5.3.0) (2026-11-29)
 
 

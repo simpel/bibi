@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.0](https://github.com/simpel/bibi/compare/@bibi/ui-v3.2.0...@bibi/ui-v3.3.0) (2026-11-30)
+
+
+### Features
+
+* footer settings and legal pages, filler and wording pass on all copy, Spiris naming, skip link and localized close label ([4856dc2](https://github.com/simpel/bibi/commit/4856dc2246566b3c629dadc97572c6f64db0c456))
+
 ## [3.2.0](https://github.com/simpel/bibi/compare/@bibi/ui-v3.1.1...@bibi/ui-v3.2.0) (2026-11-29)
 
 
