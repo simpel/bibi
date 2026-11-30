@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test";
 import { TOURS } from "../src/components/tour/tour-defs";
 import { gotoApp } from "./goto-app";
 import { openMagicLink } from "./mailbox";
-import { completeProfile, nameOrganization } from "./welcome-steps";
+import { completeProfile, fillAboutStep, nameOrganization } from "./welcome-steps";
 
 export type Credentials = { name: string; email: string };
 
@@ -48,6 +48,7 @@ export async function createOrganization({ page, name }: PageInput & { name: str
   const slug = await nameOrganization({ page, name });
   await completeProfile({ page, slug });
   await expect(page).toHaveURL(new RegExp(`/sv/${slug}/welcome/setup/organization$`));
+  await fillAboutStep({ page });
   await page.getByLabel("Den här adressen är också vår första anläggning").uncheck();
   await page.getByRole("button", { name: "Fortsätt" }).click();
   await expect(page).toHaveURL(new RegExp(`/sv/${slug}/welcome/setup/kind$`));

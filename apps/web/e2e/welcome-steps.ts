@@ -26,3 +26,36 @@ export async function completeProfile({ page, slug }: WelcomePageInput & { slug:
   await page.getByLabel("Telefon").fill("+46 70 123 45 67");
   await page.getByRole("button", { name: "Fortsätt" }).click();
 }
+
+/** A 1x1 PNG, the smallest file the logo upload accepts. */
+const LOGO_PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+/**
+ * The About step requires every field and the logo. Fills them with test values; the phone and
+ * the sign-up email may already be prefilled, so only empty inputs are written.
+ */
+export async function fillAboutStep({ page }: WelcomePageInput) {
+  const fields = [
+    ["Juridiskt namn", "E2E AB"],
+    ["Organisationsnummer", "556000-0000"],
+    ["Gatuadress", "Storgatan 1"],
+    ["Postnummer", "411 01"],
+    ["Ort", "Göteborg"],
+    ["Webbplats", "https://example.test"],
+    ["E-post", "info@example.test"],
+    ["Telefon", "+46 70 123 45 67"],
+  ] as const;
+  for (const [label, value] of fields) {
+    const input = page.getByLabel(label, { exact: true });
+    if ((await input.inputValue()) === "" || label === "Telefon") await input.fill(value);
+  }
+  await page.locator('input[type="file"]').first().setInputFiles({
+    name: "logo.png",
+    mimeType: "image/png",
+    buffer: LOGO_PNG,
+  });
+  await expect(page.getByRole("button", { name: "Byt bild" })).toBeVisible({ timeout: 15_000 });
+}

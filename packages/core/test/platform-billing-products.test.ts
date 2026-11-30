@@ -3,6 +3,7 @@ import { BILLING_PLAN } from "../src/index";
 import { toProductRows } from "../src/platform/billing/product-operations";
 import { provisionPrices } from "../src/platform/billing/provision-prices";
 import { unwrap } from "./helpers";
+import { useStripeEnv } from "./stripe-gateway-helpers";
 
 type PriceInput = { id: string; lookupKey: string; amount: number; interval?: string };
 
@@ -37,6 +38,8 @@ describe("toProductRows (Stripe is the source of truth)", () => {
     expect(rows[1]?.interval).toBe("YEAR");
   });
 });
+
+useStripeEnv();
 
 describe("provisionPrices", () => {
   afterEach(() => vi.unstubAllGlobals());
