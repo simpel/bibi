@@ -414,8 +414,8 @@
       },
       "setup": {
         "title": "Create my first version",
-        "request": "Nothing is saved until you approve. You can change all of it later by asking the assistant, or in Settings and Pipeline.",
-        "archiveNote": "If you already have statuses or states that are not in this version, they are archived, not deleted.",
+        "request": "You approve first, then everything is saved. You can change all of it later by asking the assistant, or in Settings and Pipeline.",
+        "archiveNote": "If you already have statuses or states that are not in this version, they are archived.",
         "accepted": "Your first version is saved. Opening your board.",
         "rejected": "Not saved. Tell the assistant what to change.",
         "approve": "Create my first version",
@@ -460,7 +460,7 @@
     "stop": "Stop",
     "scrollToLatest": "Scroll to the newest message",
     "emptyTitle": "What can I help you with?",
-    "emptyDescription": "I can search, show and propose changes. Changes always need your approval.",
+    "emptyDescription": "I search, show and propose changes. You approve every change.",
     "loadingConversation": "Loading the conversation...",
     "skills": {
       "label": "Skills",
@@ -997,7 +997,7 @@
   },
   "integration": {
     "title": "Integrations",
-    "description": "Connect Bibi to the services behind your invoices and payments. Each section is one purpose.",
+    "description": "Connect Bibi to the services behind your invoices and payments.",
     "ledgerDescription": "Invoices, deposit invoices and credit notes are made in your accounting system, and payments booked there come back to Bibi. You use one accounting system at a time.",
     "paymentsDescription": "Take card payments with your own Stripe account and Swish payments with your own Swish number.",
     "ledgerSwitch": "{connected} keeps your books. To use {others} instead, disconnect {connected} first. Invoices already raised there stay there.",
@@ -1160,7 +1160,7 @@
         },
         "FORTNOX": {
           "title": "Connect Fortnox",
-          "intro": "Bibi raises invoices and books payments in your Fortnox company. You approve the connection in Fortnox, and Bibi never sees your password.",
+          "intro": "Bibi raises invoices and books payments in your Fortnox company. You approve the connection in Fortnox.",
           "needs": {
             "1": "A Fortnox company where you sign in as an administrator. Only an administrator can approve the connection.",
             "2": "An integration licence for the company. Fortnox sells it as an add-on, and an administrator turns it on under user administration in Fortnox.",
@@ -1169,7 +1169,7 @@
         },
         "VISMA": {
           "title": "Connect Spiris (Visma eEkonomi)",
-          "intro": "Bibi raises invoices and books payments in your Spiris company. You approve the connection in Spiris, and Bibi never sees your password.",
+          "intro": "Bibi raises invoices and books payments in your Spiris company. You approve the connection in Spiris.",
           "needs": {
             "1": "A Spiris company that is active and has finished its startup guide. Until then Spiris refuses the connection.",
             "2": "A user who can sign in to that company and approve the connection.",

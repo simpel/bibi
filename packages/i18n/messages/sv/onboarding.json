@@ -110,7 +110,7 @@
       "spaces": {
         "title": "Lokaler & rum",
         "description": "Mötesrum, salar och ytor som kan reserveras.",
-        "later": "Du kan lägga till, byta namn på eller ta bort lokaler när som helst under Inställningar → Typer.",
+        "later": "Du kan ändra lokalerna när som helst under Inställningar → Typer.",
         "placeholder": "Lägg till en lokal (t.ex. Styrelserum, Stora salen)…"
       },
       "food": {
@@ -128,7 +128,7 @@
       "bookable": {
         "title": "Lokaler & rum",
         "description": "Mötesrum, salar och ytor som kan reserveras.",
-        "later": "Du kan lägga till, byta namn på eller ta bort dessa när som helst under Inställningar → Typer.",
+        "later": "Du kan ändra dem när som helst under Inställningar → Typer.",
         "placeholder": "Lägg till lokal…"
       },
       "sellable": {
@@ -141,7 +141,7 @@
       "remove": "Ta bort",
       "review": {
         "title": "Så här ser er uppsättning ut",
-        "description": "Kontrollera att allt stämmer. Inget sparas förrän du aktiverar.",
+        "description": "Kontrollera att allt stämmer. Allt sparas när du aktiverar.",
         "spaces": "Lokaler & rum",
         "food": "Mat & dryck",
         "extras": "Utrustning & tillval",
@@ -170,7 +170,7 @@
       },
       "experience-centre": {
         "name": "Upplevelsecenter",
-        "example": "Hallar, guidade turer, grupper och mat"
+        "example": "Hallar, workshops, grupper och mat"
       },
       "museum": {
         "name": "Museum",
@@ -296,7 +296,7 @@
     },
     "archiveRetention": {
       "label": "Spara arkiverade poster i (dagar)",
-      "hint": "Arkiverade poster raderas för gott efter så här många dagar, mellan 1 och 180. Pengaposter som fakturor och betalningar raderas aldrig.",
+      "hint": "Arkiverade poster raderas för gott efter så här många dagar, mellan 1 och 180. Pengaposter som fakturor och betalningar behålls.",
       "saved": "Arkivperioden har sparats.",
       "readOnly": "Du kan se den här inställningen men inte ändra den."
     },
@@ -486,7 +486,7 @@
       },
       "runSheet": {
         "title": "Skicka ett körschema",
-        "description": "Skicka en boknings körschema till ett ansvar, till exempel köket."
+        "description": "Skicka bokningens körschema till ett ansvar, till exempel köket."
       },
       "examples": {
         "title": "Ta bort exempelbokningarna",

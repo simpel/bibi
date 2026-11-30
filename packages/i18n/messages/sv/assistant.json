@@ -414,8 +414,8 @@
       },
       "setup": {
         "title": "Skapa min första version",
-        "request": "Inget sparas förrän du godkänner. Du kan ändra allt senare genom att fråga assistenten, eller i Inställningar och Pipeline.",
-        "archiveNote": "Om du redan har bokningsstatusar eller tillstånd som inte finns i den här versionen arkiveras de, de tas inte bort.",
+        "request": "Du godkänner först, sedan sparas allt. Du kan ändra allt senare genom att fråga assistenten, eller i Inställningar och Pipeline.",
+        "archiveNote": "Om du redan har bokningsstatusar eller tillstånd som inte finns i den här versionen arkiveras de.",
         "accepted": "Din första version är sparad. Öppnar din tavla.",
         "rejected": "Inte sparat. Berätta för assistenten vad som ska ändras.",
         "approve": "Skapa min första version",
@@ -460,7 +460,7 @@
     "stop": "Stoppa",
     "scrollToLatest": "Skrolla till senaste meddelandet",
     "emptyTitle": "Vad kan jag hjälpa dig med?",
-    "emptyDescription": "Jag kan söka, visa och föreslå ändringar. Ändringar kräver alltid ditt godkännande.",
+    "emptyDescription": "Jag söker, visar och föreslår ändringar. Du godkänner varje ändring.",
     "loadingConversation": "Laddar konversationen...",
     "skills": {
       "label": "Färdigheter",
@@ -997,7 +997,7 @@
   },
   "integration": {
     "title": "Integrationer",
-    "description": "Anslut Bibi till tjänsterna bakom era fakturor och betalningar. Varje avsnitt har ett eget syfte.",
+    "description": "Anslut Bibi till tjänsterna bakom era fakturor och betalningar.",
     "ledgerDescription": "Fakturor, förskottsfakturor och kreditnotor skapas i ert bokföringssystem, och betalningar som bokförs där kommer tillbaka till Bibi. Ni använder ett bokföringssystem i taget.",
     "paymentsDescription": "Ta emot kortbetalningar med ert eget Stripe-konto och Swish-betalningar med ert eget Swish-nummer.",
     "ledgerSwitch": "{connected} sköter er bokföring. För att använda {others} i stället kopplar ni först från {connected}. Fakturor som redan skapats där ligger kvar där.",
@@ -1160,7 +1160,7 @@
         },
         "FORTNOX": {
           "title": "Anslut Fortnox",
-          "intro": "Bibi skapar fakturor och bokför betalningar i ert Fortnox-företag. Ni godkänner anslutningen i Fortnox, och Bibi ser aldrig ert lösenord.",
+          "intro": "Bibi skapar fakturor och bokför betalningar i ert Fortnox-företag. Ni godkänner anslutningen i Fortnox.",
           "needs": {
             "1": "Ett Fortnox-företag där ni loggar in som administratör. Bara en administratör kan godkänna anslutningen.",
             "2": "En integrationslicens för företaget. Fortnox säljer den som tillägg, och en administratör slår på den under användaradministration i Fortnox.",
@@ -1169,7 +1169,7 @@
         },
         "VISMA": {
           "title": "Anslut Spiris (Visma eEkonomi)",
-          "intro": "Bibi skapar fakturor och bokför betalningar i ert Spiris-företag. Ni godkänner anslutningen i Spiris, och Bibi ser aldrig ert lösenord.",
+          "intro": "Bibi skapar fakturor och bokför betalningar i ert Spiris-företag. Ni godkänner anslutningen i Spiris.",
           "needs": {
             "1": "Ett Spiris-företag som är aktivt och har gjort klart sin startguide. Innan dess nekar Spiris anslutningen.",
             "2": "En användare som kan logga in i företaget och godkänna anslutningen.",

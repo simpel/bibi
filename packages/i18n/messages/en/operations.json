@@ -101,7 +101,7 @@
     "moveLeft": "Move left",
     "moveRight": "Move right",
     "remove": "Remove column",
-    "removeConfirm": "Remove the column {name}? Its statuses move to \"Not on this board\". No order changes.",
+    "removeConfirm": "Remove the column {name}? Its statuses move to \"Not on this board\".",
     "fields": {
       "name": "Name"
     },
@@ -119,7 +119,7 @@
   "orderStatus": {
     "singular": "Status",
     "plural": "Statuses",
-    "listDescription": "Your own statuses for orders, in board order. The flags decide what the system does; nothing else about a status is fixed. You need one entry status and at least one status that ends the order.",
+    "listDescription": "Your own statuses for orders, in board order. The flags decide what the system does. You need one entry status and at least one status that ends the order.",
     "create": "Create status",
     "edit": "Edit status",
     "createDescription": "Name the status, pick a color and choose what it does.",
@@ -727,7 +727,7 @@
       "title": "Notification"
     },
     "empty": "No notifications yet",
-    "emptyDescription": "You are told here when you are assigned an order, sent a run sheet, or when an order you answer for or follow changes status or gets paid.",
+    "emptyDescription": "Everything that concerns you on orders you answer for or follow shows up here.",
     "deleteTitle": "Delete {count, plural, one {notification} other {# notifications}}",
     "deleteConfirm": "{count, plural, one {The notification is} other {The notifications are}} deleted for good. This only affects your own notifications.",
     "deleted": "{count, plural, one {Notification deleted} other {# notifications deleted}}"

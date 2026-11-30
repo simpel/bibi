@@ -34,13 +34,13 @@
       "adminTitle": "Your free trial has ended",
       "adminDescription": "We hope Bibi has been a good help! Pick a plan to carry on – everything you have set up is right where you left it.",
       "memberTitle": "Your free trial has ended",
-      "memberDescription": "Bibi is paused until an admin in your organization picks a plan. Don't worry, everything you have done is saved.",
+      "memberDescription": "Bibi is paused until an admin in your organization picks a plan. Everything you have done is saved.",
       "remind": "Remind your admin",
       "reminding": "Sending a reminder…",
       "reminded": "Your admins have been told. Thanks for the nudge!",
       "alreadyReminded": "Your admins have already been reminded. They'll be with you soon.",
       "trialTitle": "Pick a plan",
-      "trialDescription": "Pay now and keep going without a break. Nothing is charged until your free trial ends.",
+      "trialDescription": "Pay now and keep going without a break. The first charge comes when your free trial ends.",
       "notNow": "Not now"
     },
     "trial": {
@@ -56,7 +56,7 @@
       "title": "Thank you!",
       "finishing": "Finishing your payment…",
       "paid": "Your subscription is active. Everything you have set up is right where you left it.",
-      "paidInTrial": "Your plan is set. Nothing is charged until your free trial ends.",
+      "paidInTrial": "Your plan is set. The first charge comes when your free trial ends.",
       "continue": "Continue to Bibi"
     },
     "settings": {
@@ -71,7 +71,7 @@
       "readOnly": "Only admins can change billing.",
       "addPaymentDetails": "Add payment details",
       "addPaymentTitle": "Choose your plan",
-      "addPaymentDescription": "Nothing is charged until your free trial ends.",
+      "addPaymentDescription": "The first charge comes when your free trial ends.",
       "manage": "Manage billing",
       "openingPortal": "Opening Stripe…",
       "redirecting": "Taking you to Stripe…",
@@ -465,7 +465,7 @@
       "decline": "Record that the customer declined version {version}?",
       "expire": "Expire version {version}? The customer can no longer accept it.",
       "choose": "Record that the customer chose version {version}? The order is restored to what this quote offered and the newer quote is marked declined.",
-      "reopen": "Set version {version} as the current quote? The order goes back to what this quote offered, and the newer sent version is marked as replaced. Nothing is accepted yet."
+      "reopen": "Set version {version} as the current quote? The order goes back to what this quote offered, and the newer sent version is marked as replaced. The customer accepts when they reply."
     },
     "statuses": {
       "DRAFT": "Draft",
@@ -577,7 +577,7 @@
     "plural": "Payments",
     "empty": "No payments requested yet.",
     "request": "Request payment",
-    "requestDescription": "The customer gets a pay link and pays with the methods you have connected, such as card or Swish. The money goes straight to you.",
+    "requestDescription": "The customer gets a pay link and pays straight to you.",
     "created": "The payment has been requested.",
     "openLink": "Open payment link",
     "public": {
@@ -728,7 +728,7 @@
       "defaultDescription": "Deposit",
       "submit": "Request deposit",
       "created": "The deposit has been requested.",
-      "linkReady": "Send the link to the customer. The customer pays without an account.",
+      "linkReady": "Send the link to the customer, who pays right on the page.",
       "link": "Payment link",
       "copy": "Copy the link",
       "copied": "The link has been copied.",

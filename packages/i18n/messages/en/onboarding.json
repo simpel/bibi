@@ -110,7 +110,7 @@
       "spaces": {
         "title": "Spaces & rooms",
         "description": "The rooms, halls, and areas available to reserve.",
-        "later": "You can add, rename, or remove spaces any time in Settings → Types.",
+        "later": "You can edit your spaces any time in Settings → Types.",
         "placeholder": "Add a space or room (e.g. Boardroom, Main Hall)…"
       },
       "food": {
@@ -128,7 +128,7 @@
       "bookable": {
         "title": "Spaces & rooms",
         "description": "The rooms, halls, and areas available to reserve.",
-        "later": "You can add, rename or remove these any time in Settings → Types.",
+        "later": "You can edit them any time in Settings → Types.",
         "placeholder": "Add a space…"
       },
       "sellable": {
@@ -141,7 +141,7 @@
       "remove": "Remove",
       "review": {
         "title": "Here's your setup",
-        "description": "Check that everything looks right. Nothing is saved until you activate.",
+        "description": "Check that everything looks right. Everything is saved when you activate.",
         "spaces": "Spaces & rooms",
         "food": "Food & beverage",
         "extras": "Equipment & extras",
@@ -170,7 +170,7 @@
       },
       "experience-centre": {
         "name": "Experience centre",
-        "example": "Halls, guided tours, groups and food"
+        "example": "Halls, workshops, groups and food"
       },
       "museum": {
         "name": "Museum",
@@ -296,7 +296,7 @@
     },
     "archiveRetention": {
       "label": "Keep archived records for (days)",
-      "hint": "Archived records are deleted for good after this many days, between 1 and 180. Money records such as invoices and payments are never deleted.",
+      "hint": "Archived records are deleted for good after this many days, between 1 and 180. Money records such as invoices and payments are kept.",
       "saved": "The archive period has been saved.",
       "readOnly": "You can view this setting but not change it."
     },

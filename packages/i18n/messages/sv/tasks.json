@@ -3,7 +3,7 @@
     "name": "Uppgift",
     "plural": "Uppgifter",
     "create": "Skapa uppgift",
-    "createDescription": "Ett platsbesök, en provsmakning, en deadline eller en anteckning till dig själv. Bara typen krävs. En uppgift kan nämna rum och lägga dem åt sidan, men är aldrig en bokning.",
+    "createDescription": "Ett platsbesök, en provsmakning, en deadline eller en anteckning till dig själv. Bara typen krävs. En uppgift kan nämna rum och lägga dem åt sidan.",
     "listDescription": "Platsbesök, provsmakningar, deadlines och anteckningar, med eller utan kund och tid, före eller vid sidan av en bokning.",
     "created": "Uppgiften skapades",
     "updated": "Uppgiften sparades",
@@ -89,7 +89,7 @@
     "calendar": {
       "lane": "Uppgifter",
       "legend": "Uppgift",
-      "legendText": "Inramad: en uppgift eller ett rum den håller, aldrig en bokning"
+      "legendText": "Inramad: en uppgift eller ett rum den håller"
     },
     "slot": {
       "createTask": "Skapa uppgift"

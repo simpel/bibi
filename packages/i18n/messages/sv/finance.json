@@ -34,13 +34,13 @@
       "adminTitle": "Provperioden är slut",
       "adminDescription": "Vi hoppas att Bibi har varit till hjälp! Välj en plan för att fortsätta – allt ni har satt upp finns kvar precis där ni lämnade det.",
       "memberTitle": "Provperioden är slut",
-      "memberDescription": "Bibi är pausat tills en admin i er organisation väljer en plan. Ingen fara, allt du har gjort är sparat.",
+      "memberDescription": "Bibi är pausat tills en admin i er organisation väljer en plan. Allt du har gjort är sparat.",
       "remind": "Påminn din admin",
       "reminding": "Skickar en påminnelse…",
       "reminded": "Era admins har fått veta. Tack för knuffen!",
       "alreadyReminded": "Era admins har redan blivit påminda. De är snart med er.",
       "trialTitle": "Välj en plan",
-      "trialDescription": "Betala nu så fortsätter ni utan avbrott. Inget dras förrän provperioden är slut.",
+      "trialDescription": "Betala nu så fortsätter ni utan avbrott. Första dragningen sker när provperioden är slut.",
       "notNow": "Inte nu"
     },
     "trial": {
@@ -56,7 +56,7 @@
       "title": "Tack!",
       "finishing": "Slutför din betalning…",
       "paid": "Ditt abonnemang är aktivt. Allt du har satt upp finns kvar precis där du lämnade det.",
-      "paidInTrial": "Din plan är vald. Inget dras förrän din provperiod är slut.",
+      "paidInTrial": "Din plan är vald. Första dragningen sker när din provperiod är slut.",
       "continue": "Fortsätt till Bibi"
     },
     "settings": {
@@ -71,7 +71,7 @@
       "readOnly": "Bara admins kan ändra faktureringen.",
       "addPaymentDetails": "Lägg till betalningsuppgifter",
       "addPaymentTitle": "Välj er plan",
-      "addPaymentDescription": "Inget dras förrän provperioden är slut.",
+      "addPaymentDescription": "Första dragningen sker när provperioden är slut.",
       "manage": "Hantera fakturering",
       "openingPortal": "Öppnar Stripe…",
       "redirecting": "Skickar dig till Stripe…",
@@ -465,7 +465,7 @@
       "decline": "Registrera att kunden avböjde version {version}?",
       "expire": "Låta version {version} gå ut? Kunden kan inte längre acceptera den.",
       "choose": "Registrera att kunden valde version {version}? Bokningen återställs till det offerten erbjöd och den nyare offerten markeras som avböjd.",
-      "reopen": "Göra version {version} till den aktuella offerten? Bokningen går tillbaka till det offerten erbjöd och den nyare skickade versionen markeras som ersatt. Inget godkänns än."
+      "reopen": "Göra version {version} till den aktuella offerten? Bokningen går tillbaka till det offerten erbjöd och den nyare skickade versionen markeras som ersatt. Kunden godkänner först när hen svarar."
     },
     "statuses": {
       "DRAFT": "Utkast",
@@ -577,7 +577,7 @@
     "plural": "Betalningar",
     "empty": "Inga betalningar begärda ännu.",
     "request": "Begär betalning",
-    "requestDescription": "Kunden får en betallänk och betalar med de betalsätt ni har kopplat, till exempel kort eller Swish. Pengarna går direkt till er.",
+    "requestDescription": "Kunden får en betallänk och betalar direkt till er.",
     "created": "Betalningen har begärts.",
     "openLink": "Öppna betalningslänken",
     "public": {
@@ -728,7 +728,7 @@
       "defaultDescription": "Förskott",
       "submit": "Begär förskott",
       "created": "Förskottet har begärts.",
-      "linkReady": "Skicka länken till kunden. Kunden betalar utan konto.",
+      "linkReady": "Skicka länken till kunden, som betalar direkt på sidan.",
       "link": "Betalningslänk",
       "copy": "Kopiera länken",
       "copied": "Länken har kopierats.",

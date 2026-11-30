@@ -69,7 +69,7 @@
       "config": {
         "title": "Stripe settings",
         "configured": "Ready: organizations pay after their trial.",
-        "notConfigured": "Paste Bibi's Stripe secret key and save. Until then no organization is asked to pay.",
+        "notConfigured": "Paste Bibi's secret Stripe key and save, and organizations pay after the trial.",
         "live": "Live mode",
         "test": "Test mode (sandbox)",
         "secretKey": "Secret key",

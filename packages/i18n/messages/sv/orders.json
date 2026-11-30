@@ -119,7 +119,7 @@
     "titleUpdated": "Titeln har uppdaterats.",
     "details": "Detaljer",
     "changeStatus": "Byt bokningsstatus",
-    "changeStatusDescription": "Flytta bokningen till en av de bokningsstatusar som organisationen tillåter från nuvarande bokningsstatus. Vissa bokningsstatusar kräver en anledning eller en ansvarig, och en avslutande bokningsstatus frigör bokningens lokaler och resurser.",
+    "changeStatusDescription": "Flytta bokningen till en av de bokningsstatusar som organisationen tillåter härifrån. En avslutande bokningsstatus frigör bokningens lokaler och resurser.",
     "statusChanged": "Bokningsstatusen har ändrats.",
     "closedNotice": "{status} {date} · Bokningen är stängd och kan inte ändras. Fakturor, betalningar och kommentarer fungerar som vanligt.",
     "transitionRefused": "Er organisation tillåter inte den här flytten.",
@@ -130,7 +130,7 @@
     "export": "Exportera",
     "exported": "Bokningen har exporterats.",
     "empty": "Inga bokningar ännu.",
-    "emptyDescription": "Skapa ditt första bokning.",
+    "emptyDescription": "Skapa din första bokning.",
     "noTypes": "Det finns inga bokningstyper ännu. Skapa en typ först.",
     "goToTypes": "Gå till typer",
     "fields": {
@@ -193,7 +193,7 @@
       "trigger": {
         "MANUAL": "För hand",
         "QUOTE_EVENT": "Av en offerthändelse",
-        "TEMPLATE": "Från ett färdigt bokning",
+        "TEMPLATE": "Från en färdig bokning",
         "SYSTEM": "Av systemet"
       },
       "warnings": {
@@ -295,7 +295,7 @@
   },
   "orderIntake": {
     "title": "Skapa bokning",
-    "description": "Vem som frågar, när och hur många, sedan en bokningsmall eller en engångsbokning. Inget sparas förrän du skapar.",
+    "description": "Vem som frågar, när och hur många, sedan en bokningsmall eller en engångsbokning. Allt sparas när du skapar.",
     "fromMessage": "Från meddelandet från {sender}",
     "change": "Ändra",
     "back": "Tillbaka",
@@ -450,7 +450,7 @@
     "review": {
       "title": "Granska bokningen",
       "header": "{customer} · {period} · {guests, plural, one {# gäst} other {# gäster}}",
-      "nothingSaved": "Inget sparas förrän du skapar bokningen.",
+      "nothingSaved": "Allt sparas när du skapar bokningen.",
       "orderType": "Bokningstyp",
       "addLine": "+ Lägg till rad",
       "note": "Anteckningar om bokningen",
@@ -476,7 +476,7 @@
     "line": {
       "addTitle": "Lägg till rad",
       "editTitle": "Ändra rad",
-      "description": "Inget sparas förrän du skapar bokningen.",
+      "description": "Allt sparas när du skapar bokningen.",
       "searchPlaceholder": "Sök bland artiklar av alla typer",
       "itemsHidden": "Du får inte se artiklar. Lägg till en fritextrad i stället.",
       "noItems": "Ingen artikel matchar.",
@@ -518,7 +518,7 @@
       "clashCanSave": "Du kan ändå spara; raden förbokas och visas som blockerad.",
       "remove": "Ta bort raden",
       "removeTitle": "Ta bort {name}?",
-      "removeDescription": "Raden tas bort från bokningen. Inget sparas förrän du skapar bokningen.",
+      "removeDescription": "Raden tas bort från bokningen när du skapar bokningen.",
       "add": "Lägg till rad",
       "addOns": "Tillägg",
       "addOn": "Tillägg",
@@ -625,7 +625,7 @@
     },
     "replace": {
       "title": "Ersätta {count, plural, one {# rad} other {# rader}}?",
-      "description": "Rader slås inte ihop: bokningen börjar om från det du valde nu.",
+      "description": "Bokningen börjar om från det du valde nu.",
       "replace": "Ersätt"
     },
     "build": {
@@ -679,7 +679,7 @@
     "linesEmpty": "Inga rader än. Lägg till den första.",
     "editLine": "Redigera rad",
     "lineDialogDescription": "Vad raden är, när den börjar och hur många.",
-    "removeLineConfirm": "Ta bort ”{name}” från bokningsmallen? Bokningar som redan skapats från den ändras inte.",
+    "removeLineConfirm": "Ta bort ”{name}” från bokningsmallen? Redan skapade bokningar behåller sin rad.",
     "lineRemoved": "Raden har tagits bort",
     "singular": "Bokningsmall",
     "plural": "Bokningsmallar",
@@ -687,9 +687,9 @@
     "create": "Skapa bokningsmall",
     "edit": "Redigera bokningsmall",
     "createDescription": "Ge det ett namn, välj bokningstyp och startstatus och lägg sedan till raderna.",
-    "editDescription": "Ändra bokningsmallen. Bokningar som redan skapats från den ändras inte.",
+    "editDescription": "Ändra bokningsmallen. Redan skapade bokningar behåller sina rader.",
     "archive": "Arkivera",
-    "archiveConfirm": "Arkivera \"{name}\"? Bokningar som redan skapats från det ändras inte.",
+    "archiveConfirm": "Arkivera \"{name}\"? Redan skapade bokningar finns kvar.",
     "archived": "Bokningsmall arkiverad",
     "created": "Bokningsmall skapad",
     "updated": "Bokningsmall sparad",
@@ -838,7 +838,7 @@
         "description": "{line}: resursen är blockerad {period}"
       },
       "softOverlap": {
-        "title": "Preliminärbokad av ett annat bokning",
+        "title": "Preliminärbokad av en annan bokning",
         "description": "{line}: {order} har den preliminärbokad {period}"
       },
       "selfOverlap": {
@@ -946,7 +946,7 @@
     "name": "Namnge version",
     "rename": "Byt namn på version",
     "nameTitle": "Namnge version {number}",
-    "nameHint": "En namngiven version är lätt att hitta och slås aldrig ihop med senare ändringar. Lämna tomt för att ta bort namnet.",
+    "nameHint": "En namngiven version är lätt att hitta och ligger kvar när senare ändringar slås ihop. Lämna tomt för att ta bort namnet.",
     "named": "Versionen har sparats.",
     "dialogDescription": "Det som ändrats i bokningen sedan den här versionen. En återställning gör precis detta ogjort.",
     "loadFailed": "Versionen kunde inte hämtas. Försök igen.",

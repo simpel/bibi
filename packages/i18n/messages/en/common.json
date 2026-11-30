@@ -106,7 +106,7 @@
       "rename": "Rename “{name}”",
       "renameTitle": "Rename view",
       "delete": "Delete “{name}”",
-      "deleteDescription": "The view “{name}” is deleted for you. No bookings or other data change.",
+      "deleteDescription": "The view “{name}” is deleted for you.",
       "deleteConfirm": "Delete view",
       "remove": "Remove “{name}”",
       "removeDescription": "“{name}” is removed from your views. Reset views brings it back.",
@@ -486,8 +486,8 @@
   },
   "site": {
     "brand": "Bibi",
-    "metaTitle": "Bibi – the whole visit, from guided tour to dinner",
-    "metaDescription": "One system for group visits, meetings, food and drink, and the restaurant's tables. Swish, card or invoice to your Fortnox or Visma. {amount} a month excl. VAT, {trialDays} days free.",
+    "metaTitle": "Bibi – the whole visit, from workshop to dinner",
+    "metaDescription": "One system for group visits, meetings, food and drink, and the restaurant's tables. Payments are booked in your accounting software. {amount} a month excl. VAT, {trialDays} days free.",
     "login": "Log in",
     "signUp": "Start free trial",
     "toApp": "To the app",
@@ -502,53 +502,52 @@
       "price": "Price"
     },
     "hero": {
-      "eyebrow": "For the visitor and hospitality industry, from guided tour to dinner",
       "heading": "The whole visit. One system.",
-      "lead": "The tour, the lunch, the meeting room and tonight's tables share one calendar and the same lists. The customer pays by Swish, card or invoice, and the money goes to your Fortnox or Visma.",
+      "lead": "The workshop, the lunch, the meeting room and tonight's tables in one place. The customer pays through a link and the bookkeeping follows.",
       "seePrice": "See the price",
-      "trialNote": "{trialDays} days free, then {amount} a month excl. VAT. No sales call, no demo needed.",
+      "trialNote": "{trialDays} days free, then {amount} a month excl. VAT.",
       "offer": "Launch offer: {firstYear} % off your first year"
     },
     "highlights": {
       "overview": {
         "title": "Everything going on, in one view",
-        "body": "Tours, lunches, meeting rooms and tables on one calendar, with the status of every order and who is responsible."
+        "body": "Everyone sees the same day. Every booking has a status and an owner."
       },
       "finance": {
         "title": "From quote to paid",
-        "body": "Send a quote or a payment link, take Swish or card, and invoice through your Fortnox or Visma. Deposits, refunds and credit notes too."
+        "body": "The customer gets a link and pays. Invoices and deposits are booked in your accounting software, and refunds follow."
       },
       "assistant": {
         "title": "Ask the assistant",
-        "body": "Ask what is on tomorrow, book a visit or move a lunch in plain words. Nothing is saved until you approve it."
+        "body": "Ask what is happening tomorrow or request a change, in plain words."
       }
     },
     "features": {
       "visit": {
         "eyebrow": "Group visits and meetings",
         "title": "The whole visit in one order",
-        "body": "Book the guided tour, lunch and a room for the group in one step. Send a quote the customer accepts on a link, or a payment link for Swish or card."
+        "body": "Workshop, lunch and room are booked in one step. The customer accepts the quote and pays through a link."
       },
       "day": {
         "eyebrow": "The day",
         "title": "The whole day on one page",
-        "body": "The group's tour, their lunch and tonight's restaurant sit side by side, each with its own status, so everyone sees the same day."
+        "body": "Everyone sees the same day: the workshop, the lunch and tonight's restaurant, each with its own status."
       },
       "restaurant": {
         "eyebrow": "The restaurant",
         "title": "Tonight's tables, booked on your own page",
-        "body": "Guests book on your own page and land on the floor plan next to the day's visits, and they change or cancel from the link in their email."
+        "body": "It all runs by itself. Guests book on your page, land straight in tonight's overview and handle their own changes."
       },
       "assistant": {
         "eyebrow": "The assistant",
         "title": "Ask how the day looks",
-        "body": "The assistant answers and proposes bookings with your permissions, and nothing changes until you approve."
+        "body": "The assistant proposes bookings within your permissions."
       }
     },
     "price": {
       "eyebrow": "Price",
       "title": "One price, out in the open",
-      "lead": "No sales call, no demo and no quote. Start today and pay when you want to continue.",
+      "lead": "Start today and pay when you want to continue.",
       "amount": "{amount}",
       "unit": "a month, excl. VAT",
       "facts": {
@@ -574,7 +573,7 @@
         "visit": {
           "lane": "Visits",
           "title": "Study visit, Northwind",
-          "meta": "Guided tour 10:00 · The Salon until 16:00 · 24 guests",
+          "meta": "Workshop 10:00 · The Salon until 16:00 · 24 guests",
           "status": "Confirmed"
         },
         "food": {
@@ -604,7 +603,7 @@
         "status": "Confirmed",
         "room": "The Salon, 09:00–16:00",
         "lunch": "Lunch, fish soup",
-        "activity": "Guided tour",
+        "activity": "Workshop",
         "guests": "24 guests",
         "total": "Total",
         "amount": "31 200 kr",
@@ -851,7 +850,7 @@
   "helpHints": {
     "assistantApproval": {
       "title": "The assistant proposes, you decide",
-      "text": "Nothing changes until you approve. The proposal is only valid for a short time, and once it runs out you can ask the assistant to propose it again."
+      "text": "You approve every change. The proposal is only valid for a short time, and once it runs out you can ask the assistant to propose it again."
     },
     "dashboard": {
       "title": "How to read Workload",
@@ -994,7 +993,7 @@
     "item-type": {
       "sections": {
         "title": "What the sections do",
-        "body": "Each section you switch on adds a whole part to every item of this type: Pricing adds price and VAT, Availability makes the item bookable, Room layouts adds capacity per layout, Bundle lets it contain other items and Customisations adds option groups. You can add more later, but a section cannot be switched off while items have data in it."
+        "body": "Each section you switch on gives items of this type more fields, such as price, bookability or option groups. You can switch on more later, but a section cannot be switched off while items have data in it."
       }
     },
     "run-sheet-definition": {

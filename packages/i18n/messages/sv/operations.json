@@ -12,7 +12,7 @@
     "noDueTime": "Ingen tid",
     "quantity": "{count, plural, one {# person} other {# personer}}",
     "moved": "Flyttad till {column}.",
-    "noMoves": "Det här bokningen kan inte flyttas till {column}.",
+    "noMoves": "Den här bokningen kan inte flyttas till {column}.",
     "noTaskMoves": "Uppgiften kan inte flyttas till {column}.",
     "picker": {
       "title": "Flytta till {column}",
@@ -101,7 +101,7 @@
     "moveLeft": "Flytta vänster",
     "moveRight": "Flytta höger",
     "remove": "Ta bort kolumnen",
-    "removeConfirm": "Ta bort kolumnen {name}? Dess bokningsstatusar hamnar under \"Inte på den här tavlan\". Inga bokningar ändras.",
+    "removeConfirm": "Ta bort kolumnen {name}? Dess bokningsstatusar hamnar under \"Inte på den här tavlan\".",
     "fields": {
       "name": "Namn"
     },
@@ -119,7 +119,7 @@
   "orderStatus": {
     "singular": "Bokningsstatus",
     "plural": "Bokningsstatusar",
-    "listDescription": "Era egna bokningsstatusar för bokningar, i tavlans ordning. Flaggorna avgör vad systemet gör; inget annat om en bokningsstatus är fast. Ni behöver en startstatus och minst en bokningsstatus som avslutar bokningen.",
+    "listDescription": "Era egna bokningsstatusar för bokningar, i tavlans ordning. Flaggorna avgör vad systemet gör. Ni behöver en startstatus och minst en bokningsstatus som avslutar bokningen.",
     "create": "Skapa bokningsstatus",
     "edit": "Redigera bokningsstatus",
     "createDescription": "Namnge bokningsstatusen, välj en färg och vad den gör.",
@@ -525,7 +525,7 @@
   },
   "inbox": {
     "title": "Inkorg",
-    "description": "Förfrågningar som kommit in via e-post, formulär eller API och som inte har något bokning än.",
+    "description": "Förfrågningar som kommit in via e-post, formulär eller API och som inte har någon bokning än.",
     "address": "Vidarebefordra er bokningsmejl till <code>{address}</code> så visas de här.",
     "noAddress": "Ingen inkorgsadress är inställd än, så e-post kan inte nå inkorgen.",
     "configureAddress": "Ställ in adress",
@@ -727,7 +727,7 @@
       "title": "Notis"
     },
     "empty": "Inga notiser än",
-    "emptyDescription": "Här får du veta när du blir ansvarig för en bokning, får ett körschema, eller när en bokning du ansvarar för eller följer byter status eller blir betalt.",
+    "emptyDescription": "Här samlas det som berör dig på bokningar du ansvarar för eller följer.",
     "deleteTitle": "Ta bort {count, plural, one {notisen} other {# notiser}}",
     "deleteConfirm": "{count, plural, one {Notisen tas} other {Notiserna tas}} bort för gott. Det gäller bara dina egna notiser.",
     "deleted": "{count, plural, one {Notisen borttagen} other {# notiser borttagna}}"

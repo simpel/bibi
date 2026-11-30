@@ -35,5 +35,21 @@ All user-facing copy adheres to a strict controlled vocabulary and an **Action-F
 3. **Key Parity:**
    - Every key in `messages/sv/<bundle>.json` must exist in `messages/en/<bundle>.json` with identical interpolation tokens (`{name}`, `{count, plural, ...}`).
 
+## Sentence structure (banned patterns)
+Copy states one concrete thing the reader gets. It does not answer a worry or cover every option. Two patterns are banned, in sv and en, on the public site and in the app:
+
+1. **Reassurance by negation:** a promise of absence ("No sales call, no demo", "Nothing changes until you approve"). Say what the user does instead ("You approve every change").
+2. **Enumeration plus consequence clause:** a list of every option followed by "and then" ("Swish, card or invoice, and the money goes to your Fortnox or Visma"). Name the one thing the reader gets ("The customer pays through a link").
+
+One claim per sentence, stated positively. A list is allowed only where the reader picks from it (a price table, an integrations list).
+
+## Benefit before procedure
+Copy that sells or introduces says what the reader gets, not the steps the product takes. Lead with the outcome in one short sentence, then at most one sentence of how, in the reader's words.
+
+- Not "Guests book on your own page and land on the floor plan next to the day's visits, and they change or cancel from the link in their email."
+- But "It all runs by itself. Guests book on your page, land straight in tonight's overview and handle their own changes."
+
+Where the steps are the content (support guides, tooltips, form help), describe them. This rule is for the public site, highlights, empty states and onboarding.
+
 ## Commands
 - `pnpm --filter @bibi/i18n test` – runs message key parity tests.

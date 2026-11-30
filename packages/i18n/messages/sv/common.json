@@ -106,7 +106,7 @@
       "rename": "Byt namn på ”{name}”",
       "renameTitle": "Byt namn på vy",
       "delete": "Radera ”{name}”",
-      "deleteDescription": "Vyn ”{name}” raderas för dig. Inga bokningar eller andra uppgifter ändras.",
+      "deleteDescription": "Vyn ”{name}” raderas för dig.",
       "deleteConfirm": "Radera vy",
       "remove": "Ta bort ”{name}”",
       "removeDescription": "”{name}” tas bort från dina vyer. Återställ vyer tar tillbaka den.",
@@ -486,8 +486,8 @@
   },
   "site": {
     "brand": "Bibi",
-    "metaTitle": "Bibi – hela besöket, från guidad tur till middag",
-    "metaDescription": "Ett system för gruppbesök, möten, mat och dryck och restaurangens bord. Swish, kort eller faktura till er Fortnox eller Visma. {amount} i månaden exkl. moms, {trialDays} dagar gratis.",
+    "metaTitle": "Bibi – hela besöket, från workshop till middag",
+    "metaDescription": "Ett system för gruppbesök, möten, mat och dryck och restaurangens bord. Betalningarna bokförs i ert bokföringsprogram. {amount} i månaden exkl. moms, {trialDays} dagar gratis.",
     "login": "Logga in",
     "signUp": "Testa gratis",
     "toApp": "Till appen",
@@ -502,53 +502,52 @@
       "price": "Pris"
     },
     "hero": {
-      "eyebrow": "För besöksnäringen, från guidad tur till middag",
       "heading": "Hela besöket. Ett system.",
-      "lead": "Turen, lunchen, mötesrummet och kvällens bord delar kalender och listor. Kunden betalar med Swish, kort eller faktura, och pengarna går till er Fortnox eller Visma.",
+      "lead": "Workshopen, lunchen, mötesrummet och kvällens bord på samma ställe. Kunden betalar via en länk och bokföringen följer med.",
       "seePrice": "Se priset",
-      "trialNote": "{trialDays} dagar gratis, sedan {amount} i månaden exkl. moms. Inget säljsamtal, ingen demo.",
+      "trialNote": "{trialDays} dagar gratis, sedan {amount} i månaden exkl. moms.",
       "offer": "Lanseringserbjudande: {firstYear} % rabatt första året"
     },
     "highlights": {
       "overview": {
         "title": "Allt som händer, i en vy",
-        "body": "Turer, luncher, mötesrum och bord i en kalender, med status och ansvarig för varje bokning."
+        "body": "Alla ser samma dag. Varje bokning har en status och en ansvarig."
       },
       "finance": {
         "title": "Från offert till betalt",
-        "body": "Skicka en offert eller en betallänk, ta betalt med Swish eller kort och fakturera via er Fortnox eller Visma. Även förskott, återbetalningar och kreditfakturor."
+        "body": "Kunden får en länk och betalar. Fakturor och förskott bokförs i ert bokföringsprogram, och återbetalningar följer med."
       },
       "assistant": {
         "title": "Fråga assistenten",
-        "body": "Fråga vad som händer i morgon, boka ett besök eller flytta en lunch med vanliga ord. Inget sparas förrän ni har godkänt."
+        "body": "Fråga vad som händer i morgon eller be om en ändring, med vanliga ord."
       }
     },
     "features": {
       "visit": {
         "eyebrow": "Gruppbesök och möten",
         "title": "Hela besöket i en bokning",
-        "body": "Boka guidad tur, lunch och en lokal för gruppen i ett steg. Skicka en offert som kunden godkänner via en länk, eller en betallänk för Swish eller kort."
+        "body": "Workshop, lunch och lokal bokas i ett steg. Kunden godkänner offerten och betalar via en länk."
       },
       "day": {
         "eyebrow": "Dagen",
         "title": "Hela dagen på en sida",
-        "body": "Gruppens tur, lunchen och kvällens restaurang ligger sida vid sida, var och en med sin status, så att alla ser samma dag."
+        "body": "Alla ser samma dag: workshopen, lunchen och kvällens restaurang, var och en med sin status."
       },
       "restaurant": {
         "eyebrow": "Restaurangen",
         "title": "Kvällens bord, bokade på er egen sida",
-        "body": "Gästerna bokar på er egen sida och hamnar på planritningen bredvid dagens besök, och de ändrar eller avbokar själva via länken i mejlet."
+        "body": "Allt sköter sig självt. Gästerna bokar på er sida, hamnar direkt i kvällens översikt och sköter sina egna ändringar."
       },
       "assistant": {
         "eyebrow": "Assistenten",
         "title": "Fråga hur dagen ser ut",
-        "body": "Assistenten svarar och föreslår bokningar med dina behörigheter, och ingenting ändras förrän du godkänner."
+        "body": "Assistenten föreslår bokningar utifrån dina behörigheter."
       }
     },
     "price": {
       "eyebrow": "Pris",
       "title": "Ett pris, öppet för alla",
-      "lead": "Inget säljsamtal, ingen demo och ingen offert. Börja i dag och betala när ni vill fortsätta.",
+      "lead": "Börja i dag och betala när ni vill fortsätta.",
       "amount": "{amount}",
       "unit": "i månaden, exkl. moms",
       "facts": {
@@ -574,7 +573,7 @@
         "visit": {
           "lane": "Besök",
           "title": "Studiebesök, Northwind",
-          "meta": "Guidad tur 10:00 · Salongen till 16:00 · 24 gäster",
+          "meta": "Workshop 10:00 · Salongen till 16:00 · 24 gäster",
           "status": "Bekräftad"
         },
         "food": {
@@ -604,7 +603,7 @@
         "status": "Bekräftad",
         "room": "Salongen, 09:00–16:00",
         "lunch": "Lunch, fisksoppa",
-        "activity": "Guidad tur",
+        "activity": "Workshop",
         "guests": "24 gäster",
         "total": "Totalt",
         "amount": "31 200 kr",
@@ -851,7 +850,7 @@
   "helpHints": {
     "assistantApproval": {
       "title": "Assistenten föreslår, du bestämmer",
-      "text": "Ingenting ändras förrän du godkänner. Förslaget gäller bara en stund, och när tiden gått ut får du be assistenten att föreslå det igen."
+      "text": "Du godkänner varje ändring. Förslaget gäller bara en stund, och när tiden gått ut får du be assistenten att föreslå det igen."
     },
     "dashboard": {
       "title": "Så läser du Arbetsbelastning",
@@ -994,7 +993,7 @@
     "item-type": {
       "sections": {
         "title": "Vad avsnitten gör",
-        "body": "Varje avsnitt du slår på lägger till en hel del hos varje artikel av typen: Priser lägger till pris och moms, Tillgänglighet gör artikeln bokningsbar, Rumsuppställningar lägger till kapacitet per uppställning, Paket låter den innehålla andra artiklar och Tillval lägger till valgrupper. Du kan lägga till fler senare, men ett avsnitt kan inte stängas av medan artiklar har data i det."
+        "body": "Varje avsnitt du slår på ger artiklarna av typen fler fält, till exempel pris, bokningsbarhet eller valgrupper. Du kan slå på fler senare, men ett avsnitt kan inte stängas av medan artiklar har data i det."
       }
     },
     "run-sheet-definition": {

@@ -39,7 +39,7 @@
       "email": "Email",
       "emailHint": "We send the confirmation and your booking link here.",
       "needsTitle": "Anything we should know?",
-      "needsHint": "Say how many in your party need each, never who. Leave the rest at 0.",
+      "needsHint": "Say how many in your party need each. Leave the rest at 0.",
       "needsLess": "Fewer: {name}",
       "needsMore": "More: {name}",
       "note": "Message to the restaurant (optional)",
