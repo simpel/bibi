@@ -494,6 +494,13 @@
     "footer": "© Bibi",
     "supportLink": "Support",
     "developersLink": "Developers",
+    "language": "Language",
+    "theme": "Theme",
+    "languageSv": "Svenska",
+    "languageEn": "English",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
     "nav": {
       "label": "Sections",
       "visit": "Visits",

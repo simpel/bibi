@@ -494,6 +494,13 @@
     "footer": "© Bibi",
     "supportLink": "Support",
     "developersLink": "Utvecklare",
+    "language": "Språk",
+    "theme": "Tema",
+    "languageSv": "Svenska",
+    "languageEn": "English",
+    "themeLight": "Ljust",
+    "themeDark": "Mörkt",
+    "themeSystem": "System",
     "nav": {
       "label": "Avsnitt",
       "visit": "Besök",
