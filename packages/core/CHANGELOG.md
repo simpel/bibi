@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.2.1](https://github.com/simpel/bibi/compare/@bibi/core-v7.2.0...@bibi/core-v7.2.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* the Stripe tests set STRIPE_API_BASE_URL and the e2e org helper fills the required About step ([099f8d2](https://github.com/simpel/bibi/commit/099f8d2d2a5b4fb2e58b05ecefc9683254c03512))
+
 ## [7.2.0](https://github.com/simpel/bibi/compare/@bibi/core-v7.1.0...@bibi/core-v7.2.0) (2026-11-29)
 
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.4.0](https://github.com/simpel/bibi/compare/@bibi/auth-v1.3.0...@bibi/auth-v1.4.0) (2026-11-30)
+
+
+### Features
+
+* footer settings and legal pages, filler and wording pass on all copy, Spiris naming, skip link and localized close label ([4856dc2](https://github.com/simpel/bibi/commit/4856dc2246566b3c629dadc97572c6f64db0c456))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/core bumped to 7.2.1
+    * @bibi/i18n bumped to 5.4.0
+    * @bibi/mail bumped to 1.2.4
+
 ## [1.3.0](https://github.com/simpel/bibi/compare/@bibi/auth-v1.2.2...@bibi/auth-v1.3.0) (2026-11-29)
 
 

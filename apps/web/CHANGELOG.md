@@ -1,5 +1,35 @@
 # Changelog
 
+## [6.4.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.3.0...@bibi/web-v6.4.0) (2026-11-30)
+
+
+### Features
+
+* footer settings and legal pages, filler and wording pass on all copy, Spiris naming, skip link and localized close label ([4856dc2](https://github.com/simpel/bibi/commit/4856dc2246566b3c629dadc97572c6f64db0c456))
+* language and theme switchers in the startpage footer ([7ea7168](https://github.com/simpel/bibi/commit/7ea7168a0bbb31395b95521fe1e3c58b27bbcedc))
+
+
+### Bug Fixes
+
+* copy pass on the translation files and the startpage, no reassurance by negation, no enumeration chains, benefit before procedure ([e6d78b6](https://github.com/simpel/bibi/commit/e6d78b6d57cd280d4e94e628aee245b312d6437d))
+* the Stripe tests set STRIPE_API_BASE_URL and the e2e org helper fills the required About step ([099f8d2](https://github.com/simpel/bibi/commit/099f8d2d2a5b4fb2e58b05ecefc9683254c03512))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.2.1
+    * @bibi/api bumped to 4.2.1
+    * @bibi/auth bumped to 1.4.0
+    * @bibi/core bumped to 7.2.1
+    * @bibi/graphql bumped to 4.2.1
+    * @bibi/i18n bumped to 5.4.0
+    * @bibi/mail bumped to 1.2.4
+    * @bibi/mcp bumped to 6.2.1
+    * @bibi/storage bumped to 0.2.14
+    * @bibi/ui bumped to 3.3.0
+
 ## [6.3.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.2.0...@bibi/web-v6.3.0) (2026-11-29)
 
 
