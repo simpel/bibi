@@ -1,5 +1,23 @@
 # Changelog
 
+## [6.5.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.4.0...@bibi/web-v6.5.0) (2026-12-01)
+
+
+### Features
+
+* startpage hero links to the features and says no credit card is needed ([bc3f527](https://github.com/simpel/bibi/commit/bc3f527c7e7bfabe7c052d2f19442af17aeceba0))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.2.2
+    * @bibi/auth bumped to 1.4.1
+    * @bibi/i18n bumped to 5.5.0
+    * @bibi/mail bumped to 1.2.5
+    * @bibi/mcp bumped to 6.2.2
+
 ## [6.4.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.3.0...@bibi/web-v6.4.0) (2026-11-30)
 
 
