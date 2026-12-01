@@ -3,13 +3,12 @@ import { getTranslations } from "next-intl/server";
 import { SiteActions } from "./site-actions";
 import { SiteHighlights } from "./site-highlights";
 import { SiteLaunchOfferPill } from "./site-launch-offer";
-import { getSitePlanText } from "./site-plan-text";
 
 export type SiteHeroProps = { locale: string; appUrl: string };
 
 /** The thesis: the whole visit, from workshop to dinner, in one system, then its three main promises. */
 export async function SiteHero({ locale, appUrl }: SiteHeroProps) {
-  const [t, plan] = await Promise.all([getTranslations("site.hero"), getSitePlanText()]);
+  const t = await getTranslations("site.hero");
   return (
     <section aria-labelledby="hero-title" className="border-b bg-muted/40">
       <PageContainer className="grid gap-12 pt-28 pb-16 sm:pt-36 sm:pb-24">
@@ -26,13 +25,11 @@ export async function SiteHero({ locale, appUrl }: SiteHeroProps) {
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <SiteActions locale={locale} appUrl={appUrl} size="xl" />
-            <Button asChild size="lg" variant="ghost">
-              <a href="#price">{t("seePrice")}</a>
+            <Button asChild size="xl" variant="ghost">
+              <a href="#visit">{t("seeFeatures")}</a>
             </Button>
           </div>
-          <p className="text-sm text-muted-foreground">
-            {t("trialNote", { trialDays: plan.trialDays, amount: plan.amount })}
-          </p>
+          <p className="text-sm text-muted-foreground">{t("trialNote")}</p>
         </div>
         <SiteHighlights />
       </PageContainer>

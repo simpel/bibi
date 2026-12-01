@@ -513,8 +513,8 @@
     "hero": {
       "heading": "The whole visit. One system.",
       "lead": "The workshop, the lunch, the meeting room and tonight's tables in one place. The customer pays through a link and the bookkeeping follows.",
-      "seePrice": "See the price",
-      "trialNote": "{trialDays} days free, then {amount} a month excl. VAT.",
+      "seeFeatures": "See the features",
+      "trialNote": "No credit card needed.",
       "offer": "Launch offer: {firstYear} % off your first year"
     },
     "highlights": {

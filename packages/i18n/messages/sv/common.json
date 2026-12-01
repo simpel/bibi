@@ -513,8 +513,8 @@
     "hero": {
       "heading": "Hela besöket. Ett system.",
       "lead": "Workshopen, lunchen, mötesrummet och kvällens bord på samma ställe. Kunden betalar via en länk och bokföringen följer med.",
-      "seePrice": "Se priset",
-      "trialNote": "{trialDays} dagar gratis, sedan {amount} i månaden exkl. moms.",
+      "seeFeatures": "Se funktionerna",
+      "trialNote": "Inget kreditkort behövs.",
       "offer": "Lanseringserbjudande: {firstYear} % rabatt första året"
     },
     "highlights": {
