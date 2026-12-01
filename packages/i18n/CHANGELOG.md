@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.5.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.4.0...@bibi/i18n-v5.5.0) (2026-12-01)
+
+
+### Features
+
+* startpage hero links to the features and says no credit card is needed ([bc3f527](https://github.com/simpel/bibi/commit/bc3f527c7e7bfabe7c052d2f19442af17aeceba0))
+
 ## [5.4.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.3.0...@bibi/i18n-v5.4.0) (2026-11-30)
 
 

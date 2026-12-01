@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.4.1](https://github.com/simpel/bibi/compare/@bibi/auth-v1.4.0...@bibi/auth-v1.4.1) (2026-12-01)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/i18n bumped to 5.5.0
+    * @bibi/mail bumped to 1.2.5
+
 ## [1.4.0](https://github.com/simpel/bibi/compare/@bibi/auth-v1.3.0...@bibi/auth-v1.4.0) (2026-11-30)
 
 
