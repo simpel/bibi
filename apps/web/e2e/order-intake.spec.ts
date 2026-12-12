@@ -30,7 +30,9 @@ test("flow A: a package for a seeded customer, review and Create", async ({ page
   await pickPackage({ page, name: PACKAGE });
 
   await expect(page.getByRole("heading", { name: "Review the booking" })).toBeVisible();
-  await expect(page.getByText("Nothing is saved until Create.").first()).toBeVisible();
+  await expect(
+    page.getByText("Everything is saved when you create the order.").first(),
+  ).toBeVisible();
   await expect(page.getByRole("cell", { name: /Tasting room/ })).toBeVisible();
   await expect(page.getByRole("cell", { name: /Coffee and tea/ })).toBeVisible();
 
