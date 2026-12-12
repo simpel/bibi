@@ -40,10 +40,11 @@ export const vingaledenClosedOrders: readonly DemoOrder[] = [
     },
   },
   {
-    // Won and not invoiced yet: the dashboard's value booked ahead (the others are invoiced).
-    title: "Rask family autumn trip",
-    ...{ ref: "VW3", customer: "Familjen Rask", type: "Round trip", day: -20, won: true },
-    ...{ from: "10:00", to: "11:30", status: "Completed", headcount: 12, ...people },
+    // Won and not invoiced yet: the dashboard's value booked ahead (the others are invoiced). Its
+    // trip lies ahead, so it falls inside the dashboard's range on any day of the month.
+    title: "Rask family winter trip",
+    ...{ ref: "VW3", customer: "Familjen Rask", type: "Round trip", day: 10, won: true },
+    ...{ from: "10:00", to: "11:30", status: "Confirmed", headcount: 12, ...people },
     ...{ quote: coffee.item },
     lines: [{ ...coffee }],
   },
