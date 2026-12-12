@@ -143,7 +143,8 @@ test("an admin edits item states on step pages", async ({ page }) => {
   // The transitions save on each change (one save convention); the dialog only closes.
   await page.getByRole("dialog").getByRole("checkbox", { name: "Active" }).click();
   await expect(page.getByText("Övergångarna har sparats")).toBeVisible();
-  await page.getByRole("dialog").getByRole("button", { name: "Stäng" }).click();
+  // The footer's Stäng; the corner X carries the same name.
+  await page.getByRole("dialog").getByRole("button", { name: "Stäng" }).first().click();
   await expect(page.getByRole("row", { name: /^Tentative/ })).toContainText("Active");
 
   // A state is archived only in the danger area at the bottom of its own page.
