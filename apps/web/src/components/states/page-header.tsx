@@ -43,7 +43,9 @@ export function PageHeader({
               ) : null}
             </h1>
           )}
-          {description ? <p className="max-w-measure text-body text-fg-muted">{description}</p> : null}
+          {description ? (
+            <p className="max-w-measure text-body text-fg-muted">{description}</p>
+          ) : null}
         </div>
         {actions ? (
           <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 self-start">
