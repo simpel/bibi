@@ -61,14 +61,15 @@ export function AppShell({
                   />
                   <SidebarInset className="min-w-0">
                     <TopBar access={access} />
-                    {/* On phones the tab bar covers the bottom edge: keep room for it. */}
-                    <main className="relative min-w-0 flex-1 max-md:pb-[calc(var(--spacing-appbar)+env(safe-area-inset-bottom))]">
+                    {/* On phones the tab bar covers the bottom edge: keep room for it. While the setup
+                        checklist shows (tablet up), scrolling pages end clear of it. */}
+                    <main className="group/main relative min-w-0 flex-1 max-md:pb-[calc(var(--spacing-appbar)+env(safe-area-inset-bottom))] md:has-[>[data-slot=setup-checklist]]:not-has-[[data-layout=canvas]]:pb-48">
                       {children}
+                      <SetupChecklistCard />
                     </main>
                   </SidebarInset>
                   <BottomTabs access={access} />
                   <NotificationPanel />
-                  <SetupChecklistCard />
                 </SidebarProvider>
               </SetupChecklistProvider>
             </CrumbNamesProvider>
