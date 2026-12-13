@@ -47,7 +47,7 @@ export type ProvidersProps = { children: ReactNode };
  */
 export function Providers({ children }: ProvidersProps) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
       <TooltipProvider>
         <AppLinkProvider link={Link}>
           <UiLabels>

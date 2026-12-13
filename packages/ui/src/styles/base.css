@@ -1,30 +1,31 @@
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
   }
 
-  h1,
+  /* Serif only for the page title; every other heading is Schibsted Grotesk 600. */
+  h1 {
+    @apply font-serif text-foreground;
+  }
+
   h2,
   h3,
-  h4 {
-    @apply font-serif tracking-tight text-black dark:text-white;
+  h4,
+  h5,
+  h6 {
+    @apply font-sans font-semibold text-foreground;
   }
 }
 
 /*
- * Headings are never bold. Unlayered on purpose: it must win over the `font-semibold` and
- * `font-medium` utilities that sit in a cascade layer.
+ * The serif page title is never bold. Unlayered on purpose: it must win over the
+ * `font-semibold` and `font-medium` utilities that sit in a cascade layer.
  */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1 {
   font-weight: 400;
 }
 

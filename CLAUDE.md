@@ -143,6 +143,6 @@
 - `pnpm --filter @bibi/web test:e2e`: Playwright with a scripted model (`E2E_MOCK_MODEL`), see `apps/web/CLAUDE.md`.
 
 ## Open questions
-- Claude Design export (tokens) for `packages/ui` not delivered. Placeholder tokens are used until then.
+- Design system tokens and fonts are in `packages/ui`; the components and pages still move to them (role utilities, the merged components in the design system).
 - Staging: production only until the first paying venue (ADR 0031). Hosting per `docs/decisions/0013-hosting-and-deploy.md` (Hetzner + Coolify, accepted; runbook `docs/runbooks/deploy.md`).
 - Payments and invoicing run through providers behind ports (`docs/decisions/0100-payment-providers-as-ports.md`, amending 0028, 0029, 0087 and 0090): Stripe, Swish, Fortnox and Visma. Peppol is sent by Fortnox or Visma, never by Bibi (ADR 0106). Open for the accountant: `docs/specs/payments.md`.

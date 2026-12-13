@@ -1,11 +1,9 @@
 /*
- * Bibi design tokens - Nordic Manor & Heritage palette.
- * Luminous light backgrounds (alabaster/clean chalk), deep Nordic spruce primary, aged brass accent, terracotta destructive.
- * Typography (Editorial Estate):
- * - Headings & Grand Financial Totals: Fraunces Light (serif)
- * - Interface, Body, Line Items, Runsheets & Timestamps: Inter (sans with tabular-nums)
- * - Headings are strictly pitch black (#000000 in light mode, text-white in dark mode).
- * - Monospace has been deliberately eliminated in favor of clean lining tabular numbers.
+ * Bibi design tokens: the single source. Values come from the Bibi design system
+ * (design-system/bibi/project/tokens.json); change them there and here together, then re-sync.
+ * Colour: tinted greys and one interactive blue, twelve-step scales, light by default and dark.
+ * Type: Source Serif 4 for page titles, Schibsted Grotesk for text and UI, Archivo Expanded for
+ * wayfinding labels and key figures. Surfaces are flat and layered by lightness, not shadows.
  */
 
 @custom-variant dark (&:is(.dark, .dark *));
@@ -13,37 +11,73 @@
 :root {
   --radius: 0.5rem;
   --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
+  --radius-md: 0.5rem;
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
+  --radius-control: 0.5rem;
+  --radius-surface: 0.75rem;
 
-  --background: oklch(0.992 0.003 85);
-  --foreground: oklch(0.2 0.018 60);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.018 60);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.018 60);
-  --primary: oklch(0.38 0.075 155);
-  --primary-foreground: oklch(0.985 0.008 85);
-  --chart-1: oklch(0.42 0.08 155);
-  --chart-2: oklch(0.58 0.13 42);
-  --chart-3: oklch(0.68 0.12 78);
-  --chart-4: oklch(0.52 0.1 225);
-  --chart-5: oklch(0.5 0.15 15);
-  --secondary: oklch(0.96 0.005 85);
-  --secondary-foreground: oklch(0.24 0.018 60);
-  --muted: oklch(0.965 0.004 85);
-  --muted-foreground: oklch(0.46 0.018 65);
-  --accent: oklch(0.95 0.018 75);
-  --accent-foreground: oklch(0.25 0.04 60);
-  --destructive: oklch(0.52 0.17 28);
-  --destructive-foreground: oklch(0.985 0.008 85);
-  --success: oklch(0.54 0.11 150);
-  --success-foreground: oklch(0.985 0.008 85);
-  --warning: oklch(0.74 0.13 75);
-  --warning-foreground: oklch(0.26 0.05 65);
-  /* Tasks only (spec: tasks, Visual rules): the hairline edge of an unfilled task, never a fill. */
-  --task: oklch(0.5 0.14 285);
+  /* Twelve-step scales: 1–2 page, 3–5 fills, 6–8 borders, 9–10 solids, 11–12 text. */
+  --gray-1: #fcfdfd;
+  --gray-2: #f9f9fa;
+  --gray-3: #f1f2f4;
+  --gray-4: #e9ebec;
+  --gray-5: #dfe1e4;
+  --gray-6: #d4d6d9;
+  --gray-7: #c5c7cb;
+  --gray-8: #afb3b8;
+  --gray-9: #82878c;
+  --gray-10: #767b80;
+  --gray-11: #53575b;
+  --gray-12: #252729;
+  --blue-1: #fcfdfe;
+  --blue-2: #f6f9fe;
+  --blue-3: #ebf3ff;
+  --blue-4: #deecfe;
+  --blue-5: #cee3ff;
+  --blue-6: #bbd9fe;
+  --blue-7: #a2caff;
+  --blue-8: #7cb6ff;
+  --blue-9: #0169cd;
+  --blue-10: #005eb9;
+  --blue-11: #0155a7;
+  --blue-12: #02264f;
+  --green-1: #fafefb;
+  --green-2: #f4fcf5;
+  --green-3: #e5f9e8;
+  --green-4: #d6f4db;
+  --green-5: #c6edcd;
+  --green-6: #b3e4bc;
+  --green-7: #9cd9a7;
+  --green-8: #77c88a;
+  --green-9: #25984d;
+  --green-10: #0e8c41;
+  --green-11: #00692d;
+  --green-12: #062f13;
+  --amber-1: #fffcfa;
+  --amber-2: #fef8f0;
+  --amber-3: #fff0dd;
+  --amber-4: #fee7c8;
+  --amber-5: #fbdcb3;
+  --amber-6: #f5cf9b;
+  --amber-7: #edbe7d;
+  --amber-8: #e2a64b;
+  --amber-9: #f9ad26;
+  --amber-10: #eba002;
+  --amber-11: #754d00;
+  --amber-12: #372100;
+  --red-1: #fefcfc;
+  --red-2: #fff7f6;
+  --red-3: #ffeeec;
+  --red-4: #fee3e0;
+  --red-5: #ffd6d1;
+  --red-6: #ffc6bf;
+  --red-7: #ffb0a6;
+  --red-8: #fe8e82;
+  --red-9: #d4302e;
+  --red-10: #c51e21;
+  --red-11: #a01819;
+  --red-12: #490d0b;
 
   /* Provider brand colours (ADR 0090), from the official Stripe and Fortnox assets. */
   --brand-stripe: #533afd;
@@ -54,77 +88,169 @@
   --brand-fortnox-bright: #00db33;
   --brand-fortnox-yellow: #ffc200;
   --brand-fortnox-mark: #007533;
-  /* Text on a fill of the organization's own colour (states): picked by the fill's brightness. */
-  --ink-on-light: oklch(0.2 0.018 60);
-  --ink-on-dark: oklch(0.985 0.008 85);
-  --border: oklch(0.915 0.006 85);
-  --input: oklch(0.895 0.008 85);
-  --ring: oklch(0.38 0.075 155);
-  --sidebar: oklch(0.984 0.003 85);
-  --sidebar-foreground: oklch(0.2 0.018 60);
-  --sidebar-primary: oklch(0.38 0.075 155);
-  --sidebar-primary-foreground: oklch(0.985 0.008 85);
-  --sidebar-accent: oklch(0.945 0.015 75);
-  --sidebar-accent-foreground: oklch(0.2 0.018 60);
-  --sidebar-border: oklch(0.92 0.005 85);
-  --sidebar-ring: oklch(0.38 0.075 155);
 
-  --shadow-color: oklch(0.2 0.02 60);
-  --shadow-xs: 0 1px 2px 0 oklch(0.2 0.02 60 / 0.06);
-  --shadow-sm: 0 2px 5px 0 oklch(0.2 0.02 60 / 0.08), 0 1px 2px -1px oklch(0.2 0.02 60 / 0.04);
-  --shadow-md: 0 6px 14px -2px oklch(0.2 0.02 60 / 0.12), 0 2px 6px -1px oklch(0.2 0.02 60 / 0.06);
-  --shadow-lg:
-    0 14px 28px -4px oklch(0.2 0.02 60 / 0.16), 0 6px 12px -2px oklch(0.2 0.02 60 / 0.08);
+  /* Fixed inks: text on solid fills. */
+  --primary-foreground: #ffffff;
+  --success: var(--green-11);
+  --success-foreground: #ffffff;
+  --on-attention: #252729;
+  --destructive-foreground: #ffffff;
+  /* Text on a fill of the organization's own colour (states): picked by the fill's brightness. */
+  --ink-on-light: #252729;
+  --ink-on-dark: #ffffff;
+  --chart-1: #4687d8;
+  --chart-2: #0a999f;
+  --chart-3: #b37903;
+  --chart-4: #bc61a0;
+  --chart-5: #399d57;
+
+  /* Flat by default: only floating layers (popovers, menus, sheets) cast a shadow. */
+  --shadow-popover: 0 8px 24px -6px rgba(20, 24, 30, 0.16), 0 2px 6px -2px rgba(20, 24, 30, 0.08);
 }
 
 .dark {
-  --background: oklch(0.2 0.01 65);
-  --foreground: oklch(0.94 0.012 85);
-  --card: oklch(0.24 0.012 65);
-  --card-foreground: oklch(0.94 0.012 85);
-  --popover: oklch(0.26 0.012 65);
-  --popover-foreground: oklch(0.94 0.012 85);
-  --primary: oklch(0.7 0.11 155);
-  --primary-foreground: oklch(0.16 0.025 155);
-  --chart-1: oklch(0.7 0.11 155);
-  --chart-2: oklch(0.72 0.12 42);
-  --chart-3: oklch(0.78 0.12 78);
-  --chart-4: oklch(0.68 0.1 225);
-  --chart-5: oklch(0.68 0.14 15);
-  --secondary: oklch(0.29 0.012 65);
-  --secondary-foreground: oklch(0.94 0.012 85);
-  --muted: oklch(0.27 0.01 65);
-  --muted-foreground: oklch(0.68 0.016 75);
-  --accent: oklch(0.31 0.04 70);
-  --accent-foreground: oklch(0.94 0.012 85);
-  --destructive: oklch(0.64 0.18 28);
-  --destructive-foreground: oklch(0.985 0.008 85);
-  --success: oklch(0.68 0.12 150);
-  --success-foreground: oklch(0.16 0.025 150);
-  --warning: oklch(0.78 0.13 78);
-  --warning-foreground: oklch(0.2 0.035 70);
-  --task: oklch(0.74 0.12 285);
+  --gray-1: #0e0e0f;
+  --gray-2: #141516;
+  --gray-3: #1c1d1e;
+  --gray-4: #232426;
+  --gray-5: #2a2b2d;
+  --gray-6: #323437;
+  --gray-7: #3f4144;
+  --gray-8: #525659;
+  --gray-9: #7c8186;
+  --gray-10: #888d92;
+  --gray-11: #bbbec2;
+  --gray-12: #edeef0;
+  --blue-1: #080f18;
+  --blue-2: #0c1522;
+  --blue-3: #0c1d33;
+  --blue-4: #0d2441;
+  --blue-5: #0d2b50;
+  --blue-6: #0d3461;
+  --blue-7: #0e407a;
+  --blue-8: #0954a2;
+  --blue-9: #026fd7;
+  --blue-10: #0b7bea;
+  --blue-11: #91c1fe;
+  --blue-12: #e4f0fe;
+  --green-1: #09110a;
+  --green-2: #0d1810;
+  --green-3: #0f2213;
+  --green-4: #112a17;
+  --green-5: #11331b;
+  --green-6: #133e1f;
+  --green-7: #164d27;
+  --green-8: #166631;
+  --green-9: #2e9e52;
+  --green-10: #3eab5e;
+  --green-11: #8bd19a;
+  --green-12: #daf8df;
+  --amber-1: #130d05;
+  --amber-2: #1b1308;
+  --amber-3: #281a05;
+  --amber-4: #322003;
+  --amber-5: #3d2600;
+  --amber-6: #482e00;
+  --amber-7: #593a00;
+  --amber-8: #734c02;
+  --amber-9: #f9ad26;
+  --amber-10: #ffbd59;
+  --amber-11: #e8b367;
+  --amber-12: #ffebd2;
+  --red-1: #180a09;
+  --red-2: #210f0d;
+  --red-3: #311210;
+  --red-4: #3e1512;
+  --red-5: #4c1814;
+  --red-6: #5c1b17;
+  --red-7: #72201c;
+  --red-8: #972622;
+  --red-9: #d02c2a;
+  --red-10: #de3c37;
+  --red-11: #ffa196;
+  --red-12: #fee9e6;
 
   /* Stripe allows only blurple, slate or white for its wordmark; white on dark. */
   --brand-stripe-mark: #ffffff;
   --brand-fortnox-mark: #ffffff;
-  --border: oklch(0.32 0.012 65);
-  --input: oklch(0.36 0.014 65);
-  --ring: oklch(0.7 0.11 155);
-  --sidebar: oklch(0.22 0.011 65);
-  --sidebar-foreground: oklch(0.94 0.012 85);
-  --sidebar-primary: oklch(0.7 0.11 155);
-  --sidebar-primary-foreground: oklch(0.16 0.025 155);
-  --sidebar-accent: oklch(0.31 0.04 70);
-  --sidebar-accent-foreground: oklch(0.94 0.012 85);
-  --sidebar-border: oklch(0.32 0.012 65);
-  --sidebar-ring: oklch(0.7 0.11 155);
 
-  --shadow-color: oklch(0 0 0);
-  --shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.4);
-  --shadow-sm: 0 2px 5px 0 oklch(0 0 0 / 0.5), 0 1px 2px -1px oklch(0 0 0 / 0.3);
-  --shadow-md: 0 6px 16px -2px oklch(0 0 0 / 0.65), 0 2px 6px -1px oklch(0 0 0 / 0.4);
-  --shadow-lg: 0 16px 32px -4px oklch(0 0 0 / 0.8), 0 6px 12px -2px oklch(0 0 0 / 0.5);
+  /* Fixed inks: text on solid fills. */
+  --primary-foreground: #ffffff;
+  --success: var(--green-9);
+  --success-foreground: #16181a;
+  --on-attention: #252729;
+  --destructive-foreground: #ffffff;
+  /* Text on a fill of the organization's own colour (states): picked by the fill's brightness. */
+  --ink-on-light: #252729;
+  --ink-on-dark: #ffffff;
+  --chart-1: #64a1ee;
+  --chart-2: #09b4bb;
+  --chart-3: #cd9130;
+  --chart-4: #d37db8;
+  --chart-5: #5cb572;
+
+  --shadow-popover: 0 8px 24px -6px rgba(0, 0, 0, 0.6), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+}
+
+/* Declared on both so every role resolves against the scale of its own theme. */
+:root,
+.dark {
+  /* Roles (design system): use these, never a scale step, in components. */
+  --bg: var(--gray-1);
+  --bg-subtle: var(--gray-2);
+  --bg-muted: var(--gray-3);
+  --bg-emphasis: var(--gray-4);
+  --border-subtle: var(--gray-6);
+  --border: var(--gray-7);
+  --border-control: var(--gray-9);
+  --fg: var(--gray-12);
+  --fg-muted: var(--gray-11);
+  --fg-subtle: var(--gray-10);
+  /* The design system's `accent` role (the one interactive hue) is `--primary` here; `--accent`
+     stays shadcn's quiet hover fill until the components move to role names. */
+  --accent-hover: var(--blue-10);
+  --accent-subtle: var(--blue-3);
+  --accent-fg: var(--blue-11);
+  --focus: var(--blue-9);
+  --success-subtle: var(--green-3);
+  --success-fg: var(--green-11);
+  --attention: var(--amber-9);
+  --attention-subtle: var(--amber-3);
+  --attention-fg: var(--amber-11);
+  --attention-edge: var(--amber-8);
+  --danger: var(--red-9);
+  --danger-subtle: var(--red-3);
+  --danger-fg: var(--red-11);
+
+  /* shadcn names, mapped onto the roles. */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--bg);
+  --card-foreground: var(--fg);
+  --popover: var(--bg);
+  --popover-foreground: var(--fg);
+  --primary: var(--blue-9);
+  --secondary: var(--bg-muted);
+  --secondary-foreground: var(--fg);
+  --muted: var(--bg-muted);
+  --muted-foreground: var(--fg-muted);
+  --accent: var(--bg-muted);
+  --accent-foreground: var(--fg);
+  --destructive: var(--danger);
+  --warning: var(--attention);
+  --warning-foreground: var(--on-attention);
+  /* Tasks only (spec: tasks, Visual rules): the hairline edge of an unfilled task, never a fill. */
+  --task: var(--border-control);
+  --input: var(--border-control);
+  --ring: var(--focus);
+  --sidebar: var(--bg-subtle);
+  --sidebar-foreground: var(--fg);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--bg-muted);
+  --sidebar-accent-foreground: var(--fg);
+  --sidebar-border: var(--border-subtle);
+  --sidebar-ring: var(--focus);
 }
 
 @theme inline {
@@ -174,38 +300,110 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  /* Design-system roles as utilities (`bg-subtle`, `text-fg-muted`, `border-control`, ...). */
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-subtle: var(--bg-subtle);
+  --color-emphasis: var(--bg-emphasis);
+  --color-border-subtle: var(--border-subtle);
+  --color-control: var(--border-control);
+  --color-focus: var(--focus);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-fg: var(--accent-fg);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-fg: var(--success-fg);
+  --color-attention: var(--attention);
+  --color-attention-subtle: var(--attention-subtle);
+  --color-attention-fg: var(--attention-fg);
+  --color-attention-edge: var(--attention-edge);
+  --color-on-attention: var(--on-attention);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-fg: var(--danger-fg);
+  --color-ink-on-light: var(--ink-on-light);
+  --color-ink-on-dark: var(--ink-on-dark);
+
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
   --radius-xl: var(--radius-xl);
+  --radius-control: var(--radius-control);
+  --radius-surface: var(--radius-surface);
 
-  --shadow-xs: var(--shadow-xs);
-  --shadow-sm: var(--shadow-sm);
-  --shadow-md: var(--shadow-md);
-  --shadow-lg: var(--shadow-lg);
+  /* Flat surfaces: the small shadows are gone; anything that floats uses the popover shadow. */
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: var(--shadow-popover);
+  --shadow-lg: var(--shadow-popover);
+  --shadow-popover: var(--shadow-popover);
+
+  /*
+   * Families. The app loads them with next/font (variables below); Storybook from Google Fonts,
+   * so each falls back to the family's own name.
+   */
+  --font-sans:
+    var(--font-schibsted-grotesk, "Schibsted Grotesk"), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-source-serif, "Source Serif 4"), ui-serif, Georgia, serif;
+  /* Wayfinding only: small uppercase labels, key figures, run sheet headers. */
+  --font-wide:
+    var(--font-archivo, "Archivo"), var(--font-schibsted-grotesk, "Schibsted Grotesk"),
+    ui-sans-serif, sans-serif;
+  /* Archivo at its widest; figures line up. */
+  --font-wide--font-variation-settings: "wdth" 125;
+  --font-wide--font-feature-settings: "tnum";
 }
 
 @theme {
   --spacing: 0.25rem;
 
-  /*
-   * Typography by Purpose (Editorial Estate):
-   * - Display, Headings & Grand Totals: Fraunces (serif)
-   * - Interface, Body, Line Items, Timestamps & Capacity: Inter (sans with tabular-nums)
-   * Monospace has been eliminated in favor of clean OpenType tabular figures.
-   */
-  --font-sans:
-    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    sans-serif;
-  --font-serif: "Fraunces", "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", serif;
-  --font-cherry-bomb: "Cherry Bomb One", cursive, system-ui, sans-serif;
-
   /* Purpose aliases */
   --font-heading: var(--font-serif);
   --font-display: var(--font-serif);
   --font-body: var(--font-sans);
-  --font-price-hero: var(--font-serif);
-  --font-wordmark: var(--font-cherry-bomb);
+  --font-price-hero: var(--font-wide);
+
+  /*
+   * Type scale (design system). Titles are serif and only for page titles; headings are sans 600;
+   * labels and figures are Archivo Expanded (labels uppercase).
+   */
+  --text-display: 3.25rem;
+  --text-display--line-height: 1.04;
+  --text-title: 2rem;
+  --text-title--line-height: 1.1;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.75rem;
+  --text-heading--font-weight: 600;
+  --text-subheading: 1rem;
+  --text-subheading--line-height: 1.5rem;
+  --text-subheading--font-weight: 600;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.125rem;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.08em;
+  --text-label--font-weight: 600;
+  --text-figure: 1.75rem;
+  --text-figure--line-height: 2rem;
+  --text-figure--font-weight: 600;
+  --text-figure-lg: 2.75rem;
+  --text-figure-lg--line-height: 3rem;
+  --text-figure-lg--font-weight: 600;
+
+  /* Layout sizes */
+  --container-content: 77.5rem;
+  --container-measure: 68ch;
+  --spacing-touch: 2.75rem;
+  --spacing-control: 2.25rem;
+  --spacing-appbar: 3.5rem;
 
   /* Motion: the bell wiggles when a notification comes in (ADR 0094); use with `motion-safe:`. */
   --animate-wiggle: wiggle 0.8s ease-in-out;
