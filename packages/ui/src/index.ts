@@ -28,6 +28,7 @@ export * from "./components/booking-tone/booking-tone";
 export * from "./components/booking-tone/card-legend";
 export * from "./components/booking-tone/issue-badge";
 export * from "./components/booking-tone/legend-item";
+export * from "./components/bottom-nav/bottom-nav";
 export { Button, type ButtonProps, buttonVariants } from "./components/button/button";
 export * from "./components/button-group/button-group";
 export * from "./components/calendar/calendar";

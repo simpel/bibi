@@ -8,7 +8,7 @@ import { useHelp } from "@/components/help/help-provider";
 import { usePathname } from "@/lib/navigation";
 import { TOURS, tourForPath } from "./tour-defs";
 
-/** In the user menu on a page that has a tour: shows the tour again. Nothing elsewhere. */
+/** In the user menu on a page that has a tour: shows the tour again. Nothing elsewhere, nor on phones, where tours do not run. */
 export function TourReplayMenuItem() {
   const t = useTranslations("tour");
   const help = useHelp();
@@ -16,7 +16,10 @@ export function TourReplayMenuItem() {
   const tour = tourForPath({ pathname: usePathname(), customize });
   if (!tour) return null;
   return (
-    <DropdownMenuItem onSelect={() => help.reset({ id: TOURS[tour].hint })}>
+    <DropdownMenuItem
+      className="max-md:hidden"
+      onSelect={() => help.reset({ id: TOURS[tour].hint })}
+    >
       <CircleHelpIcon />
       {t("replay")}
     </DropdownMenuItem>

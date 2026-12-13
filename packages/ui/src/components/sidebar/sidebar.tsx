@@ -9,6 +9,7 @@ import { SidebarDesktop } from "./sidebar-desktop";
 import {
   type SidebarCollapsible,
   SidebarMobile,
+  type SidebarMobileSide,
   type SidebarSide,
   SidebarStatic,
   type SidebarVariant,
@@ -20,6 +21,8 @@ export type SidebarProps = ComponentProps<"div"> & {
   collapsible?: SidebarCollapsible;
   mobileTitle?: string;
   mobileDescription?: string;
+  /** Where the sheet comes from on phones; `bottom` pairs with a `BottomNav` More tab. */
+  mobileSide?: SidebarMobileSide;
 };
 
 export function Sidebar({
@@ -28,6 +31,7 @@ export function Sidebar({
   collapsible = "offcanvas",
   mobileTitle = "Sidebar",
   mobileDescription = "Navigation",
+  mobileSide,
   children,
   ...props
 }: SidebarProps) {
@@ -37,7 +41,7 @@ export function Sidebar({
   if (isMobile) {
     return (
       <SidebarMobile
-        side={side}
+        side={mobileSide ?? side}
         open={openMobile}
         onOpenChange={setOpenMobile}
         title={mobileTitle}

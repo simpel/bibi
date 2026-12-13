@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { PHONE_QUERY } from "@/lib/use-phone-screen";
 import { useHelp } from "../help/help-provider";
 import { TourCard, type TourLabels } from "./tour-card";
 import { TOUR_SELECTORS, TOURS, type TourId } from "./tour-defs";
@@ -64,8 +65,9 @@ export function TourRunner({ tour, steps, labels }: TourRunnerProps) {
   const [available, setAvailable] = useState<readonly TourStepText[]>([]);
 
   useEffect(() => {
-    // Waits for the page's streamed sections (a timer), then starts if the tour is not finished.
-    if (finished) {
+    // Waits for the page's streamed sections (a timer), then starts if the tour is not finished;
+    // never on a phone.
+    if (finished || window.matchMedia(PHONE_QUERY).matches) {
       setRunning(false);
       return;
     }

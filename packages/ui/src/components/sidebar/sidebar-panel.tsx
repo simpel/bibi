@@ -4,6 +4,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { SIDEBAR_WIDTH_MOBILE } from "./sidebar-context";
 
 export type SidebarSide = "left" | "right";
+export type SidebarMobileSide = SidebarSide | "bottom";
 export type SidebarVariant = "sidebar" | "floating" | "inset";
 export type SidebarCollapsible = "offcanvas" | "icon" | "none";
 
@@ -25,7 +26,7 @@ export function SidebarStatic({ className, children, ...props }: SidebarStaticPr
 }
 
 export type SidebarMobileProps = ComponentProps<"div"> & {
-  side: SidebarSide;
+  side: SidebarMobileSide;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
@@ -46,7 +47,12 @@ export function SidebarMobile({
         data-sidebar="sidebar"
         data-slot="sidebar"
         data-mobile="true"
-        className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+        className={cn(
+          "bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden",
+          side === "bottom"
+            ? "max-h-[85dvh] rounded-t-xl pb-[env(safe-area-inset-bottom)]"
+            : "w-(--sidebar-width)",
+        )}
         style={{ "--sidebar-width": SIDEBAR_WIDTH_MOBILE } as CSSProperties}
         side={side}
       >
@@ -54,7 +60,17 @@ export function SidebarMobile({
           <SheetTitle>{title}</SheetTitle>
           <SheetDescription>{description}</SheetDescription>
         </SheetHeader>
-        <div className="flex h-full w-full flex-col">{children}</div>
+        <div
+          className={cn(
+            "flex w-full flex-col",
+            // A bottom sheet is as tall as its content (up to its cap) and scrolls as a whole.
+            side === "bottom"
+              ? "min-h-0 overflow-y-auto [&>[data-slot=sidebar-content]]:flex-none"
+              : "h-full",
+          )}
+        >
+          {children}
+        </div>
       </SheetContent>
     </Sheet>
   );
