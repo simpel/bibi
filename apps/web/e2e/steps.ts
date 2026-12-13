@@ -54,7 +54,6 @@ export async function createOrganization({ page, name }: PageInput & { name: str
   await expect(page).toHaveURL(new RegExp(`/sv/${slug}/welcome/setup/kind$`));
   await page.getByRole("button", { name: "Hoppa över just nu" }).click();
   await expect(page).toHaveURL(new RegExp(`/sv/${slug}/pipeline$`));
-  await hideSetupChecklist({ page });
   await gotoApp({ page, path: "/venues" });
   await expect(page.getByText("Inga anläggningar ännu.")).toBeVisible();
 }
@@ -144,17 +143,6 @@ export async function dismissTours({ page }: PageInput) {
     });
     expect(response.ok(), `dismiss ${hint}: ${response.status()}`).toBe(true);
   }
-}
-
-/**
- * The setup checklist floats at the bottom right of app pages; the specs do not test it, so they
- * hide it up front (per member) and click and screenshot pages without it.
- */
-export async function hideSetupChecklist({ page }: PageInput) {
-  const response = await page.request.post("/api/v1/setup-checklist/hidden", {
-    data: { hidden: true },
-  });
-  expect(response.ok(), `hide setup checklist: ${response.status()}`).toBe(true);
 }
 
 /** Opens the assistant on `/assistant` (ADR 0110). */
