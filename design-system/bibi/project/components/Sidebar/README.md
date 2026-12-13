@@ -8,7 +8,7 @@ The staff app's primary navigation: a bottom tab bar on phones, an icon rail on 
 - Public pages: they have no app navigation.
 
 ## Anatomy and props
-- `SidebarProvider` (state, cookie, shortcut), `Sidebar` (`side`, `variant` `sidebar | floating | inset`, `collapsible` `offcanvas | icon | none`, `mobileTitle`, `mobileDescription`), `SidebarTrigger`, `SidebarRail`, `SidebarInset`.
+- `SidebarProvider` (state, cookie, shortcut), `Sidebar` (`side`, `variant` `sidebar | floating | inset`, `collapsible` `offcanvas | icon | none`, `mobileTitle`, `mobileDescription`), `SidebarTrigger`, `SidebarRail`, `SidebarInset` (a plain `div` column; the shell wraps its content, not its top bar, in the one `<main>`).
 - Parts: `SidebarHeader`, `SidebarContent`, `SidebarFooter`, `SidebarGroup` (+`Label`, `Action`, `Content`), `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` (`isActive`, `tooltip`), `SidebarMenuBadge`, `SidebarMenuAction`, `SidebarMenuSub*`, `SidebarMenuSkeleton`, `SidebarInput`, `SidebarSeparator`.
 - Consumer provides the nav items and groups; `useSidebar` exposes `isMobile`, `state`, `open`.
 

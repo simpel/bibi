@@ -127,9 +127,13 @@ export function SidebarRail({ className, label = "Toggle sidebar", ...props }: S
   );
 }
 
-export function SidebarInset({ className, ...props }: ComponentProps<"main">) {
+/**
+ * The column beside the sidebar. A plain container: the shell puts its top bar here and wraps its
+ * content in the page's one `<main>`, so the header is not inside the main landmark.
+ */
+export function SidebarInset({ className, ...props }: ComponentProps<"div">) {
   return (
-    <main
+    <div
       data-slot="sidebar-inset"
       className={cn(
         "relative flex w-full flex-1 flex-col bg-background",
