@@ -18,6 +18,6 @@ The header of a small card: a one-line title, one muted line under it and icon a
 - Becomes `CardHeader size="compact"` (audit 2.2). Call sites: 1 (pinned card and pipeline card inside the package).
 
 ## Today in code
-- compact-card-header.tsx:31 `text-[11px]` subtitle and `:28` `text-xs` title; should use the caption and body-sm roles.
+- compact-card-header.tsx:31 `text-[11px]` subtitle and `:29` `text-xs` title; should use the caption and body-sm roles.
 
 Source: packages/ui/src/components/compact-card-header/. Preview is a static rendition of the target design.

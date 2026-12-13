@@ -21,6 +21,6 @@ The primary facts of a record in one row of label and value pairs, without a fra
 - Keep, but retire the serif value type; shares the figure style with StatCard and MoneyTotals. Call sites: 5.
 
 ## Today in code
-- key-facts.tsx:66 and :89 `text-[11px]` (the label role); `:31` serif `font-light` values (serif is for the page title only).
+- key-facts.tsx:66 and :89 `text-[11px]` (the label role); `:31` serif values (`font-light text-2xl`) (serif is for the page title only).
 
 Source: packages/ui/src/components/key-facts/. Preview is a static rendition of the target design.

@@ -20,6 +20,6 @@ Sums of money as labelled, exact figures: the one way a total is shown.
 - Share the figure and dot with StatCard (`tone` axis identical); `lg` tiles become `Card padding=sm`. Call sites: 1.
 
 ## Today in code
-- money-totals-variants.ts:22 `shadow-none` override on tiles; `:49` `font-serif text-2xl font-light` amount; `:54` `text-success` / `text-destructive` raw amount colours.
+- money-totals-variants.ts:22 `shadow-none` override on tiles; `:57` `font-serif text-2xl font-light` amount; `:62`, `:64` `text-success` / `text-destructive` amount colours.
 
 Source: packages/ui/src/components/money-totals/. Preview is a static rendition of the target design.

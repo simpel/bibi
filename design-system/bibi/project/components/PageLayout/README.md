@@ -25,7 +25,7 @@ Page width tiers, gutters and stacked bands: the frame every contained staff pag
 - Move web `PageHeader` (39 uses) into the same package beside it. Call sites: SimplePage 51, PageContainer 13, PageBand 5, PageBands 8, PageSection 4.
 
 ## Today in code
-- page-layout.tsx:27-28: `bg-card`/`bg-muted` section tones; `:61` `bg-muted/50` alternate band (opacity mix, not a token).
+- page-layout.tsx:46-47: `bg-card`/`bg-muted` section tones; `:81` `bg-muted/50` alternate band (opacity mix, not a token).
 - 16 raw `<h1>` outside the layout use five different sizes (audit 2.7).
 
 Source: packages/ui/src/components/page-layout/. Preview is a static rendition of the target design.

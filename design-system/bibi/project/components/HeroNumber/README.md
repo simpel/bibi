@@ -19,6 +19,6 @@ An animated big figure with an optional label and status pill (number-flow); pro
 
 ## Today in code
 - hero-number.tsx:77 `text-black dark:text-white` (hard-coded ink, plus a dark: variant) and serif `font-light`.
-- `:31` solid `bg-success/15 text-success` status chip (own badge).
+- `:40` own `bg-success/15 text-success` status chip (own badge).
 
 Source: packages/ui/src/components/hero-number/. Preview is a static rendition of the target design.

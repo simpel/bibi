@@ -19,7 +19,7 @@ A read-only summary of a member's or API key's permissions: preset, overrides an
 - Chips become `Badge tone=neutral|info|danger` (audit 2.1); the card becomes `Card padding=sm`. Call sites: 1 (PermissionChipList internal).
 
 ## Today in code
-- permission-chip-list.tsx:4 own cva `rounded-md px-2 py-0.5 text-xs`; `:8` `bg-primary/10` for allow (blue on a non-action); `:13` `text-xs uppercase tracking-wide` instead of the label role.
+- permission-chip-list.tsx:4 own cva `rounded-md px-2 py-0.5 text-xs`; `:8` `bg-primary/10` for allow (blue on a non-action); `:28` `text-xs uppercase tracking-wide` instead of the label role.
 - permission-profile-card.tsx:42 `shadow-none` override.
 
 Source: packages/ui/src/components/permission-profile-card/. Preview is a static rendition of the target design.

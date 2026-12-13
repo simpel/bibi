@@ -20,6 +20,6 @@ A record's picture as a square tile: its image, else its Lucide icon, else a neu
 - Keep as is. Not a card; do not merge with Card (audit 2.2). Call sites: 9.
 
 ## Today in code
-- visual-tile.tsx:11-14 uses legacy `rounded-md`, `bg-muted`; sizes are fine.
+- visual-tile.tsx:10 uses legacy `rounded-md`, `bg-muted`; sizes are fine.
 
 Source: packages/ui/src/components/visual-tile/. Preview is a static rendition of the target design.

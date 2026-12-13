@@ -22,6 +22,6 @@ The container surface: flat by default, with optional padding, elevation, select
 
 ## Today in code
 - card.tsx:10 `shadow-sm` default (96 of 116 call sites pass `shadow-none`); `rounded-xl`, `bg-card` legacy tokens.
-- card.tsx:50 `CardTitle` is serif `text-xl leading-none`; `p-6` hard-coded in header, content and footer (many sites override to `px-4`, `p-4`, `p-0`).
+- card.tsx:52 `CardTitle` is serif `text-xl leading-none`; `p-6` hard-coded in header, content and footer (many sites override to `px-4`, `p-4`, `p-0`).
 
 Source: packages/ui/src/components/card/. Preview is a static rendition of the target design.

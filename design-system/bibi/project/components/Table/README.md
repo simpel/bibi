@@ -18,6 +18,6 @@ The plain semantic table primitive for static tabular content inside cards and d
 - Becomes the base for `DataTable` markup and the target of a `.table` token set; mark as internal (audit 2.11). Call sites: internal only.
 
 ## Today in code
-- table.tsx:41 `h-10 … text-xs font-medium text-muted-foreground` header (not the label role); `:25` `bg-muted/50` footer fill; `:34` `hover:bg-muted/50`.
+- table.tsx:58 `h-10 … text-xs font-medium text-muted-foreground` header (not the label role); `:34` `bg-muted/50` footer fill; `:45` `hover:bg-muted/50`.
 
 Source: packages/ui/src/components/table/. Preview is a static rendition of the target design.

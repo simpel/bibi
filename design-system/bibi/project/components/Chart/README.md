@@ -19,7 +19,7 @@ The chart frame: sizes a recharts chart to its parent, themes axes and grid with
 - Merge with finance-charts and bar-charts into one `charts` folder (audit 2.8); define a separate categorical `--series-*` set only if five proves too few. Call sites: internal only.
 
 ## Today in code
-- chart.tsx:33-36 targets recharts classes with legacy `fill-muted-foreground`, `stroke-border`, `fill-muted/50`.
+- chart.tsx:31-33 targets recharts classes with legacy `fill-muted-foreground`, `stroke-border`, `fill-muted/50`.
 - web `reservation/lib/pick-colors.ts` reuses chart tokens as table identity colours with `border-l-chart-N` left edges (audit 3.3).
 
 Source: packages/ui/src/components/chart/. Preview is a static rendition of the target design.

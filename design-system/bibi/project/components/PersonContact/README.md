@@ -21,6 +21,6 @@ A person with the way to reach them: name, why them, phone and email, and a cont
 - Keep; the card joins the `PreviewCard` family with HoverCard (audit 2.6). Call sites: ContactName 6, others internal.
 
 ## Today in code
-- contact-name.tsx:19 trigger `hover:underline` only; contact-card.tsx `bg-muted/60` list fill and `hover:bg-accent` (legacy grey accent).
+- contact-name.tsx:30 trigger underlines on hover only; contact-card.tsx:50 `bg-muted/60` list fill and `:38` `hover:bg-accent` (legacy grey accent).
 
 Source: packages/ui/src/components/person-contact/. Preview is a static rendition of the target design.
