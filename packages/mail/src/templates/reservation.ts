@@ -8,6 +8,7 @@ import {
   renderParagraph,
 } from "./layout";
 import { getReservationCopy, type ReservationMailKind } from "./reservation-copy";
+import { MAIL_COLORS as C, MAIL_FONT_BODY } from "./tokens";
 import type { RenderedEmail } from "./types";
 
 export type { ReservationMailKind };
@@ -42,8 +43,8 @@ const oneLine = ({ value }: { value: string }) => value.replace(/\s+/g, " ").tri
 
 function detailRow({ label, value }: { label: string; value: string }): string {
   return `<tr>
-  <td style="padding: 6px 16px 6px 0; font-family: Inter, sans-serif; font-size: 13px; color: #5f564e; vertical-align: top; white-space: nowrap;">${escapeHtml({ value: label })}</td>
-  <td style="padding: 6px 0; font-family: Inter, sans-serif; font-size: 15px; color: #1c140e; white-space: pre-line;">${escapeHtml({ value })}</td>
+  <td style="padding: 6px 16px 6px 0; font-family: ${MAIL_FONT_BODY}; font-size: 13px; color: ${C.fgMuted}; vertical-align: top; white-space: nowrap;">${escapeHtml({ value: label })}</td>
+  <td style="padding: 6px 0; font-family: ${MAIL_FONT_BODY}; font-size: 15px; color: ${C.fg}; white-space: pre-line;">${escapeHtml({ value })}</td>
 </tr>`;
 }
 

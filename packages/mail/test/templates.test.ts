@@ -15,11 +15,11 @@ describe("Email templates design and typography", () => {
     expect(sv.subject).toBe("Logga in i Bibi");
     expect(sv.text).toContain("https://bibi.test/login/magic?token=xyz");
     expect(sv.text).toContain("Klicka på knappen nedan för att logga in i Bibi");
-    expect(sv.html).toContain("#fdfcfa"); // Site canvas background
-    expect(sv.html).toContain("#000000"); // Pitch black heading
-    expect(sv.html).toContain("Fraunces"); // Serif heading font
-    expect(sv.html).toContain("#1a4e30"); // Nordic Spruce primary button
-    expect(sv.html).toContain("#fdfaf4"); // Linen ivory button text
+    expect(sv.html).toContain("#fcfdfd"); // bg
+    expect(sv.html).toContain("#252729"); // fg heading
+    expect(sv.html).toContain("Source Serif 4"); // Heading font
+    expect(sv.html).toContain("#0169cd"); // primary button
+    expect(sv.html).toContain("#ffffff"); // primary-foreground button text
     expect(sv.html).toContain("wordmark.png"); // Bibi logo
     expect(sv.html).toContain("https://bibi.test/login/magic?token=xyz");
 
@@ -47,7 +47,7 @@ describe("Email templates design and typography", () => {
     expect(sv.html).toContain("Anna har bjudit in dig till Harbour Experience Centre");
     expect(sv.html).toContain("Acceptera inbjudan");
     expect(sv.html).toContain("HARBOUR26");
-    expect(sv.html).toContain("#f5f3f0"); // Code card
+    expect(sv.html).toContain("#f9f9fa"); // bg-subtle code card
 
     const en = renderInvitationEmail({
       inviter: "Anna",
