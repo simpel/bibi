@@ -1,9 +1,9 @@
 import { TriangleAlertIcon } from "lucide-react";
 import type { ComponentProps } from "react";
-import { StatusBadge } from "../data-table/data-table-column-helpers";
 import { cn } from "../../lib/cn";
 import { Badge } from "../badge/badge";
 import { Card } from "../card/card";
+import { StatusBadge } from "../data-table/data-table-column-helpers";
 import type { ReservationViewData } from "./reservation-card";
 
 export type ReservationDayListProps = Omit<ComponentProps<"div">, "children"> & {
