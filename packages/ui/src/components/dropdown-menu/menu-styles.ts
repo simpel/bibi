@@ -30,3 +30,7 @@ export const MENU_CHECK_ITEM_CLASS = cn(menuItemClass({}), "gap-0 py-1.5 pr-2 pl
 
 /** A group label inside a menu. */
 export const MENU_LABEL_CLASS = "px-2 py-1.5 text-label font-wide uppercase text-fg-muted";
+
+/** Below 768px a dropdown menu is a bottom sheet (base.css): it slides up instead of zooming. */
+export const MENU_SHEET_MOTION_CLASS =
+  "max-md:data-[state=open]:slide-in-from-bottom max-md:data-[state=open]:zoom-in-100 max-md:data-[state=closed]:slide-out-to-bottom max-md:data-[state=closed]:zoom-out-100";

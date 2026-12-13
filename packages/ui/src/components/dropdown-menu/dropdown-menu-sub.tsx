@@ -2,7 +2,11 @@ import { ChevronRightIcon } from "lucide-react";
 import { DropdownMenu as MenuPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
-import { MENU_SUB_CONTENT_CLASS, MENU_SUB_TRIGGER_CLASS } from "./menu-styles";
+import {
+  MENU_SHEET_MOTION_CLASS,
+  MENU_SUB_CONTENT_CLASS,
+  MENU_SUB_TRIGGER_CLASS,
+} from "./menu-styles";
 
 export const DropdownMenuSub = MenuPrimitive.Sub;
 
@@ -31,7 +35,8 @@ export function DropdownMenuSubContent({
     <MenuPrimitive.Portal>
       <MenuPrimitive.SubContent
         data-slot="dropdown-menu-sub-content"
-        className={cn(MENU_SUB_CONTENT_CLASS, className)}
+        data-menu-sheet=""
+        className={cn(MENU_SUB_CONTENT_CLASS, MENU_SHEET_MOTION_CLASS, className)}
         {...props}
       />
     </MenuPrimitive.Portal>

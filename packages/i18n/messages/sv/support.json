@@ -26,7 +26,7 @@
           },
           "setupChecklist": {
             "question": "Vad är rutan Kom igång nere till höger?",
-            "answer": "Det är er kom igång-lista. Den visar hur många steg som är klara och nästa steg att göra, som att lägga till er logga, bjuda in teamet eller koppla Fortnox eller Spiris. Klicka på steget för att komma dit där det görs, eller klicka på rutans rubrik för att se alla steg.\nDe flesta steg bockas av av sig själva när jobbet är gjort. För de andra klickar du på **...** vid steget och väljer **Markera som klart** eller **Hoppa över**. Admins och medlemmar ser de steg de kan göra, plus ett par som bara gäller dem själva.\nVill du inte ha den där? Klicka på **Dölj listan**. Ta tillbaka den från kontomenyn med **Visa kom igång-listan**. Rutan försvinner av sig själv när allt är klart."
+            "answer": "Det är er kom igång-lista. Den visar hur många steg som är klara och nästa steg att göra, som att lägga till er logga, bjuda in teamet eller koppla Fortnox eller Spiris. Klicka på steget för att komma dit där det görs, eller klicka på rutans rubrik för att se alla steg.\nDe flesta steg bockas av av sig själva när jobbet är gjort. För de andra klickar du på **...** vid steget och väljer **Markera som klart** eller **Hoppa över**. Admins och medlemmar ser de steg de kan göra, plus ett par som bara gäller dem själva.\nVill du inte ha den där? Klicka på **Dölj listan**. Ta tillbaka den från kontomenyn med **Visa kom igång-listan**. Rutan försvinner av sig själv när allt är klart.\nRutan visas på surfplatta och dator, inte i mobilen."
           },
           "cardCues": {
             "question": "Vad betyder etiketterna på korten?",

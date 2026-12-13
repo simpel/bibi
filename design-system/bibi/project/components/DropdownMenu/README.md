@@ -15,7 +15,7 @@ A menu of actions opened from a button, usually the "more" button of a row or a 
 - Panel `--bg`, 1px `--border`, `--radius-surface`, `--shadow-popover`, padding 4px; items 36px (desktop), 14px text, 16px icon in `--fg-muted`.
 - Active or focused item `--bg-muted`; destructive item text `--danger-fg`; separators `--border-subtle`; labels in `.t-label`.
 - Checkbox item shows a check at the left. Keyboard: arrows, Enter, Escape.
-- 375px: renders as a bottom action sheet with 44px rows, full width, a Cancel row last.
+- Below 768px the panel is a bottom sheet: pinned to the bottom edge, full width, rounded top corners, a grab handle, rows at least 44px, padded by the safe-area inset. It closes on select, on a tap outside and on Escape; arrows and screen readers work as on desktop. A submenu opens as a second sheet over the first. Desktop is unchanged.
 
 ## Unification
 - Share `menu-styles.ts` with ContextMenu so both are one look (audit: Item 46 uses). 13 menus.

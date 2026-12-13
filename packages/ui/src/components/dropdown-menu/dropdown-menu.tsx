@@ -7,6 +7,7 @@ import {
   MENU_CONTENT_CLASS,
   MENU_LABEL_CLASS,
   MENU_SEPARATOR_CLASS,
+  MENU_SHEET_MOTION_CLASS,
   menuItemClass,
 } from "./menu-styles";
 
@@ -23,8 +24,9 @@ export function DropdownMenuContent({
     <MenuPrimitive.Portal>
       <MenuPrimitive.Content
         data-slot="dropdown-menu-content"
+        data-menu-sheet=""
         sideOffset={sideOffset}
-        className={cn(MENU_CONTENT_CLASS, className)}
+        className={cn(MENU_CONTENT_CLASS, MENU_SHEET_MOTION_CLASS, className)}
         {...props}
       />
     </MenuPrimitive.Portal>

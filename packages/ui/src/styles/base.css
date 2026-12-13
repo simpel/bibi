@@ -68,3 +68,39 @@ input[type="search"]::-webkit-search-cancel-button {
 input[type="search"]::-webkit-search-cancel-button:hover {
   background-color: var(--foreground);
 }
+
+/*
+ * Menus open as bottom sheets below 768px. Radix positions a menu through a wrapper with an inline
+ * transform, so the wrapper is pinned to the bottom edge here (inline styles need `!important`).
+ * Desktop is untouched.
+ */
+@media (max-width: 767.98px) {
+  [data-radix-popper-content-wrapper]:has(> [data-menu-sheet]) {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    transform: none !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  [data-menu-sheet] {
+    width: 100%;
+    max-height: 75dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-width: 1px 0 0;
+    border-radius: 0.75rem 0.75rem 0 0;
+    padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* Grab handle: a visual cue only. */
+  [data-menu-sheet]::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 0.25rem;
+    margin: 0 auto 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--border);
+  }
+}
