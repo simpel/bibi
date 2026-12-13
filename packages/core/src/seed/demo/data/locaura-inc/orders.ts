@@ -6,12 +6,12 @@ const moonbeam = "Moonbeam Bakeries Ltd";
 const lunch = { quote: "Working lunch" };
 
 /**
- * Acme's open orders across the pipeline: two leads that prebook a room (New), one at the site
+ * Locaura Inc's open orders across the pipeline: two leads that prebook a room (New), one at the site
  * visit, two quotes out, five Confirmed (two from predefined orders) and A13, whose final count
  * is locked: its kitchen order is published to the head chef and then revised by one more
  * vegetarian, so it shows two versions and a ★ change.
  */
-export const acmeOpenOrders: readonly DemoOrder[] = [
+export const locauraIncOpenOrders: readonly DemoOrder[] = [
   {
     title: "Unusual Measures planning days",
     ...{ ...lunch, ref: "A3", customer: "Department of Unusual Measures", type: "Meeting" },

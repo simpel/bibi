@@ -1,9 +1,9 @@
 import { getDb } from "@bibi/db";
 import { createId } from "@paralleldrive/cuid2";
 import { describe, expect, it } from "vitest";
-import { acme } from "../src/seed/demo/data/acme/acme";
-import { bolaget } from "../src/seed/demo/data/bolaget/bolaget";
 import { lindholmen } from "../src/seed/demo/data/lindholmen/lindholmen";
+import { locauraAb } from "../src/seed/demo/data/locaura-ab/locaura-ab";
+import { locauraInc } from "../src/seed/demo/data/locaura-inc/locaura-inc";
 import { vingaleden } from "../src/seed/demo/data/vingaleden/vingaleden";
 import { seedDemo } from "../src/seed/demo/seed-demo";
 import { LINDHOLMEN_LINE_STATES } from "./seed-demo-lines";
@@ -121,7 +121,7 @@ describe("seed:demo slices 1–5 (ADR 0025)", { timeout: 420_000 }, () => {
     );
   });
   it("seeds the screenshot organizations with a published kitchen order, twice", async () => {
-    const orgs = testOrgs({ orgs: [acme, bolaget] });
+    const orgs = testOrgs({ orgs: [locauraInc, locauraAb] });
     const first = await seedDemo({ orgs });
     if (!first.ok) throw first.error;
     const second = await seedDemo({ orgs });

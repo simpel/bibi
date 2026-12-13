@@ -37,8 +37,8 @@ export const saltholmenHours: HoursPattern = {
   ],
 };
 
-/** Acme Venues: weekdays 07–22, Saturday 10–16, closed on Sunday and on Christmas Eve. */
-export const acmeHours: HoursPattern = {
+/** Locaura Inc: weekdays 07–22, Saturday 10–16, closed on Sunday and on Christmas Eve. */
+export const locauraIncHours: HoursPattern = {
   days: [
     ...open({ weekdays: [0, 1, 2, 3, 4], startMinute: 420, endMinute: 1320 }),
     ...open({ weekdays: [5], startMinute: 600, endMinute: 960 }),
@@ -46,8 +46,8 @@ export const acmeHours: HoursPattern = {
   exceptions: [{ date: "2026-12-24", ...CLOSED, note: "Christmas Eve" }],
 };
 
-/** Bolaget: the same hours as Acme, its Christmas Eve note in Swedish. */
-export const bolagetHours: HoursPattern = {
-  days: acmeHours.days,
+/** Locaura AB: the same hours as Locaura Inc, its Christmas Eve note in Swedish. */
+export const locauraAbHours: HoursPattern = {
+  days: locauraIncHours.days,
   exceptions: [{ date: "2026-12-24", ...CLOSED, note: "Julafton" }],
 };

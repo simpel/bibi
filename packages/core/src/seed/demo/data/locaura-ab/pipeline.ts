@@ -1,6 +1,6 @@
 import type { DemoTask } from "../../task-types";
 import type { DemoGridCell, DemoPipeline } from "../../types";
-import { bolagetStatuses } from "./states";
+import { locauraAbStatuses } from "./states";
 
 type Row = { statuses: readonly string[]; types: readonly string[]; state: string };
 
@@ -17,11 +17,11 @@ const rows: readonly Row[] = [
 ];
 
 /**
- * Bolaget's pipeline: Acme's in Swedish. The grid prebooks before the deal, books and
+ * Locaura AB's pipeline: Locaura Inc's in Swedish. The grid prebooks before the deal, books and
  * orders from Bekräftad on and locks the food at Slutantal låst, so the kitchen order fills.
  */
-export const bolagetPipeline: DemoPipeline = {
-  statuses: bolagetStatuses,
+export const locauraAbPipeline: DemoPipeline = {
+  statuses: locauraAbStatuses,
   cells: rows.flatMap(({ statuses, types, state }) =>
     statuses.flatMap((orderStatus) =>
       types.map((type): DemoGridCell => ({ orderStatus, type, state })),
@@ -31,8 +31,8 @@ export const bolagetPipeline: DemoPipeline = {
   boardName: "Bokningsflöde",
 };
 
-/** Bolaget's tasks: a visit on the board, one done, a final count due and a to-do. */
-export const bolagetTasks: readonly DemoTask[] = [
+/** Locaura AB's tasks: a visit on the board, one done, a final count due and a to-do. */
+export const locauraAbTasks: readonly DemoTask[] = [
   {
     ...{ type: "Visning", customer: "Kaffekoppen Konsult AB" },
     items: [{ item: "Ladan", hold: "RELATED" }],

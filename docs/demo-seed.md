@@ -4,7 +4,7 @@ Specification for `pnpm --filter @bibi/core seed:demo` (ADR 0025). Two fictional
 
 - **Lindholmen Experience Center**: conferences, exhibition and restaurant. Uses everything: vocabularies with allergens, run sheets to the kitchen, bundles, item states and a status grid.
 - **Vingaleden Archipelago Tours**: boat tours in the Gothenburg archipelago. No food, no allergens, other statuses and other requirements.
-- **Acme Venues Inc** (`acme-demo`) and **Bolaget AB** (`bolaget-demo`): obviously fictional twins for product screenshots (start page, docs), Acme with all its data in English and Bolaget with all of it in Swedish. See [Screenshot organizations](#screenshot-organizations-acme-venues-inc-and-bolaget-gården-ab).
+- **Locaura Inc** (`locaura-inc-demo`) and **Locaura AB** (`locaura-ab-demo`): obviously fictional twins for product screenshots (start page, docs), Locaura Inc with all its data in English and Locaura AB with all of it in Swedish. See [Screenshot organizations](#screenshot-organizations-locaura-inc-and-locaura-ab).
 - **Kvarnby Manor** (`kvarnby-demo`): has just signed up and set up nothing. One admin, Ida Wallin (`ida.wallin@kvarnby-demo.bibi.test`), and only what `provisionOrganization` gives a real sign-up: the profile (`Europe/Stockholm`), the default order statuses and grid, inbox endpoints, and the first setup `PENDING`, so signing in opens the welcome setup (ADR 0061). No items, customers or orders. Seeded after the other two (`seed-blank-org.ts`, data in `data/kvarnby/`); its check asserts setup `PENDING`, one member and no items or orders. The mega admin is its admin too, and the dev user switcher lists it. Tests that pass their own `orgs` skip it.
 
 All dates are relative to the day of the run: `D` = today, `D+3` = in three days. Times are local time in the zone `effectiveTimeZone` resolves (ADR 0064): order-level times (`desired*`, `holdsUntil`) in the organization's zone, lines in their venue's.
@@ -557,17 +557,17 @@ Per Vinga is the main assignee of V1–V3 and Stina Holm follows them; V4 is ass
 
 The migration `rename_capabilities_bundle_customisations` renames `behaviours` to `capabilities`, `COMPOSABLE` to `BUNDLE`, `CHOICES` to `CUSTOMISATIONS`, `ItemComponent` to `ItemPart` and `ItemChoiceGroup` to `ItemCustomisationGroup` in place. Dev and worktree databases need `pnpm db:migrate` and then `seed:demo` again (it resets the demo organizations), so the type named "Package" becomes "Bundle" and stored JSON (audit rows, embeddings, conversations) of the demo data no longer shows the old names.
 
-# Screenshot organizations: Acme Venues Inc and Bolaget AB
+# Screenshot organizations: Locaura Inc and Locaura AB
 
-Two fictional venues in the spirit of "Acme Inc", made for product screenshots: the start page and the docs show **Acme Venues Inc** (`acme-demo`, all data in English) and **Bolaget AB** (`bolaget-demo`, all data in Swedish). They read as obviously made up and a little quirky (a Flipchart with pens that work, a Suspiciously good brownie, a View list with "The car park" / "Komposten"); no real venue, company or person. Seeded after Vingaleden, before Kvarnby, by the same seed functions as Lindholmen: only the data differs (`data/acme/`, `data/bolaget/`). The mega admin is admin of both and the dev user switcher lists them.
+Two fictional venues in the spirit of "Acme Inc", made for product screenshots: the start page and the docs show **Locaura Inc** (`locaura-inc-demo`, all data in English) and **Locaura AB** (`locaura-ab-demo`, all data in Swedish). They read as obviously made up and a little quirky (a Flipchart with pens that work, a Suspiciously good brownie, a View list with "The car park" / "Komposten"); no real venue, company or person. Seeded after Vingaleden, before Kvarnby, by the same seed functions as Lindholmen: only the data differs (`data/locaura-inc/`, `data/locaura-ab/`). The mega admin is admin of both and the dev user switcher lists them.
 
 **Purpose:** every main page has realistic content in one language: the board, orders across every status, the calendar, customers, the catalogue with food and option groups, a drawn room and a restaurant with table booking, run sheets, tasks, the inbox and Financials. They are leaner than Lindholmen (no busy calendar, pools, staff profiles or scenario fixtures), so `seed:demo` stays fast.
 
 ## Members
 
-| Acme Venues Inc | Bolaget AB | Role |
+| Locaura Inc | Locaura AB | Role |
 |---|---|---|
-| Alex Morgan (`alex.morgan@acme-demo.bibi.test`) | Astrid Lund (`astrid.lund@bolaget-demo.bibi.test`) | admin |
+| Alex Morgan (`alex.morgan@locaura-inc-demo.bibi.test`) | Astrid Lund (`astrid.lund@locaura-ab-demo.bibi.test`) | admin |
 | Jordan Blake (sales) | Oskar Berg (Försäljning) | manager |
 | Priya Shah (coordinator) | Maja Ek (Koordinator) | manager |
 | Sam Okafor (head chef) | Nils Holm (Kökschef) | manager |
@@ -575,17 +575,17 @@ Two fictional venues in the spirit of "Acme Inc", made for product screenshots: 
 
 ## Configuration and catalog
 
-The same shape in both languages (Acme / Bolaget):
+The same shape in both languages (Locaura Inc / Locaura AB):
 
-- **Lists:** Allergens (Acme imports the EU 14 template; Bolaget has its own "Allergener" with the 14 in Swedish, since the import templates are English), Diet / Kost, Severity / Allvarlighetsgrad, Accessibility / Tillgänglighet, View / Utsikt, Dress code / Klädkod. Allergens are one example of a list.
+- **Lists:** Allergens (Locaura Inc imports the EU 14 template; Locaura AB has its own "Allergener" with the 14 in Swedish, since the import templates are English), Diet / Kost, Severity / Allvarlighetsgrad, Accessibility / Tillgänglighet, View / Utsikt, Dress code / Klädkod. Allergens are one example of a list.
 - **Item types** in the groups Spaces, Food & drink, Extras / Lokaler, Mat och dryck, Tillval (`typeGroups`, `group` on a type): Room / Lokal, Dish / Rätt, Drink / Dryck, Meal / Måltid, Equipment / Utrustning, Activity / Aktivitet, Package / Paket. Dishes carry only the allergens they contain (no diet tags), so a counted diet never blocks the kitchen order.
-- **Item states:** Acme uses the state templates; Bolaget gives each type its own Swedish states (`states` as a list: Preliminär, Bokad, Släppt; Uppskattad, Beställd, Låst, Släppt; Planerad, Bekräftad, Släppt; Paket: Aktiv), same colours, holds and flags.
-- **Statuses:** the Conference estate statuses (Bolaget: Ny, Visning, Offert skickad, Bekräftad, Slutantal låst, Genomförd, Förlorad, Avbokad), with the same gates and "only Completed or Cancelled after Final count locked". The grid prebooks rooms and plans activities before the deal, books rooms and equipment and orders food at Confirmed, and **locks Dish, Drink and Meal at Final count locked**, so the kitchen order gets food rows. Bolaget's default view is renamed "Bokningsflöde" (`boardName`).
+- **Item states:** Locaura Inc uses the state templates; Locaura AB gives each type its own Swedish states (`states` as a list: Preliminär, Bokad, Släppt; Uppskattad, Beställd, Låst, Släppt; Planerad, Bekräftad, Släppt; Paket: Aktiv), same colours, holds and flags.
+- **Statuses:** the Conference estate statuses (Locaura AB: Ny, Visning, Offert skickad, Bekräftad, Slutantal låst, Genomförd, Förlorad, Avbokad), with the same gates and "only Completed or Cancelled after Final count locked". The grid prebooks rooms and plans activities before the deal, books rooms and equipment and orders food at Confirmed, and **locks Dish, Drink and Meal at Final count locked**, so the kitchen order gets food rows. Locaura AB's default view is renamed "Bokningsflöde" (`boardName`).
 - **Responsibilities and run sheets:** Sales, Coordinator and Head chef / Försäljning, Koordinator, Kökschef; a Kitchen order / Köksorder (food, counting allergens and diets) and a Setup order / Uppställningsorder (rooms and equipment, counting accessibility).
 - **Catalog:** five meeting rooms and a restaurant room (The Big Idea, Eureka, Think Tank, Brainstorm, Lightbulb, The Canteen / Ladan, Höskullen, Vedboden, Mjölkrummet, Hönshuset, Stallet), 15 dishes, 4 drinks, 4 meals with option groups (a split main course on the Working lunch / Arbetslunch and the Three-course dinner / Trerättersmiddag), 4 pieces of equipment, 2 activities and 2 packages with a room choice.
-- **Floor plans and table booking:** Eureka / Höskullen drawn with a U-shape and a banquet; the restaurant drawn with ten tables, a Lunch copy, one combination, lunch and dinner sittings, a published booking page and a week of reservations with every outcome. Bolaget renames the starter furniture library into Swedish after the import (`furnitureNames`: Runt bord Ø180, Dörr, Fönster, …).
+- **Floor plans and table booking:** Eureka / Höskullen drawn with a U-shape and a banquet; the restaurant drawn with ten tables, a Lunch copy, one combination, lunch and dinner sittings, a published booking page and a week of reservations with every outcome. Locaura AB renames the starter furniture library into Swedish after the import (`furnitureNames`: Runt bord Ø180, Dörr, Fönster, …).
 - **Customers:** six fictional ones each, a company with a key-account price list, a public body that needs a buyer reference and a club (Wobbly Widgets Ltd, Quantum Teapot Labs, Department of Unusual Measures, … / Påhittat Bygg AB, Kaffekoppen Konsult AB, Exempelkommunen, …).
-- **Money:** Fortnox for invoices and Stripe for cards (Bolaget also Swish), memory fakes as for Lindholmen.
+- **Money:** Fortnox for invoices and Stripe for cards (Locaura AB also Swish), memory fakes as for Lindholmen.
 
 ## Orders, tasks and the published run sheet
 
@@ -601,7 +601,7 @@ Both have `checkScope: "showcase"`: instead of the scenario checks written for L
 
 ## Structure in the code
 
-- `packages/core/src/seed/demo/data/` has one folder per organization (`lindholmen/`, `vingaleden/`, `acme/`, `bolaget/`, `kvarnby/`). The files are pure data, split so that no file goes over 150 lines, e.g. `lindholmen.ts` (roles and users), `config.ts`, `types.ts`, `rooms.ts`, `dishes.ts`, `drinks.ts`, `meals.ts`, `activities.ts` (guides, tours, equipment), `bundles.ts`, `customers.ts` and `orders.ts`; Vingaleden's skippers, trips and add-ons are in `tours.ts`. `pipeline.ts` holds the statuses and the status grid.
+- `packages/core/src/seed/demo/data/` has one folder per organization (`lindholmen/`, `vingaleden/`, `locaura-inc/`, `locaura-ab/`, `kvarnby/`). The files are pure data, split so that no file goes over 150 lines, e.g. `lindholmen.ts` (roles and users), `config.ts`, `types.ts`, `rooms.ts`, `dishes.ts`, `drinks.ts`, `meals.ts`, `activities.ts` (guides, tours, equipment), `bundles.ts`, `customers.ts` and `orders.ts`; Vingaleden's skippers, trips and add-ons are in `tours.ts`. `pipeline.ts` holds the statuses and the status grid.
 - `seed-demo.ts` runs the parts in order via `execute` with core operations: `seed-roles.ts`, `seed-config.ts`, `seed-responsibilities.ts`, `seed-items.ts`, `seed-customers.ts`, `seed-pipeline.ts` (statuses, then the grid in `seed-grid.ts`) and `seed-orders.ts` (lines and their overrides in `seed-lines.ts`). Items with `parts` or `customisations` come after the items they contain (`seed-item-input.ts` resolves them); a customisation group's options become parts too. Contact persons, the price list and customer-specific packages are created right after their customer.
   - The data refers to rows by name: vocabulary, layout, type, field and value, e.g. `View: "River"`. A `LINK` field names its target type (`linkType`) and its values name a record of that type (`Host: "Eva Sund"`, resolved by `resolveLinks` in `seed-fields.ts`).
   - The names are resolved to ids and field keys at run time (`demo-refs.ts`).

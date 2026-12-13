@@ -6,12 +6,12 @@ const bullbaket = "Bullbaket i Låtsasby AB";
 const lunch = { quote: "Arbetslunch" };
 
 /**
- * Bolaget's open orders across the pipeline: two leads that prebook a room (New), one at the site
+ * Locaura AB's open orders across the pipeline: two leads that prebook a room (New), one at the site
  * visit, two quotes out, five Confirmed (two from predefined orders) and F13, whose final count
  * is locked: its Köksorder is published to the Kökschef and then revised by one more
  * vegetarian, so it shows two versions and a ★ change.
  */
-export const bolagetOpenOrders: readonly DemoOrder[] = [
+export const locauraAbOpenOrders: readonly DemoOrder[] = [
   {
     title: "Exempelkommunen planeringsdagar",
     ...{ ...lunch, ref: "F3", customer: "Exempelkommunen", type: "Möte" },

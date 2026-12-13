@@ -9,10 +9,10 @@ const day = ({ item, name }: { item: string; name: string }) => ({
 });
 
 /**
- * Acme's past and closed orders: A1 invoiced and paid, A2 invoiced and overdue, three won (an
+ * Locaura Inc's past and closed orders: A1 invoiced and paid, A2 invoiced and overdue, three won (an
  * accepted quote, then Completed) and two lost, so Financials and the dashboard have history.
  */
-export const acmeClosedOrders: readonly DemoOrder[] = [
+export const locauraIncClosedOrders: readonly DemoOrder[] = [
   {
     title: "Wobbly Widgets kickoff",
     ...{ ref: "A1", customer: "Wobbly Widgets Ltd", type: "Meeting", day: -21, from: "08:30" },

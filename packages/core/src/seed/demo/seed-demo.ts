@@ -2,10 +2,10 @@ import { type Db, getDb } from "@bibi/db";
 import { ok, type Result } from "../../errors/result";
 import { type createExecuteContext, createSystemContext } from "../../operations/context";
 import { provisionOrganization } from "../../organization/provision";
-import { acme } from "./data/acme/acme";
-import { bolaget } from "./data/bolaget/bolaget";
 import { kvarnby } from "./data/kvarnby/kvarnby";
 import { lindholmen } from "./data/lindholmen/lindholmen";
+import { locauraAb } from "./data/locaura-ab/locaura-ab";
+import { locauraInc } from "./data/locaura-inc/locaura-inc";
 import { vingaleden } from "./data/vingaleden/vingaleden";
 import { refuseProduction } from "./guard";
 import { postSeedLogging } from "./post-seed";
@@ -28,9 +28,9 @@ import { bootstrapDemoOrg, demoCreator } from "./users";
 
 /**
  * The demo organizations, in seed order (`docs/demo-seed.md`): Lindholmen and Vingaleden, then
- * Acme Venues (English) and Bolaget (Swedish) for product screenshots.
+ * Locaura Inc (English) and Locaura AB (Swedish) for product screenshots.
  */
-export const DEMO_ORGS: readonly DemoOrg[] = [lindholmen, vingaleden, acme, bolaget];
+export const DEMO_ORGS: readonly DemoOrg[] = [lindholmen, vingaleden, locauraInc, locauraAb];
 
 /** Every slug `seed:demo` owns: the demo organizations and the blank Kvarnby Manor. */
 export const DEMO_ORG_SLUGS: readonly string[] = [...DEMO_ORGS, kvarnby].map((org) => org.slug);

@@ -17,8 +17,8 @@ const room = ({ name, floor, area, light, view, kr, layouts }: RoomInput): DemoI
   ...{ maxPeople: area, priceKr: kr, priceUnit: "PER_HOUR", layouts },
 });
 
-/** Acme's five meeting rooms. Price per hour excl. VAT. */
-export const acmeRooms: readonly DemoItem[] = [
+/** Locaura Inc's five meeting rooms. Price per hour excl. VAT. */
+export const locauraIncRooms: readonly DemoItem[] = [
   room({
     ...{ name: "The Big Idea", floor: 1, area: 200, light: true, view: "Sea", kr: 3900 },
     layouts: { Theatre: 160, Classroom: 90, Banquet: 120, Reception: 180 },
@@ -49,8 +49,8 @@ const dish = ({ name, allergens = [] }: { name: string; allergens?: string[] }):
 
 const sulphites = "Sulphur dioxide/sulphites";
 
-/** Acme's dishes, tagged with what they contain. Dishes have no price of their own. */
-export const acmeDishes: readonly DemoItem[] = [
+/** Locaura Inc's dishes, tagged with what they contain. Dishes have no price of their own. */
+export const locauraIncDishes: readonly DemoItem[] = [
   dish({ name: "Sourdough toast with butter", allergens: ["Gluten", "Milk"] }),
   dish({ name: "Fruit platter" }),
   dish({ name: "Cinnamon swirl", allergens: ["Gluten", "Milk", "Eggs"] }),
@@ -77,8 +77,8 @@ const drink = ({ name, kr, priceUnit, alcoholic }: DrinkInput): DemoItem => ({
   ...{ priceKr: kr, priceUnit },
 });
 
-/** Acme's drinks, excl. VAT per person or each. */
-export const acmeDrinks: readonly DemoItem[] = [
+/** Locaura Inc's drinks, excl. VAT per person or each. */
+export const locauraIncDrinks: readonly DemoItem[] = [
   drink({ name: "Coffee and tea", kr: 35, priceUnit: "PER_PERSON", alcoholic: false }),
   drink({ name: "Still water", kr: 25, priceUnit: "PER_UNIT", alcoholic: false }),
   drink({ name: "Sparkling welcome drink", kr: 95, priceUnit: "PER_PERSON", alcoholic: true }),
@@ -101,8 +101,8 @@ const meal = ({ name, kr, style, parts, customisations }: MealInput): DemoItem =
   ...(customisations ? { customisations } : {}),
 });
 
-/** Acme's meals: parts outside a customisation group are always served. */
-export const acmeMeals: readonly DemoItem[] = [
+/** Locaura Inc's meals: parts outside a customisation group are always served. */
+export const locauraIncMeals: readonly DemoItem[] = [
   meal({
     ...{ name: "Morning break", kr: 65, style: "Buffet" },
     parts: named({ names: ["Coffee and tea"] }),

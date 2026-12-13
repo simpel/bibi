@@ -10,8 +10,8 @@ const person = ({ name, role, email }: PersonInput): DemoContact => ({
   ...(email ? { email } : {}),
 });
 
-/** Bolaget's customers: fictional Swedish companies, a municipality and a club. */
-export const bolagetCustomers: readonly DemoCustomer[] = [
+/** Locaura AB's customers: fictional Swedish companies, a municipality and a club. */
+export const locauraAbCustomers: readonly DemoCustomer[] = [
   {
     ...{ name: "Påhittat Bygg AB", type: "Företag", organizationNumber: "559900-0101" },
     fields: { Storkund: true },
@@ -48,8 +48,8 @@ export const bolagetCustomers: readonly DemoCustomer[] = [
   },
 ];
 
-/** Bolaget's predefined orders, both starting in Bekräftad (booked and ordered at once). */
-export const bolagetTemplates: readonly DemoOrderTemplate[] = [
+/** Locaura AB's predefined orders, both starting in Bekräftad (booked and ordered at once). */
+export const locauraAbTemplates: readonly DemoOrderTemplate[] = [
   {
     ...{ name: "Litet möte", type: "Möte", status: "Bekräftad", minGuests: 2, maxGuests: 6 },
     lines: [

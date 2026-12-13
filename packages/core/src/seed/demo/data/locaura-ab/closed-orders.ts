@@ -9,10 +9,10 @@ const day = ({ item, name }: { item: string; name: string }) => ({
 });
 
 /**
- * Bolaget's past and closed orders: F1 invoiced and paid, F2 invoiced and overdue, three won (an
+ * Locaura AB's past and closed orders: F1 invoiced and paid, F2 invoiced and overdue, three won (an
  * accepted quote, then Completed) and two lost, so Financials and the dashboard have history.
  */
-export const bolagetClosedOrders: readonly DemoOrder[] = [
+export const locauraAbClosedOrders: readonly DemoOrder[] = [
   {
     title: "Påhittat Bygg kickoff",
     ...{ ref: "F1", customer: "Påhittat Bygg AB", type: "Möte", day: -21, from: "08:30" },

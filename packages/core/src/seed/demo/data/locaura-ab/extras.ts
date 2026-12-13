@@ -27,8 +27,8 @@ const roomChoice = ({ hours }: { hours: number }): DemoCustomisationGroup => ({
   })),
 });
 
-/** Bolaget's equipment, activities and packages (offsets from the start). */
-export const bolagetExtras: readonly DemoItem[] = [
+/** Locaura AB's equipment, activities and packages (offsets from the start). */
+export const locauraAbExtras: readonly DemoItem[] = [
   equipment({ name: "Projektor", kr: 450, tag: "FIK-AV-001" }),
   equipment({ name: "Blädderblock (med pennor som fungerar)", kr: 150, tag: "FIK-FU-001" }),
   equipment({ name: "Hörslinga", kr: 0, tag: "FIK-AV-002" }),

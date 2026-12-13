@@ -1,12 +1,12 @@
 import type { DemoConfig, DemoType } from "../../config-types";
 import type { DemoResponsibility, DemoRunSheetDefinition } from "../../types";
-import { bolagetStates } from "./states";
+import { locauraAbStates } from "./states";
 
 /**
- * Bolaget's lists and layout setup minutes (`docs/demo-seed.md`): every list is its own,
+ * Locaura AB's lists and layout setup minutes (`docs/demo-seed.md`): every list is its own,
  * in Swedish, the allergens too (the import templates are English).
  */
-export const bolagetLists: Pick<DemoConfig, "listTemplates" | "lists" | "layoutMinutes"> = {
+export const locauraAbLists: Pick<DemoConfig, "listTemplates" | "lists" | "layoutMinutes"> = {
   listTemplates: [],
   lists: [
     {
@@ -38,13 +38,13 @@ const FOOD = "Mat och dryck";
 const EXTRAS = "Tillval";
 
 /** The item type groups (ADR 0101) in Swedish. */
-export const bolagetTypeGroups: readonly string[] = [SPACES, FOOD, EXTRAS];
+export const locauraAbTypeGroups: readonly string[] = [SPACES, FOOD, EXTRAS];
 
-/** Bolaget's types; dishes carry only their allergens, as at Acme. */
-export const bolagetTypes: readonly DemoType[] = [
+/** Locaura AB's types; dishes carry only their allergens, as at Locaura Inc. */
+export const locauraAbTypes: readonly DemoType[] = [
   {
     ...{ base: "ITEM", name: "Lokal", pluralName: "Lokaler", group: SPACES },
-    ...{ states: bolagetStates.bookable, capabilities: ["BOOKABLE", "SETUPS", "PRICED"] },
+    ...{ states: locauraAbStates.bookable, capabilities: ["BOOKABLE", "SETUPS", "PRICED"] },
     ...{ setupMinutes: 15, teardownMinutes: 15 },
     fields: [
       { name: "Våning", kind: "NUMBER" },
@@ -55,12 +55,12 @@ export const bolagetTypes: readonly DemoType[] = [
   },
   {
     ...{ base: "ITEM", name: "Rätt", pluralName: "Rätter", group: FOOD },
-    states: bolagetStates.food,
+    states: locauraAbStates.food,
     fields: [{ name: "Allergener", kind: "MULTI_CHOICE", list: "Allergener" }],
   },
   {
     ...{ base: "ITEM", name: "Dryck", pluralName: "Drycker", group: FOOD },
-    ...{ states: bolagetStates.food, capabilities: ["PRICED"] },
+    ...{ states: locauraAbStates.food, capabilities: ["PRICED"] },
     fields: [
       { name: "Allergener", kind: "MULTI_CHOICE", list: "Allergener" },
       { name: "Alkohol", kind: "BOOLEAN" },
@@ -68,7 +68,7 @@ export const bolagetTypes: readonly DemoType[] = [
   },
   {
     ...{ base: "ITEM", name: "Måltid", pluralName: "Måltider", group: FOOD },
-    ...{ states: bolagetStates.food, capabilities: ["PRICED", "BUNDLE", "CUSTOMISATIONS"] },
+    ...{ states: locauraAbStates.food, capabilities: ["PRICED", "BUNDLE", "CUSTOMISATIONS"] },
     ...{ setupMinutes: 30, teardownMinutes: 15 },
     fields: [
       { name: "Serveringsform", kind: "CHOICE", options: ["Buffé", "Serverat", "Plockmat"] },
@@ -76,12 +76,12 @@ export const bolagetTypes: readonly DemoType[] = [
   },
   {
     ...{ base: "ITEM", name: "Utrustning", pluralName: "Utrustning", group: EXTRAS },
-    ...{ states: bolagetStates.bookable, capabilities: ["BOOKABLE", "PRICED"] },
+    ...{ states: locauraAbStates.bookable, capabilities: ["BOOKABLE", "PRICED"] },
     fields: [{ name: "Inventarienummer", kind: "TEXT" }],
   },
   {
     ...{ base: "ITEM", name: "Aktivitet", pluralName: "Aktiviteter", group: EXTRAS },
-    ...{ states: bolagetStates.other, capabilities: ["BOOKABLE", "PRICED"] },
+    ...{ states: locauraAbStates.other, capabilities: ["BOOKABLE", "PRICED"] },
   },
   {
     ...{ base: "ITEM", name: "Paket", pluralName: "Paket", group: EXTRAS },
@@ -118,8 +118,8 @@ export const bolagetTypes: readonly DemoType[] = [
   { base: "TASK", name: "Att göra", pluralName: "Att göra" },
 ];
 
-/** Bolaget's responsibilities: item types by name, people by user name. */
-export const bolagetResponsibilities: readonly DemoResponsibility[] = [
+/** Locaura AB's responsibilities: item types by name, people by user name. */
+export const locauraAbResponsibilities: readonly DemoResponsibility[] = [
   { name: "Försäljning", types: ["Paket"], assignee: "Oskar Berg", followers: ["Astrid Lund"] },
   {
     name: "Koordinator",
@@ -130,8 +130,8 @@ export const bolagetResponsibilities: readonly DemoResponsibility[] = [
   { name: "Kökschef", types: ["Rätt", "Dryck", "Måltid"], assignee: "Nils Holm" },
 ];
 
-/** Bolaget's run sheets: the kitchen order and the setup order. */
-export const bolagetRunSheets: readonly DemoRunSheetDefinition[] = [
+/** Locaura AB's run sheets: the kitchen order and the setup order. */
+export const locauraAbRunSheets: readonly DemoRunSheetDefinition[] = [
   {
     name: "Köksorder",
     types: ["Rätt", "Dryck", "Måltid"],

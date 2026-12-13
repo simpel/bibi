@@ -1,19 +1,19 @@
 import type { DemoOrg } from "../../types";
-import { bolagetHours } from "../demo-hours";
-import { bolagetDishes, bolagetDrinks, bolagetMeals, bolagetRooms } from "./catalog";
-import { bolagetClosedOrders } from "./closed-orders";
+import { locauraAbHours } from "../demo-hours";
+import { locauraAbDishes, locauraAbDrinks, locauraAbMeals, locauraAbRooms } from "./catalog";
+import { locauraAbClosedOrders } from "./closed-orders";
 import {
-  bolagetLists,
-  bolagetResponsibilities,
-  bolagetRunSheets,
-  bolagetTypeGroups,
-  bolagetTypes,
+  locauraAbLists,
+  locauraAbResponsibilities,
+  locauraAbRunSheets,
+  locauraAbTypeGroups,
+  locauraAbTypes,
 } from "./config";
-import { bolagetCustomers, bolagetTemplates } from "./customers";
-import { bolagetDining, bolagetFloorPlans, stalletRoom } from "./dining";
-import { bolagetExtras } from "./extras";
-import { bolagetOpenOrders } from "./orders";
-import { bolagetPipeline, bolagetTasks } from "./pipeline";
+import { locauraAbCustomers, locauraAbTemplates } from "./customers";
+import { locauraAbDining, locauraAbFloorPlans, stalletRoom } from "./dining";
+import { locauraAbExtras } from "./extras";
+import { locauraAbOpenOrders } from "./orders";
+import { locauraAbPipeline, locauraAbTasks } from "./pipeline";
 
 /** The starter furniture library in Swedish (ADR 0099), by template name. */
 const FURNITURE: Readonly<Record<string, string>> = {
@@ -33,12 +33,12 @@ const FURNITURE: Readonly<Record<string, string>> = {
 };
 
 /**
- * Bolaget AB (`docs/demo-seed.md`): Acme's twin with all its data in Swedish, for product
+ * Locaura AB (`docs/demo-seed.md`): Locaura Inc's twin with all its data in Swedish, for product
  * screenshots in Swedish. Same setup and seed functions; checked with the showcase set.
  */
-export const bolaget: DemoOrg = {
-  slug: "bolaget-demo",
-  name: "Bolaget AB",
+export const locauraAb: DemoOrg = {
+  slug: "locaura-ab-demo",
+  name: "Locaura AB",
   timeZone: "Europe/Stockholm",
   checkScope: "showcase",
   users: [
@@ -49,11 +49,11 @@ export const bolaget: DemoOrg = {
     { name: "Elsa Dahl", role: "member" },
   ],
   config: {
-    ...bolagetLists,
-    types: bolagetTypes,
-    typeGroups: bolagetTypeGroups,
+    ...locauraAbLists,
+    types: locauraAbTypes,
+    typeGroups: locauraAbTypeGroups,
     venue: {
-      name: "Bolaget",
+      name: "Locaura",
       streetAddress: "Påhittevägen 1",
       postalCode: "123 45",
       city: "Låtsasby",
@@ -61,31 +61,31 @@ export const bolaget: DemoOrg = {
     brand: {
       accentColor: "#2f6b3a",
       contactPhone: "+46 31 555 04 00",
-      contactEmail: "hej@bolaget-demo.bibi.test",
+      contactEmail: "hej@locaura-ab-demo.bibi.test",
     },
-    venueHours: bolagetHours,
+    venueHours: locauraAbHours,
     // Parts and options come after the items they contain.
     items: [
-      ...bolagetRooms,
+      ...locauraAbRooms,
       stalletRoom,
-      ...bolagetDishes,
-      ...bolagetDrinks,
-      ...bolagetMeals,
-      ...bolagetExtras,
+      ...locauraAbDishes,
+      ...locauraAbDrinks,
+      ...locauraAbMeals,
+      ...locauraAbExtras,
     ],
     furnitureNames: FURNITURE,
-    floorPlans: bolagetFloorPlans,
-    dining: bolagetDining,
+    floorPlans: locauraAbFloorPlans,
+    dining: locauraAbDining,
     checks: { listSizes: { Allergener: 14 }, absentLists: ["Allergens"] },
   },
-  responsibilities: bolagetResponsibilities,
-  runSheets: bolagetRunSheets,
-  customers: bolagetCustomers,
-  pipeline: bolagetPipeline,
-  templates: bolagetTemplates,
+  responsibilities: locauraAbResponsibilities,
+  runSheets: locauraAbRunSheets,
+  customers: locauraAbCustomers,
+  pipeline: locauraAbPipeline,
+  templates: locauraAbTemplates,
   // The past first, so the open orders' references follow.
-  orders: [...bolagetClosedOrders, ...bolagetOpenOrders],
-  tasks: bolagetTasks,
+  orders: [...locauraAbClosedOrders, ...locauraAbOpenOrders],
+  tasks: locauraAbTasks,
   publishedRunSheets: [
     {
       ...{ order: "F13", runSheet: "Köksorder" },

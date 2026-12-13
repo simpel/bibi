@@ -17,8 +17,8 @@ const room = ({ name, floor, area, light, view, kr, layouts }: RoomInput): DemoI
   ...{ maxPeople: area, priceKr: kr, priceUnit: "PER_HOUR", layouts },
 });
 
-/** Bolaget's five meeting rooms. Price per hour excl. VAT. */
-export const bolagetRooms: readonly DemoItem[] = [
+/** Locaura AB's five meeting rooms. Price per hour excl. VAT. */
+export const locauraAbRooms: readonly DemoItem[] = [
   room({
     ...{ name: "Ladan", floor: 1, area: 200, light: true, view: "Sjön", kr: 3900 },
     layouts: { Biograf: 160, Klassrum: 90, Bankett: 120, Mingel: 180 },
@@ -49,8 +49,8 @@ const dish = ({ name, allergens = [] }: { name: string; allergens?: string[] }):
 
 const sulphites = "Svaveldioxid och sulfiter";
 
-/** Bolaget's dishes, tagged with what they contain; no price of their own. */
-export const bolagetDishes: readonly DemoItem[] = [
+/** Locaura AB's dishes, tagged with what they contain; no price of their own. */
+export const locauraAbDishes: readonly DemoItem[] = [
   dish({ name: "Surdegsmacka med smör", allergens: ["Gluten", "Mjölk"] }),
   dish({ name: "Fruktfat" }),
   dish({ name: "Kanelbulle", allergens: ["Gluten", "Mjölk", "Ägg"] }),
@@ -77,8 +77,8 @@ const drink = ({ name, kr, priceUnit, alcoholic }: DrinkInput): DemoItem => ({
   ...{ priceKr: kr, priceUnit },
 });
 
-/** Bolaget's drinks, excl. VAT per person or each. */
-export const bolagetDrinks: readonly DemoItem[] = [
+/** Locaura AB's drinks, excl. VAT per person or each. */
+export const locauraAbDrinks: readonly DemoItem[] = [
   drink({ name: "Kaffe och te", kr: 35, priceUnit: "PER_PERSON", alcoholic: false }),
   drink({ name: "Stilla vatten", kr: 25, priceUnit: "PER_UNIT", alcoholic: false }),
   drink({ name: "Mousserande välkomstdrink", kr: 95, priceUnit: "PER_PERSON", alcoholic: true }),
@@ -101,8 +101,8 @@ const meal = ({ name, kr, style, parts, customisations }: MealInput): DemoItem =
   ...(customisations ? { customisations } : {}),
 });
 
-/** Bolaget's meals: parts outside a customisation group are always served. */
-export const bolagetMeals: readonly DemoItem[] = [
+/** Locaura AB's meals: parts outside a customisation group are always served. */
+export const locauraAbMeals: readonly DemoItem[] = [
   meal({
     ...{ name: "Förmiddagsfika", kr: 65, style: "Buffé" },
     parts: named({ names: ["Kaffe och te"] }),

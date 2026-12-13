@@ -27,12 +27,12 @@ const roomChoice = ({ hours }: { hours: number }): DemoCustomisationGroup => ({
   })),
 });
 
-/** Acme's equipment, activities and packages (offsets from the start). */
-export const acmeExtras: readonly DemoItem[] = [
-  equipment({ name: "Projector", kr: 450, tag: "ACME-AV-001" }),
-  equipment({ name: "Flipchart (with pens that work)", kr: 150, tag: "ACME-FU-001" }),
-  equipment({ name: "Hearing loop", kr: 0, tag: "ACME-AV-002" }),
-  equipment({ name: "Confetti cannon", kr: 300, tag: "ACME-FX-001" }),
+/** Locaura Inc's equipment, activities and packages (offsets from the start). */
+export const locauraIncExtras: readonly DemoItem[] = [
+  equipment({ name: "Projector", kr: 450, tag: "LOC-AV-001" }),
+  equipment({ name: "Flipchart (with pens that work)", kr: 150, tag: "LOC-FU-001" }),
+  equipment({ name: "Hearing loop", kr: 0, tag: "LOC-AV-002" }),
+  equipment({ name: "Confetti cannon", kr: 300, tag: "LOC-FX-001" }),
   {
     ...{ type: "Activity", name: "Escape room: The Missing Stapler" },
     ...{ priceKr: 395, priceUnit: "PER_PERSON", durationMinutes: hour },

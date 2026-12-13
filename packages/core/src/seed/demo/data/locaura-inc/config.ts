@@ -1,8 +1,8 @@
 import type { DemoConfig, DemoType } from "../../config-types";
 import type { DemoResponsibility, DemoRunSheetDefinition } from "../../types";
 
-/** Acme's lists and layout setup minutes (`docs/demo-seed.md`, Acme Venues Inc). */
-export const acmeLists: Pick<DemoConfig, "listTemplates" | "lists" | "layoutMinutes"> = {
+/** Locaura Inc's lists and layout setup minutes (`docs/demo-seed.md`, Locaura Inc). */
+export const locauraIncLists: Pick<DemoConfig, "listTemplates" | "lists" | "layoutMinutes"> = {
   listTemplates: ["eu-14-allergens"],
   lists: [
     { name: "Diet", values: ["Vegetarian", "Vegan", "Halal", "Kosher"] },
@@ -23,10 +23,10 @@ export const acmeLists: Pick<DemoConfig, "listTemplates" | "lists" | "layoutMinu
 };
 
 /**
- * Acme's types. Dishes carry only what they contain (allergens): a counted diet never collides
+ * Locaura Inc's types. Dishes carry only what they contain (allergens): a counted diet never collides
  * with a dish, so the kitchen order publishes cleanly.
  */
-export const acmeTypes: readonly DemoType[] = [
+export const locauraIncTypes: readonly DemoType[] = [
   {
     ...{ base: "ITEM", name: "Room", pluralName: "Rooms", states: "bookable", group: "Spaces" },
     capabilities: ["BOOKABLE", "SETUPS", "PRICED"],
@@ -101,8 +101,8 @@ export const acmeTypes: readonly DemoType[] = [
   { base: "TASK", name: "To-do", pluralName: "To-dos" },
 ];
 
-/** Acme's responsibilities: item types by name, people by user name. */
-export const acmeResponsibilities: readonly DemoResponsibility[] = [
+/** Locaura Inc's responsibilities: item types by name, people by user name. */
+export const locauraIncResponsibilities: readonly DemoResponsibility[] = [
   { name: "Sales", types: ["Package"], assignee: "Jordan Blake", followers: ["Alex Morgan"] },
   {
     name: "Coordinator",
@@ -113,8 +113,8 @@ export const acmeResponsibilities: readonly DemoResponsibility[] = [
   { name: "Head chef", types: ["Dish", "Drink", "Meal"], assignee: "Sam Okafor" },
 ];
 
-/** Acme's run sheets: the kitchen order counts allergens and diets, the setup order access. */
-export const acmeRunSheets: readonly DemoRunSheetDefinition[] = [
+/** Locaura Inc's run sheets: the kitchen order counts allergens and diets, the setup order access. */
+export const locauraIncRunSheets: readonly DemoRunSheetDefinition[] = [
   {
     name: "Kitchen order",
     types: ["Dish", "Drink", "Meal"],

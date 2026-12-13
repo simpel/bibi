@@ -17,11 +17,11 @@ const rows: readonly Row[] = [
 ];
 
 /**
- * Acme's pipeline: the "Conference estate" statuses; the grid prebooks rooms and plans
+ * Locaura Inc's pipeline: the "Conference estate" statuses; the grid prebooks rooms and plans
  * activities before the deal, books and orders from Confirmed on, and locks the food when the
  * final count is locked, so the kitchen order gets its rows.
  */
-export const acmePipeline: DemoPipeline = {
+export const locauraIncPipeline: DemoPipeline = {
   statuses: conferenceEstateOrderStatuses,
   cells: rows.flatMap(({ statuses, types, state }) =>
     statuses.flatMap((orderStatus) =>
@@ -31,8 +31,8 @@ export const acmePipeline: DemoPipeline = {
   restrictedMoves: [{ from: "Final count locked", to: ["Completed", "Cancelled"] }],
 };
 
-/** Acme's tasks: a site visit on the board, one done, a headcount due and a plain to-do. */
-export const acmeTasks: readonly DemoTask[] = [
+/** Locaura Inc's tasks: a site visit on the board, one done, a headcount due and a plain to-do. */
+export const locauraIncTasks: readonly DemoTask[] = [
   {
     ...{ type: "Site visit", customer: "Quantum Teapot Labs" },
     items: [{ item: "The Big Idea", hold: "RELATED" }],

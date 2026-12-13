@@ -10,8 +10,8 @@ const person = ({ name, role, email }: PersonInput): DemoContact => ({
   ...(email ? { email } : {}),
 });
 
-/** Acme's customers: fictional companies, a public body and a club. */
-export const acmeCustomers: readonly DemoCustomer[] = [
+/** Locaura Inc's customers: fictional companies, a public body and a club. */
+export const locauraIncCustomers: readonly DemoCustomer[] = [
   {
     ...{ name: "Wobbly Widgets Ltd", type: "Company", organizationNumber: "559900-0101" },
     fields: { "Key account": true },
@@ -48,8 +48,8 @@ export const acmeCustomers: readonly DemoCustomer[] = [
   },
 ];
 
-/** Acme's predefined orders, both starting in Confirmed so the grid books and orders at once. */
-export const acmeTemplates: readonly DemoOrderTemplate[] = [
+/** Locaura Inc's predefined orders, both starting in Confirmed so the grid books and orders at once. */
+export const locauraIncTemplates: readonly DemoOrderTemplate[] = [
   {
     ...{ name: "Small meeting", type: "Meeting", status: "Confirmed", minGuests: 2, maxGuests: 6 },
     lines: [

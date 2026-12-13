@@ -9,10 +9,10 @@ const released: ItemStateTemplateState = {
 };
 
 /**
- * Bolaget's item states (ADR 0044), the guided setup's three templates written in
+ * Locaura AB's item states (ADR 0044), the guided setup's three templates written in
  * Swedish, initial state first; same colours, holds and flags.
  */
-export const bolagetStates = {
+export const locauraAbStates = {
   bookable: [
     { name: "Preliminär", color: "#f59e0b", holdIfBookable: "SOFT", flags: { expires: true } },
     { name: "Bokad", color: "#16a34a", holdIfBookable: "HARD", flags: { inRunSheets: true } },
@@ -32,8 +32,8 @@ export const bolagetStates = {
 } as const satisfies Record<string, readonly ItemStateTemplateState[]>;
 
 /** The "Conference estate" statuses (ADR 0043) in Swedish, with the same flags and gates. */
-export const bolagetStatuses: OrderStatusTemplate = {
-  key: "bolaget",
+export const locauraAbStatuses: OrderStatusTemplate = {
+  key: "locaura-ab",
   name: "Konferensgård",
   statuses: [
     { name: "Ny", color: "#f59e0b", entry: true, tasks: true },

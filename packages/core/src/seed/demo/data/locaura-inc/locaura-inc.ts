@@ -1,22 +1,27 @@
 import type { DemoOrg } from "../../types";
-import { acmeHours } from "../demo-hours";
-import { acmeDishes, acmeDrinks, acmeMeals, acmeRooms } from "./catalog";
-import { acmeClosedOrders } from "./closed-orders";
-import { acmeLists, acmeResponsibilities, acmeRunSheets, acmeTypes } from "./config";
-import { acmeCustomers, acmeTemplates } from "./customers";
-import { acmeDining, acmeFloorPlans, canteenRoom } from "./dining";
-import { acmeExtras } from "./extras";
-import { acmeOpenOrders } from "./orders";
-import { acmePipeline, acmeTasks } from "./pipeline";
+import { locauraIncHours } from "../demo-hours";
+import { locauraIncDishes, locauraIncDrinks, locauraIncMeals, locauraIncRooms } from "./catalog";
+import { locauraIncClosedOrders } from "./closed-orders";
+import {
+  locauraIncLists,
+  locauraIncResponsibilities,
+  locauraIncRunSheets,
+  locauraIncTypes,
+} from "./config";
+import { locauraIncCustomers, locauraIncTemplates } from "./customers";
+import { canteenRoom, locauraIncDining, locauraIncFloorPlans } from "./dining";
+import { locauraIncExtras } from "./extras";
+import { locauraIncOpenOrders } from "./orders";
+import { locauraIncPipeline, locauraIncTasks } from "./pipeline";
 
 /**
- * Acme Venues Inc (`docs/demo-seed.md`): an obviously fictional venue with all its data in
+ * Locaura Inc (`docs/demo-seed.md`): an obviously fictional venue with all its data in
  * English, for product screenshots (start page, docs). Lindholmen's setup, leaner, through the
  * same seed functions; checked with the showcase set.
  */
-export const acme: DemoOrg = {
-  slug: "acme-demo",
-  name: "Acme Venues Inc",
+export const locauraInc: DemoOrg = {
+  slug: "locaura-inc-demo",
+  name: "Locaura Inc",
   timeZone: "Europe/Stockholm",
   checkScope: "showcase",
   users: [
@@ -27,10 +32,10 @@ export const acme: DemoOrg = {
     { name: "Casey Lin", role: "member" },
   ],
   config: {
-    ...acmeLists,
-    types: acmeTypes,
+    ...locauraIncLists,
+    types: locauraIncTypes,
     venue: {
-      name: "Acme Venues",
+      name: "Locaura",
       streetAddress: "1 Example Road",
       postalCode: "123 45",
       city: "Fictionville",
@@ -38,23 +43,30 @@ export const acme: DemoOrg = {
     brand: {
       accentColor: "#b4421f",
       contactPhone: "+46 31 555 03 00",
-      contactEmail: "hello@acme-demo.bibi.test",
+      contactEmail: "hello@locaura-inc-demo.bibi.test",
     },
-    venueHours: acmeHours,
+    venueHours: locauraIncHours,
     // Parts and options come after the items they contain.
-    items: [...acmeRooms, canteenRoom, ...acmeDishes, ...acmeDrinks, ...acmeMeals, ...acmeExtras],
-    floorPlans: acmeFloorPlans,
-    dining: acmeDining,
+    items: [
+      ...locauraIncRooms,
+      canteenRoom,
+      ...locauraIncDishes,
+      ...locauraIncDrinks,
+      ...locauraIncMeals,
+      ...locauraIncExtras,
+    ],
+    floorPlans: locauraIncFloorPlans,
+    dining: locauraIncDining,
     checks: { listSizes: { Allergens: 14 } },
   },
-  responsibilities: acmeResponsibilities,
-  runSheets: acmeRunSheets,
-  customers: acmeCustomers,
-  pipeline: acmePipeline,
-  templates: acmeTemplates,
+  responsibilities: locauraIncResponsibilities,
+  runSheets: locauraIncRunSheets,
+  customers: locauraIncCustomers,
+  pipeline: locauraIncPipeline,
+  templates: locauraIncTemplates,
   // The past first, so the open orders' references follow.
-  orders: [...acmeClosedOrders, ...acmeOpenOrders],
-  tasks: acmeTasks,
+  orders: [...locauraIncClosedOrders, ...locauraIncOpenOrders],
+  tasks: locauraIncTasks,
   publishedRunSheets: [
     {
       ...{ order: "A13", runSheet: "Kitchen order" },
