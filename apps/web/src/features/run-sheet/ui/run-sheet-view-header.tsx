@@ -111,10 +111,10 @@ const Title = ({ title, href, standalone, rename }: TitleProps) =>
     rename ? (
       <RunSheetTitle definitionId={rename.definitionId} name={title} canEdit />
     ) : (
-      <h1 className="font-serif text-3xl">{title}</h1>
+      <h1 className="font-serif text-title">{title}</h1>
     )
   ) : (
-    <h2 className="font-serif text-2xl">
+    <h2 className="text-2xl">
       <Link href={href} className="underline-offset-4 hover:underline">
         {title}
       </Link>

@@ -32,7 +32,7 @@ export async function SiteHighlights() {
             <span className="absolute -top-6 left-6 grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground shadow-md ring-4 ring-card">
               <Icon aria-hidden className="size-5" />
             </span>
-            <h2 className="text-balance font-serif text-2xl">{t(`${key}.title`)}</h2>
+            <h2 className="text-balance text-2xl">{t(`${key}.title`)}</h2>
             <p className="text-pretty text-muted-foreground">{t(`${key}.body`)}</p>
           </div>
         </li>

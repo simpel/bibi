@@ -31,7 +31,7 @@ export async function SitePrice({ locale, appUrl }: SitePriceProps) {
         <div className="grid gap-6 rounded-2xl border bg-card p-6 shadow-lg sm:p-10">
           <SiteLaunchOfferCard />
           <p className="grid gap-1">
-            <span className="font-serif text-5xl tabular-nums sm:text-6xl">
+            <span className="font-wide text-5xl tabular-nums sm:text-6xl">
               {t("amount", values)}
             </span>
             <span className="text-muted-foreground">{t("unit")}</span>

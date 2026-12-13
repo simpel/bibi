@@ -55,7 +55,7 @@ export function TourCard({
             .replace("{current}", String(index + 1))
             .replace("{total}", String(total))}
         </p>
-        <h2 className="font-serif text-lg leading-snug">{title}</h2>
+        <h2 className="text-lg leading-snug">{title}</h2>
         <p className="text-sm text-muted-foreground">{body}</p>
       </div>
       <div className="flex items-center justify-between gap-2">

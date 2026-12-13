@@ -73,7 +73,7 @@ export function RunSheetHistory({ versions, dates: format }: RunSheetHistoryProp
 
   return (
     <section data-slot="run-sheet-history" className="grid gap-3 border-t pt-6">
-      <h3 className="font-serif text-lg font-medium">{t("history.title")}</h3>
+      <h3 className="text-lg font-medium">{t("history.title")}</h3>
       <ol className="divide-y rounded-md border">
         {events.map((event) => (
           <li

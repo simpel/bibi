@@ -89,7 +89,7 @@ function SheetHead({ state }: { state: OrderSheetState }) {
   // As the order page's title: the name with its number, the status on the right.
   return (
     <SheetHeader className="flex-row flex-wrap items-start justify-between gap-3 pr-12">
-      <SheetTitle className="font-serif text-2xl leading-tight">
+      <SheetTitle className="text-2xl leading-tight">
         <Link href={orderRoute({ id })} className="underline-offset-4 hover:underline">
           {title ?? t("untitled", { reference })}
         </Link>

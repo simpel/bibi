@@ -44,7 +44,7 @@ export function NotificationFeed({ query, kind, root, onOpen }: NotificationFeed
   });
   return (
     <section data-slot="notification-feed" className="grid gap-2">
-      <h2 className="px-3 pt-2 font-serif text-xl">{t("title")}</h2>
+      <h2 className="px-3 pt-2 text-xl">{t("title")}</h2>
       {first.status === "error" ? <InlineLoadError errorKey={first.errorKey} /> : null}
       {first.status === "ready" ? (
         <FeedPages

@@ -82,7 +82,7 @@ export async function SiteMore() {
         <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {GROUPS.map(({ key, Icon, items }) => (
             <div key={key} className="grid content-start gap-4">
-              <h3 className="flex items-center gap-3 font-serif text-xl">
+              <h3 className="flex items-center gap-3 text-xl">
                 <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
                   <Icon aria-hidden className="size-4" />
                 </span>

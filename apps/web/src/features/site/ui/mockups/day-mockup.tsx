@@ -14,7 +14,7 @@ export async function DayMockup() {
   return (
     <MockupFrame title={t("title")} className="shadow-xl">
       <div className="grid content-start gap-3">
-        <span className="font-serif text-lg">{t("title")}</span>
+        <span className="text-lg">{t("title")}</span>
         <ul className="grid gap-2.5">
           {LANES.map(({ key, bar }) => (
             <li key={key} className="flex gap-3 rounded-lg border bg-background p-3">

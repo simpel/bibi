@@ -45,12 +45,12 @@ export function RunSheetView({
     <RunSheetViewHeader {...{ runSheet, name, current, dates, standalone, canRename }} />
   );
   const taskTable = <RunSheetTaskTable tasks={tasks} fields={fields} dates={dates} />;
-  const commentsTitle = <Heading className="font-serif text-xl">{t("orderComments")}</Heading>;
+  const commentsTitle = <Heading className="text-xl">{t("orderComments")}</Heading>;
   const commentList = (
     <CommentLines comments={orderComments} dates={dates} formerMember={comment("formerMember")} />
   );
-  const taskTitle = <Heading className="font-serif text-xl">{t("document.tasks")}</Heading>;
-  const needTitle = <Heading className="font-serif text-xl">{t("document.needs")}</Heading>;
+  const taskTitle = <Heading className="text-xl">{t("document.tasks")}</Heading>;
+  const needTitle = <Heading className="text-xl">{t("document.needs")}</Heading>;
 
   // On its own page the sections are bands, like the order page.
   if (standalone) {

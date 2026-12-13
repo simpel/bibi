@@ -34,7 +34,7 @@ export function StatusPage({ code, title, description, actions, footnote }: Stat
         <div className="grid max-w-lg justify-items-center text-center">
           <p
             aria-hidden
-            className="select-none font-serif text-[9rem] leading-none font-light tracking-tighter text-primary/15 tabular-nums sm:text-[12rem]"
+            className="select-none font-wide text-[9rem] leading-none tracking-tighter text-primary/15 tabular-nums sm:text-[12rem]"
           >
             {code}
           </p>

@@ -36,7 +36,7 @@ export function MyWorkTimeline({ work, dates, later, todayTasks }: MyWorkTimelin
         if (!shown) return null;
         return (
           <section key={section} className="grid gap-4">
-            <h2 className="border-b pb-1.5 font-serif text-xl">{t(`sections.${section}`)}</h2>
+            <h2 className="border-b pb-1.5 text-xl">{t(`sections.${section}`)}</h2>
             {section === "today" ? todayTasks : null}
             {section === "today" && list.length === 0 && !todayTasks ? (
               <p className="text-sm text-muted-foreground">{t("emptyToday")}</p>

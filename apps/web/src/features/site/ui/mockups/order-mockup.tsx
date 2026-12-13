@@ -9,7 +9,7 @@ export async function OrderMockup() {
   return (
     <MockupFrame title={t("title")}>
       <div className="flex items-center justify-between">
-        <span className="font-serif text-lg">{t("title")}</span>
+        <span className="text-lg">{t("title")}</span>
         <Badge variant="secondary">{t("status")}</Badge>
       </div>
       <ul className="grid divide-y rounded-lg border">
@@ -22,7 +22,7 @@ export async function OrderMockup() {
       </ul>
       <div className="flex items-end justify-between pt-1">
         <span className="text-muted-foreground">{t("total")}</span>
-        <span className="font-serif text-2xl tabular-nums">{t("amount")}</span>
+        <span className="font-wide text-2xl tabular-nums">{t("amount")}</span>
       </div>
       <div className="flex items-center justify-between rounded-lg bg-accent px-3 py-2.5">
         <span>{t("payment")}</span>

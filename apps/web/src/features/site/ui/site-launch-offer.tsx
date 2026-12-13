@@ -25,7 +25,7 @@ export async function SiteLaunchOfferCard() {
         <Sparkles aria-hidden className="size-4" />
         {t("label")}
       </span>
-      <span className="font-serif text-4xl tabular-nums">
+      <span className="font-wide text-4xl tabular-nums">
         {t("amount", { firstYear: plan.firstYear })}
       </span>
       <span className="text-pretty">{t("text")}</span>
