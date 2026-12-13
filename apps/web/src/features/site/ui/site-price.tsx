@@ -27,9 +27,13 @@ export async function SitePrice({ locale, appUrl }: SitePriceProps) {
             <span className="font-wide text-figure-lg tabular-nums">{t("amount", values)}</span>
             <span className="text-fg-muted">{t("unit")}</span>
           </p>
-          <dl className="grid divide-y border-y">
+          {/* Terms take their own width (Swedish ones are long in the wide face); rows share it. */}
+          <dl className="grid divide-y border-y sm:grid-cols-[max-content_1fr]">
             {rows.map((row) => (
-              <div key={row} className="grid gap-1 py-3 sm:grid-cols-2 sm:items-baseline sm:gap-4">
+              <div
+                key={row}
+                className="grid gap-1 py-3 sm:col-span-2 sm:grid-cols-subgrid sm:items-baseline sm:gap-x-6"
+              >
                 <dt className="font-wide text-label text-fg-muted uppercase">
                   {t(`rows.${row}.term`)}
                 </dt>

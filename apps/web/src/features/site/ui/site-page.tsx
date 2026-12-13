@@ -24,7 +24,7 @@ export async function SitePage({ locale, appUrl }: SitePageProps) {
       <main id="main" tabIndex={-1}>
         <SiteHero locale={locale} appUrl={appUrl} />
         <SiteOrders locale={locale} />
-        <SiteRunSheets />
+        <SiteRunSheets locale={locale} />
         <SiteTables locale={locale} />
         <SitePrice locale={locale} appUrl={appUrl} />
       </main>

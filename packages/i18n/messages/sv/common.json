@@ -534,6 +534,7 @@
       "label": "Kök och möblering",
       "title": "Räkna behoven och skicka körschemat",
       "body": "Ni lägger upp egna listor, till exempel kost, tillgänglighet eller utrustning. På bokningen anger ni hur många av varje, aldrig vem.",
+      "alt": "Ett körschema för köket i Bibi: vad som ska levereras med tider och antal, behoven för hela bokningen och en stjärnmärkt ändring sedan förra versionen.",
       "items": {
         "matched": {
           "term": "Matchas",

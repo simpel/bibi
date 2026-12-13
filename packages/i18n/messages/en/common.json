@@ -534,6 +534,7 @@
       "label": "Kitchen and setup",
       "title": "Count the needs and send the run sheet",
       "body": "You set up your own lists, such as diets, accessibility needs or equipment. On the order you note how many of each, never who.",
+      "alt": "A kitchen run sheet in Bibi: what to deliver with times and quantities, the counted needs for the whole order and a starred change since the last version.",
       "items": {
         "matched": {
           "term": "Matched",

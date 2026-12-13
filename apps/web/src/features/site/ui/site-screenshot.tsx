@@ -7,6 +7,7 @@ const SHOTS = {
   order: { width: 1800, height: 1633 },
   tables: { width: 1800, height: 1283 },
   phone: { width: 780, height: 1328 },
+  "run-sheet": { width: 1800, height: 1473 },
 } as const;
 
 export type SiteShot = keyof typeof SHOTS;
