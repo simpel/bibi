@@ -15,7 +15,7 @@ Restaurant reservation results for the assistant and day views: a reservation ca
 - Times are pre-formatted in the room's zone; needs are counts against the organization's own lists.
 
 ## Target design
-- Flat cards, `--border-subtle`, no shadow. Day list rows are `list-row`s; state is a standalone dot plus name; block kinds the same (red dot when blocking); needs are neutral outline badges ("Gluten 5", one example of a configurable list).
+- Flat cards, `--border-subtle`, no shadow. Day list rows are `list-row`s; state is a standalone dot plus name; block kinds the same (red dot when blocking); needs are one muted line of text joined by " · " ("Gluten 5 · Wheelchair 1", one example of a configurable list), never badges.
 - Slots: free = outline chip with `--border-control`, selected = `--accent-subtle` with `--accent` edge, taken = muted with strikethrough. Free is the normal state and is not tinted green. A warning is an amber icon plus words.
 - Blocks: "Blocked" a danger pill, "Kept for walk-ins" a neutral pill.
 - 375px: all four are single-column lists; slot chips are 44px high.

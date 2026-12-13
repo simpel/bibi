@@ -1,7 +1,6 @@
 import { TriangleAlertIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
-import { Badge } from "../badge/badge";
 import { Card } from "../card/card";
 import { StatusBadge } from "../data-table/data-table-column-helpers";
 
@@ -59,15 +58,7 @@ export function ReservationCard({
           {tables.length > 0 ? `${tablesLabel} ${tables.join(", ")}` : noTablesLabel}
         </span>
       </div>
-      {needs.length > 0 ? (
-        <div className="flex flex-wrap gap-1">
-          {needs.map((need) => (
-            <Badge key={need} variant="outline">
-              {need}
-            </Badge>
-          ))}
-        </div>
-      ) : null}
+      {needs.length > 0 ? <p className="text-fg-muted">{needs.join(" · ")}</p> : null}
       {note ? <p className="text-muted-foreground">{note}</p> : null}
       {warnings.length > 0 ? (
         <p className="flex items-center gap-1.5 text-attention-fg">

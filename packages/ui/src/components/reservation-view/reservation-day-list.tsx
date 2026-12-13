@@ -1,7 +1,6 @@
 import { TriangleAlertIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
-import { Badge } from "../badge/badge";
 import { Card } from "../card/card";
 import { StatusBadge } from "../data-table/data-table-column-helpers";
 import type { ReservationViewData } from "./reservation-card";
@@ -39,11 +38,7 @@ export function ReservationDayList({
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b px-3 py-2">
         <span className="font-medium">{reservationsLabel}</span>
         <span className="font-medium">{coversLabel}</span>
-        {needs.map((need) => (
-          <Badge key={need} variant="outline">
-            {need}
-          </Badge>
-        ))}
+        {needs.length > 0 ? <span className="text-fg-muted">{needs.join(" · ")}</span> : null}
       </div>
       {rows.length === 0 ? (
         <p className="px-3 py-2 text-muted-foreground">{emptyLabel}</p>
