@@ -1,0 +1,50 @@
+<!-- @dsCard group="Domain" height=600 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds">
+<style>
+svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cv{position:relative;display:grid;grid-template-columns:260px minmax(80px,1fr) 260px;max-width:720px;gap:0}
+.cv .col{display:grid;gap:var(--space-3);align-content:start}
+.nd{min-height:80px;align-content:center;background:var(--bg);border:1px solid var(--border-subtle);border-radius:var(--radius-surface);padding:var(--space-3);display:grid;gap:2px;position:relative}
+.nd .l{font:500 14px/20px var(--font-sans)}
+.nd .h{font:400 13px/18px var(--font-sans);color:var(--fg-muted)}
+.nd.inactive{background:var(--bg-muted);color:var(--fg-muted)}
+.nd.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.nd .att{display:flex;gap:6px;align-items:flex-start;font:400 13px/18px var(--font-sans);color:var(--attention-fg);margin-top:4px}
+.dotp{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:var(--fg-muted);border:2px solid var(--bg);margin-top:-5px}
+.dotp.r{right:-6px}.dotp.l{left:-6px}
+.cv svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cv svg.lines path{fill:none;stroke:var(--border-control);stroke-width:1.5}
+.cv svg.lines path.s{stroke:var(--accent)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+</style>
+<div class="cols">
+<div class="ds-col">
+  <div class="t-label">Desktop: purposes to accounts</div>
+  <div class="cv">
+    <svg class="lines" viewBox="0 0 720 300" preserveAspectRatio="none"><path class="s" d="M260 40C390 40 330 40 460 40"/><path d="M260 132C390 132 330 132 460 132"/></svg>
+    <div class="col">
+      <div class="nd sel"><span class="l">Room hire</span><span class="h">Used when an item type has no own account</span><span class="dotp r"></span></div>
+      <div class="nd"><span class="l">Food and drink</span><span class="dotp r"></span></div>
+      <div class="nd"><div style="display:flex;justify-content:space-between"><span class="l">Deposits</span><span class="t-caption">Required</span></div><span class="h">Prepayment invoices</span></div>
+      <div class="nd"><span class="l">VAT 25 %</span><span class="att"><svg class="i" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Mapped account is inactive</span></div>
+    </div>
+    <div></div>
+    <div class="col">
+      <div class="nd sel"><span class="l">3010 Room hire</span><span class="h">Sales, 25 % VAT</span><span class="dotp l"></span></div>
+      <div class="nd"><span class="l">3011 Food, 12 % VAT</span><span class="h">Sales</span><span class="dotp l"></span></div>
+      <div class="nd inactive"><span class="l">3099 Old sales</span><span class="h">Inactive</span></div>
+    </div>
+  </div>
+</div>
+<div class="ds-col">
+  <div class="t-label">375px: list with a select per purpose</div>
+  <div class="ds-phone">
+    <div class="appbar"><strong class="t-subheading">Account mapping</strong></div>
+    <div class="list-row" style="display:grid;gap:8px"><div class="main"><span class="title">Room hire</span></div><select class="input select"><option>3010 Room hire</option></select></div>
+    <div class="list-row" style="display:grid;gap:8px"><div class="main"><span class="title">Deposits</span><span class="meta">Required</span></div><select class="input select"><option>Choose account</option></select></div>
+    <div class="list-row" style="display:grid;gap:8px"><div class="main"><span class="title">VAT 25 %</span><span class="meta" style="color:var(--attention-fg)">Mapped account is inactive</span></div><select class="input select"><option>3099 Old sales</option></select></div>
+  </div>
+</div>
+</div>
+</div>
