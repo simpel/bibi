@@ -65,8 +65,8 @@ describe("customer.findSimilar (ADR 0081)", () => {
     await customer({ context, types, name: "Saab AB" });
     expect(await find({ context, name: "alder motors", email: "new@aldermotors.test" })).toEqual([
       ["Alder Motors AB", ["NAME", "EMAIL_DOMAIN"]],
-      ["Car Rental HB", ["EMAIL_DOMAIN"]],
       ["Alder Motors Göteborg", ["NAME"]],
+      ["Car Rental HB", ["EMAIL_DOMAIN"]],
     ]);
   });
 
