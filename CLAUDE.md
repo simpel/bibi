@@ -18,6 +18,11 @@
 ## Domain model
 - Source: `docs/domain-model.md`. Update it and `docs/artifacts/domain-model.html` together.
 
+## Design system
+- **Design system:** `design-system/bibi/` (published as the Bibi design system, link in `design-system/source.json`). Read its README and `principles.md` before designing UI; it supersedes `DESIGN.md`. Re-sync with `/design:system` after changing tokens, fonts, logos or components.
+- Design principles and patterns: `design-system/bibi/principles.md`. Design context: `design-system/bibi/context.md`. Design decisions: `design-system/bibi/decisions.md`.
+- Done means changes to design-system sources are re-synced (`/design:system`).
+
 ## Language
 - **English everywhere.** Code, comments, test names, log and error messages, docs, ADRs, CLAUDE.md/AGENTS.md, skills, AI prompts, commit messages, issues and PRs are written in English.
 - **Swedish only in translations:** `packages/i18n/messages/sv/*.json`. The only other exception is test input that specifically exercises Swedish text (e.g. handling of Swedish characters).

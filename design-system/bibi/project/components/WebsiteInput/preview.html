@@ -1,0 +1,14 @@
+<!-- @dsCard group="Inputs" height=200 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<style>
+.input-group:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.input-group.is-invalid{border-color:var(--danger-fg)}
+.input-group.is-focus{outline:2px solid var(--focus);outline-offset:2px}
+.input-group .input:focus-visible{outline:none}
+.input-addon .icon{width:16px;height:16px}
+.input-addon.btn-like{cursor:pointer}
+</style>
+<div class="ds" style="max-width:420px">
+ <div class="field"><label class="field-label">Website</label><div class="input-group"><span class="input-addon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><input class="input" value="https://ekebymanor.example"></div></div>
+ <div class="field"><label class="field-label">Website</label><div class="input-group is-focus"><span class="input-addon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><input class="input" placeholder="https://example.se"></div><span class="field-help">https:// is added when you leave the field.</span></div>
+</div>

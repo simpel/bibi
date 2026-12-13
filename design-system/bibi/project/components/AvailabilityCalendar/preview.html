@@ -1,0 +1,56 @@
+<!-- @dsCard group="Domain" height=700 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds">
+<style>
+svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cal{border:1px solid var(--border-subtle);border-radius:var(--radius-surface);overflow:hidden}
+.cal-bar{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border-subtle)}
+.trk{display:grid;grid-template-columns:132px repeat(10,minmax(0,1fr));align-items:center}
+.trk>.h{padding:8px 0;font:600 11px/16px var(--font-wide);font-stretch:125%;color:var(--fg-muted);border-bottom:1px solid var(--border)}
+.trk>.h.now{background:var(--accent-subtle);color:var(--accent-fg);text-align:center}
+.trk>.n{padding:10px 12px;border-bottom:1px solid var(--border-subtle);display:grid;gap:0}
+.trk>.c{height:100%;min-height:52px;border-bottom:1px solid var(--border-subtle);border-left:1px solid var(--border-subtle);grid-row:span 1}
+.bk{z-index:1;margin:8px 2px;height:36px;border-radius:6px;padding:0 8px;display:flex;align-items:center;gap:6px;font:500 12.5px/1 var(--font-sans);white-space:nowrap;overflow:hidden;background:var(--bg-emphasis);color:var(--fg)}
+.bk .d{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.bk.soft{background:var(--attention-subtle);color:var(--attention-fg);outline:1px dashed var(--attention-edge);outline-offset:-1px}
+.bk.blocked{background:var(--danger-subtle);color:var(--danger-fg)}
+.bk.sel{background:var(--accent-subtle);box-shadow:inset 0 0 0 1px var(--accent)}
+.tk{z-index:1;margin:8px 2px;height:36px;padding:0 6px;border-left:1px solid var(--border-control);display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;overflow:hidden}
+.ag .list-row{min-height:60px}
+</style>
+<div class="ds-col">
+  <div class="t-label">Desktop: day timeline</div>
+  <div class="cal">
+    <div class="cal-bar">
+      <div class="ds-row"><span class="t-subheading">Thu 12 June</span><span class="muted t-body-sm">3 assets · 7 bookings</span></div>
+      <div class="ds-row"><div class="segmented"><span>Agenda</span><span class="is-active">Timeline</span></div><button class="btn btn-primary btn-sm">Create order</button></div>
+    </div>
+    <div class="trk">
+      <div class="h"></div>
+      <div class="h">08</div><div class="h">09</div><div class="h now">10</div><div class="h">11</div><div class="h">12</div><div class="h">13</div><div class="h">14</div><div class="h">15</div><div class="h">16</div><div class="h">17</div>
+      <div class="n"><strong class="t-body-sm">Orangeriet</strong><span class="t-caption">40 seats</span></div>
+      <div class="bk" style="grid-column:3/7;--c:#6b8e5a"><span class="d"></span>Lindqvist &amp; Co · 14 guests</div>
+      <div class="bk soft" style="grid-column:8/11;--c:#c08a2e"><span class="d"></span>Soft hold · Strand AB</div>
+      <div class="n"><strong class="t-body-sm">Kitchen</strong><span class="t-caption">Head of kitchen</span></div>
+      <div class="bk sel" style="grid-column:3/9;--c:#6b8e5a"><span class="d"></span>Lunch for 14 · Ekeby Manor</div>
+      <div class="tk" style="grid-column:9/11"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>15:00 Order wine</div>
+      <div class="n"><strong class="t-body-sm">Projector 2</strong><span class="t-caption">Equipment</span></div>
+      <div class="bk blocked" style="grid-column:2/5"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>Blocked, not sold</div>
+      <div class="bk" style="grid-column:6/9;--c:#6b8e5a"><span class="d"></span>Lindqvist &amp; Co</div>
+    </div>
+  </div>
+  <div class="ds-row t-caption"><span class="badge badge-outline badge-dot" style="--c:#6b8e5a">Booked</span><span class="badge badge-soft-hold">Soft hold</span><span class="badge badge-danger">Blocked</span><span>Task</span></div>
+</div>
+<div class="ds-col">
+  <div class="t-label">375px: agenda is the default</div>
+  <div class="ds-phone ag">
+    <div class="appbar"><strong class="t-subheading" style="flex:1">Thu 12 June</strong><div class="segmented"><span class="is-active">Agenda</span><span>Timeline</span></div></div>
+    <div style="padding:var(--space-3) var(--space-4)" class="t-label">Orangeriet</div>
+    <div class="list-row"><div class="main"><span class="title">Lindqvist &amp; Co · 14 guests</span><span class="meta">09:00–13:00 · Booked</span></div><span class="badge badge-outline badge-dot" style="--c:#6b8e5a">Booked</span></div>
+    <div class="list-row"><div class="main"><span class="title">Strand AB</span><span class="meta">14:00–17:00</span></div><span class="badge badge-soft-hold">Soft hold</span></div>
+    <div style="padding:var(--space-3) var(--space-4)" class="t-label">Kitchen</div>
+    <div class="list-row"><div class="main"><span class="title">Lunch for 14 · Ekeby Manor</span><span class="meta">09:00–15:00</span></div></div>
+    <div class="bottom-bar"><button class="btn btn-primary btn-touch btn-block">Create order</button></div>
+  </div>
+</div>
+</div>

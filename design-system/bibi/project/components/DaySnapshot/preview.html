@@ -1,0 +1,43 @@
+<!-- @dsCard group="Domain" height=420 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds">
+<style>
+svg.i{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.snap{display:grid;grid-template-columns:9rem repeat(10,minmax(0,1fr));gap:0 0;align-items:center;font-size:12.5px}
+.snap.sm{grid-template-columns:5.5rem repeat(6,minmax(0,1fr))}
+.snap>.hh{font:600 11px/16px var(--font-wide);font-stretch:125%;color:var(--fg-muted);padding:4px 0;border-bottom:1px solid var(--border-subtle)}
+.snap>.lb{color:var(--fg-muted);padding:0 var(--space-2) 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:36px;display:flex;align-items:center;border-bottom:1px solid var(--border-subtle)}
+.bar{z-index:1;margin:6px 1px;height:24px;border-radius:4px;padding:0 6px;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;background:var(--bg-emphasis);color:var(--fg-muted)}
+.bar.soft{background:var(--attention-subtle);color:var(--attention-fg);outline:1px dashed var(--attention-edge);outline-offset:-1px}
+.bar.own{background:var(--accent-subtle);color:var(--fg);box-shadow:inset 0 0 0 1px var(--accent)}
+.bar.clash{background:var(--danger-subtle);color:var(--danger-fg)}
+.bar.missing{background:var(--attention-subtle);color:var(--attention-fg);box-shadow:inset 0 0 0 1px var(--attention-edge)}
+</style>
+<div class="ds-col">
+  <div class="t-label">Desktop</div>
+  <div class="card">
+    <div class="snap">
+      <div class="hh"></div><div class="hh">08</div><div class="hh">09</div><div class="hh">10</div><div class="hh">11</div><div class="hh">12</div><div class="hh">13</div><div class="hh">14</div><div class="hh">15</div><div class="hh">16</div><div class="hh">17</div>
+      <div class="lb">Orangeriet</div>
+      <div class="bar" style="grid-column:2/5">Strand AB</div>
+      <div class="bar own" style="grid-column:5/9">Lunch for 14</div>
+      <div class="bar soft" style="grid-column:9/12">Preliminary</div>
+      <div class="lb">Kitchen</div>
+      <div class="bar clash" style="grid-column:5/8"><svg class="i" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Clash with Strand AB</div>
+      <div class="lb">Projector 2</div>
+      <div class="bar missing" style="grid-column:2/12"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>No time set</div>
+    </div>
+  </div>
+  <div class="ds-row t-caption"><span class="badge badge-neutral">Others' hard hold</span><span class="badge badge-soft-hold">Others' soft hold</span><span class="badge badge-info">This order</span><span class="badge badge-danger">Clash</span></div>
+</div>
+<div class="ds-col">
+  <div class="t-label">375px</div>
+  <div class="ds-phone"><div style="padding:var(--space-3)">
+    <div class="snap sm">
+      <div class="hh"></div><div class="hh">10</div><div class="hh">11</div><div class="hh">12</div><div class="hh">13</div><div class="hh">14</div><div class="hh">15</div>
+      <div class="lb">Orangeriet</div><div class="bar own" style="grid-column:3/6">Lunch for 14</div>
+      <div class="lb">Kitchen</div><div class="bar clash" style="grid-column:3/5">Clash</div>
+    </div>
+  </div></div>
+</div>
+</div>

@@ -1,0 +1,24 @@
+<!-- @dsCard group="Actions" height=260 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<style>
+.bg-group{display:inline-flex;align-items:stretch}
+.bg-group>*{border-radius:0}
+.bg-group>:first-child{border-radius:var(--radius-control) 0 0 var(--radius-control)}
+.bg-group>:last-child{border-radius:0 var(--radius-control) var(--radius-control) 0}
+.bg-group>.btn-secondary,.bg-group>.input{border-color:var(--border-control)}
+.bg-group>*+.btn-secondary,.bg-group>.btn-secondary+*{margin-left:-1px}
+.bg-group>.input{flex:1}
+.bg-group .sep{width:1px;background:var(--on-accent);opacity:.35;align-self:stretch}
+.bg-group>.is-focus{position:relative;z-index:1}
+</style>
+<div class="ds">
+ <div class="ds-col"><span class="t-label">Split button</span>
+  <div class="bg-group"><button class="btn btn-primary">Create order</button><span class="sep"></span><button class="btn btn-primary btn-icon" aria-label="More options"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m6 9 6 6 6-6"/></svg></button></div>
+ </div>
+ <div class="ds-col"><span class="t-label">Input and action</span>
+  <div class="bg-group" style="width:min(360px,100%)"><input class="input" placeholder="Discount code" value="SPRING25"><button class="btn btn-secondary">Apply</button></div>
+ </div>
+ <div class="ds-col"><span class="t-label">Equal choices</span>
+  <div class="bg-group"><button class="btn btn-secondary">Day</button><button class="btn btn-secondary">Week</button><button class="btn btn-secondary is-focus">Month</button></div>
+ </div>
+</div>

@@ -1,0 +1,124 @@
+<!-- @dsCard group="Inputs" height=400 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<style>
+.cal{width:280px;padding:var(--space-2)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;height:36px;font:600 14px/20px var(--font-sans)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px}
+.cal-grid .dow{font:500 12px/32px var(--font-sans);color:var(--fg-muted);text-align:center}
+.cal-grid .d{height:36px;display:grid;place-items:center;font:400 14px/1 var(--font-sans);font-variant-numeric:tabular-nums;border-radius:var(--radius-control)}
+.cal-grid .d.out{color:var(--fg-subtle)}
+.cal-grid .d.today{box-shadow:inset 0 0 0 1px var(--border);font-weight:600}
+.cal-grid .d.sel{background:var(--accent-subtle);box-shadow:inset 0 0 0 1px var(--accent);color:var(--fg);font-weight:600}
+.cal-grid .d.mid{background:var(--accent-subtle);border-radius:0}
+.cal-grid .d.start{border-radius:var(--radius-control) 0 0 var(--radius-control);background:var(--accent-subtle);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.cal-grid .d.end{border-radius:0 var(--radius-control) var(--radius-control) 0;background:var(--accent-subtle);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.cal-grid .d.dis{color:var(--fg-subtle);opacity:.5;text-decoration:line-through}
+.cal-grid .d.hov{background:var(--bg-muted)}
+.cal-grid .d.foc{outline:2px solid var(--focus);outline-offset:-2px}
+</style>
+<div class="ds ds-row" style="align-items:flex-start">
+ <div class="card cal" style="padding:var(--space-2)"><div class="ds-note" style="padding:0 var(--space-2)">Single day, today ringed</div><div class="cal-head"><span class="btn btn-ghost btn-icon btn-sm"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m15 18-6-6 6-6"/></svg></span><span>March 2026</span><span class="btn btn-ghost btn-icon btn-sm"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m9 18 6-6-6-6"/></svg></span></div>
+ <div class="cal-grid">
+<span class="dow">M</span>
+<span class="dow">T</span>
+<span class="dow">W</span>
+<span class="dow">T</span>
+<span class="dow">F</span>
+<span class="dow">S</span>
+<span class="dow">S</span>
+<span class="d out">23</span>
+<span class="d out">24</span>
+<span class="d out">25</span>
+<span class="d out">26</span>
+<span class="d out">27</span>
+<span class="d out">28</span>
+<span class="d ">1</span>
+<span class="d ">2</span>
+<span class="d ">3</span>
+<span class="d ">4</span>
+<span class="d ">5</span>
+<span class="d ">6</span>
+<span class="d ">7</span>
+<span class="d ">8</span>
+<span class="d today">9</span>
+<span class="d ">10</span>
+<span class="d ">11</span>
+<span class="d sel">12</span>
+<span class="d ">13</span>
+<span class="d ">14</span>
+<span class="d ">15</span>
+<span class="d ">16</span>
+<span class="d ">17</span>
+<span class="d ">18</span>
+<span class="d ">19</span>
+<span class="d ">20</span>
+<span class="d ">21</span>
+<span class="d ">22</span>
+<span class="d ">23</span>
+<span class="d ">24</span>
+<span class="d ">25</span>
+<span class="d ">26</span>
+<span class="d ">27</span>
+<span class="d ">28</span>
+<span class="d ">29</span>
+<span class="d ">30</span>
+<span class="d ">31</span>
+<span class="d out">1</span>
+<span class="d out">2</span>
+<span class="d out">3</span>
+<span class="d out">4</span>
+<span class="d out">5</span>
+</div></div>
+ <div class="card cal" style="padding:var(--space-2)"><div class="ds-note" style="padding:0 var(--space-2)">Range, 16 to 20 March</div><div class="cal-head"><span class="btn btn-ghost btn-icon btn-sm"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m15 18-6-6 6-6"/></svg></span><span>March 2026</span><span class="btn btn-ghost btn-icon btn-sm"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m9 18 6-6-6-6"/></svg></span></div>
+ <div class="cal-grid">
+<span class="dow">M</span>
+<span class="dow">T</span>
+<span class="dow">W</span>
+<span class="dow">T</span>
+<span class="dow">F</span>
+<span class="dow">S</span>
+<span class="dow">S</span>
+<span class="d out">23</span>
+<span class="d out">24</span>
+<span class="d out">25</span>
+<span class="d out">26</span>
+<span class="d out">27</span>
+<span class="d out">28</span>
+<span class="d ">1</span>
+<span class="d ">2</span>
+<span class="d ">3</span>
+<span class="d ">4</span>
+<span class="d ">5</span>
+<span class="d ">6</span>
+<span class="d ">7</span>
+<span class="d ">8</span>
+<span class="d today">9</span>
+<span class="d ">10</span>
+<span class="d ">11</span>
+<span class="d ">12</span>
+<span class="d ">13</span>
+<span class="d ">14</span>
+<span class="d ">15</span>
+<span class="d start">16</span>
+<span class="d mid">17</span>
+<span class="d mid">18</span>
+<span class="d mid">19</span>
+<span class="d end">20</span>
+<span class="d ">21</span>
+<span class="d ">22</span>
+<span class="d ">23</span>
+<span class="d ">24</span>
+<span class="d ">25</span>
+<span class="d ">26</span>
+<span class="d ">27</span>
+<span class="d ">28</span>
+<span class="d ">29</span>
+<span class="d ">30</span>
+<span class="d ">31</span>
+<span class="d out">1</span>
+<span class="d out">2</span>
+<span class="d out">3</span>
+<span class="d out">4</span>
+<span class="d out">5</span>
+</div></div>
+</div>

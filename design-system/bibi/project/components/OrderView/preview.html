@@ -1,0 +1,45 @@
+<!-- @dsCard group="Domain" height=470 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds">
+<style>
+svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ov{display:grid;gap:var(--space-3)}
+.ov-h{display:flex;justify-content:space-between;gap:var(--space-3);align-items:flex-start}
+.ov-h .ttl{font:600 16px/22px var(--font-sans)}
+.meta-row{display:flex;gap:8px;align-items:center;font:400 14px/20px var(--font-sans);color:var(--fg-muted)}
+.note{font:400 14px/20px var(--font-sans);color:var(--fg-muted);padding-top:var(--space-3);border-top:1px solid var(--border-subtle)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--space-6);align-items:start}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+.val-warn{color:var(--danger-fg);font-weight:500}
+</style>
+<div class="pair">
+  <div class="ds-col">
+    <div class="t-label">Card</div>
+    <div class="card ov">
+      <div class="ov-h"><div><div class="t-caption">Tue 17 June</div><div class="ttl">Ekeby Manor <span class="muted num" style="font-weight:400">#48</span></div><div class="t-caption num">22 guests · 9 400 kr</div></div>
+        <button class="btn btn-secondary btn-sm">Open</button></div>
+      <div class="ds-row"><span class="badge badge-outline badge-dot" style="--c:#3b6ea5">Confirmed</span><span class="badge badge-attention">Balance unpaid</span></div>
+      <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="num">10:00–15:00</span></div>
+      <div class="meta-row"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Orangeriet</span></div>
+      <div class="facts">
+        <div class="fact"><span class="t-label">Customer</span><a class="link">Ekeby Manor AB</a></div>
+        <div class="fact"><span class="t-label">Assignee</span><span>Sara Nilsson</span></div>
+        <div class="fact"><span class="t-label">Balance</span><span class="num val-warn">9 400 kr due</span></div>
+        <div class="fact"><span class="t-label">Invoices</span><span class="muted">–</span></div>
+      </div>
+      <p class="note" style="margin:0">Customer asks for step-free access to the terrace.</p>
+    </div>
+  </div>
+  <div class="ds-col">
+    <div class="t-label">Bare, in a popover</div>
+    <div class="popover" style="padding:var(--space-4)"><div class="ov">
+      <div class="ov-h"><div><div class="ttl" style="font-size:14px">Lindqvist &amp; Co <span class="muted num" style="font-weight:400">#51</span></div><div class="t-caption num">08:30–16:00 · 14 guests</div></div><span class="badge badge-outline badge-dot" style="--c:#6b8e5a">Enquiry</span></div>
+      <hr class="divider">
+      <div class="facts" style="grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-4)">
+        <span class="t-caption">Customer</span><span class="t-body-sm">Lindqvist &amp; Co</span>
+        <span class="t-caption">Value</span><span class="t-body-sm num">4 060 kr</span>
+      </div>
+    </div></div>
+  </div>
+</div>
+</div>

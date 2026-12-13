@@ -1,0 +1,33 @@
+<!-- @dsCard group="Domain" height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds">
+<style>
+svg.i{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.track{position:relative;height:44px;border-bottom:1px solid var(--border-subtle);background:linear-gradient(to right,transparent 0,transparent 0)}
+.hours{display:grid;grid-template-columns:repeat(10,1fr);font:600 11px/16px var(--font-wide);font-stretch:125%;color:var(--fg-muted);border-bottom:1px solid var(--border)}
+.hours span{padding:4px 0}
+.m{position:absolute;top:6px;height:32px;display:flex;align-items:center;gap:4px;padding:0 6px;border-left:1px solid var(--border-control);font:400 12px/1 var(--font-sans);overflow:hidden;white-space:nowrap}
+.m svg{color:var(--fg-muted)}
+.m .t{font-variant-numeric:tabular-nums}
+.m .over{color:var(--danger-fg);font-weight:500}
+.m.done{opacity:.6}.m.done .ttl{text-decoration:line-through}
+.m.hover{background:var(--bg-subtle)}
+.m.bare{pointer-events:none}
+</style>
+<div class="ds-col" style="max-width:720px">
+  <div class="t-label">Tasks lane</div>
+  <div class="hours"><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span></div>
+  <div class="track">
+    <div class="m hover" style="left:20%;width:22%"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span class="t">10:00</span><span class="ttl">Site visit</span></div>
+    <div class="m" style="left:50%;width:22%"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span class="t over">13:00</span><span class="ttl">Order wine</span></div>
+    <div class="m done" style="left:80%;width:16%"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span class="t">16:00</span><span class="ttl">Call</span></div>
+  </div>
+  <div class="t-label">Narrow widths and the bare echo on an asset row</div>
+  <div class="track">
+    <div class="m" style="left:10%;width:6%"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
+    <div class="m" style="left:30%;width:9%"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span class="t">11:00</span></div>
+    <div class="m bare" style="left:60%;width:2%"></div>
+  </div>
+  <div class="ds-note">Icon only, icon and time, and the outline-only echo.</div>
+</div>
+</div>
