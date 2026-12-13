@@ -528,7 +528,7 @@
         "accounts": "Kort- och Swishbetalningar går till era egna konton hos Stripe och Swish.",
         "refunds": "Återbetalningar och kreditfakturor gör du direkt från bokningen."
       },
-      "alt": "En bokning i Bibi: ett partnermöte med tre lokaler och en lunch under en dag, med tider, antal och belopp."
+      "alt": "En bokning i Bibi: ett styrelsemöte med lokal, projektor, förmiddagsfika och arbetslunch under en dag, med tider, antal och belopp."
     },
     "runSheets": {
       "label": "Kök och möblering",
@@ -558,8 +558,8 @@
       "label": "Restaurang",
       "title": "Bordsbokning på er egen sida",
       "body": "Gästerna bokar, ändrar och avbokar på en bokningssida med er logga och era färger. Personalen ser kvällen på planritningen, tar telefonbokningar och placerar drop-in-gäster.",
-      "alt": "Bordsbokningar för en kväll: matsalens planritning med borden bredvid listan med bokningar, tid, namn och bord.",
-      "phoneAlt": "Samma kväll i mobilen: antal bokningar och kuvert, och bokningarna listade efter tid."
+      "alt": "Bordsbokningar för en dag: matsalens planritning med borden som är bokade 18:30 markerade, bredvid listan med bokningar, tid, namn, bord, behov och status.",
+      "phoneAlt": "Samma dag i mobilen: antal bokningar och kuvert, och bokningarna listade efter tid."
     },
     "price": {
       "label": "Pris",

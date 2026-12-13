@@ -528,7 +528,7 @@
         "accounts": "Card and Swish payments go to your own Stripe and Swish accounts.",
         "refunds": "Refunds and credit notes start from the order."
       },
-      "alt": "An order in Bibi: a partner meeting with three rooms and a lunch on one day, with times, quantities and amounts."
+      "alt": "An order in Bibi: a board meeting with a room, a projector, morning coffee and a working lunch on one day, with times, quantities and amounts."
     },
     "runSheets": {
       "label": "Kitchen and setup",
@@ -558,8 +558,8 @@
       "label": "Restaurant",
       "title": "Table booking on your own page",
       "body": "Guests book, change and cancel on a booking page with your logo and colours. Staff see the evening on the floor plan, take phone bookings and seat walk-ins.",
-      "alt": "Reservations for one evening: the dining room's floor plan with its tables beside the list of bookings with time, name and table.",
-      "phoneAlt": "The same evening on a phone: the number of bookings and covers, and the bookings listed by time."
+      "alt": "Reservations for one day: the dining room's floor plan with the tables booked at 18:30 marked, beside the list of bookings with time, name, tables, needs and state.",
+      "phoneAlt": "The same day on a phone: the number of bookings and covers, and the bookings listed by time."
     },
     "price": {
       "label": "Price",

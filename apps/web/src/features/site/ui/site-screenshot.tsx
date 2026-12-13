@@ -4,10 +4,10 @@ import Image from "next/image";
 /** Screenshots of the demo organization in `public/site/screenshots/<locale>/`, sizes in pixels (taken at 2×). */
 const SHOTS = {
   pipeline: { width: 2400, height: 1500 },
-  order: { width: 1800, height: 1633 },
+  order: { width: 1800, height: 1817 },
   tables: { width: 1800, height: 1283 },
   phone: { width: 780, height: 1328 },
-  "run-sheet": { width: 1800, height: 1473 },
+  "run-sheet": { width: 1800, height: 1256 },
 } as const;
 
 export type SiteShot = keyof typeof SHOTS;
