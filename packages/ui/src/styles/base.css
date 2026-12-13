@@ -31,11 +31,13 @@ h1 {
 
 /*
  * Schibsted Grotesk's tabular figures (`tnum`) also set comma, full stop and colon as wide as a
- * digit, so "83 700,00 kr" and "14:00" read as "83 700 , 00 kr" and "14 : 00". Sans text keeps its
- * proportional figures, where punctuation sits tight; Archivo (`font-wide`) has tabular figures by
+ * digit ("83 700 , 00 kr", "14 : 00"), and its proportional digits do not line up in columns. So
+ * sans `tabular-nums` takes its digits from Schibsted Tabular (the `tnum` digits as plain digits)
+ * and keeps Schibsted's own tight punctuation. Archivo (`font-wide`) has tabular figures by
  * default. Unlayered on purpose, like the h1 rule: it must win over the `tabular-nums` utility.
  */
 .tabular-nums:not(.font-wide) {
+  @apply font-tabular;
   font-variant-numeric: normal;
 }
 

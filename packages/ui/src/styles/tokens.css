@@ -347,6 +347,11 @@
     var(--font-schibsted-grotesk, "Schibsted Grotesk"), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, sans-serif;
   --font-serif: var(--font-source-serif, "Source Serif 4"), ui-serif, Georgia, serif;
+  /*
+   * Figures in columns: Schibsted Grotesk's tabular digits (its "tnum" glyphs as plain digits,
+   * `src/fonts/schibsted-tabular.woff2`, digits and minus only), everything else from the sans.
+   */
+  --font-tabular: var(--font-schibsted-tabular, "Schibsted Tabular"), var(--font-sans);
   /* Wayfinding only: small uppercase labels, key figures, run sheet headers. */
   --font-wide:
     var(--font-archivo, "Archivo"), var(--font-schibsted-grotesk, "Schibsted Grotesk"),

@@ -22,7 +22,7 @@ Source export (no build step): add `@bibi/ui` to `transpilePackages` (Next) and 
 - Prefer role utilities (`text-fg-muted`, `bg-subtle`, `border-control`, `bg-accent-subtle`, `text-danger-fg`) over the shadcn names in new code; never a scale step (`--gray-7`) in a component. `bg-accent` is still shadcn's grey hover fill; the design system's blue `accent` is `primary`.
 - Type: `text-display`/`text-title` with `font-serif` only for page titles; `text-heading`, `text-subheading`, `text-body*`, `text-caption` in sans; `font-wide` with `text-label` (uppercase) or `text-figure*` for wayfinding and key figures.
 - Flat surfaces: no `shadow-xs`/`shadow-sm` (they are none); `shadow-popover` only on floating layers.
-- Fonts are loaded by the app with `next/font` (`--font-schibsted-grotesk`, `--font-source-serif`, `--font-archivo`), by Storybook from Google Fonts.
+- Fonts are loaded by the app with `next/font` (`--font-schibsted-grotesk`, `--font-source-serif`, `--font-archivo`), by Storybook from Google Fonts. Sans `tabular-nums` takes its digits from `src/fonts/schibsted-tabular.woff2` (Schibsted Grotesk's `tnum` digits as plain digits, so punctuation stays tight; `next/font/local` in the app, `@font-face` in Storybook, inlined in the design-system bundle).
 - New semantic token: add the value in `:root`/`.dark` (or the roles block) AND its `--color-*` mapping in `@theme inline`.
 - Run `pnpm --filter @bibi/ui build-storybook` and review Foundations in light and dark mode.
 
