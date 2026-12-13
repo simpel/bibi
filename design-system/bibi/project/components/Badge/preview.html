@@ -1,32 +1,46 @@
 <!-- @dsCard group="Status" height=420 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds">
- <div class="ds-col"><div class="t-label">Status tones</div>
-  <div class="ds-row">
-   <span class="badge badge-neutral">Draft</span>
-   <span class="badge badge-info">Sent</span>
-   <span class="badge badge-success">Paid</span>
-   <span class="badge badge-attention">Soft hold</span>
-   <span class="badge badge-danger">Overdue</span>
-  </div></div>
- <div class="ds-col"><div class="t-label">Organization status: outline with a dot</div>
-  <div class="ds-row">
-   <span class="badge badge-outline badge-dot" style="--c:var(--chart-1)">Confirmed</span>
-   <span class="badge badge-outline badge-dot" style="--c:var(--chart-4)">In kitchen</span>
-   <span class="badge badge-outline badge-dot" style="--c:var(--chart-3)">Awaiting payment</span>
-  </div></div>
- <div class="ds-col"><div class="t-label">Icon, count, interactive</div>
-  <div class="ds-row">
-   <span class="badge badge-attention"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></svg> Missing allergen list</span>
-   <span class="badge badge-danger"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M12 8v4M12 16h.01"/></svg> Room blocked</span>
-   <span class="badge badge-danger badge-count">3</span>
-   <span class="badge badge-neutral badge-count">12</span>
-   <a class="badge badge-info is-focus" href="#">Open order</a>
-  </div></div>
- <div class="ds-col"><div class="t-label">Rule: one status, at most one attention</div>
-  <div class="card"><div class="ds-row" style="justify-content:space-between">
-   <div class="ds-col" style="gap:2px"><strong>Ekeby Manor, spring conference</strong><span class="t-caption">Lindqvist &amp; Co · 14 guests · 08:30–16:00</span></div>
-   <div class="ds-row"><span class="badge badge-outline badge-dot" style="--c:var(--chart-1)">Confirmed</span><span class="badge badge-attention"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Expires Fri</span></div>
-  </div></div></div>
- <div class="ds-phone"><div class="list-row"><div class="main"><div class="title">Ekeby Manor, spring conference</div><div class="meta">4 060 kr · 14 guests</div></div><span class="badge badge-outline badge-dot" style="--c:var(--chart-1)">Confirmed</span></div></div>
-</div>
+<div class="ds" id="root"></div>
+<script>
+const h = React.createElement;
+const ic = (...d) => h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, d.map((p) => h("path", { d: p, key: p })));
+const I = {
+  plus: ic("M12 5v14M5 12h14"),
+  info: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 16v-4M12 8h.01"),
+  ok: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "m8.5 12.5 2.5 2.5 4.5-5"),
+  warn: ic("m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z", "M12 9v4M12 17h.01"),
+  stop: ic("M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z", "M12 8v4M12 16h.01"),
+  clock: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 7v5l3 2"),
+  down: ic("m6 9 6 6 6-6"),
+  dots: ic("M5 12h.01M12 12h.01M19 12h.01"),
+  trash: ic("M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"),
+  chat: ic("M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.3A8 8 0 1 1 21 12Z"),
+  search: ic("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z", "m21 21-4.3-4.3"),
+};
+const { Badge, Card, AppLink } = window.Bibi;
+const col = (label, ...kids) => h("div", { className: "ds-col" }, h("div", { className: "t-label" }, label), ...kids);
+const row = (...kids) => h("div", { className: "ds-row" }, ...kids);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+    col("Status tones", row(
+      h(Badge, { tone: "neutral" }, "Draft"), h(Badge, { tone: "info" }, "Sent"), h(Badge, { tone: "success" }, "Paid"),
+      h(Badge, { tone: "attention" }, "Soft hold"), h(Badge, { tone: "danger" }, "Overdue"))),
+    col("Solid emphasis", row(
+      h(Badge, { tone: "neutral", emphasis: "solid" }, "Draft"), h(Badge, { tone: "info", emphasis: "solid" }, "Sent"), h(Badge, { tone: "success", emphasis: "solid" }, "Paid"),
+      h(Badge, { tone: "attention", emphasis: "solid" }, "Soft hold"), h(Badge, { tone: "danger", emphasis: "solid" }, "Overdue"))),
+    col("Organization status: outline with a dot", row(
+      h(Badge, { dot: "var(--chart-1)" }, "Confirmed"), h(Badge, { dot: "var(--chart-4)" }, "In kitchen"), h(Badge, { dot: "var(--chart-3)" }, "Awaiting payment"))),
+    col("Icon, count, interactive", row(
+      h(Badge, { tone: "attention" }, I.warn, "Missing allergen list"), h(Badge, { tone: "danger" }, I.stop, "Room blocked"),
+      h(Badge, { tone: "danger" }, "3"), h(Badge, { tone: "neutral" }, "12"),
+      h(Badge, { tone: "info", asChild: true }, h("a", { href: "#" }, "Open order")))),
+    col("Rule: one status, at most one attention",
+      h(Card, { className: "p-4" }, h("div", { className: "ds-row", style: { justifyContent: "space-between" } },
+        h("div", { className: "ds-col", style: { gap: 2 } }, h("strong", null, "Spring conference"), h("span", { className: "t-caption" }, "Lindqvist & Co · 14 guests · 08:30–16:00")),
+        row(h(Badge, { dot: "var(--chart-1)" }, "Confirmed"), h(Badge, { tone: "attention" }, I.clock, "Expires Fri"))))),
+    h("div", { className: "ds-phone" }, h("div", { className: "flex items-center justify-between gap-3 p-4" },
+      h("div", { className: "ds-col", style: { gap: 0 } }, h("div", { className: "t-subheading" }, "Spring conference"), h("div", { className: "t-caption" }, "4 060 kr · 14 guests")),
+      h(Badge, { dot: "var(--chart-1)" }, "Confirmed"))),
+  ),
+);
+</script>

@@ -1,15 +1,36 @@
 <!-- @dsCard group="Domain" height=560 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<style>.cap{display:grid;gap:var(--space-2);padding:var(--space-4);align-content:start}.cap-h{display:flex;align-items:center;gap:6px;color:var(--fg-muted)}.cap-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--space-3)}
-.cap-big{font:600 24px/30px var(--font-sans);font-variant-numeric:tabular-nums}.cap-r{display:flex;justify-content:space-between;gap:var(--space-2);font-size:14px}.cap-r b{font-weight:500}.cap ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}</style>
-<div class="ds">
- <div class="cap-g">
-  <div class="card cap "><div class="cap-h"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span class="t-label">Price</span></div><div><span class="cap-big">250 kr</span> <span class="t-caption">per person</span></div><span class="badge badge-outline" style="justify-self:start">VAT: 12 %</span></div>
-  <div class="card cap "><div class="cap-h"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="t-label">Booking</span></div><span class="cap-big">90 min</span><div class="t-caption">Default length</div></div>
-  <div class="card cap "><div class="cap-h"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0114 0M17 4.5a3.5 3.5 0 010 7M22 20a6 6 0 00-4-5.6"/></svg><span class="t-label">Setups</span></div><div class="cap-r"><span class="muted">U-shape</span><b class="num">24</b></div><div class="cap-r"><span class="muted">Theatre</span><b class="num">60</b></div></div>
-  <div class="card cap "><div class="cap-h"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="t-label">Bundle</span></div><ul><li>Coffee and tea</li><li>Sandwich lunch</li><li>Projector</li></ul></div>
-  <div class="card cap "><div class="cap-h"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="t-label">Options</span></div><ul><li>Vegetarian</li><li>Gluten free</li><li>Lactose free</li></ul></div>
- </div>
- <div class="ds-col"><div class="t-label">Plain: no frame, inside an existing card</div><div class="card" style="max-width:300px"><div class="cap-h"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span class="t-label">Price</span></div><div style="margin-top:6px"><b class="num" style="font:600 16px/24px var(--font-sans)">250 kr</b> <span class="t-caption">per person</span></div></div></div>
- <div class="ds-note">375px: one column, 16px padding, value 22px. Bullets are neutral ink dots, not blue.</div>
-</div>
+<div class="ds" id="root"></div>
+<script>
+const h = React.createElement;
+const ic = (...d) => h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, d.map((p) => h("path", { d: p, key: p })));
+const I = {
+  plus: ic("M12 5v14M5 12h14"),
+  info: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 16v-4M12 8h.01"),
+  ok: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "m8.5 12.5 2.5 2.5 4.5-5"),
+  warn: ic("m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z", "M12 9v4M12 17h.01"),
+  stop: ic("M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z", "M12 8v4M12 16h.01"),
+  clock: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 7v5l3 2"),
+  down: ic("m6 9 6 6 6-6"),
+  dots: ic("M5 12h.01M12 12h.01M19 12h.01"),
+  trash: ic("M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"),
+  chat: ic("M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.3A8 8 0 1 1 21 12Z"),
+  search: ic("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z", "m21 21-4.3-4.3"),
+};
+const { CapabilityDisplay, PricedDisplay, BookableDisplay, LayoutsDisplay, BundleDisplay, CustomisationsDisplay } = window.Bibi;
+const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: "var(--space-3)" };
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+    h("div", { style: grid },
+      h(PricedDisplay, { title: "Price", price: "250 kr per person", vat: "12 %" }),
+      h(BookableDisplay, { title: "Booking", duration: "90 min" }),
+      h(LayoutsDisplay, { title: "Layouts", rows: [{ label: "U-shape", value: "24" }, { label: "Theatre", value: "60" }] }),
+      h(BundleDisplay, { title: "Bundle", parts: ["Coffee and tea", "Sandwich lunch", "Projector"] }),
+      h(CustomisationsDisplay, { title: "Options", groups: ["Vegetarian", "Gluten free", "Lactose free"] })),
+    h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "Plain: no frame, inside an existing card"),
+      h("div", { className: "rounded-xl border border-border-subtle bg-card p-4", style: { maxWidth: 300 } },
+        h(PricedDisplay, { variant: "plain", title: "Price", price: "250 kr per person" }))),
+    h("div", { className: "ds-note" }, "Each capability has its own display; CapabilityDisplay is the shared frame (title, icon, rows). Bullets are neutral ink dots, not blue."),
+  ),
+);
+</script>

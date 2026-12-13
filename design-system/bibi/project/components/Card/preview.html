@@ -1,14 +1,41 @@
 <!-- @dsCard group="Surfaces" height=560 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<style>.cd-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4)}.cd-h{display:flex;justify-content:space-between;gap:var(--space-3);align-items:flex-start}</style>
-<div class="ds">
- <div class="cd-g">
-  <div class="card"><div class="cd-h"><div><h3 class="t-subheading">Booking details</h3><div class="t-caption">Flat, hairline, 12px radius</div></div><button class="btn btn-secondary btn-sm">Edit</button></div><p class="t-body-sm" style="margin:var(--space-3) 0 0">Ekeby Manor, Garden room, 14 guests, 08:30–16:00.</p></div>
-  <div class="card card-interactive"><h3 class="t-subheading">Interactive</h3><div class="t-caption">Whole card is a link: hairline and subtle fill on hover</div></div>
-  <div class="card is-selected"><h3 class="t-subheading">Selected</h3><div class="t-caption">1px accent border plus inset ring</div></div>
-  <div class="card card-raised"><h3 class="t-subheading">Raised</h3><div class="t-caption">Floating or pinned only: --shadow-popover</div></div>
-  <div class="card card-flush"><div style="padding:var(--space-4) var(--space-5)"><h3 class="t-subheading">Flush (table inside)</h3></div><table class="table"><tbody><tr><td>Lunch</td><td class="r num">4 060 kr</td></tr><tr><td>Room hire</td><td class="r num">6 500 kr</td></tr></tbody></table></div>
- </div>
- <div class="ds-col"><div class="t-label">At 375px: page padding 16, card padding 16</div>
-  <div class="ds-phone" style="padding:var(--space-4)"><div class="card" style="padding:var(--space-4)"><h3 class="t-subheading">Booking details</h3><div class="t-caption">14 guests · 08:30–16:00</div></div></div></div>
-</div>
+<div class="ds" id="root"></div>
+<script>
+const h = React.createElement;
+const ic = (...d) => h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, d.map((p) => h("path", { d: p, key: p })));
+const I = {
+  plus: ic("M12 5v14M5 12h14"),
+  info: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 16v-4M12 8h.01"),
+  ok: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "m8.5 12.5 2.5 2.5 4.5-5"),
+  warn: ic("m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z", "M12 9v4M12 17h.01"),
+  stop: ic("M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z", "M12 8v4M12 16h.01"),
+  clock: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 7v5l3 2"),
+  down: ic("m6 9 6 6 6-6"),
+  dots: ic("M5 12h.01M12 12h.01M19 12h.01"),
+  trash: ic("M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"),
+  chat: ic("M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.3A8 8 0 1 1 21 12Z"),
+  search: ic("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z", "m21 21-4.3-4.3"),
+};
+const { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, Button, Table, TableBody, TableRow, TableCell, TooltipProvider } = window.Bibi;
+const col = (label, ...kids) => h("div", { className: "ds-col" }, h("span", { className: "t-label" }, label), ...kids);
+const simple = (title, text, cls) => h(Card, { className: cls }, h(CardHeader, null, h(CardTitle, { className: "text-subheading" }, title), h(CardDescription, null, text)));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+    h("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: "var(--space-4)", alignItems: "start" } },
+      h(Card, null,
+        h(CardHeader, null, h(CardTitle, { className: "text-subheading" }, "Booking details"), h(CardDescription, null, "Flat, hairline, 12px radius"),
+          h(CardAction, null, h(Button, { variant: "secondary", size: "sm" }, "Edit"))),
+        h(CardContent, { className: "text-body-sm" }, "Ekeby Manor, Garden room, 14 guests, 08:30–16:00.")),
+      simple("Selected", "Primary border and accent tint, as a pressed choice", "border-primary bg-accent-subtle"),
+      simple("Raised", "Floating or pinned only: popover shadow", "shadow-popover"),
+      h(Card, { className: "overflow-hidden" },
+        h(CardHeader, null, h(CardTitle, { className: "text-subheading" }, "Flush (table inside)")),
+        h(Table, null, h(TableBody, null,
+          h(TableRow, null, h(TableCell, null, "Lunch"), h(TableCell, { className: "text-right tabular-nums" }, "4 060 kr")),
+          h(TableRow, null, h(TableCell, null, "Room hire"), h(TableCell, { className: "text-right tabular-nums" }, "6 500 kr")))))),
+    col("At 375px: page padding 16, card padding 16",
+      h("div", { className: "ds-phone", style: { padding: "var(--space-4)" } }, simple("Booking details", "14 guests · 08:30–16:00")))),
+  ),
+);
+</script>

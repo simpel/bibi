@@ -1,15 +1,38 @@
 <!-- @dsCard group="Overlays" height=470 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds"><div class="ds-row" style="align-items:flex-start;gap:var(--space-6)">
- <div class="popover" style="width:480px;max-width:100%;padding:0;overflow:hidden">
-  <div class="ds-row" style="padding:0 var(--space-3);height:48px;border-bottom:1px solid var(--border-subtle);gap:var(--space-2)"><span class="muted"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="muted">Search orders, customers, pages</span></div>
-  <div style="padding:var(--space-2)">
-   <div class="t-label" style="padding:6px 12px">Orders</div>
-   <div class="menu-item is-active"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Board lunch<span class="muted" style="margin-left:auto">Lindqvist &amp; Co</span></div>
-   <div class="menu-item"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Annual dinner<span class="muted" style="margin-left:auto">Ekeby Manor</span></div>
-   <div class="menu-sep"></div>
-   <div class="t-label" style="padding:6px 12px">Actions</div>
-   <div class="menu-item"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 5v14M5 12h14"/></svg> Create order<span class="kbd" style="margin-left:auto">N</span></div>
-  </div></div>
- <div class="ds-phone" style="height:380px"><div class="ds-row" style="padding:0 var(--space-4);height:52px;border-bottom:1px solid var(--border-subtle)"><span class="muted"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span>board</span></div><div style="padding:var(--space-2)"><div class="menu-item is-active" style="height:44px"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Board lunch</div><div class="menu-item" style="height:44px"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Board meeting, 3 Apr</div></div></div>
-</div></div>
+<div class="ds" id="root"></div>
+<script>
+const h = React.createElement;
+const ic = (...d) => h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, d.map((p) => h("path", { d: p, key: p })));
+const I = {
+  plus: ic("M12 5v14M5 12h14"),
+  info: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 16v-4M12 8h.01"),
+  ok: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "m8.5 12.5 2.5 2.5 4.5-5"),
+  warn: ic("m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z", "M12 9v4M12 17h.01"),
+  stop: ic("M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z", "M12 8v4M12 16h.01"),
+  clock: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 7v5l3 2"),
+  down: ic("m6 9 6 6 6-6"),
+  dots: ic("M5 12h.01M12 12h.01M19 12h.01"),
+  trash: ic("M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"),
+  chat: ic("M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.3A8 8 0 1 1 21 12Z"),
+  search: ic("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z", "m21 21-4.3-4.3"),
+};
+const { Command, CommandInput, CommandList, CommandGroup, CommandItem, CommandSeparator, CommandShortcut, CommandEmpty } = window.Bibi;
+const frame = "overflow-hidden rounded-xl border border-border bg-popover shadow-popover";
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-row", style: { alignItems: "flex-start", gap: "var(--space-6)" } },
+    h("div", { className: frame, style: { width: 480, maxWidth: "100%" } },
+      h(Command, { defaultValue: "Board lunch" },
+        h(CommandInput, { placeholder: "Search orders, customers, pages" }),
+        h(CommandList, null, h(CommandEmpty, null, "Nothing found"),
+          h(CommandGroup, { heading: "Orders" },
+            h(CommandItem, { value: "Board lunch" }, I.search, "Board lunch", h(CommandShortcut, { className: "tracking-normal" }, "Lindqvist & Co")),
+            h(CommandItem, { value: "Annual dinner" }, I.search, "Annual dinner", h(CommandShortcut, { className: "tracking-normal" }, "Ekeby Manor"))),
+          h(CommandSeparator),
+          h(CommandGroup, { heading: "Actions" },
+            h(CommandItem, { value: "Create order" }, I.plus, "Create order", h(CommandShortcut, null, "N")))))),
+    h("div", { className: "ds-phone " + frame, style: { height: 380 } },
+      h(Command, null, h(CommandInput, { placeholder: "Search", defaultValue: "board" }),
+        h(CommandList, null, h(CommandGroup, { heading: "Orders" }, h(CommandItem, { value: "Board meeting" }, "Board meeting, 3 Apr")))))),
+);
+</script>

@@ -1,12 +1,32 @@
 <!-- @dsCard group="Inputs" height=360 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds" style="max-width:420px">
- <div class="field"><label class="field-label">Status colour</label><button class="btn btn-secondary" style="justify-content:flex-start;font-family:ui-monospace,monospace"><span style="width:16px;height:16px;border-radius:50%;background:#2f9e6e;box-shadow:0 0 0 1px var(--border)"></span>#2F9E6E</button></div>
- <div class="field"><label class="field-label">Category colour (optional)</label><button class="btn btn-secondary" style="justify-content:flex-start;color:var(--fg-subtle)"><span style="width:16px;height:16px;border-radius:50%;border:1px dashed var(--border-control)"></span>No colour</button></div>
- <div class="popover" style="width:256px;display:grid;gap:var(--space-3);padding:var(--space-3)">
-  <div style="height:120px;border-radius:var(--radius-control);background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,#2f9e6e)"></div>
-  <div style="height:12px;border-radius:var(--radius-pill);background:linear-gradient(to right,#e55,#ec5,#5e5,#5ee,#55e,#e5e,#e55)"></div>
-  <div class="ds-row" style="flex-wrap:nowrap"><span class="muted">#</span><input class="input" value="2F9E6E" style="font-family:ui-monospace,monospace;text-transform:uppercase" aria-label="Hex code"></div>
-  <button class="btn btn-ghost btn-sm">Clear colour</button>
- </div>
-</div>
+<div class="ds" id="root"></div>
+<script>
+const h = React.createElement;
+const ic = (...d) => h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, d.map((p) => h("path", { d: p, key: p })));
+const I = {
+  plus: ic("M12 5v14M5 12h14"),
+  info: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 16v-4M12 8h.01"),
+  ok: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "m8.5 12.5 2.5 2.5 4.5-5"),
+  warn: ic("m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z", "M12 9v4M12 17h.01"),
+  stop: ic("M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z", "M12 8v4M12 16h.01"),
+  clock: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 7v5l3 2"),
+  down: ic("m6 9 6 6 6-6"),
+  dots: ic("M5 12h.01M12 12h.01M19 12h.01"),
+  trash: ic("M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"),
+  chat: ic("M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.3A8 8 0 1 1 21 12Z"),
+  search: ic("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z", "m21 21-4.3-4.3"),
+};
+const { ColorPicker, Label } = window.Bibi;
+const field = (label, picker) => h("div", { className: "grid gap-2" }, h(Label, null, label), picker);
+const Demo = () => {
+  const [a, setA] = React.useState("#2f9e6e");
+  const [b, setB] = React.useState("");
+  return h("div", { className: "ds-col" },
+    field("Status colour", h(ColorPicker, { value: a, onChange: setA, hexLabel: "Hex code", clearLabel: "Clear colour" })),
+    field("Category colour (optional)", h(ColorPicker, { value: b, onChange: setB, hexLabel: "Hex code", placeholder: "No colour" })),
+    field("Disabled", h(ColorPicker, { value: "#7c6bd6", onChange: () => {}, hexLabel: "Hex code", disabled: true })),
+    h("div", { className: "ds-note" }, "Click a field to open the picker: saturation and hue, a hex input and, when optional, Clear colour."));
+};
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { style: { maxWidth: 420 } }, h(Demo)));
+</script>
