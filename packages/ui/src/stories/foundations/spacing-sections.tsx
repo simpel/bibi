@@ -4,27 +4,28 @@ import {
   type RadiusStep,
   SHADOW_STEPS,
   type ShadowStep,
+  SIZE_STEPS,
   SPACING_STEPS,
   type SpacingStep,
 } from "./spacing-data";
 
-function SpacingRow({ s }: { s: SpacingStep }) {
+type SpacingRowProps = {
+  s: SpacingStep;
+};
+
+function SpacingRow({ s }: SpacingRowProps) {
   return (
-    <div className="flex flex-col gap-2 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex w-44 items-baseline gap-2">
-        <span className="font-sans text-xs font-semibold tabular-nums text-foreground">
-          step-{s.step}
-        </span>
-        <span className="font-sans text-xs tabular-nums text-muted-foreground">
-          {s.px}px / {s.rem}
-        </span>
+        <code className="text-body-sm font-semibold text-foreground">space-{s.step}</code>
+        <span className="text-caption tabular-nums text-muted-foreground">{s.px}px</span>
       </div>
       <div className="flex flex-1 items-center gap-4">
         <div
-          className="h-4 rounded-sm bg-primary/20 border border-primary/40"
-          style={{ width: `${s.px * 3}px` }}
+          className="h-4 rounded-sm border border-accent-fg bg-accent-subtle"
+          style={{ width: `${s.px * 2}px` }}
         />
-        <span className="text-xs text-muted-foreground">{s.usage}</span>
+        <span className="text-caption text-muted-foreground">{s.usage}</span>
       </div>
     </div>
   );
@@ -34,10 +35,10 @@ export function SpacingScaleSection() {
   return (
     <section className="flex flex-col gap-4">
       <SectionHeading
-        title="4px Spacing Rhythm"
-        description="Multiples of 0.25rem ensure strict typographic and layout alignment."
+        title="Spacing"
+        description="A 4px grid. Prefer more space between groups over borders."
       />
-      <div className="flex flex-col divide-y rounded-lg border bg-card shadow-xs">
+      <div className="flex flex-col divide-y divide-border-subtle rounded-surface border border-border-subtle bg-card">
         {SPACING_STEPS.map((s) => (
           <SpacingRow key={s.step} s={s} />
         ))}
@@ -46,23 +47,21 @@ export function SpacingScaleSection() {
   );
 }
 
-function RadiusCard({ r }: { r: RadiusStep }) {
+type RadiusCardProps = {
+  r: RadiusStep;
+};
+
+function RadiusCard({ r }: RadiusCardProps) {
   return (
-    <div className="flex items-center gap-4 rounded-lg border bg-card p-4 shadow-xs">
+    <div className="flex items-center gap-4 rounded-surface border border-border-subtle bg-card p-4">
       <div
-        className={`flex size-14 shrink-0 items-center justify-center border-2 border-primary/40 bg-accent text-accent-foreground font-sans text-xs font-semibold ${r.className}`}
-        style={
-          r.variable === "rounded-full"
-            ? { borderRadius: "9999px" }
-            : { borderRadius: `var(--${r.variable})` }
-        }
-      >
-        {r.name.slice(0, 2)}
-      </div>
+        className={`size-14 shrink-0 border border-border-control bg-muted ${r.className}`}
+        aria-hidden="true"
+      />
       <div className="flex flex-col gap-0.5">
-        <span className="font-serif text-sm font-normal text-black dark:text-white">{r.name}</span>
-        <span className="font-sans text-xs tabular-nums text-muted-foreground">{r.calc}</span>
-        <span className="text-[11px] text-muted-foreground leading-snug">{r.usage}</span>
+        <code className="text-body-sm font-semibold text-foreground">{r.name}</code>
+        <span className="text-caption tabular-nums text-muted-foreground">{r.calc}</span>
+        <span className="text-caption text-muted-foreground">{r.usage}</span>
       </div>
     </div>
   );
@@ -72,10 +71,10 @@ export function RadiusSection() {
   return (
     <section className="flex flex-col gap-4">
       <SectionHeading
-        title="Tailored Corner Radii"
-        description="8px base radius with proportional scaling for internal and external nesting."
+        title="Radius"
+        description="Three steps: 4px, 8px for controls and 12px for surfaces."
       />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {RADIUS_STEPS.map((r) => (
           <RadiusCard key={r.name} r={r} />
         ))}
@@ -84,15 +83,17 @@ export function RadiusSection() {
   );
 }
 
-function ShadowCard({ sh }: { sh: ShadowStep }) {
+type ShadowCardProps = {
+  sh: ShadowStep;
+};
+
+function ShadowCard({ sh }: ShadowCardProps) {
   return (
     <div
-      className={`flex flex-col gap-3 rounded-lg bg-card p-5 border border-border/40 ${sh.className}`}
-      style={{ boxShadow: `var(--${sh.variable})` }}
+      className={`flex flex-col gap-2 rounded-surface border border-border-subtle bg-card p-5 ${sh.className}`}
     >
-      <span className="font-serif text-base font-normal text-black dark:text-white">{sh.name}</span>
-      <span className="font-sans text-xs font-medium text-primary">{sh.elevation}</span>
-      <p className="text-xs text-muted-foreground leading-relaxed">{sh.usage}</p>
+      <code className="text-body-sm font-semibold text-foreground">{sh.name}</code>
+      <p className="text-caption text-muted-foreground">{sh.usage}</p>
     </div>
   );
 }
@@ -101,14 +102,39 @@ export function ShadowSection() {
   return (
     <section className="flex flex-col gap-4">
       <SectionHeading
-        title="Elevation & Shadows"
-        description="Warm-tinted light diffusion via OKLCH color mixing for natural depth."
+        title="Depth"
+        description="Content is flat. Only layers that float over the page cast a shadow."
       />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {SHADOW_STEPS.map((sh) => (
           <ShadowCard key={sh.name} sh={sh} />
         ))}
       </div>
+    </section>
+  );
+}
+
+export function SizeSection() {
+  return (
+    <section className="flex flex-col gap-4">
+      <SectionHeading
+        title="Sizes"
+        description="Named heights and widths for controls and layout."
+      />
+      <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {SIZE_STEPS.map((s) => (
+          <div
+            key={s.className}
+            className="flex flex-col gap-0.5 rounded-surface border border-border-subtle bg-card p-4"
+          >
+            <dt className="flex items-baseline justify-between">
+              <code className="text-body-sm font-semibold text-foreground">{s.className}</code>
+              <span className="text-caption tabular-nums text-muted-foreground">{s.value}</span>
+            </dt>
+            <dd className="text-caption text-muted-foreground">{s.usage}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

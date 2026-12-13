@@ -1,17 +1,23 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PageHeader } from "./foundations/page-header";
-import { RadiusSection, ShadowSection, SpacingScaleSection } from "./foundations/spacing-sections";
+import {
+  RadiusSection,
+  ShadowSection,
+  SizeSection,
+  SpacingScaleSection,
+} from "./foundations/spacing-sections";
 
 function SpacingPage() {
   return (
     <div className="flex w-[64rem] max-w-full flex-col gap-10 p-6 font-sans">
       <PageHeader
-        title="Rhythm, Radii & Depth"
-        description="The geometric skeleton of Bibi: a strict 4px baseline grid, tailored architectural corner radii, and warm-tinted depth shadows designed to give tactile elegance to operational surfaces."
+        title="Spacing, shape and depth"
+        description="A 4px spacing grid, three corner radii and flat surfaces. Cards and sections are set apart by hairlines; only popovers, menus, dialogs and sheets float."
       />
       <SpacingScaleSection />
       <RadiusSection />
       <ShadowSection />
+      <SizeSection />
     </div>
   );
 }

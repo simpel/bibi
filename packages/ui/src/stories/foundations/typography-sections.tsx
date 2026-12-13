@@ -1,63 +1,75 @@
 import { SectionHeading } from "./section-heading";
 import { SPECIMENS } from "./type-specimens-data";
 
+type Face = {
+  use: string;
+  sampleClass: string;
+  sample: string;
+  text: string;
+  token: string;
+};
+
+const FACES: Face[] = [
+  {
+    use: "Page titles only",
+    sampleClass: "font-serif font-normal text-title text-foreground",
+    sample: "Source Serif 4",
+    text: "Regular 400 with optical sizes. Never for section headings, buttons or tables.",
+    token: "font-serif",
+  },
+  {
+    use: "Everything read or clicked",
+    sampleClass: "text-title font-semibold text-foreground",
+    sample: "Schibsted Grotesk",
+    text: "Headings at 600, body text, inputs, buttons, tables.",
+    token: "font-sans",
+  },
+  {
+    use: "Wayfinding",
+    sampleClass: "font-wide text-title font-semibold text-foreground",
+    sample: "Archivo Expanded",
+    text: "Width 125, 600, tabular figures. Small uppercase labels and key figures. Never sentences.",
+    token: "font-wide",
+  },
+];
+
 export function TypefaceCards() {
   return (
-    <section className="grid grid-cols-1 gap-6 md:grid-cols-3">
-      <div className="flex flex-col gap-2 rounded-lg border bg-card p-5 shadow-xs">
-        <span className="font-sans text-xs text-muted-foreground">Headings & Grand Totals</span>
-        <p className="font-serif text-2xl font-light text-black dark:text-white">Fraunces 300</p>
-        <p className="text-xs text-muted-foreground">
-          Optical sizes, generous letterforms, literary elegance. Headings, app title, and editorial
-          quotation grand totals.
-        </p>
-        <code className="mt-2 text-[11px] text-primary">
-          var(--font-heading) / var(--font-price-hero)
-        </code>
-      </div>
-      <div className="flex flex-col gap-2 rounded-lg border bg-card p-5 shadow-xs">
-        <span className="font-sans text-xs text-muted-foreground">Interface & Body</span>
-        <p className="font-sans text-2xl font-semibold text-foreground">Inter</p>
-        <p className="text-xs text-muted-foreground">
-          Contemporary grotesque with clean vertical metrics. Buttons, inputs, data grid, and body
-          copy.
-        </p>
-        <code className="mt-2 text-[11px] text-primary">var(--font-body)</code>
-      </div>
-      <div className="flex flex-col gap-2 rounded-lg border bg-card p-5 shadow-xs">
-        <span className="font-sans text-xs text-muted-foreground">Runsheets & Line Numbers</span>
-        <p className="font-sans text-2xl font-semibold tabular-nums text-foreground">
-          Inter tabular-nums
-        </p>
-        <p className="text-xs text-muted-foreground">
-          Lining tabular numerals with identical horizontal advance widths. Agendas, line items, and
-          order IDs.
-        </p>
-        <code className="mt-2 text-[11px] text-primary">tabular-nums (OpenType)</code>
-      </div>
+    <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {FACES.map((face) => (
+        <div
+          key={face.token}
+          className="flex flex-col gap-2 rounded-surface border border-border-subtle bg-card p-5"
+        >
+          <span className="text-label font-wide text-muted-foreground uppercase">{face.use}</span>
+          <p className={face.sampleClass}>{face.sample}</p>
+          <p className="text-body-sm text-muted-foreground">{face.text}</p>
+          <code className="mt-2 text-caption text-accent-fg">{face.token}</code>
+        </div>
+      ))}
     </section>
   );
 }
 
 export function TypeScaleSection() {
   return (
-    <section className="flex flex-col gap-6">
+    <section className="flex flex-col gap-4">
       <SectionHeading
-        title="Type Scale & Purpose Map"
-        description="Purpose-driven typography scale from display heroes down to tabular runsheet times."
+        title="Type scale"
+        description="Each class sets size, line height and, where the role needs it, weight and letter spacing."
       />
-      <div className="flex flex-col divide-y rounded-lg border bg-card shadow-xs">
+      <div className="flex flex-col divide-y divide-border-subtle rounded-surface border border-border-subtle bg-card">
         {SPECIMENS.map((spec) => (
           <div
             key={spec.role}
             className="flex flex-col gap-3 p-5 sm:flex-row sm:items-baseline sm:justify-between"
           >
             <div className="flex w-64 shrink-0 flex-col gap-1">
-              <span className="font-sans text-xs font-semibold text-foreground">{spec.role}</span>
-              <span className="font-sans text-[11px] tabular-nums text-muted-foreground">
-                {spec.font} • {spec.size}
+              <code className="text-body-sm font-semibold text-foreground">{spec.role}</code>
+              <span className="text-caption tabular-nums text-muted-foreground">
+                {spec.font} · {spec.size}
               </span>
-              <span className="text-[11px] text-muted-foreground">{spec.meta}</span>
+              <span className="text-caption text-muted-foreground">{spec.meta}</span>
             </div>
             <div className="min-w-0 flex-1">
               <p className={spec.tokenClass}>{spec.sample}</p>

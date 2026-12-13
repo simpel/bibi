@@ -3,6 +3,7 @@ import { ColorCard } from "./foundations/color-card";
 import { CORE_COLOR_GROUPS } from "./foundations/color-groups-core";
 import { UI_COLOR_GROUPS } from "./foundations/color-groups-ui";
 import { PageHeader } from "./foundations/page-header";
+import { ScalesSection } from "./foundations/scales-section";
 import { SectionHeading } from "./foundations/section-heading";
 
 const COLOR_GROUPS = [...CORE_COLOR_GROUPS, ...UI_COLOR_GROUPS];
@@ -11,10 +12,10 @@ function ColorsPage() {
   return (
     <div className="flex w-[64rem] max-w-full flex-col gap-10 p-6 font-sans">
       <PageHeader
-        title="Nordic Manor & Heritage Palette"
-        description="Rooted in Scandinavian estate architecture: luminous alabaster light surfaces, deep Nordic Spruce primary accents, aged brass warmth, and rich espresso typography. Every token is calibrated in OKLCH for uniform perceptual contrast."
+        title="Colour"
+        description="Tinted greys and one interactive blue. Colour is built from roles; the twelve-step scales exist so roles can point at them. Light is the default, dark is selectable in the toolbar."
       />
-
+      <ScalesSection />
       {COLOR_GROUPS.map((group) => (
         <section key={group.title} className="flex flex-col gap-4">
           <SectionHeading title={group.title} description={group.description} />
