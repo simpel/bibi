@@ -35,30 +35,30 @@ describe("Email templates design and typography", () => {
   it("renders Invitation email with button and manual join code", () => {
     const sv = renderInvitationEmail({
       inviter: "Anna",
-      organization: "World of Volvo",
+      organization: "Harbour Experience Centre",
       url: "https://bibi.test/accept-invitation/inv-123",
-      code: "VOLVO26",
+      code: "HARBOUR26",
       locale: "sv",
     });
-    expect(sv.subject).toBe("Inbjudan till World of Volvo i Bibi");
-    expect(sv.text).toContain("Anna har bjudit in dig till World of Volvo.");
+    expect(sv.subject).toBe("Inbjudan till Harbour Experience Centre i Bibi");
+    expect(sv.text).toContain("Anna har bjudit in dig till Harbour Experience Centre.");
     expect(sv.text).toContain("https://bibi.test/accept-invitation/inv-123");
-    expect(sv.text).toContain("VOLVO26");
-    expect(sv.html).toContain("Anna har bjudit in dig till World of Volvo");
+    expect(sv.text).toContain("HARBOUR26");
+    expect(sv.html).toContain("Anna har bjudit in dig till Harbour Experience Centre");
     expect(sv.html).toContain("Acceptera inbjudan");
-    expect(sv.html).toContain("VOLVO26");
+    expect(sv.html).toContain("HARBOUR26");
     expect(sv.html).toContain("#f5f3f0"); // Code card
 
     const en = renderInvitationEmail({
       inviter: "Anna",
-      organization: "World of Volvo",
+      organization: "Harbour Experience Centre",
       url: "https://bibi.test/accept-invitation/inv-123",
-      code: "VOLVO26",
+      code: "HARBOUR26",
       locale: "en",
     });
-    expect(en.subject).toBe("Invitation to World of Volvo on Bibi");
-    expect(en.text).toContain("Anna has invited you to World of Volvo.");
-    expect(en.html).toContain("Anna invited you to World of Volvo");
+    expect(en.subject).toBe("Invitation to Harbour Experience Centre on Bibi");
+    expect(en.text).toContain("Anna has invited you to Harbour Experience Centre.");
+    expect(en.html).toContain("Anna invited you to Harbour Experience Centre");
     expect(en.html).toContain("Accept invitation");
   });
 

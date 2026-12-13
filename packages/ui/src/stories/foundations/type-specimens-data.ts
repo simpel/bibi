@@ -21,7 +21,7 @@ export const SPECIMENS: TypeSpecimen[] = [
     tokenClass: "font-serif text-4xl font-light tracking-tight text-black dark:text-white",
     font: "Fraunces (Weight 300)",
     size: "36px / 2.25rem",
-    sample: "World of Volvo Kongress",
+    sample: "Harbour Kongress",
     meta: "Major feature intros, hero titles, grand announcements",
   },
   {
@@ -110,7 +110,7 @@ export const SPECIMENS: TypeSpecimen[] = [
     tokenClass: "font-sans text-xs tracking-wider uppercase font-medium text-muted-foreground",
     font: "Inter (tracked caps)",
     size: "12px / 0.75rem",
-    sample: "TKT-2026-4401  •  ORG_VOLVO_GBG",
+    sample: "TKT-2026-4401  •  ORG_HARBOUR_GBG",
     meta: "Technical identifiers, booking reference codes, webhook logs",
   },
 ];

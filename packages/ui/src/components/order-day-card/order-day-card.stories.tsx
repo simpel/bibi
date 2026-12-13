@@ -27,7 +27,7 @@ const booking: PinnedBooking = {
   quantity: 1,
   order: "1042",
   reference: "1042",
-  customer: "Volvo Cars",
+  customer: "Alder Motors",
   headcount: 48,
 };
 
@@ -50,7 +50,7 @@ const meta = {
     booking,
     href: "/orders/1042",
     date: "Day 2 of 3",
-    subtitle: "Volvo Cars · Your responsibility",
+    subtitle: "Alder Motors · Your responsibility",
     facts,
   },
   decorators: [(Story) => <div className="max-w-sm">{Story()}</div>],
@@ -110,7 +110,7 @@ export const Surfaces: Story = {
           {...args}
           booking={tentative ? soft : booking}
           surface={surface}
-          subtitle={`Volvo Cars · ${name}`}
+          subtitle={`Alder Motors · ${name}`}
         />
       ))}
     </div>

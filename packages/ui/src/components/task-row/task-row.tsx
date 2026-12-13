@@ -69,7 +69,7 @@ export type TaskRowProps = Omit<ComponentProps<"div">, "title"> &
     /** Already formatted on the server, time first: "Thu 14:00", or a word for no time. */
     timeLabel: string;
     title: ReactNode;
-    /** One muted line under it, e.g. "Volvo Cars · Sara". */
+    /** One muted line under it, e.g. "Alder Motors · Sara". */
     meta?: ReactNode;
     /** Done: checked, struck through and muted. */
     checked?: boolean;

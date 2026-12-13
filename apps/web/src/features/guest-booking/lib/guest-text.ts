@@ -9,7 +9,7 @@ export function pickText({ texts, locale }: PickTextInput): string | null {
   return own?.trim() || other?.trim() || null;
 }
 
-/** `anna@volvo.se` → `a…@volvo.se`: enough for the guest to recognise their address. */
+/** `anna@example.se` → `a…@example.se`: enough for the guest to recognise their address. */
 export function emailHint({ email }: { email: string }): string {
   const at = email.lastIndexOf("@");
   if (at < 1) return "…";

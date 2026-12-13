@@ -2,7 +2,7 @@
 
 ## Product
 - SaaS booking system for conferences + food & drink at venues without a hotel PMS: experience centres, museums, conference estates, manor houses, restaurants with private rooms.
-- Reference customer in mind: World of Volvo (Gothenburg).
+- Reference customer in mind: a large experience centre in Gothenburg.
 - Main competitor: Lega Online (Multinet Interactive AB). See `docs/market/`.
 
 ## Differentiators (drive prioritisation)

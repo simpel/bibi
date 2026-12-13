@@ -8,7 +8,7 @@ import {
   stepView,
 } from "./intake-state";
 
-const who = { customerId: "c1", customerName: "Volvo", contactId: "p1", contactName: "Anna" };
+const who = { customerId: "c1", customerName: "Alder", contactId: "p1", contactName: "Anna" };
 const when: IntakeWhen = { date: "2026-11-20", from: "09:00", to: "12:00", guests: 12 };
 const pkg = { kind: "PACKAGE", templateId: "t1", name: "Half day", answers: {} } as const;
 

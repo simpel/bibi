@@ -204,7 +204,7 @@ describe("table booking setup (ADR 0119)", () => {
       result: await update({
         slug,
         intro: { sv: "Lunch på vardagar", en: "Lunch on weekdays" },
-        embedOrigins: ["https://www.worldofvolvo.com"],
+        embedOrigins: ["https://www.harbour.example.com"],
         published: true,
       }),
     });

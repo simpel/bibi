@@ -16,7 +16,7 @@ const meta = {
           { id: "c", start: 8 * 60, end: 10 * 60, label: "#41 Saab", tone: "hard" },
           { id: "d", start: 9 * 60, end: 12 * 60, label: "Meeting room", tone: "clash" },
           { id: "e", start: 14 * 60, end: 16 * 60, label: "#44 Ericsson", tone: "soft" },
-          { id: "f", start: 16 * 60, end: 16 * 60 + 15, label: "#45 Volvo Cars", tone: "hard" },
+          { id: "f", start: 16 * 60, end: 16 * 60 + 15, label: "#45 Alder Motors", tone: "hard" },
         ],
       },
       {

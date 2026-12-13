@@ -60,7 +60,7 @@ const contactOf = ({ order }: { order?: number }) =>
     : undefined;
 
 export const C = {
-  volvo: "Volvo Cars",
+  alder: "Alder Motors",
   vgr: "Västra Götalandsregionen",
   hisingen: "Hisingen Energi AB",
   chalmers: "Chalmers tekniska högskola",

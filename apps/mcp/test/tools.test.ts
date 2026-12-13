@@ -54,9 +54,13 @@ describe("MCP tools", () => {
 
   it("creates and reads as a user; results are structured JSON", async () => {
     const client = await connect({ context: testContext() });
-    const created = await call({ client, name: "venue_create", args: { name: "World of Volvo" } });
+    const created = await call({
+      client,
+      name: "venue_create",
+      args: { name: "Harbour Experience Centre" },
+    });
     expect(created.isError).toBe(false);
-    expect(created.data).toMatchObject({ name: "World of Volvo", status: "ACTIVE" });
+    expect(created.data).toMatchObject({ name: "Harbour Experience Centre", status: "ACTIVE" });
     expect(typeof created.data.createdAt).toBe("string");
     const got = await call({ client, name: "venue_get", args: { id: created.data.id } });
     expect(got.data).toEqual(created.data);

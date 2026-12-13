@@ -1,6 +1,6 @@
 # Bibi
 
-Booking system for businesses that sell conferences with food and drink: experience centers, museums, conference estates, manor houses and restaurants with private rooms (e.g. World of Volvo).
+Booking system for businesses that sell conferences with food and drink: experience centers, museums, conference estates, manor houses and restaurants with private rooms (e.g. a large experience centre).
 
 Core flow: order (through the organization's own statuses) → lines → quote → signing → needs → kitchen order and other run sheets → delivery → invoice → Fortnox/Visma.
 

@@ -8,7 +8,7 @@ describe("LINK fields and read permission (#157)", () => {
   it("needs read on the target base before checking the linked id", async () => {
     const admin = testContext();
     const room = await createRoomType({ context: admin });
-    const customer = await createTestCustomer({ context: admin, name: "Volvo AB" });
+    const customer = await createTestCustomer({ context: admin, name: "Alder AB" });
     unwrap({
       result: await execute({
         operation: createFieldDefinition,

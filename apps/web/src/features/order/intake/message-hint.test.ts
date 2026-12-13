@@ -3,7 +3,7 @@ import { customerHint } from "./message-hint";
 
 describe("customerHint", () => {
   it("takes the company part of a work domain", () => {
-    expect(customerHint({ fromEmail: "anna@volvocars.com" })).toBe("volvocars");
+    expect(customerHint({ fromEmail: "anna@aldermotors.com" })).toBe("aldermotors");
     expect(customerHint({ fromEmail: "Bo@Mail.Hisingen-Energi.SE" })).toBe("hisingen-energi");
   });
 

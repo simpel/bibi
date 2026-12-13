@@ -5,7 +5,7 @@ import { newReview } from "./review-state";
 
 const state: IntakeState = {
   open: "package",
-  who: { customerId: "c1", customerName: "Volvo", contactId: "p1", contactName: "Anna" },
+  who: { customerId: "c1", customerName: "Alder", contactId: "p1", contactName: "Anna" },
   when: { date: "2026-11-20", from: "09:00", to: "12:00", guests: 12 },
   pick: { kind: "PACKAGE", templateId: "t1", name: "Half day", answers: { clash: "PREBOOK" } },
   review: null,
@@ -17,7 +17,7 @@ const line = {
   ...{ startsAt: "2026-11-20T08:00:00.000Z", endsAt: "2026-11-20T10:00:00.000Z", quantity: null },
   ...{ unitPriceMinor: 1200, discountPercent: null, note: null, options: [], needs: [] },
   addOns: [],
-  fields: { sign: "Volvo" },
+  fields: { sign: "Alder" },
 };
 
 describe("intake draft", () => {
@@ -55,7 +55,7 @@ describe("intake draft", () => {
 
   it("keeps a read message before a customer is chosen", () => {
     const draft = {
-      ...{ read: [], guesses: [], who: null, templateId: null, search: "Volvo", note: "" },
+      ...{ read: [], guesses: [], who: null, templateId: null, search: "Alder", note: "" },
       when: { date: "", from: "", to: "", guests: "" },
     };
     const read = { ...initialIntake({ intakeKey: "k" }), draft };

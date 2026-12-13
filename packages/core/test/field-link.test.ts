@@ -16,7 +16,7 @@ type Context = ReturnType<typeof testContext>;
 
 async function setUp({ context }: { context: Context }) {
   const room = await createRoomType({ context });
-  const customer = await createTestCustomer({ context, name: "Volvo AB" });
+  const customer = await createTestCustomer({ context, name: "Alder AB" });
   const link = unwrap({
     result: await execute({
       operation: createFieldDefinition,

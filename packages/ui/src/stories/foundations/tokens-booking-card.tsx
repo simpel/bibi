@@ -14,7 +14,7 @@ function BookingSummary() {
           Nordic Clean Tech Summit 2026
         </h3>
         <p className="font-sans text-sm text-muted-foreground">
-          Salong Carl Larsson & Terrassen • World of Volvo
+          Salong Carl Larsson & Terrassen • Harbour Experience Centre
         </p>
       </div>
 

@@ -13,21 +13,21 @@ describe("parseOrderQuery", () => {
   });
 
   it("reads negation, quotes and comma alternatives", () => {
-    const { filters } = parseOrderQuery({ q: '-status:Lost,Cancelled customer:"Volvo Cars"' });
+    const { filters } = parseOrderQuery({ q: '-status:Lost,Cancelled customer:"Alder Motors"' });
     expect(filters).toEqual([
       { key: "status", values: ["Lost", "Cancelled"], negated: true },
-      { key: "customer", values: ["Volvo Cars"], negated: false },
+      { key: "customer", values: ["Alder Motors"], negated: false },
     ]);
   });
 
   it("reads quoted alternatives after a comma", () => {
-    const { filters } = parseOrderQuery({ q: 'customer:"Kvarnby Design AB","Volvo Cars"' });
-    expect(filters[0]?.values).toEqual(["Kvarnby Design AB", "Volvo Cars"]);
+    const { filters } = parseOrderQuery({ q: 'customer:"Kvarnby Design AB","Alder Motors"' });
+    expect(filters[0]?.values).toEqual(["Kvarnby Design AB", "Alder Motors"]);
   });
 
   it("keeps unknown qualifiers, empty values and quoted phrases as text", () => {
-    expect(parseOrderQuery({ q: 'room:12 status: "Volvo Cars" 10:30' })).toEqual({
-      text: "room:12 status: Volvo Cars 10:30",
+    expect(parseOrderQuery({ q: 'room:12 status: "Alder Motors" 10:30' })).toEqual({
+      text: "room:12 status: Alder Motors 10:30",
       filters: [],
     });
   });

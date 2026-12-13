@@ -120,7 +120,7 @@ describe("toAssetBookings", () => {
 
   it("carries the details the caller may see, and leaves hidden ones off", () => {
     const details = {
-      customer: "Volvo Cars",
+      customer: "Alder Motors",
       client: { name: "Kim Ek", phone: null, email: "kim@example.com" },
       headcount: 40,
       quantity: 40,
@@ -138,7 +138,7 @@ describe("toAssetBookings", () => {
     };
     const [booking] = map({ blocks: [block({ over: { details } })] });
     expect(booking).toMatchObject({
-      customer: "Volvo Cars",
+      customer: "Alder Motors",
       client: { name: "Kim Ek", email: "kim@example.com" },
       headcount: 40,
       value: { amount: 10_800, currency: "SEK" },

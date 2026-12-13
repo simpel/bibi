@@ -44,13 +44,13 @@ const find = async ({ context, ...input }: FindInput) =>
 
 describe("customer names compared for duplicates (ADR 0081)", () => {
   it("folds case and punctuation, keeps å ä ö and strips legal forms at either end", () => {
-    expect(normaliseCustomerName({ name: "Volvo Cars AB" })).toBe("volvo cars");
-    expect(normaliseCustomerName({ name: "AB Volvo" })).toBe("volvo");
+    expect(normaliseCustomerName({ name: "Alder Motors AB" })).toBe("alder motors");
+    expect(normaliseCustomerName({ name: "AB Alder" })).toBe("alder");
     expect(normaliseCustomerName({ name: "Älvstrand-Tech, Ltd." })).toBe("älvstrand tech");
     expect(normaliseCustomerName({ name: "Konsum Väst ek. för." })).toBe("konsum väst");
     expect(normaliseCustomerName({ name: "AB" })).toBe("ab");
-    expect(namesMatch({ a: "volvo cars", b: "volvo cars göteborg" })).toBe(true);
-    expect(namesMatch({ a: "volvo", b: "volvocars" })).toBe(false);
+    expect(namesMatch({ a: "alder motors", b: "alder motors göteborg" })).toBe(true);
+    expect(namesMatch({ a: "alder", b: "aldermotors" })).toBe(false);
     expect(namesMatch({ a: "ab", b: "ab x" })).toBe(false);
   });
 });
@@ -59,14 +59,14 @@ describe("customer.findSimilar (ADR 0081)", () => {
   it("matches a normalised name and a shared company email domain", async () => {
     const context = testContext();
     const types = await typesOf({ context });
-    await customer({ context, types, name: "Volvo Cars AB", email: "anna@volvocars.test" });
-    await customer({ context, types, name: "Volvo Cars Göteborg" });
-    await customer({ context, types, name: "Car Rental HB", email: "bo@VOLVOCARS.test" });
+    await customer({ context, types, name: "Alder Motors AB", email: "anna@aldermotors.test" });
+    await customer({ context, types, name: "Alder Motors Göteborg" });
+    await customer({ context, types, name: "Car Rental HB", email: "bo@ALDERMOTORS.test" });
     await customer({ context, types, name: "Saab AB" });
-    expect(await find({ context, name: "volvo cars", email: "new@volvocars.test" })).toEqual([
-      ["Volvo Cars AB", ["NAME", "EMAIL_DOMAIN"]],
+    expect(await find({ context, name: "alder motors", email: "new@aldermotors.test" })).toEqual([
+      ["Alder Motors AB", ["NAME", "EMAIL_DOMAIN"]],
       ["Car Rental HB", ["EMAIL_DOMAIN"]],
-      ["Volvo Cars Göteborg", ["NAME"]],
+      ["Alder Motors Göteborg", ["NAME"]],
     ]);
   });
 
@@ -87,7 +87,7 @@ describe("customer.findSimilar (ADR 0081)", () => {
     expect(errorCode({ result: empty })).toBe("VALIDATION");
     const { organizationId } = context;
     const kitchen = testContext({ organizationId, permissions: { item: ["read"] } });
-    const input = { name: "Volvo" };
+    const input = { name: "Alder" };
     const forbidden = await execute({ operation: findSimilarCustomers, input, context: kitchen });
     expect(errorCode({ result: forbidden })).toBe("FORBIDDEN");
   });

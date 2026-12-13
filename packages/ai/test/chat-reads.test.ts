@@ -63,8 +63,8 @@ describe("read tools through the assistant", () => {
 
   it("search finds a venue by text (hybrid search via MCP)", async () => {
     const user = await signUpWithOrg();
-    await seedVenue({ user, name: "Volvohallen Göteborg" });
-    const chunks = await askWithTool({ user, toolName: "search", input: { query: "Volvohallen" } });
+    await seedVenue({ user, name: "Lindöhallen Göteborg" });
+    const chunks = await askWithTool({ user, toolName: "search", input: { query: "Lindöhallen" } });
     const output = toolOutput({ chunks });
     expect(output.structuredContent.hits[0]).toMatchObject({ entityType: "venue" });
     expect(resolveToolUi({ toolName: "search", output }).component).toBe("search-results");

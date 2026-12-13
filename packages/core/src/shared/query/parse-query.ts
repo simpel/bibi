@@ -19,7 +19,7 @@ const valuesOf = ({ raw }: { raw: string }) =>
 
 /**
  * Splits a GitHub-style search into qualifiers and free text. Quotes keep spaces
- * (`customer:"Volvo Cars"`); an unknown qualifier or an empty value stays free text, so a search
+ * (`customer:"Alder Motors"`); an unknown qualifier or an empty value stays free text, so a search
  * never fails.
  */
 export function parseQuery<K extends string>({

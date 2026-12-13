@@ -18,13 +18,13 @@ describe("queryParts", () => {
   });
 
   it("leaves unknown words, a bare qualifier and free text plain", () => {
-    expect(parts({ text: "rum:12 status: volvo" })).toEqual([
-      { text: "rum:12 status: volvo", kind: "plain" },
+    expect(parts({ text: "rum:12 status: alder" })).toEqual([
+      { text: "rum:12 status: alder", kind: "plain" },
     ]);
   });
 
   it("joins back to the search", () => {
-    const text = "  kund:volvo   när:2026-12 ";
+    const text = "  kund:alder   när:2026-12 ";
     expect(
       parts({ text })
         .map((part) => part.text)
