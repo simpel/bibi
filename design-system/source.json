@@ -235,8 +235,8 @@
       },
       "note": "Target system: tokens and components describe the agreed direction; packages/ui is migrated to it in the implementation step.",
       "lastSync": {
-        "commit": "db583577a4c39feb2cd2f3b6251c9128d0088357",
-        "at": "2026-12-13T15:30:00Z",
+        "commit": "ff022ee756a16374e849c469d2031dea33daf419",
+        "at": "2026-12-13T22:38:00Z",
         "by": "Claude"
       }
     }
