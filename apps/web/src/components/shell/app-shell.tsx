@@ -59,10 +59,13 @@ export function AppShell({
                   />
                   <SidebarInset className="min-w-0">
                     <TopBar access={access} />
-                    <main className="relative min-w-0 flex-1">{children}</main>
+                    {/* While the setup checklist shows, scrolling pages end clear of it. */}
+                    <main className="group/main relative min-w-0 flex-1 has-[>[data-slot=setup-checklist]]:not-has-[[data-layout=canvas]]:pb-48">
+                      {children}
+                      <SetupChecklistCard />
+                    </main>
                   </SidebarInset>
                   <NotificationPanel />
-                  <SetupChecklistCard />
                 </SidebarProvider>
               </SetupChecklistProvider>
             </CrumbNamesProvider>

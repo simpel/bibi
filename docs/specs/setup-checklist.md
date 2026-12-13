@@ -4,7 +4,7 @@ Current behaviour. Comes after the welcome flow (`welcome.md`, ADR 0061), which 
 
 ## Where it shows
 - **Bottom right:** a floating card over the page. Collapsed it shows "Get started", "n of m done" with a progress bar, and the next open step (the first one not done, in table order). Clicking the header expands it to every step in its groups, with **Hide checklist** at the foot; following a step's link collapses it again.
-- When bookings are pinned from the calendar, their tray sits over the card (the tray is above it); unpinning shows it again.
+- It never covers a page's own controls: scrolling pages leave room at their end for it, and the full-screen pages (assistant, calendar, pipeline, reservations, an item's canvas) leave it out.
 - The card is gone once every step is done, or once the member hides it. While hidden and unfinished, the account menu has **Show setup checklist**.
 - The assistant reads the same checklist (`setupChecklist_get`) and can mark steps, with approval.
 

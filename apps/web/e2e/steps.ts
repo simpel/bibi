@@ -147,8 +147,8 @@ export async function dismissTours({ page }: PageInput) {
 }
 
 /**
- * The setup checklist floats over the bottom right of every app page and covers the buttons
- * there (wizard footers, approval cards); hiding it is per member, so the tests hide it up front.
+ * The setup checklist floats at the bottom right of app pages; the specs do not test it, so they
+ * hide it up front (per member) and click and screenshot pages without it.
  */
 export async function hideSetupChecklist({ page }: PageInput) {
   const response = await page.request.post("/api/v1/setup-checklist/hidden", {
