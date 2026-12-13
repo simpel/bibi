@@ -12,22 +12,20 @@ export type LinkMcpResourceInput = { db: Db; clientId: string };
 export async function linkMcpResource({ db, clientId }: LinkMcpResourceInput): Promise<void> {
   const resourceId = mcpResourceUrl();
   const now = new Date();
-  const existing = await db.oauthResource.findFirst({ where: { identifier: resourceId } });
-  if (!existing) {
-    await db.oauthResource.create({
-      data: {
-        id: createId(),
-        identifier: resourceId,
-        name: "Bibi MCP",
-        allowedScopes: OAUTH_SCOPES,
-        createdAt: now,
-        updatedAt: now,
-      },
-    });
-  }
-  await db.oauthClientResource.upsert({
-    where: { clientId_resourceId: { clientId, resourceId } },
-    update: {},
-    create: { id: createId(), clientId, resourceId, createdAt: now },
+  // ON CONFLICT DO NOTHING: concurrent callers (parallel test files, two provisioners) cannot race.
+  await db.oauthResource.createMany({
+    data: {
+      id: createId(),
+      identifier: resourceId,
+      name: "Bibi MCP",
+      allowedScopes: OAUTH_SCOPES,
+      createdAt: now,
+      updatedAt: now,
+    },
+    skipDuplicates: true,
+  });
+  await db.oauthClientResource.createMany({
+    data: { id: createId(), clientId, resourceId, createdAt: now },
+    skipDuplicates: true,
   });
 }
