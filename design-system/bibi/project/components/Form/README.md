@@ -23,4 +23,4 @@ The react-hook-form bindings: a form context plus label, control, hint and error
 - `form/form-message.tsx:13,33`: `text-sm` hints and errors where the system uses 13px.
 - Otherwise None found; colours already go through `text-destructive` and `text-muted-foreground` tokens.
 
-Source: packages/ui/src/components/form/. Preview is a static rendition of the target design.
+Source: packages/ui/src/components/form/. Preview mounts the real components; the bundle also exposes `useForm` (react-hook-form) for previews only.

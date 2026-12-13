@@ -71,7 +71,12 @@ async function buildLib({ name, source, extra = "" }) {
 async function buildJs() {
   const result = await build({
     ...common,
-    entryPoints: [path.join(uiRoot, "src/index.ts")],
+    // `useForm` is not part of @bibi/ui's API (apps import react-hook-form), but previews need it to drive `Form`.
+    stdin: {
+      contents: 'export * from "./src/index.ts";\nexport { useForm } from "react-hook-form";',
+      resolveDir: uiRoot,
+      loader: "ts",
+    },
     globalName: "__bibi",
     plugins: [appGlobals],
     write: false,
