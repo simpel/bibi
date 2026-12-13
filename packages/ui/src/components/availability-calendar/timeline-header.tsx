@@ -24,7 +24,7 @@ type DayProps = { frame: TimelineFrame; index: number; total: DayTotal | undefin
 /**
  * A day's name and how much of it is sold, pinned just right of the asset names while its day
  * scrolls past, so you always know which day you are in. Clicking the name zooms in to that day.
- * Under it the day's value bar, the same in every zoom; hover the name or the bar, or tap the
+ * Under the name the day's value bar, the same in every zoom; hover the name or the bar, or tap the
  * bar, for the amounts.
  */
 function DayHeading({ frame, index, total }: DayProps) {
@@ -37,7 +37,8 @@ function DayHeading({ frame, index, total }: DayProps) {
     >
       <TodayBar date={date} frame={frame} />
       <div className="absolute inset-x-0 top-0 h-[3.25rem] pt-2">
-        <div className="sticky left-[calc(var(--label)+0.5rem)] flex w-max max-w-[calc(100%-1rem)] items-center gap-2">
+        {/* Name over bar, so a narrow day (week zoom) keeps its name instead of "M…". */}
+        <div className="sticky left-[calc(var(--label)+0.5rem)] flex w-max max-w-[calc(100%-1rem)] flex-col items-start gap-1">
           <button
             type="button"
             onClick={() => frame.onDrill({ date })}
@@ -51,10 +52,10 @@ function DayHeading({ frame, index, total }: DayProps) {
             {day}
           </button>
           <DayValuePeek total={total} day={day}>
-            <span className="block shrink-0 -translate-y-px">
+            <span className="block max-w-full">
               <DayValueStrip
                 total={total}
-                className="h-2 w-20 pt-0"
+                className="h-2 w-20 max-w-full pt-0"
                 barClassName="h-2 rounded-[2px]"
               />
             </span>
