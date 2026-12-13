@@ -351,9 +351,11 @@
   --font-wide:
     var(--font-archivo, "Archivo"), var(--font-schibsted-grotesk, "Schibsted Grotesk"),
     ui-sans-serif, sans-serif;
-  /* Archivo at its widest; figures line up. */
+  /*
+   * Archivo at its widest. Its figures are tabular by default, so no "tnum" is set: Schibsted
+   * Grotesk's "tnum" also widens comma, full stop and colon to a digit's width.
+   */
   --font-wide--font-variation-settings: "wdth" 125;
-  --font-wide--font-feature-settings: "tnum";
 }
 
 @theme {

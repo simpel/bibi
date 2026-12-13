@@ -29,6 +29,16 @@ h1 {
   font-weight: 400;
 }
 
+/*
+ * Schibsted Grotesk's tabular figures (`tnum`) also set comma, full stop and colon as wide as a
+ * digit, so "83 700,00 kr" and "14:00" read as "83 700 , 00 kr" and "14 : 00". Sans text keeps its
+ * proportional figures, where punctuation sits tight; Archivo (`font-wide`) has tabular figures by
+ * default. Unlayered on purpose, like the h1 rule: it must win over the `tabular-nums` utility.
+ */
+.tabular-nums:not(.font-wide) {
+  font-variant-numeric: normal;
+}
+
 /* A stat card's trend line draws in from the left when it mounts (ADR 0086). */
 @keyframes stat-line-draw {
   from {
