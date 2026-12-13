@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { RelativeTime } from "@/components/relative-time";
 import { Link } from "@/lib/navigation";
@@ -17,7 +17,7 @@ export function CommentCardView({ comment }: CommentCardViewProps) {
     <Card data-slot="comment-card" className="shadow-none">
       <CardHeader className="flex-row items-start justify-between gap-2 p-4 pb-2">
         <CardTitle className="text-base">{comment.authorName ?? names("formerMember")}</CardTitle>
-        <Badge variant="secondary">{t("singular")}</Badge>
+        <StatusBadge label={t("singular")} />
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm">
         <p className="whitespace-pre-line">{comment.body}</p>

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
-import { Badge } from "../badge/badge";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../card/card";
+import { StatusBadge } from "../data-table/data-table-column-helpers";
 import { PermissionChipList } from "./permission-chip-list";
 
 export type PermissionFeatureRow = {
@@ -43,7 +43,7 @@ export function PermissionProfileCard(props: PermissionProfileCardProps) {
       <CardHeader className="gap-1 p-4 pb-2">
         <CardTitle className="flex items-center gap-2 text-subheading">
           {props.presetTitle}
-          <Badge variant="secondary">{props.preset}</Badge>
+          <StatusBadge label={props.preset} />
         </CardTitle>
       </CardHeader>
       <CardContent className="grid gap-3 p-4 pt-0">

@@ -4,7 +4,7 @@ import {
   type RunSheetDto,
   type RunSheetStatus as RunSheetStatusEnum,
 } from "@bibi/core/schemas";
-import { Badge, type BadgeProps } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 
 /** A run sheet as the server (Date) or a tool result (ISO string) carries it. */
@@ -27,12 +27,12 @@ export type RunSheetStatusProps = {
   hideVersion?: boolean;
 };
 
-export const RUN_SHEET_BADGE_VARIANTS: Record<RunSheetStatusEnum, BadgeProps["variant"]> = {
-  DRAFT: "secondary",
-  BLOCKED: "destructive",
-  PENDING: "outline",
-  REVISION_PENDING: "warning",
-  FULFILLED: "success",
+export const RUN_SHEET_COLORS: Record<RunSheetStatusEnum, string> = {
+  DRAFT: "var(--muted-foreground)",
+  BLOCKED: "var(--destructive)",
+  PENDING: "var(--muted-foreground)",
+  REVISION_PENDING: "var(--warning)",
+  FULFILLED: "var(--success)",
 };
 
 /**
@@ -58,14 +58,11 @@ export function RunSheetStatus({
 
   return (
     <div data-slot="run-sheet-status" className="flex flex-wrap items-center gap-2 text-sm">
-      <Badge variant={RUN_SHEET_BADGE_VARIANTS[status]}>
-        {t(`status.${status.toLowerCase()}` as Parameters<typeof t>[0])}
-      </Badge>
-      {hideVersion ? null : (
-        <Badge variant="outline" className="tabular-nums">
-          {t("version", { version: runSheet.version })}
-        </Badge>
-      )}
+      <StatusBadge
+        label={t(`status.${status.toLowerCase()}` as Parameters<typeof t>[0])}
+        color={RUN_SHEET_COLORS[status]}
+      />
+      {hideVersion ? null : <StatusBadge label={t("version", { version: runSheet.version })} />}
       {hideDates ? null : fulfilled ? (
         <span className="text-muted-foreground text-xs">
           {t("fulfilledAt", { when: format.dateTime({ instant: fulfilled }) })}

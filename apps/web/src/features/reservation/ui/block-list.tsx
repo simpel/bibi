@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button } from "@bibi/ui";
+import { Button, StatusBadge } from "@bibi/ui";
 import { UnlockIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -41,9 +41,10 @@ export function BlockList({ blocks, canWrite }: BlockListProps) {
             className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 text-sm"
           >
             <span className="font-medium">{t("table", { label: block.label })}</span>
-            <Badge variant={block.kind === "BLOCK" ? "destructive" : "secondary"}>
-              {t(`kinds.${block.kind}`)}
-            </Badge>
+            <StatusBadge
+              label={t(`kinds.${block.kind}`)}
+              color={block.kind === "BLOCK" ? "var(--destructive)" : undefined}
+            />
             <span className="tabular-nums text-muted-foreground">{block.period}</span>
             {block.note ? <span>{block.note}</span> : null}
             {canWrite ? (

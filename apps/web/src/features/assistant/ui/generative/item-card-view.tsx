@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Badge,
   BookableDisplay,
   BundleDisplay,
   CapabilityDisplay,
@@ -11,6 +10,7 @@ import {
   CardTitle,
   CustomisationsDisplay,
   PricedDisplay,
+  StatusBadge,
 } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { customisationGroupLines } from "@/features/item/ui/customisation-group-lines";
@@ -69,7 +69,7 @@ export function ItemCardView({ item }: ItemCardViewProps) {
             {item.name}
           </Link>
         </CardTitle>
-        <Badge variant="secondary">{t("singular")}</Badge>
+        <StatusBadge label={t("singular")} />
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm text-muted-foreground">
         {item.description ? <p className="text-foreground">{item.description}</p> : null}

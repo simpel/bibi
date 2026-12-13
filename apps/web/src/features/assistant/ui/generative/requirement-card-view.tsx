@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { Link } from "@/lib/navigation";
 import { orderRoute } from "@/lib/routes";
@@ -19,7 +19,7 @@ export function RequirementCardView({ requirement }: RequirementCardViewProps) {
         <CardTitle className="text-base">
           {t("quantity", { count: requirement.quantity })}
         </CardTitle>
-        <Badge variant="secondary">{t("singular")}</Badge>
+        <StatusBadge label={t("singular")} />
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm text-muted-foreground">
         <p>{requirement.lineId ? t("onLine") : t("onOrder")}</p>

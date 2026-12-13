@@ -1,7 +1,7 @@
 "use client";
 
 import type { VenueWire } from "@bibi/ai";
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { Link } from "@/lib/navigation";
 import { venueRoute } from "@/lib/routes";
@@ -28,9 +28,10 @@ export function VenueCardView({ venue }: VenueCardViewProps) {
             {venue.name}
           </Link>
         </CardTitle>
-        <Badge variant={venue.status === "ACTIVE" ? "success" : "secondary"}>
-          {venue.status === "ACTIVE" ? common("active") : common("archived")}
-        </Badge>
+        <StatusBadge
+          label={venue.status === "ACTIVE" ? common("active") : common("archived")}
+          color={venue.status === "ACTIVE" ? "var(--success)" : undefined}
+        />
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm text-muted-foreground">
         {venue.description ? <p className="text-foreground">{venue.description}</p> : null}

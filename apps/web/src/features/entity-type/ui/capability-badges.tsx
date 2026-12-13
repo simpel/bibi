@@ -1,5 +1,5 @@
 import type { EntityTypeDto } from "@bibi/core";
-import { Badge } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 
 export type CapabilityBadgesProps = { capabilities: EntityTypeDto["capabilities"] };
@@ -10,9 +10,7 @@ export function CapabilityBadges({ capabilities }: CapabilityBadgesProps) {
   return (
     <div className="flex flex-wrap gap-1">
       {capabilities.map((capability) => (
-        <Badge key={capability} variant="outline">
-          {t(`capabilities.${capability}`)}
-        </Badge>
+        <StatusBadge key={capability} label={t(`capabilities.${capability}`)} />
       ))}
     </div>
   );

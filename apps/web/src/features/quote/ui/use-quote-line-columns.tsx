@@ -1,14 +1,14 @@
 import type { LineChange, OrderLineDto } from "@bibi/core/schemas";
-import { Badge, type BadgeProps, type ColumnDef, cn } from "@bibi/ui";
+import { type ColumnDef, cn, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { useNumberFormat } from "@/lib/number/use-number-format";
 import { LineVatRows } from "./line-vat-rows";
 
-const CHANGE_VARIANT: Record<LineChange, BadgeProps["variant"]> = {
-  ADDED: "success",
-  CHANGED: "warning",
-  UNCHANGED: "outline",
+const CHANGE_COLOR: Record<LineChange, string> = {
+  ADDED: "var(--success)",
+  CHANGED: "var(--warning)",
+  UNCHANGED: "var(--muted-foreground)",
 };
 
 /**
@@ -50,9 +50,7 @@ const itemColumn = ({ t }: { t: Translate }): Column => ({
     <span className={cn("block", original.line.parentLineId && "pl-4", original.removed && STRUCK)}>
       <span className="font-medium">{original.line.name}</span>
       {original.line.role === "ADD_ON" ? (
-        <Badge variant="outline" className="ml-2">
-          {t("lines.addOn")}
-        </Badge>
+        <StatusBadge label={t("lines.addOn")} className="ml-2" />
       ) : null}
       {original.line.alternativeGroupName ? (
         <span className="block text-xs text-muted-foreground">
@@ -86,9 +84,12 @@ const changeColumn = ({ t }: { t: Translate }): Column => ({
   header: t("lines.change"),
   accessorFn: ({ line, removed }) => (removed ? "REMOVED" : (line.change ?? "")),
   cell: ({ row: { original } }) => {
-    if (original.removed) return <Badge variant="destructive">{t("changes.REMOVED")}</Badge>;
+    if (original.removed)
+      return <StatusBadge label={t("changes.REMOVED")} color={"var(--destructive)"} />;
     const { change } = original.line;
-    return change ? <Badge variant={CHANGE_VARIANT[change]}>{t(`changes.${change}`)}</Badge> : null;
+    return change ? (
+      <StatusBadge label={t(`changes.${change}`)} color={CHANGE_COLOR[change]} />
+    ) : null;
   },
 });
 

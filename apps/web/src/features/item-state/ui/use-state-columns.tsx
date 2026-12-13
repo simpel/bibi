@@ -1,4 +1,10 @@
-import { actionsColumn, Badge, ColorSwatch, type ColumnDef, createTableColumns } from "@bibi/ui";
+import {
+  actionsColumn,
+  ColorSwatch,
+  type ColumnDef,
+  createTableColumns,
+  StatusBadge,
+} from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import type { RowAccess } from "@/lib/can";
@@ -55,9 +61,7 @@ export function useStateColumns({ access }: StateColumnsInput): Column[] {
             cell: ({ row: { original: row } }) => (
               <span className="flex flex-wrap gap-1">
                 {flagLabels({ t, row }).map((text) => (
-                  <Badge key={text} variant="outline">
-                    {text}
-                  </Badge>
+                  <StatusBadge key={text} label={text} />
                 ))}
               </span>
             ),

@@ -1,4 +1,4 @@
-import { Badge, cn } from "@bibi/ui";
+import { cn, StatusBadge } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
 import { MockupFrame } from "./mockup-frame";
 
@@ -24,9 +24,7 @@ export async function DayMockup() {
                 <span className="font-medium">{t(`${key}.title`)}</span>
                 <span className="text-muted-foreground tabular-nums">{t(`${key}.meta`)}</span>
               </div>
-              <Badge variant="secondary" className="self-start">
-                {t(`${key}.status`)}
-              </Badge>
+              <StatusBadge label={t(`${key}.status`)} />
             </li>
           ))}
         </ul>

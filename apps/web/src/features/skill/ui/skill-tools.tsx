@@ -1,4 +1,4 @@
-import { Badge } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
 
 export type SkillToolsProps = { tools: string[] };
@@ -14,9 +14,7 @@ export async function SkillTools({ tools }: SkillToolsProps) {
       ) : (
         <div className="flex flex-wrap gap-1">
           {tools.map((tool) => (
-            <Badge key={tool} variant="secondary" className="font-mono">
-              {tool}
-            </Badge>
+            <StatusBadge key={tool} label={tool} />
           ))}
         </div>
       )}

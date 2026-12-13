@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { entityTypeRoute } from "@/lib/configuration-routes";
 import { Link } from "@/lib/navigation";
@@ -37,14 +37,12 @@ export function EntityTypeCardView({ entityType }: EntityTypeCardViewProps) {
             {entityType.name}
           </Link>
         </CardTitle>
-        <Badge variant="secondary">{t(`base.${entityType.base}`)}</Badge>
+        <StatusBadge label={t(`base.${entityType.base}`)} />
       </CardHeader>
       <CardContent className="grid gap-2 p-4 pt-0 text-sm text-muted-foreground">
         <div className="flex flex-wrap gap-1">
           {entityType.capabilities.map((capability) => (
-            <Badge key={capability} variant="outline">
-              {t(`capability.${capability}`)}
-            </Badge>
+            <StatusBadge key={capability} label={t(`capability.${capability}`)} />
           ))}
         </div>
         <FieldList fields={entityType.fields} />

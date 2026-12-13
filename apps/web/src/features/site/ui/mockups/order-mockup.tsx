@@ -1,4 +1,4 @@
-import { Badge } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
 import { MockupFrame } from "./mockup-frame";
 
@@ -10,7 +10,7 @@ export async function OrderMockup() {
     <MockupFrame title={t("title")}>
       <div className="flex items-center justify-between">
         <span className="text-lg">{t("title")}</span>
-        <Badge variant="secondary">{t("status")}</Badge>
+        <StatusBadge label={t("status")} />
       </div>
       <ul className="grid divide-y rounded-lg border">
         {LINES.map((line) => (
@@ -26,7 +26,7 @@ export async function OrderMockup() {
       </div>
       <div className="flex items-center justify-between rounded-lg bg-accent px-3 py-2.5">
         <span>{t("payment")}</span>
-        <Badge className="bg-success text-success-foreground">{t("paid")}</Badge>
+        <StatusBadge label={t("paid")} color={"var(--success)"} />
       </div>
     </MockupFrame>
   );

@@ -1,4 +1,4 @@
-import { Badge, type ColumnDef } from "@bibi/ui";
+import { type ColumnDef, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { useDateTimeFormat } from "@/lib/time/use-date-time-format";
@@ -30,7 +30,7 @@ export function useSessionColumns({ current }: UseSessionColumnsInput): Column[]
             title={row.original.userAgent ?? ""}
           >
             {device({ row: row.original })}
-            {row.original.id === current ? <Badge>{t("thisSession")}</Badge> : null}
+            {row.original.id === current ? <StatusBadge label={t("thisSession")} /> : null}
           </span>
         ),
       },

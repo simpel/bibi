@@ -1,5 +1,5 @@
 import type { NumberFormat, PublicPaymentDto, PublicPaymentLine } from "@bibi/core/schemas";
-import { Badge, cn } from "@bibi/ui";
+import { cn, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 
 type Money = (amount: { minor: number }) => string;
@@ -39,11 +39,7 @@ function LineItem({ line, money }: LineProps) {
         <span className={cn("break-words", line.subLine ? "text-sm" : "font-medium")}>
           {line.name}
         </span>
-        {roleKey ? (
-          <Badge variant="outline" className="ml-2">
-            {t(roleKey)}
-          </Badge>
-        ) : null}
+        {roleKey ? <StatusBadge label={t(roleKey)} className="ml-2" /> : null}
         <LineDetail line={line} money={money} />
       </span>
       {line.role === "PART" ? null : (

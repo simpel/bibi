@@ -1,4 +1,4 @@
-import { Badge, Button, Popover, PopoverContent, PopoverTrigger } from "@bibi/ui";
+import { Button, Popover, PopoverContent, PopoverTrigger, StatusBadge } from "@bibi/ui";
 import { SparklesIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReadField } from "./message-draft";
@@ -11,7 +11,7 @@ function ReadRow({ row }: { row: ReadField }) {
       <span className="grid gap-0.5">
         <span className="flex flex-wrap items-center gap-2">
           <span className="font-medium">{row.value}</span>
-          {row.guessed ? <Badge variant="outline">{t("panel.guessed")}</Badge> : null}
+          {row.guessed ? <StatusBadge label={t("panel.guessed")} /> : null}
         </span>
         <span className="text-muted-foreground">
           {row.quote ? `“${row.quote}”` : t("panel.notInMessage")}

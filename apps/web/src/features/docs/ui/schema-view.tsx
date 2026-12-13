@@ -1,5 +1,5 @@
 import type { JsonObject } from "@bibi/api";
-import { Badge } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import {
   isNullable,
@@ -22,8 +22,8 @@ function PropertyRow({ property, depth }: { property: SchemaProperty; depth: num
       <div className="flex flex-wrap items-baseline gap-2">
         <code className="font-mono text-sm font-medium">{name}</code>
         <span className="font-mono text-xs text-muted-foreground">{schemaType({ schema })}</span>
-        {required && <Badge variant="outline">{t("required")}</Badge>}
-        {isNullable({ schema }) && <Badge variant="secondary">{t("nullable")}</Badge>}
+        {required && <StatusBadge label={t("required")} />}
+        {isNullable({ schema }) && <StatusBadge label={t("nullable")} />}
       </div>
       {typeof schema.description === "string" && (
         <p className="text-sm text-muted-foreground">{schema.description}</p>

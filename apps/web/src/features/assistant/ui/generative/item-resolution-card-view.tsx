@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { ItemResolutionView } from "@/features/item/ui/item-resolution-view";
 import { itemRoute } from "@/lib/configuration-routes";
@@ -21,7 +21,7 @@ export function ItemResolutionCardView({ resolution }: ItemResolutionCardViewPro
             {resolution.name}
           </Link>
         </CardTitle>
-        <Badge variant="secondary">{t("title")}</Badge>
+        <StatusBadge label={t("title")} />
       </CardHeader>
       <CardContent className="p-4 pt-0">
         <ItemResolutionView resolution={resolution} />

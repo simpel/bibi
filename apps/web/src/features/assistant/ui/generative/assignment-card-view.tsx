@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { Link } from "@/lib/navigation";
 import { assignmentSubjectHref } from "./assignment-subject";
@@ -20,9 +20,7 @@ export function AssignmentCardView({ assignment }: AssignmentCardViewProps) {
             {t(`subject.${assignment.subjectType}`)}
           </Link>
         </CardTitle>
-        <Badge variant="secondary">
-          {assignment.responsibilityId ? t("responsibility") : t("main")}
-        </Badge>
+        <StatusBadge label={assignment.responsibilityId ? t("responsibility") : t("main")} />
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm text-muted-foreground">
         <p>{assignment.assigneeId ? t("assigned") : t("unassigned")}</p>
