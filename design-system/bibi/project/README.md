@@ -22,6 +22,15 @@ Bibi is a booking system for venues without a hotel system: staff create an orde
 - On the public booking page the venue's colour replaces `accent` for its primary button and selected slot; Bibi shows only "Bookings by Bibi" in the footer.
 - Contrast holds in both themes: `fg` 14.8:1 (dark 16.7), `fg-muted` 7.1:1 (10.3), `accent-fg` 7.2:1 (10.3), every status `-fg` on its `-subtle` 6.2:1 or more, white on `accent` 5.4:1 (4.9), `focus` and `border-control` 3:1 or more. `fg-subtle` is below 4.5:1: placeholders and disabled text only.
 
+## Themes
+
+- Two equal themes, `light` (the default) and `dark` (chosen by the person, remembered per device). Both are designed, not inverted: every scale has its own twelve steps per theme, and every role is the same name in both.
+- Build with roles only (`bg`, `fg`, `border-subtle`, `accent`, `danger-fg`…). A component that uses only roles is right in both themes with no theme code; a scale step or a raw value is not.
+- What changes in dark, on purpose: surfaces step lighter as they rise (`bg` → `bg-subtle` → `bg-muted`) instead of casting shadows; `shadow-popover` is darker so floating layers still separate; the success solid is `green-9` with dark ink (`on-success`) because `green-11` is a text colour there; status `-subtle` fills are deep tints, their `-fg` text light.
+- What does not change: the accent hue, the meaning of every colour, `on-accent` (white), `on-attention` (dark ink on amber), provider brand marks (Stripe white on dark, per its rules), and the organization's own status colours, which stay dots inside outline badges in both themes.
+- Theme is set on the root: `data-theme="light|dark"` here, the `dark` class in the app (`packages/ui`). Every theme block re-declares the roles, so a nested element can carry the other theme (a dark sample inside a light page) and still resolve.
+- Check both: text 4.5:1 and controls, focus and icons 3:1 hold in each theme (figures under Colour).
+
 ## Type
 
 - **Source Serif 4**, Regular 400 with optical sizes, only for `title` (the page's one h1: 32px, 28px on phones) and `display` (marketing hero: 52px, 36px on phones). Never for section headings, buttons or tables.
@@ -67,4 +76,4 @@ Bibi is a booking system for venues without a hotel system: staff create an orde
 
 - Font files are not copied: all three faces are Google Fonts loaded by URL here and through `next/font` in the app.
 - Previews are static renditions of the target design, hand-written from each component's source; the product's code was not run. The code is restyled to match in the implementation step.
-- `packages/ui/src/styles/tokens.css` still holds the previous palette until that step; `tokens.json` here is the target.
+- `packages/ui/src/styles/tokens.css` now holds these values (shadcn names mapped onto the roles; the design system's `accent` is `primary` there). The components and pages still move to the roles and the merged components.
