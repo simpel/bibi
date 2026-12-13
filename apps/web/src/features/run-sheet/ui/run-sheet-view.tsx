@@ -44,7 +44,7 @@ export function RunSheetView({
   const header = (
     <RunSheetViewHeader {...{ runSheet, name, current, dates, standalone, canRename }} />
   );
-  const taskTable = <RunSheetTaskTable tasks={tasks} fields={fields} dates={dates} />;
+  const taskTable = <RunSheetTaskTable tasks={tasks} fields={fields} />;
   const commentsTitle = <Heading className="text-xl">{t("orderComments")}</Heading>;
   const commentList = (
     <CommentLines comments={orderComments} dates={dates} formerMember={comment("formerMember")} />
