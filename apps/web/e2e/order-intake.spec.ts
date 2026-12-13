@@ -126,7 +126,7 @@ test("flow C: from an inbox message, read by the assistant, checked and created"
   await page.getByRole("button", { name: /^Keep / }).click();
   await createOrder({ page });
 
-  // The order page lists the message it came from on its Messages tab.
-  await page.getByRole("tab", { name: "Messages" }).click();
+  // The order page lists the message it came from on its Conversation tab.
+  await page.getByRole("tab", { name: "Conversation" }).click();
   await expect(page.getByText(subject).first()).toBeVisible();
 });

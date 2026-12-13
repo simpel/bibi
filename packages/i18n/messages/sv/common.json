@@ -219,6 +219,7 @@
     "skills": "Färdigheter",
     "settings": "Inställningar",
     "openMenu": "Öppna meny",
+    "more": "Mer",
     "commandBar": "Sök eller fråga assistenten",
     "members": "Medlemmar",
     "payments": "Betalningar",
@@ -950,7 +951,7 @@
       },
       "details": {
         "title": "Detaljer och personer",
-        "body": "Typ, budget och dina egna fält, vem som är ansvarig och vem som följer beställningen. Kunden har en egen flik."
+        "body": "Typ, budget och dina egna fält, vem som är ansvarig och vem som följer beställningen. Kunden finns på samma flik."
       },
       "money": {
         "title": "Offerter och betalningar",

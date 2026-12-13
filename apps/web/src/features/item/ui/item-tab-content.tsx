@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { DeferredSection } from "@/components/states/deferred-section";
 import { EntityHistory } from "@/features/audit-log/ui/entity-history";
 import { LastEdited } from "@/features/audit-log/ui/last-edited";
+import { type CallerAbilities, can } from "@/server/caller-abilities";
 import { LayoutsSection } from "../../floor-plan/ui/layouts-section";
 import { DemandsSection } from "../../item-demand/ui/demands-section";
 import { OccupancySection } from "../../occupancy/ui/occupancy-section";
@@ -24,6 +25,7 @@ export type ItemTabContentProps = {
   data: ItemFormData;
   canEdit: boolean;
   tab: ItemTab;
+  abilities: CallerAbilities;
 };
 
 /** The open tab's sections; each that reads its own data streams in (ADR 0097). */
@@ -34,7 +36,9 @@ export async function ItemTabContent({
   data,
   canEdit,
   tab,
+  abilities,
 }: ItemTabContentProps) {
+  const canSeeOccupancy = can({ abilities, permission: "order:read" });
   const venueName = data.venues.find(({ id }) => id === item.venueId)?.name ?? "";
   switch (tab) {
     case "details":
@@ -49,52 +53,55 @@ export async function ItemTabContent({
           <DeferredSection>
             <LastEdited entityType="item" entityId={item.id} />
           </DeferredSection>
+          {/* The danger area is the last section of the page's first tab (spec: danger-area). */}
+          {can({ abilities, permission: "item:delete" }) ? <ItemDangerArea item={item} /> : null}
         </>
       );
-    case "layouts":
+    case "structure":
       return (
         <>
-          <DeferredSection>
-            <LayoutsSection locale={locale} itemId={item.id} canEdit={canEdit} />
-          </DeferredSection>
-          <DeferredSection>
-            <ItemTableBookingSection itemId={item.id} name={item.name} timeZone={item.timeZone} />
-          </DeferredSection>
-        </>
-      );
-    case "occupancy":
-      return (
-        <DeferredSection>
-          <OccupancySection locale={locale} itemId={item.id} timeZone={item.timeZone} />
-        </DeferredSection>
-      );
-    case "contents":
-      return (
-        <>
+          {hasCapability({ type, capability: "SETUPS" }) ? (
+            <>
+              <DeferredSection>
+                <LayoutsSection locale={locale} itemId={item.id} canEdit={canEdit} />
+              </DeferredSection>
+              <DeferredSection>
+                <ItemTableBookingSection
+                  itemId={item.id}
+                  name={item.name}
+                  timeZone={item.timeZone}
+                />
+              </DeferredSection>
+            </>
+          ) : null}
           <ItemSections item={item} type={type} data={data} canEdit={canEdit} show="contents" />
           {hasCapability({ type, capability: "BUNDLE" }) ? (
             <DeferredSection>
               <ItemResolutionSection locale={locale} itemId={item.id} />
             </DeferredSection>
           ) : null}
+          <DeferredSection>
+            <DemandsSection locale={locale} itemId={item.id} />
+          </DeferredSection>
         </>
       );
-    case "resources":
+    case "availability":
       return (
-        <DeferredSection>
-          <DemandsSection locale={locale} itemId={item.id} />
-        </DeferredSection>
-      );
-    case "hours":
-      return (
-        <DeferredSection>
-          <ItemHoursSection
-            locale={locale}
-            itemId={item.id}
-            kind={hoursKind({ type })}
-            venue={item.venueId ? { id: item.venueId, name: venueName } : null}
-          />
-        </DeferredSection>
+        <>
+          <DeferredSection>
+            <ItemHoursSection
+              locale={locale}
+              itemId={item.id}
+              kind={hoursKind({ type })}
+              venue={item.venueId ? { id: item.venueId, name: venueName } : null}
+            />
+          </DeferredSection>
+          {canSeeOccupancy ? (
+            <DeferredSection>
+              <OccupancySection locale={locale} itemId={item.id} timeZone={item.timeZone} />
+            </DeferredSection>
+          ) : null}
+        </>
       );
     case "history":
       return (
@@ -105,7 +112,5 @@ export async function ItemTabContent({
           </DeferredSection>
         </section>
       );
-    case "danger":
-      return <ItemDangerArea item={item} />;
   }
 }

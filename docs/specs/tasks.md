@@ -33,7 +33,7 @@ Target behaviour. Why: ADR 0117, 0120, 0121. Entity: `docs/domain-model.md` (Tas
 - Web:
   - `/tasks`: a list, searched like orders (`is:open|done|overdue`, `assignee:`, `customer:`, `type:`, `when:`).
   - `/tasks/{id}`: the detail page, edited in place, with **Create order** while the task is unlinked.
-  - `/new/task`: create, prefilled from `?customer=` or `?order=`. Also reachable from the create hub, ⌘K, the customer page and the order's Tasks tab.
+  - `/new/task`: create, prefilled from `?customer=` or `?order=`. Also reachable from the create hub, ⌘K, the customer page and the order's Work tab.
 - Order page: a **Tasks** tab.
 - Customer page: a Tasks section after contacts.
 - Pipeline card and order row: the next open task with a due time (earliest), as a task chip.

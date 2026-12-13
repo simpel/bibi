@@ -239,11 +239,8 @@
     "tabs": {
       "label": "Item sections",
       "details": "Details",
-      "layouts": "Layouts",
-      "occupancy": "Occupancy",
-      "contents": "Contents",
-      "resources": "Resources and staffing",
-      "hours": "{kind, select, PERSON {Working hours} other {Opening hours}}",
+      "structure": "Structure",
+      "availability": "Availability",
       "history": "History"
     }
   },

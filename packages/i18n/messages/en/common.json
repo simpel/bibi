@@ -219,6 +219,7 @@
     "skills": "Skills",
     "settings": "Settings",
     "openMenu": "Open menu",
+    "more": "More",
     "commandBar": "Search or ask the assistant",
     "members": "Members",
     "orderStatuses": "Statuses",
@@ -950,7 +951,7 @@
       },
       "details": {
         "title": "Details and people",
-        "body": "The type, budget and your own fields, who is responsible and who follows the order. The customer has a tab of its own."
+        "body": "The type, budget and your own fields, who is responsible and who follows the order. The customer is on this tab too."
       },
       "money": {
         "title": "Quotes and payments",

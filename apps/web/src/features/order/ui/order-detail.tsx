@@ -192,7 +192,7 @@ export async function OrderDetail({ locale, id, tab: tabParam }: OrderDetailProp
       </PageSection>
       <PageTour tour="order" />
       <PageSection divided>
-        {/* The open tab across the whole width: details and customer are tabs of their own. */}
+        {/* The open tab across the whole width: each tab groups its sections. */}
         <PageContainer width="wide" className="grid grid-cols-1 gap-8 py-6 sm:py-8">
           <OrderSections
             locale={locale}

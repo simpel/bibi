@@ -14,5 +14,5 @@ Built. Archive, restore, delete and the retention period follow ADR 0118.
 - Archived records are deleted after the organization's retention period (default 90 days, 1 to 180, set by admins under Administration, General), except money records and orders with any.
 
 ## Rollout
-- Built: task, customer, venue, type, list, skill (sections); item, package (last tab); price list, responsibility, run sheet template, status, item state (last on the edit page, their only page). A status is no longer archived from a board's chip menu.
-- Not moved: item type groups have no page of their own (edited in a dialog on Types), so they keep their row action. Orders get a last tab, Danger area, with `order:delete`. Item type groups have no page: their archive is a row action, their restore and delete are on the Archive page.
+- Built: task, customer, venue, type, list, skill (sections); item (last section of the Details tab); package (last tab); price list, responsibility, run sheet template, status, item state (last on the edit page, their only page). A status is no longer archived from a board's chip menu.
+- Not moved: item type groups have no page of their own (edited in a dialog on Types), so they keep their row action. Orders get a last section, Danger area, on the Details tab, with `order:delete`. Item type groups have no page: their archive is a row action, their restore and delete are on the Archive page.

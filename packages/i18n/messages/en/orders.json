@@ -272,15 +272,10 @@
     "tabs": {
       "label": "Order sections",
       "program": "Program",
-      "customer": "Customer",
-      "tasks": "Tasks",
-      "runSheets": "Run sheets",
       "money": "Quote & payments",
-      "details": "Details",
-      "comments": "Comments",
-      "messages": "Messages",
-      "activity": "Activity",
-      "danger": "Danger area"
+      "work": "Work",
+      "conversation": "Conversation",
+      "details": "Details"
     },
     "tabMarks": {
       "runSheets": "A run sheet is not sent or is out of date"

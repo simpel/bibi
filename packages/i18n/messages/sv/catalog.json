@@ -239,11 +239,8 @@
     "tabs": {
       "label": "Artikelns avsnitt",
       "details": "Uppgifter",
-      "layouts": "Möbleringar",
-      "occupancy": "Beläggning",
-      "contents": "Innehåll",
-      "resources": "Resurser och bemanning",
-      "hours": "{kind, select, PERSON {Arbetstider} other {Öppettider}}",
+      "structure": "Uppbyggnad",
+      "availability": "Tillgänglighet",
       "history": "Historik"
     }
   },

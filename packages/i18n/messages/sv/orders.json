@@ -272,15 +272,10 @@
     "tabs": {
       "label": "Beställningens delar",
       "program": "Program",
-      "customer": "Kund",
-      "tasks": "Uppgifter",
-      "runSheets": "Körscheman",
       "money": "Offert & betalning",
-      "details": "Detaljer",
-      "comments": "Kommentarer",
-      "messages": "Meddelanden",
-      "activity": "Aktivitet",
-      "danger": "Riskzon"
+      "work": "Arbete",
+      "conversation": "Konversation",
+      "details": "Detaljer"
     },
     "tabMarks": {
       "runSheets": "Ett körschema är inte skickat eller är inaktuellt"

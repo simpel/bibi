@@ -7,7 +7,7 @@ import { ArchiveItemDialog } from "./archive-item-dialog";
 
 export type ItemDangerAreaProps = { item: ItemDto };
 
-/** The item's danger area, its page's last tab: the only place it is archived. */
+/** The item's danger area, its page's last section (Details tab): the only place it is archived. */
 export function ItemDangerArea({ item }: ItemDangerAreaProps) {
   const t = useTranslations("item");
   return (
