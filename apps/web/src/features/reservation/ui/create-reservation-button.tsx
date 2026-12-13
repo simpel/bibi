@@ -26,7 +26,16 @@ export function CreateReservationButton({
   const [open, setOpen] = useState(defaultOpen);
   return (
     <>
-      <Button className="h-12 px-5 text-base" onClick={() => setOpen(true)}>
+      {/* Phones: an icon beside the day's totals; wider screens: the labelled button. */}
+      <Button
+        size="icon"
+        className="size-10 md:hidden"
+        aria-label={t("create.title")}
+        onClick={() => setOpen(true)}
+      >
+        <PlusIcon className="size-5" />
+      </Button>
+      <Button className="h-12 px-5 text-base max-md:hidden" onClick={() => setOpen(true)}>
         <PlusIcon />
         {t("create.title")}
       </Button>
