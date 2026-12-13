@@ -17,7 +17,7 @@ The staff data table: sorting, drag-to-reorder columns, selection, bulk actions 
 - Status is one pale badge per row; row attention is an icon and badge in the first cell, never a stripe.
 
 ## Unification
-- Add `mobileRow` (title/meta/status render) to `DataTable` so every list gets the phone layout (audit, UX 6.2 B). Wrapped by web `PersistedDataTable` (83 uses); `actionsColumn` 40, `createTableColumns` 30, `StatusBadge` 17. `StatusBadge` becomes `Badge tone=org leading=dot`.
+- Add `mobileRow` (title/meta/status render) to `DataTable` so every list gets the phone layout (audit, UX 6.2 B). Wrapped by web `PersistedDataTable` (83 uses); `actionsColumn` 40, `createTableColumns` 30, `StatusBadge` 17. `StatusBadge` is a standalone dot plus name, never a badge.
 
 ## Today in code
 - booking-tone/booking-tone.ts:54-55 row `inset-shadow-[5px_0_0_0_…]` left stripe via `rowSurface`.

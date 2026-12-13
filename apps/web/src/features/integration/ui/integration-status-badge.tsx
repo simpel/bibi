@@ -1,5 +1,5 @@
 import type { IntegrationStatus } from "@bibi/core/schemas";
-import { StatusBadge } from "@bibi/ui";
+import { Badge, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 
 type ConnectionState = { status: IntegrationStatus; configured: boolean };
@@ -40,9 +40,7 @@ export function IntegrationStatusBadge({
   return (
     <span className="inline-flex flex-wrap items-center justify-end gap-1.5">
       <StatusBadge label={t(status)} color={color} />
-      {attention ? (
-        <StatusBadge tinted label={card("attention", { count: issues })} color="var(--warning)" />
-      ) : null}
+      {attention ? <Badge tone="attention">{card("attention", { count: issues })}</Badge> : null}
     </span>
   );
 }

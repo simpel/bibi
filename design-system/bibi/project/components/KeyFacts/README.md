@@ -13,7 +13,7 @@ The primary facts of a record in one row of label and value pairs, without a fra
 - `KeyFact`: `label`, `value` (ReactNode), `preheader` (a tiny line such as the weekday), `truncate` (gives way first), `onSelect` (value becomes a button), `title` (full text of a truncated value).
 
 ## Target design
-- Labels in Archivo Expanded uppercase (`.t-label`), values: numbers in `.t-figure` with tabular figures, text values sans 600 20px; links in `--accent-fg`, underlined.
+- Labels in Archivo Expanded uppercase (`.t-label`); values always in sans with tabular figures (never the label's wide face): `lg` 600 at heading size, `sm` 500 body. A state value is a dot plus its name, never a badge. Links in `--accent-fg`, underlined.
 - `lg` aligns to the bottom so labels share a line; `sm` puts the label on top. Hover on a selectable value underlines; focus 2px `--focus`.
 - 375px: a 2 by 2 grid (`.facts`), values may wrap to two lines, the customer truncates.
 

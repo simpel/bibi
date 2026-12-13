@@ -1,42 +1,33 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
-import { Badge } from "../badge/badge";
 import { ColorSwatch } from "../color-swatch/color-swatch";
 
 export type StatusBadgeProps = {
   label: ReactNode;
   color?: string | null;
-  /** Filled with a tint of its colour and no dot: the cards (My work, calendar, pipeline). */
+  /** @deprecated States are never badges; ignored. */
   tinted?: boolean;
   className?: string;
 };
 
 /**
- * Canonical status & state badge used across all tables, cards, and hover popovers:
- * `<Badge variant="secondary" className="gap-1.5"><ColorSwatch color={...} />{label}</Badge>`.
- * `tinted` fills it with its colour instead (an organization colour, so a style), in sans like
- * every badge even among serif stats.
+ * A status or state, shown standalone: its colour dot and its name in sans, no badge frame.
+ * Badges are for counts and attention, never for a state (design-system decision). Used across
+ * tables, cards, facts and hover popovers.
  */
-export function StatusBadge({ label, color, tinted = false, className }: StatusBadgeProps) {
-  const hue = color ?? "var(--muted-foreground)";
-  if (tinted) {
-    return (
-      <Badge
-        data-slot="status-badge"
-        variant="outline"
-        className={cn("border-transparent font-sans tracking-normal", className)}
-        style={{ backgroundColor: `color-mix(in oklch, ${hue} 22%, transparent)` }}
-      >
-        {label}
-      </Badge>
-    );
-  }
+export function StatusBadge({ label, color, className }: StatusBadgeProps) {
   return (
-    <Badge data-slot="status-badge" variant="secondary" className={cn("gap-1.5", className)}>
-      <ColorSwatch color={hue} />
-      {label}
-    </Badge>
+    <span
+      data-slot="status-badge"
+      className={cn(
+        "inline-flex min-w-0 items-center gap-1.5 font-medium font-sans text-body-sm text-fg tracking-normal",
+        className,
+      )}
+    >
+      <ColorSwatch color={color ?? "var(--muted-foreground)"} />
+      <span className="truncate">{label}</span>
+    </span>
   );
 }
 

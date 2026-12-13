@@ -14,7 +14,7 @@ One order on one day of a timeline: customer, time, guests and value, expandable
 
 ## Target design
 - Flat card (`.card`), `--border-subtle` edge, hover `--border` and `--bg-subtle`; no shadow, no dashed edge, no running ring, no legend.
-- One status badge (organization colour as a dot inside an outline badge) and at most one attention badge ("Soft hold", "2 clashes", "Unpaid"); an attention badge replaces any other cue. "Following" and "done" are shown in words (a caption, a check icon), not by tint.
+- One status (organization colour dot plus its name, standalone, not a badge) and at most one attention badge ("Soft hold", "2 clashes", "Unpaid"); an attention badge replaces any other cue. "Following" and "done" are shown in words (a caption, a check icon), not by tint.
 - "Now" is a caption with a clock icon ("Now, until 16:00"), not a pulse or ring.
 - Expanded: a `.facts` grid (Archivo labels) under the stats. Icon buttons are 44px on touch, 28px with a pointer.
 - 375px: full-width, stats in two lines; expand opens inline; footer actions stack.

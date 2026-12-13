@@ -15,7 +15,7 @@ Card and row cues for a booking (following, done, needs attention); the dashed b
 - `IssueBadge` `{ issue, className?, iconOnly? }`; `CardLegend`, `LegendItem` (legend).
 
 ## Target design
-- Attention is one badge: danger (octagon icon) when blocked, attention (triangle or clock icon) when it needs fixing or is a soft hold. At most one attention badge per record, next to the single status badge.
+- Attention is one badge: danger (octagon icon) when blocked, attention (triangle or clock icon) when it needs fixing or is a soft hold. At most one attention badge per record, next to the single status (dot plus name).
 - Cards keep the flat 1px `--border-subtle` border; a following card has no fill, a done card uses `--fg-muted` text (no opacity fade on controls).
 - Rows: the badge sits in the first cell; no stripe.
 - `iconOnly` only in compact headers; tooltip carries label and detail; focusable badge shows the 2px `--focus` outline.

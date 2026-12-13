@@ -17,7 +17,7 @@ The pipeline board: orders and tasks as cards in the organization's own columns,
 
 ## Target design
 - Column: `--bg-subtle` lane, title in `.t-subheading`, count as a neutral count badge. The accepting column while dragging gets an `--accent-subtle` fill and `--accent` edge; non-accepting columns dim.
-- Order card: flat, `--border-subtle` edge, no shadow. At most one status badge (organization colour as a dot in an outline badge) and at most one attention badge (amber or red pill). No dashed edge, no ring, no legend. Task card: no fill, `--border-control` hairline, clipboard icon (see `TaskLook`).
+- Order card: flat, `--border-subtle` edge, no shadow. One status (organization colour dot plus its name, not a badge) and at most one attention badge (amber or red pill). No dashed edge, no ring, no legend. Task card: no fill, `--border-control` hairline, clipboard icon (see `TaskLook`).
 - Focus 2px `--focus`; the lifted card uses `--shadow-popover` (it floats).
 - 375px: a segmented control of statuses (max 5, "More" beyond) shows one column as a list of cards; drag is replaced by "Move to" in the card menu. Primary Create is pinned at the bottom. Customize mode is desktop only.
 

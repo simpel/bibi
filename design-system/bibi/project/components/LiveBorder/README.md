@@ -1,7 +1,7 @@
-REMOVED. A running gradient ring and a pulsing "LIVE" badge for an order that is happening now; replaced by the ordinary status badge.
+REMOVED. A running gradient ring and a pulsing "LIVE" badge for an order that is happening now; replaced by the ordinary status (dot plus name).
 
 ## When to use
-- Do not use. Show "happening now" with the record's single status badge (for example "Under way").
+- Do not use. Show "happening now" with the record's single status (for example "Under way").
 
 ## When not to use
 - Never draw a running ring, conic gradient, pulse or shimmer around a card, and never add a second "live" badge.
@@ -13,7 +13,7 @@ REMOVED. A running gradient ring and a pulsing "LIVE" badge for an order that is
 
 ## Target design
 - Nothing replaces the ring. The card stays flat with a 1px `--border-subtle` border.
-- The state is one status badge (org status as a dot in an outline badge), which already sits in the card header; at most one extra attention badge.
+- The state is one standalone status (dot plus name), which already sits in the card header; at most one extra attention badge.
 - No motion at all for "live".
 - 375px: same as any card.
 

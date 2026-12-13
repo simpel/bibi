@@ -22,7 +22,7 @@ Restaurant reservation results for the assistant and day views: a reservation ca
 
 ## Unification
 - Rename `AvailabilityGrid` to `SlotGrid` (name clash with the calendar's internal grid).
-- Cards become the shared flat `Card`; `StatusBadge` and `Badge` become one `Badge`. 1 call site each (assistant results).
+- Cards become the shared flat `Card`; States use `StatusBadge` (dot plus name); `Badge` only for counts and attention. 1 call site each (assistant results).
 
 ## Today in code
 - `availability-grid.tsx:56` free slots tinted `border-success/40 bg-success/10`; `text-warning-foreground` warnings (amber used as text).

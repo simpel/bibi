@@ -15,13 +15,13 @@ A summary of one order: title, status, key facts, notes and warnings, used as an
 
 ## Target design
 - Card: flat, `--border-subtle`, `--radius-surface`, no shadow; bare inside a popover (`--shadow-popover` belongs to the popover). Title `.t-subheading`, reference muted tabular, eyebrow `.t-caption`.
-- One status badge (organization colour as a dot in an outline badge) and at most one attention badge from `issues` (amber or red pill). A fact with `tone: warning` is `--danger-fg` text.
+- One status (organization colour dot plus its name, standalone, not a badge) and at most one attention badge from `issues` (amber or red pill). A fact with `tone: warning` is `--danger-fg` text.
 - Facts as `.facts` (Archivo `.t-label` labels, values in sans); `onSelect` values are links (`--accent-fg`, underline).
 - 375px: facts in a 2-column grid, header actions fold into one more menu, footer button full width.
 
 ## Unification
 - Merges with the hover card and pinned card content into one `OrderCard` (`OrderView` is the body).
-- `StatusBadge` becomes the shared `Badge` (outline, dot). 1 call site today (assistant).
+- `StatusBadge` is a standalone dot plus name, never a badge. 1 call site today (assistant).
 
 ## Today in code
 - `order-view.tsx` `CardTitle` and `text-[11px]` eyebrow; `order-view-facts.tsx` `text-destructive` facts.

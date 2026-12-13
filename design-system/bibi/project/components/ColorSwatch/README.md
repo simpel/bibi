@@ -17,7 +17,7 @@ A small dot in a colour the organization chose as data, shown beside the label i
 - At 375px: unchanged; the item row around it is 44px.
 
 ## Unification
-- Stays as the one dot primitive; Badge `tone="org"` and `StatusBadge` use it (ui-audit 2.1, 2.x). 21 call sites.
+- Stays as the one dot primitive; `StatusBadge` uses it (ui-audit 2.1, 2.x). 21 call sites.
 
 ## Today in code
 - None found in the component; the colour is passed as data. Defaults elsewhere: `#64748b` in two web form schemas (ui-audit 3.1).

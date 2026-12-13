@@ -84,7 +84,7 @@ export function PipelineCardContent({ card }: PipelineCardContentProps) {
             <span className="font-medium text-foreground text-xs tabular-nums">{value}</span>
           ) : null}
           {card.statusTitle ? (
-            <StatusBadge tinted label={card.statusTitle} color={card.statusColor} />
+            <StatusBadge label={card.statusTitle} color={card.statusColor} />
           ) : null}
           {stale ? <span>{t("daysInStatus", { count: days })}</span> : null}
           {card.assigneeName ? (

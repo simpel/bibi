@@ -27,8 +27,11 @@ export const keyFactsVariants = cva("flex", {
   defaultVariants: { size: "lg" },
 });
 
-const valueVariants = cva("font-wide tabular-nums [&_a]:underline-offset-4 [&_a:hover]:underline", {
-  variants: { size: { lg: "text-figure", sm: "font-semibold text-body leading-tight" } },
+// Values in sans, so they never share the labels' wide face.
+const valueVariants = cva("font-sans tabular-nums [&_a]:underline-offset-4 [&_a:hover]:underline", {
+  variants: {
+    size: { lg: "font-semibold text-heading", sm: "font-medium text-body leading-tight" },
+  },
   defaultVariants: { size: "lg" },
 });
 

@@ -33,7 +33,9 @@ export function OrderViewFacts({ facts, hidden, bare, className }: OrderViewFact
     >
       {facts.map(({ key, label, value, tone, onSelect }) => (
         <div key={key} className="contents">
-          <dt className="whitespace-nowrap text-fg-muted">{label}</dt>
+          <dt className="whitespace-nowrap font-wide text-label text-fg-muted uppercase">
+            {label}
+          </dt>
           <dd
             className={cn(
               "min-w-0",

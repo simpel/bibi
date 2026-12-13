@@ -1,5 +1,6 @@
 import { TriangleAlertIcon } from "lucide-react";
 import type { ComponentProps } from "react";
+import { StatusBadge } from "../data-table/data-table-column-helpers";
 import { cn } from "../../lib/cn";
 import { Badge } from "../badge/badge";
 import { Card } from "../card/card";
@@ -68,7 +69,7 @@ export function ReservationDayList({
                   />
                 ) : null}
               </span>
-              <Badge dot={row.state.color ?? true}>{row.state.label}</Badge>
+              <StatusBadge label={row.state.label} color={row.state.color} />
             </li>
           ))}
         </ul>

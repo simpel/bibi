@@ -47,3 +47,7 @@
 ## Allergens are an example, not a selling point — 2026-12-13
 **Chose:** show configurable lists in general (diets, accessibility, equipment), allergens as one example **Over:** leading with the EU's 14 allergens **Why:** the feature is generic
 **Applies to:** marketing, examples **Status:** current
+
+## States are standalone, never badges; fact labels differ from values — 2026-12-13
+**Chose:** a state or status as its colour dot plus name (`StatusBadge`, no frame); fact labels in the wide label type, values in sans **Over:** status badges, and labels in the same face as values **Why:** "labels like state for a badge is a bad design pattern"; labels and values in the same font read as one (owner's comment on AvailabilityCalendar)
+**Applies to:** StatusBadge, OrderStatusBadge, KeyFacts, facts in cards and hover cards; badges stay for counts and attention **Status:** current

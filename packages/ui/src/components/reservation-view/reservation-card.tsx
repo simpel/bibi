@@ -1,5 +1,6 @@
 import { TriangleAlertIcon } from "lucide-react";
 import type { ComponentProps } from "react";
+import { StatusBadge } from "../data-table/data-table-column-helpers";
 import { cn } from "../../lib/cn";
 import { Badge } from "../badge/badge";
 import { Card } from "../card/card";
@@ -49,7 +50,7 @@ export function ReservationCard({
     >
       <div className="flex items-center justify-between gap-2">
         <span className="font-medium tabular-nums">{time}</span>
-        <Badge dot={state.color ?? true}>{state.label}</Badge>
+        <StatusBadge label={state.label} color={state.color} />
       </div>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span>{name ?? anonymousLabel}</span>

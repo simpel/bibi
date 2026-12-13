@@ -2,7 +2,7 @@ The one pill for statuses, counts and tags: a pale tinted pill per tone, with an
 
 ## When to use
 - Show a record's status (one per record), an attention flag (at most one more), a count or a short tag.
-- Show an organization-defined status: outline badge with the organization's colour as a dot.
+- Never for a state or status: those are standalone, a colour dot plus the name (`StatusBadge`). A badge is only a count or an attention flag.
 
 ## When not to use
 - For an action: use Button. For a long sentence: use Alert.
@@ -20,11 +20,11 @@ The one pill for statuses, counts and tags: a pale tinted pill per tone, with an
 - Org tone: outline badge (`--border`), the organization colour only in the 8px dot.
 - Count: tabular figures, min width 22px.
 - Interactive badge (link or button): 2px `--focus` outline, 2px offset. Touch: wrap in a 44px target, never grow the pill.
-- One status badge per record, plus at most one attention badge.
+- One status per record (standalone, not a badge), plus at most one attention badge.
 - 375px: truncate the label with an ellipsis, never wrap; keep the dot.
 
 ## Unification
-- Becomes the single badge. `StatusBadge` (17) = `tone="org" leading="dot"`. `IssueBadge` = danger or attention with an icon plus tooltip. `MissingButton`, `PermissionChip` and `KanbanStatusChip` are built on it. `LiveBadge` is removed with LiveBorder.
+- Becomes the single badge. `StatusBadge` is no longer a badge: a dot plus the name. `IssueBadge` = danger or attention with an icon plus tooltip. `MissingButton`, `PermissionChip` and `KanbanStatusChip` are built on it. `LiveBadge` is removed with LiveBorder.
 - Migration: `variant` becomes `tone` (call sites use `outline` 30, `secondary` 28, `warning` 3, `success` 2, `destructive` 2; 75 Badge imports in all). `default` (solid primary) goes away. `hue` goes away; categories use the outline badge with a dot.
 - Open in the audit, simplest merge proposed: `shape` is dropped; a badge is always a pill.
 

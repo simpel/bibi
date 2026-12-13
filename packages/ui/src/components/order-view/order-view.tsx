@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
-import { Badge } from "../badge/badge";
 import type { CardIssue } from "../booking-tone/booking-tone";
 import { IssueBadge, oneIssue } from "../booking-tone/issue-badge";
 import { Card, CardContent, CardFooter, CardHeader } from "../card/card";
+import { StatusBadge } from "../data-table/data-table-column-helpers";
 import { type OrderViewFact, OrderViewFacts } from "./order-view-facts";
 import { OrderViewMeta, type OrderViewMetaRow } from "./order-view-meta";
 
@@ -120,11 +120,7 @@ function BareOrderView({ actions, ...props }: OrderViewProps & { actions: ReactN
  * The order's one status badge: the organisation's colour as a dot inside an outline badge.
  */
 export function OrderStatusBadge({ status }: { status: OrderViewStatus }) {
-  return (
-    <Badge data-slot="status-badge" dot={status.color} className="min-w-0">
-      <span className="truncate">{status.name}</span>
-    </Badge>
-  );
+  return <StatusBadge label={status.name} color={status.color} />;
 }
 
 /**
