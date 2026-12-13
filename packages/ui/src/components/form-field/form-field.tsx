@@ -9,6 +9,8 @@ export type FormFieldProps = {
   description?: ReactNode;
   error?: ReactNode;
   required?: boolean;
+  /** The translated word shown for a required field; defaults to "(required)". */
+  requiredText?: string;
   className?: string;
   children: ReactNode;
 };
@@ -19,23 +21,23 @@ export function FormField({
   description,
   error,
   required,
+  requiredText,
   className,
   children,
 }: FormFieldProps) {
   return (
     <div data-slot="form-field" className={cn("grid gap-1.5", className)}>
-      <Label htmlFor={id}>
+      <Label htmlFor={id} required={required} requiredText={requiredText}>
         {label}
-        {required ? <span className="ml-0.5 text-destructive">*</span> : null}
       </Label>
       {children}
       {description ? (
-        <p id={`${id}-description`} className="text-sm text-muted-foreground">
+        <p id={`${id}-description`} className="text-body-sm text-fg-muted">
           {description}
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-sm text-destructive">
+        <p id={`${id}-error`} role="alert" className="text-body-sm text-danger-fg">
           {error}
         </p>
       ) : null}

@@ -30,7 +30,7 @@ function CalendarDayButton({
     <Button
       ref={ref}
       variant="ghost"
-      size="icon"
+      size="icon-sm"
       data-selected-single={
         modifiers.selected &&
         !modifiers.range_start &&
@@ -41,7 +41,7 @@ function CalendarDayButton({
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        "flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-end=true]:rounded-md data-[range-start=true]:rounded-md data-[range-end=true]:bg-primary data-[range-start=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground",
+        "flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-accent-subtle data-[range-middle=true]:text-accent-fg data-[range-end=true]:rounded-md data-[range-start=true]:rounded-md data-[range-end=true]:bg-accent-subtle data-[range-start=true]:bg-accent-subtle data-[range-end=true]:font-semibold data-[range-start=true]:font-semibold data-[range-end=true]:text-accent-fg data-[range-start=true]:text-accent-fg data-[selected-single=true]:bg-accent-subtle data-[selected-single=true]:font-semibold data-[selected-single=true]:text-accent-fg data-[selected-single=true]:hover:bg-accent-subtle",
         edge && "z-10",
         className,
       )}

@@ -13,3 +13,4 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Disabled: Story = { args: { disabled: true } };
 export const Invalid: Story = { args: { "aria-invalid": true, defaultValue: "???" } };
+export const WithValue: Story = { args: { defaultValue: "Congress hall" } };

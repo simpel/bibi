@@ -99,7 +99,13 @@ export * from "./components/help-panel/help-panel";
 export * from "./components/hero-number/hero-number";
 export * from "./components/hero-number/money-number-flow";
 export * from "./components/hover-card/hover-card";
-export { Input, type InputProps } from "./components/input/input";
+export {
+  Input,
+  type InputProps,
+  inputFrame,
+  inputGroupField,
+  inputGroupFrame,
+} from "./components/input/input";
 export * from "./components/kanban/kanban-board";
 export * from "./components/kanban/kanban-column";
 export * from "./components/kanban/kanban-customize-board";

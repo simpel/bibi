@@ -25,12 +25,12 @@ export function MultiChoiceControl(props: MultiChoiceControlProps) {
     onChange(toggleChoice({ value, choice, checked, max }));
   const full = max !== undefined && max > 1 && value.length >= max;
   if (choices.length === 0) {
-    return emptyLabel ? <p className="text-sm text-muted-foreground">{emptyLabel}</p> : null;
+    return emptyLabel ? <p className="text-body-sm text-fg-muted">{emptyLabel}</p> : null;
   }
   return (
     <fieldset id={id} className={multiChoiceVariants({ columns })} {...aria}>
       {choices.map(({ value: choice, label }) => (
-        <div key={choice} className="flex items-center gap-2 text-sm">
+        <div key={choice} className="flex items-center gap-2 text-body-sm">
           <Checkbox
             id={`${id}-${choice}`}
             checked={value.includes(choice)}
