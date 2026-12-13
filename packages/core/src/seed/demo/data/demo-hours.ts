@@ -36,3 +36,18 @@ export const saltholmenHours: HoursPattern = {
     },
   ],
 };
+
+/** Acme Venues: weekdays 07–22, Saturday 10–16, closed on Sunday and on Christmas Eve. */
+export const acmeHours: HoursPattern = {
+  days: [
+    ...open({ weekdays: [0, 1, 2, 3, 4], startMinute: 420, endMinute: 1320 }),
+    ...open({ weekdays: [5], startMinute: 600, endMinute: 960 }),
+  ],
+  exceptions: [{ date: "2026-12-24", ...CLOSED, note: "Christmas Eve" }],
+};
+
+/** Bolaget: the same hours as Acme, its Christmas Eve note in Swedish. */
+export const bolagetHours: HoursPattern = {
+  days: acmeHours.days,
+  exceptions: [{ date: "2026-12-24", ...CLOSED, note: "Julafton" }],
+};

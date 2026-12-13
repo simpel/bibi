@@ -48,6 +48,8 @@ export type DemoOrder = {
   money?: {
     deposit?: { description: string; amountKr: number };
     paidKr?: number;
+    /** What the card or Swish payment's deposit request says; left out = "Card" / "Swish". */
+    paymentDescription?: string;
     /**
      * ADR 0100: a refund of this many kr of the `paidKr` card payment whose provider signal never
      * came; the refund retry job (`payment.retryRefunds`) reads it at the provider and completes it.

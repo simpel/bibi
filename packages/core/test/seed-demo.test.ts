@@ -1,6 +1,8 @@
 import { getDb } from "@bibi/db";
 import { createId } from "@paralleldrive/cuid2";
 import { describe, expect, it } from "vitest";
+import { acme } from "../src/seed/demo/data/acme/acme";
+import { bolaget } from "../src/seed/demo/data/bolaget/bolaget";
 import { lindholmen } from "../src/seed/demo/data/lindholmen/lindholmen";
 import { vingaleden } from "../src/seed/demo/data/vingaleden/vingaleden";
 import { seedDemo } from "../src/seed/demo/seed-demo";
@@ -10,9 +12,9 @@ import { LINDHOLMEN_LINE_STATES } from "./seed-demo-lines";
 const FIXTURES = 18;
 
 /** Same data as the real demo, under unique slugs so parallel runs and dev data never clash. */
-const testOrgs = () => {
+const testOrgs = ({ orgs = [lindholmen, vingaleden] } = {}) => {
   const suffix = createId().slice(0, 8);
-  return [lindholmen, vingaleden].map((org) => ({ ...org, slug: `${org.slug}-${suffix}` }));
+  return orgs.map((org) => ({ ...org, slug: `${org.slug}-${suffix}` }));
 };
 
 // Each test seeds the full demo twice. One seed takes about 40 s alone and well over 90 s on CI,
@@ -117,6 +119,24 @@ describe("seed:demo slices 1–5 (ADR 0025)", { timeout: 420_000 }, () => {
     expect(lines.map((line) => [line.name, line.state?.name, line.stateOverridden])).toEqual(
       LINDHOLMEN_LINE_STATES,
     );
+  });
+  it("seeds the screenshot organizations with a published kitchen order, twice", async () => {
+    const orgs = testOrgs({ orgs: [acme, bolaget] });
+    const first = await seedDemo({ orgs });
+    if (!first.ok) throw first.error;
+    const second = await seedDemo({ orgs });
+    if (!second.ok) throw second.error;
+    const db = getDb();
+    for (const [index, name] of ["Kitchen order", "Köksorder"].entries()) {
+      const organizationId = second.value.organizations[index]?.organizationId;
+      const versions = await db.runSheet.findMany({
+        where: { organizationId, runSheetDefinition: { name } },
+        select: { version: true, publishedAt: true, current: true, baseVersion: true },
+        orderBy: { version: "asc" },
+      });
+      expect(versions.filter((row) => row.publishedAt)).toHaveLength(1);
+      expect(versions.find((row) => row.current)?.baseVersion).toBe(1);
+    }
   });
   it("re-seeds an organization that has occupancy rows", async () => {
     const orgs = testOrgs();

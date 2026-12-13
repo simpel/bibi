@@ -87,7 +87,12 @@ async function paymentDeposit({
 async function seedPartialPayment({ context, order, orderId }: OrderMoneyInput) {
   const paidKr = order.money?.paidKr;
   if (!paidKr) return ok({ value: true as const });
-  const deposit = await paymentDeposit({ context, orderId, kr: paidKr, description: "Card" });
+  const deposit = await paymentDeposit({
+    context,
+    orderId,
+    kr: paidKr,
+    description: order.money?.paymentDescription ?? "Card",
+  });
   if (!deposit.ok) return deposit;
   const input = { depositId: deposit.value, method: "CARD" as const };
   const payment = await execute({ operation: createPayment, input, context });
@@ -125,7 +130,12 @@ async function seedLostRefund({
 async function seedSwishPayment({ context, order, orderId }: OrderMoneyInput) {
   const swishKr = order.money?.swishKr;
   if (!swishKr) return ok({ value: true as const });
-  const deposit = await paymentDeposit({ context, orderId, kr: swishKr, description: "Swish" });
+  const deposit = await paymentDeposit({
+    context,
+    orderId,
+    kr: swishKr,
+    description: order.money?.paymentDescription ?? "Swish",
+  });
   if (!deposit.ok) return deposit;
   const input = { depositId: deposit.value, method: "SWISH" as const };
   const payment = await execute({ operation: createPayment, input, context });

@@ -1,5 +1,5 @@
 import type { ExecuteContext } from "../../operations/context";
-import { DEMO_TYPE_GROUPS, groupOfDemoType } from "./item-type-groups";
+import { demoTypeGroups, groupOfDemoType } from "./item-type-groups";
 import type { DemoOrg } from "./types";
 
 export type CheckDemoItemTypeGroupsInput = { context: ExecuteContext; org: DemoOrg };
@@ -14,7 +14,7 @@ export async function checkDemoItemTypeGroups({
   const groups = await context.db.itemTypeGroup.findMany({ orderBy: { position: "asc" } });
   const failures: string[] = [];
   const names = groups.map((group) => group.name);
-  if (names.join("|") !== DEMO_TYPE_GROUPS.join("|")) {
+  if (names.join("|") !== demoTypeGroups({ config: org.config }).join("|")) {
     failures.push(`${org.slug}: item type groups are [${names.join(", ")}]`);
   }
   const rows = await context.db.entityType.findMany({

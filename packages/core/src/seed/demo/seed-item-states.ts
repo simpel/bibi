@@ -14,9 +14,16 @@ import {
 export type SeedItemStatesInput = {
   context: ExecuteContext;
   entityTypeId: string;
-  template: ItemStateTemplateKey;
+  /** A template by key, or the organization's own states (initial first). */
+  template: ItemStateTemplateKey | readonly ItemStateTemplateState[];
   bookable: boolean;
 };
+
+/** The states of a template key, or the given states as they are. */
+export const demoStates = ({
+  template,
+}: Pick<SeedItemStatesInput, "template">): readonly ItemStateTemplateState[] =>
+  typeof template === "string" ? ITEM_STATE_TEMPLATES[template] : template;
 
 type CreateInput = Omit<SeedItemStatesInput, "template"> & {
   state: ItemStateTemplateState;
@@ -49,7 +56,7 @@ export async function seedItemStates({
     context,
   });
   if (!listed.ok) return listed;
-  const states: readonly ItemStateTemplateState[] = ITEM_STATE_TEMPLATES[template];
+  const states = demoStates({ template });
   let expiryStateId: string | null = null;
   for (const [index, state] of states.entries()) {
     const created = await createState({ ...input, state, initial: index === 0 });

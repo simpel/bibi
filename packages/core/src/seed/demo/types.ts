@@ -60,6 +60,8 @@ export type DemoPipeline = {
    * move to any status. The gates are the template's `gatesIn`, from any status.
    */
   restrictedMoves?: readonly { from: string; to: readonly string[] }[];
+  /** The default view's name in the organization's language; left out = "Pipeline". */
+  boardName?: string;
 };
 
 /**
@@ -110,6 +112,39 @@ export type DemoOrg = DemoOrgIdentity & {
   providers?: readonly DemoProvider[];
   /** ADR 0094: members who have read their oldest notifications; the rest stay unread. */
   notificationReads?: readonly DemoNotificationReads[];
+  /** ADR 0092: run sheets published after they are generated; none when left out. */
+  publishedRunSheets?: readonly DemoPublishedRunSheet[];
+  /** Texts the seed writes itself, in the organization's language. */
+  texts?: DemoTexts;
+  /**
+   * `showcase`: an organization for screenshots, checked with a small set (`showcase-org-checks.ts`)
+   * instead of every scenario check written for Lindholmen's names; left out = every check.
+   */
+  checkScope?: "showcase";
+};
+
+/** A mail the demo inbox received (ADR 0085): sender, subject and text. */
+export type DemoMail = { from: string; subject: string; text: string };
+
+/**
+ * Texts the seed writes itself, in the organization's language; each left out = the English one
+ * in `seed-comments.ts` and `seed-inbox.ts`.
+ */
+export type DemoTexts = {
+  /** ADR 0115: the order comment, the line comment and the colleague's reply. */
+  comments?: { order: string; line: string; reply: string };
+  /** ADR 0085: a booking request, a customer's reply and a partner system's request. */
+  inbox?: { request: DemoMail; reply: DemoMail; partner: { subject: string; text: string } };
+};
+
+/**
+ * A run sheet published to its responsibility (ADR 0092), by its order's `ref` and the run sheet
+ * definition's name, then optionally revised by a changed count, so it has a ★ change.
+ */
+export type DemoPublishedRunSheet = {
+  order: string;
+  runSheet: string;
+  revise?: { list: string; value: string; quantity: number };
 };
 
 /** ADR 0094: `user` has read their `read` oldest notifications (`notification.markRead`). */
