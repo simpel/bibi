@@ -18,7 +18,8 @@
     "storybook": "storybook dev -p ${STORYBOOK_PORT:-3332}",
     "build-storybook": "storybook build -o storybook-static",
     "build:design-system": "node scripts/build-design-system.mjs",
-    "smoke:design-system": "node scripts/smoke-design-system.mjs"
+    "smoke:design-system": "node scripts/smoke-design-system.mjs",
+    "check:previews": "node scripts/check-previews.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "6.3.1",
