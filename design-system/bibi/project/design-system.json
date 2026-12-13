@@ -84,8 +84,8 @@
  },
  "lastChange": {
   "by": "Claude",
-  "at": "2026-12-13T11:20:00Z",
+  "at": "2026-12-13T13:00:00Z",
   "via": "Claude Code",
-  "note": "Themes: dark re-declares every role; brand book gains a Themes section."
+  "note": "Previews mount the real @bibi/ui components from bundle.js (React 19 libraries)."
  }
 }
