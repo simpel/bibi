@@ -1,35 +1,19 @@
 <!-- @dsCard group="Domain" height=420 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds">
-<style>
-svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.tr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:start;gap:0 10px;padding:var(--space-2) var(--space-3);border:1px solid var(--border-control);border-radius:var(--radius-control);font:400 14px/20px var(--font-sans)}
-.tr.compact{padding:6px var(--space-2)}
-.tr.hover{background:var(--bg-subtle)}
-.tr .cb{width:28px;height:28px;display:grid;place-items:center;margin:-4px 0;border-radius:var(--radius-control);color:var(--fg-muted)}
-.tr .cb.on{color:var(--success-fg)}
-.tr .ic{padding-top:2px;color:var(--fg-muted)}
-.tr .t{font-variant-numeric:tabular-nums}
-.tr .t.over{color:var(--danger-fg);font-weight:500}
-.tr.done{color:var(--fg-muted)}
-.tr.done .ttl{text-decoration:line-through}
-.tr.focus{outline:2px solid var(--focus);outline-offset:2px}
-.touch .cb{width:44px;height:44px;margin:-10px -8px -10px -10px}
-.stack{display:grid;gap:var(--space-2)}
-</style>
-<div class="ds-col">
-  <div class="t-label">States</div>
-  <div class="stack" style="max-width:560px">
-    <div class="tr hover"><span class="cb"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><div><div><span class="t">Thu 14:00</span> · <span class="ttl">Site visit</span></div><div class="t-caption">Ekeby Manor · Sara</div></div><span class="avatar" style="width:24px;height:24px;font-size:10px">SN</span></div>
-    <div class="tr"><span class="cb"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><div><div><span class="t over">Mon 09:00</span> · <span class="ttl">Order wine for Lindqvist</span></div><div class="t-caption">Lindqvist &amp; Co</div></div><span></span></div>
-    <div class="tr done"><span class="cb on"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><div><div><span class="t">Fri 10:00</span> · <span class="ttl">Send menu to customer</span></div></div><span></span></div>
-    <div class="tr compact focus"><span class="cb"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><div><span class="t">No time</span> · <span class="ttl">Compact, focused</span></div><span></span></div>
-  </div>
-</div>
-<div class="ds-col">
-  <div class="t-label">375px, 44px tap target</div>
-  <div class="ds-phone touch" style="padding:var(--space-3);display:grid;gap:var(--space-2)">
-    <div class="tr"><span class="cb"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><div><div><span class="t over">Mon 09:00</span> · <span class="ttl">Order wine for Lindqvist</span></div><div class="t-caption">Lindqvist &amp; Co</div></div><span></span></div>
-  </div>
-</div>
-</div>
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { TaskRow, Avatar, TooltipProvider } = window.Bibi;
+const noop = () => {};
+const row = (props) => h(TaskRow, { onCheckedChange: noop, checkboxLabel: props.checked ? "Mark as not done" : "Mark as done", ...props });
+ReactDOM.createRoot(document.getElementById("root")).render(h(TooltipProvider, null, h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+  h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "States"),
+    h("div", { style: { maxWidth: 560, display: "grid", gap: 8 } },
+      row({ timeLabel: "Thu 14:00", title: "Site visit", meta: "Main hall \u00b7 Sara", href: "#", trailing: h(Avatar, { name: "Sara N", size: "sm" }) }),
+      row({ timeLabel: "Mon 09:00", title: "Order wine for the dinner", meta: "Lindqvist & Co", overdue: true }),
+      row({ timeLabel: "Fri 10:00", title: "Send menu to customer", checked: true }),
+      row({ timeLabel: "No time", title: "Compact row", size: "compact" }))),
+  h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "375px, 44px tap target"),
+    h("div", { className: "ds-phone", style: { padding: "var(--space-3)" } },
+      row({ timeLabel: "Mon 09:00", title: "Order wine for the dinner", meta: "Lindqvist & Co", overdue: true }))))));
+</script>

@@ -1,10 +1,25 @@
 <!-- @dsCard group="Domain" height=520 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<style>.sp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-3)}.sp-p{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}.sp-line{width:20px;height:1px;background:var(--border-control)}.sp-c{padding:var(--space-3) var(--space-4);font:500 14px/20px var(--font-sans)}</style>
-<div class="ds">
- <section class="ds-col"><h2 class="t-heading">What you sell</h2><ul class="sp-g" style="list-style:none;margin:0;padding:0"><li class="card sp-c">Meeting rooms</li><li class="card sp-c is-selected">Lunch and coffee</li><li class="card sp-c">Activities</li></ul></section>
- <section class="ds-col"><h2 class="t-heading">How an order moves</h2>
-  <div class="sp-p"><span class="card sp-c card-interactive" style="display:inline-flex;gap:8px;align-items:center"><span class="badge badge-outline badge-dot" style="--c:var(--fg-subtle)">Enquiry</span></span><span class="sp-line"></span><span class="card sp-c" style="display:inline-flex;gap:8px;align-items:center"><span class="badge badge-outline badge-dot" style="--c:var(--attention)">Soft hold</span></span><span class="sp-line"></span><span class="card sp-c" style="display:inline-flex;gap:8px;align-items:center"><span class="badge badge-outline badge-dot" style="--c:var(--success)">Confirmed</span></span><span class="sp-line"></span><span class="card sp-c" style="display:inline-flex;gap:8px;align-items:center"><span class="badge badge-outline badge-dot" style="--c:var(--accent)">Invoiced</span></span></div>
-  <div class="popover" style="width:280px;padding:var(--space-3);display:grid;gap:var(--space-2)"><div class="field-label">Comment on "Soft hold"</div><textarea class="input" style="min-height:64px" placeholder="What should change?"></textarea><button class="btn btn-primary btn-sm" style="justify-self:end">Save</button></div></section>
- <div class="ds-col"><div class="t-label">375px: the path becomes a vertical list</div><div class="ds-phone" style="padding:var(--space-4);display:grid;gap:var(--space-2)"><div class="card sp-c">Enquiry</div><div class="card sp-c">Soft hold</div><div class="card sp-c">Confirmed</div></div></div>
-</div>
+<div id="root"></div>
+<script>
+const h = React.createElement;
+const { SetupPanel, Textarea, Button } = window.Bibi;
+const labels = { empty: "Nothing drafted yet.", note: "This is a first version.", unsaved: "Not saved", sell: "What you sell", path: "How an order moves", hint: "Select an item type or a status to comment on it." };
+const statuses = [
+  { name: "Enquiry", color: "#6b7280" }, { name: "Soft hold", color: "#d97706" },
+  { name: "Confirmed", color: "#16a34a" }, { name: "Invoiced", color: "#2563eb" },
+];
+function Demo() {
+  const [selected, setSelected] = React.useState({ kind: "status", name: "Soft hold" });
+  const selection = {
+    selected,
+    onSelect: ({ target }) => setSelected(target),
+    renderComment: ({ target, close }) => h("div", { className: "grid gap-2" },
+      h("div", { className: "text-body-sm font-semibold" }, "Comment on \u201c" + target.name + "\u201d"),
+      h(Textarea, { rows: 3, placeholder: "What should change?" }),
+      h(Button, { size: "sm", className: "justify-self-end", onClick: close }, "Save")),
+  };
+  return h(SetupPanel, { itemTypes: ["Meeting rooms", "Lunch and coffee", "Activities"], statuses, labels, selection });
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>

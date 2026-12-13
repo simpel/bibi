@@ -3,5 +3,16 @@
 <div class="ds"><div class="ds-col" style="max-width:520px">
  <div class="t-label">Provider (no visual output)</div>
  <div class="card" style="font:400 13px/20px ui-monospace,monospace;background:var(--bg-subtle)">&lt;UiLabelsProvider labels={{ close: t("close") }}&gt;<br>&nbsp;&nbsp;…the app…<br>&lt;/UiLabelsProvider&gt;</div>
- <div class="ds-row"><button class="btn btn-ghost btn-icon" aria-label="Close"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18 6 6 18M6 6l12 12"/></svg></button><span class="t-caption">Announced as "Close" by screen readers. The text lives in sr-only markup.</span></div>
+ <div class="t-label">Live: a built-in text read through the provider</div>
+ <div id="root"></div>
 </div></div>
+<script>
+const h = React.createElement;
+const { UiLabelsProvider, UiLabel } = window.Bibi;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h("div", { className: "ds-row" }, h("span", { className: "t-caption" }, "Default (English):"), h("strong", { className: "t-body-sm" }, h(UiLabel, { name: "close" }))),
+    h(UiLabelsProvider, { labels: { close: "Stäng" } },
+      h("div", { className: "ds-row" }, h("span", { className: "t-caption" }, "With provider (sv):"), h("strong", { className: "t-body-sm" }, h(UiLabel, { name: "close" })))),
+    h("span", { className: "t-caption" }, "Dialogs and sheets announce this text on their close button.")));
+</script>

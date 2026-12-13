@@ -1,18 +1,19 @@
 <!-- @dsCard group="Navigation" height=330 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<style>
-.vs-bar{display:inline-flex;gap:4px;padding:4px;background:var(--bg-muted);border-radius:var(--radius-surface);max-width:100%;overflow-x:auto}
-.vs{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-4);border-radius:var(--radius-control);color:var(--fg-muted);white-space:nowrap}
-.vs-i{width:32px;height:32px;border-radius:var(--radius-control);display:grid;place-items:center;background:var(--bg);color:var(--fg-muted)}
-.vs-d{font:400 13px/18px var(--font-sans);color:var(--fg-muted)}
-.vs-on{background:var(--bg);color:var(--fg);box-shadow:0 0 0 1px var(--border)}
-.vs-on .vs-i{background:var(--accent-subtle);color:var(--accent-fg)}
-.vs-sm .vs-d{display:none}
-</style>
-<div class="ds">
- <div class="ds-col"><div class="t-label">Tablet and desktop: icon, label and one line</div>
-  <nav class="vs-bar" aria-label="Dashboards"><a class="vs vs-on"><span class="vs-i"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span style="display:grid"><span style="font:500 14px/20px var(--font-sans)">Revenue</span><span class="vs-d">Invoiced and paid</span></span></a><a class="vs"><span class="vs-i"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0114 0M17 4.5a3.5 3.5 0 010 7M22 20a6 6 0 00-4-5.6"/></svg></span><span style="display:grid"><span style="font:500 14px/20px var(--font-sans)">Bookings</span><span class="vs-d">Guests per month</span></span></a><a class="vs"><span class="vs-i"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span style="display:grid"><span style="font:500 14px/20px var(--font-sans)">Capacity</span><span class="vs-d">Room use</span></span></a></nav></div>
- <div class="ds-col"><div class="t-label">375px: description hidden, scrolls sideways (max 5)</div>
-  <div class="ds-phone" style="padding:var(--space-3)"><nav class="vs-bar vs-sm" aria-label="Dashboards"><a class="vs vs-on"><span class="vs-i"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span style="display:grid"><span style="font:500 14px/20px var(--font-sans)">Revenue</span><span class="vs-d"></span></span></a><a class="vs"><span class="vs-i"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0114 0M17 4.5a3.5 3.5 0 010 7M22 20a6 6 0 00-4-5.6"/></svg></span><span style="display:grid"><span style="font:500 14px/20px var(--font-sans)">Bookings</span><span class="vs-d"></span></span></a><a class="vs"><span class="vs-i"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span style="display:grid"><span style="font:500 14px/20px var(--font-sans)">Capacity</span><span class="vs-d"></span></span></a></nav></div></div>
- <div class="ds-note">The active view is marked with ink text, a hairline and a pale-blue icon chip. It is never a solid blue fill.</div>
-</div>
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { ViewSwitcher, ViewSwitcherItem } = window.Bibi;
+const icon = (d) => h("svg", { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, h("path", { d }));
+const items = () => [
+  h(ViewSwitcherItem, { key: "c", href: "#", active: true, label: "Capacity", description: "Room use", icon: icon("M4 20V10M10 20V4M16 20v-7M22 20H2") }),
+  h(ViewSwitcherItem, { key: "r", href: "#", label: "Revenue", description: "Invoiced and paid", icon: icon("M3 17l6-6 4 4 8-8") }),
+  h(ViewSwitcherItem, { key: "k", href: "#", label: "Kitchen", description: "Covers per day", icon: icon("M5 3v8a3 3 0 0 0 3 3v7M11 3v8M19 3c-2 2-3 5-3 8h3v10") }),
+];
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+  h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "Tablet and desktop: icon, label and one line"),
+    h(ViewSwitcher, { "aria-label": "Dashboards" }, ...items())),
+  h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "375px: description hidden, scrolls sideways (max 5)"),
+    h("div", { className: "ds-phone", style: { padding: "var(--space-3)" } }, h(ViewSwitcher, { "aria-label": "Dashboards" }, ...items()))),
+  h("div", { className: "ds-note" }, "The active view is marked with ink text and a pale-blue icon chip. It is never a solid blue fill.")));
+</script>

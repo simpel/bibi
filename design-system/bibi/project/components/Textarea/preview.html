@@ -1,6 +1,12 @@
 <!-- @dsCard group="Inputs" height=300 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds" style="max-width:420px">
- <div class="field"><label class="field-label">Note to the kitchen</label><textarea class="input" rows="3">Two guests need a gluten-free lunch. Coffee at 14:30.</textarea><span class="field-help">Visible on the run sheet.</span></div>
- <div class="field"><label class="field-label">Description</label><textarea class="input is-invalid" rows="3"></textarea><span class="field-error">Add a short description.</span></div>
-</div>
+<div class="ds" style="max-width:420px"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { FormField, Textarea } = window.Bibi;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+  h(FormField, { id: "note", label: "Note to the kitchen", description: "Visible on the run sheet." },
+    h(Textarea, { id: "note", rows: 3, defaultValue: "Two guests need a gluten-free lunch. Coffee at 14:30." })),
+  h(FormField, { id: "desc", label: "Description", error: "Add a short description." },
+    h(Textarea, { id: "desc", rows: 3, "aria-invalid": true, "aria-describedby": "desc-error" }))));
+</script>

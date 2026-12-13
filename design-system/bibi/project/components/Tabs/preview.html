@@ -1,15 +1,27 @@
 <!-- @dsCard group="Navigation" height=470 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<style>.tb-panel{padding:var(--space-4) 0}</style>
-<div class="ds">
- <div class="ds-col" style="max-width:640px"><div class="t-label">Line: page and record tabs (max 5)</div>
-  <div class="tabs" role="tablist"><div class="tab is-active" role="tab" aria-selected="true">Details</div><div class="tab" role="tab">Layouts</div><div class="tab" role="tab">Occupancy</div><div class="tab" role="tab">History</div></div>
-  <div class="tb-panel t-body-sm muted">Ekeby Manor, 3 rooms, 08:00–22:00.</div></div>
- <div class="ds-col"><div class="t-label">Segmented: filters and view switches</div>
-  <div class="segmented" role="tablist"><span class="is-active" role="tab" aria-selected="true">All</span><span role="tab">Mine</span><span role="tab">Unpaid</span></div></div>
- <div class="ds-col"><div class="t-label">States</div>
-  <div class="tabs" style="max-width:420px"><div class="tab">Default</div><div class="tab is-active">Selected</div><div class="tab is-focus" style="outline-offset:-2px">Focus</div><div class="tab" style="opacity:.45">Disabled</div></div></div>
- <div class="ds-col"><div class="t-label">At 375px: line tabs scroll sideways, 44px high; a segmented control fits 2 to 3 labels</div>
-  <div class="ds-phone" style="padding:0 var(--space-4)"><div class="tabs" style="gap:var(--space-5)"><div class="tab is-active" style="padding:13px 0">Details</div><div class="tab" style="padding:13px 0">Layouts</div><div class="tab" style="padding:13px 0">Occupancy</div><div class="tab" style="padding:13px 0">History</div></div>
-  <div style="padding:var(--space-3) 0 var(--space-4)"><div class="segmented" style="display:flex"><span class="is-active" style="flex:1;justify-content:center;height:36px">List</span><span style="flex:1;justify-content:center;height:36px">Floor</span></div></div></div></div>
-</div>
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { Tabs, TabsList, TabsTrigger, TabsContent } = window.Bibi;
+const line = (labels, props) => h(TabsList, { variant: "line", ...props }, labels.map((l) => h(TabsTrigger, { key: l, variant: "line", value: l }, l)));
+const pill = (labels) => h(TabsList, null, labels.map((l) => h(TabsTrigger, { key: l, value: l }, l)));
+const section = (title, ...children) => h("div", { className: "ds-col" }, h("div", { className: "t-label" }, title), ...children);
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+  section("Line: page and record tabs (max 5)",
+    h(Tabs, { defaultValue: "Details", style: { maxWidth: 640 } }, line(["Details", "Layouts", "Occupancy", "History"]),
+      h(TabsContent, { value: "Details", className: "t-body-sm muted", style: { padding: "16px 0" } }, "Main hall, 3 rooms, 08:00-22:00."))),
+  section("Segmented: filters and view switches",
+    h(Tabs, { defaultValue: "All" }, pill(["All", "Mine", "Unpaid"]))),
+  section("States",
+    h(Tabs, { defaultValue: "Selected" }, h(TabsList, { variant: "line" },
+      h(TabsTrigger, { variant: "line", value: "Default" }, "Default"),
+      h(TabsTrigger, { variant: "line", value: "Selected" }, "Selected"),
+      h(TabsTrigger, { variant: "line", value: "Disabled", disabled: true }, "Disabled")))),
+  section("At 375px: line tabs scroll sideways, 44px high; a segmented control fits 2 to 3 labels",
+    h("div", { className: "ds-phone", style: { padding: "0 var(--space-4) var(--space-4)", maxWidth: 375 } },
+      h(Tabs, { defaultValue: "Details" }, line(["Details", "Layouts", "Occupancy", "History"], { style: { width: "100%" } })),
+      h("div", { style: { paddingTop: 12 } }, h(Tabs, { defaultValue: "List" }, h(TabsList, { className: "w-full" },
+        h(TabsTrigger, { value: "List", className: "flex-1" }, "List"),
+        h(TabsTrigger, { value: "Floor", className: "flex-1" }, "Floor"))))))));
+</script>
