@@ -1,16 +1,22 @@
 <!-- @dsCard group="Data" height=420 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<style>.kf{display:flex;flex-wrap:wrap;gap:var(--space-6) var(--space-10);align-items:flex-end}.kf .fact{gap:4px}.kf dd{margin:0}.kf dt{order:2}.kfv{font:600 20px/28px var(--font-sans)}</style>
-<div class="ds">
- <div class="ds-col"><div class="t-label">Page size: facts under the title, labels under values</div>
-  <dl class="kf" style="margin:0">
-   <div class="fact"><dd class="t-figure">14</dd><dt class="t-label">Guests</dt></div>
-   <div class="fact"><dd class="kfv"><span class="t-caption" style="display:block">Fri 12 March</span>08:30–16:00</dd><dt class="t-label">Time</dt></div>
-   <div class="fact"><dd class="kfv"><a class="link" href="#">Lindqvist &amp; Co</a></dd><dt class="t-label">Customer</dt></div>
-   <div class="fact"><dd class="t-figure num">4 060 kr</dd><dt class="t-label">Total</dt></div>
-  </dl></div>
- <div class="ds-col"><div class="t-label">Small, in a card: label on top</div>
-  <div class="card" style="max-width:340px"><dl class="facts" style="margin:0"><div class="fact"><dt class="t-label">Guests</dt><dd class="kfv" style="margin:0">14</dd></div><div class="fact"><dt class="t-label">Time</dt><dd class="kfv" style="margin:0">08:30–16:00</dd></div></dl></div></div>
- <div class="ds-col"><div class="t-label">375px: 2 by 2 grid</div>
-  <div class="ds-phone" style="padding:var(--space-4)"><dl class="facts" style="margin:0"><div class="fact"><dt class="t-label">Guests</dt><dd class="t-figure" style="margin:0">14</dd></div><div class="fact"><dt class="t-label">Time</dt><dd class="kfv" style="margin:0">08:30–16:00</dd></div><div class="fact"><dt class="t-label">Customer</dt><dd class="kfv" style="margin:0"><a class="link" href="#">Lindqvist &amp; Co</a></dd></div><div class="fact"><dt class="t-label">Total</dt><dd class="t-figure num" style="margin:0;font-size:22px">4 060 kr</dd></div></dl></div></div>
-</div>
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { KeyFacts, Card } = window.Bibi;
+const facts = [
+  { label: "Guests", value: "14" },
+  { label: "Time", preheader: "Fri 12 March", value: "08:30–16:00" },
+  { label: "Customer", value: h("a", { href: "#" }, "Northwind Events"), onSelect: undefined },
+  { label: "Total", value: "4 060 kr" },
+];
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "Page size (lg): labels under values"), h(KeyFacts, { facts })),
+    h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "Small (sm), in a card: label on top"),
+      h(Card, { className: "p-4", style: { maxWidth: 380 } }, h(KeyFacts, { size: "sm", facts }))),
+    h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "375px"),
+      h("div", { className: "ds-phone", style: { padding: 16 } }, h(KeyFacts, { size: "sm", facts })))
+  )
+);
+</script>

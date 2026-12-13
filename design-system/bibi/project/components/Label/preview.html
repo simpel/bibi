@@ -1,8 +1,18 @@
-<!-- @dsCard group="Forms" height=260 -->
+<!-- @dsCard group="Forms" height=300 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds" style="max-width:420px">
- <div class="field"><label class="field-label">Company name</label><input class="input" value="Lindqvist &amp; Co"></div>
- <div class="field"><label class="field-label" style="color:var(--danger-fg)">Email</label><input class="input is-invalid" value="anna@"></div>
- <label class="ds-row" style="gap:var(--space-3);min-height:44px"><span class="check is-on"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M20 6 9 17l-5-5"/></svg></span><span class="field-label">Send a copy to the customer</span></label>
- <div class="field"><label class="field-label" style="opacity:.45">Reference (locked)</label><input class="input" disabled style="opacity:.45" value="PO 4471"></div>
-</div>
+<div class="ds" style="max-width:420px"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { Label, FormField, Input, Checkbox } = window.Bibi;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h(FormField, { id: "company", label: "Company name" }, h(Input, { id: "company", defaultValue: "Northwind Events" })),
+    h(FormField, { id: "ref", label: "Reference", required: true, description: "Shown on the invoice." }, h(Input, { id: "ref", defaultValue: "PO 4471" })),
+    h(FormField, { id: "email", label: "Email", error: "Enter a full email address" }, h(Input, { id: "email", defaultValue: "anna@", "aria-invalid": true })),
+    h("div", { className: "ds-row" }, h(Checkbox, { id: "copy", defaultChecked: true }), h(Label, { htmlFor: "copy" }, "Send a copy to the customer")),
+    h("div", { className: "ds-col", style: { gap: 6 } },
+      h(Label, { htmlFor: "locked", className: "opacity-45" }, "Reference (locked)"),
+      h(Input, { id: "locked", disabled: true, defaultValue: "PO 4471" }))
+  )
+);
+</script>

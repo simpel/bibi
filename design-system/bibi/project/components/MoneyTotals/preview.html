@@ -1,15 +1,24 @@
 <!-- @dsCard group="Data" height=470 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<style>.mt{display:grid;gap:2px;min-width:0}.mt-l{display:flex;align-items:center;gap:6px;font:400 13px/18px var(--font-sans);color:var(--fg-muted)}
-.mt-lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:var(--space-3);margin:0}.mt-lg .mt{padding:var(--space-4);border:1px solid var(--border-subtle);border-radius:var(--radius-surface)}.mt-lg dd{font:600 22px/28px var(--font-wide);font-stretch:125%}
-.mt-md{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);margin:0;align-items:flex-end}.mt-md .mt+.mt{border-left:1px solid var(--border-subtle);padding-left:var(--space-4)}.mt-md dd{font:500 14px/20px var(--font-sans)}
-.mt-sm{display:grid;gap:2px;margin:0;max-width:240px}.mt-sm .mt{display:flex;justify-content:space-between;align-items:baseline}.mt-sm dd{font:400 13px/18px var(--font-sans)}</style>
-<div class="ds">
- <div class="ds-col"><div class="t-label">lg: a page's headline tiles</div>
- <dl class="mt-lg"><div class="mt"><dt class="mt-l"><span class="sc-dot" style="background:var(--fg-subtle);width:8px;height:8px;border-radius:50%;display:inline-block"></span>Quoted</dt><dd class="num" style="margin:0">86 000 kr</dd></div><div class="mt"><dt class="mt-l"><span class="sc-dot" style="background:var(--success);width:8px;height:8px;border-radius:50%;display:inline-block"></span>Invoiced</dt><dd class="num" style="margin:0">124 800 kr</dd></div><div class="mt"><dt class="mt-l"><span class="sc-dot" style="background:var(--attention);width:8px;height:8px;border-radius:50%;display:inline-block"></span>Unpaid</dt><dd class="num" style="margin:0">26 600 kr</dd></div><div class="mt"><dt class="mt-l"><span class="sc-dot" style="background:var(--danger);width:8px;height:8px;border-radius:50%;display:inline-block"></span>Credited</dt><dd class="num" style="margin:0">-4 060 kr</dd></div></dl></div>
- <div class="ds-col"><div class="t-label">md: beside a heading or toolbar</div>
- <dl class="mt-md"><div class="mt"><dt class="mt-l"><span class="sc-dot" style="background:var(--fg-subtle);width:8px;height:8px;border-radius:50%;display:inline-block"></span>Quoted</dt><dd class="num" style="margin:0">86 000 kr</dd></div><div class="mt"><dt class="mt-l"><span class="sc-dot" style="background:var(--success);width:8px;height:8px;border-radius:50%;display:inline-block"></span>Invoiced</dt><dd class="num" style="margin:0">124 800 kr</dd></div><div class="mt"><dt class="mt-l"><span class="sc-dot" style="background:var(--attention);width:8px;height:8px;border-radius:50%;display:inline-block"></span>Unpaid</dt><dd class="num" style="margin:0">26 600 kr</dd></div></dl></div>
- <div class="ds-col"><div class="t-label">sm: a lane header</div>
- <dl class="mt-sm"><div class="mt"><dt class="mt-l"><span class="sc-dot" style="background:var(--fg-subtle);width:8px;height:8px;border-radius:50%;display:inline-block"></span>Quoted</dt><dd class="num" style="margin:0">86 000 kr</dd></div><div class="mt"><dt class="mt-l"><span class="sc-dot" style="background:var(--attention);width:8px;height:8px;border-radius:50%;display:inline-block"></span>Unpaid</dt><dd class="num" style="margin:0">26 600 kr</dd></div></dl></div>
- <div class="ds-col"><div class="t-label">375px: tiles 2-up</div><div class="ds-phone" style="padding:var(--space-3)"><dl class="mt-lg" style="grid-template-columns:1fr 1fr;gap:var(--space-2)"><div class="mt"><dt class="mt-l"><span class="sc-dot" style="background:var(--success);width:8px;height:8px;border-radius:50%;display:inline-block"></span>Invoiced</dt><dd class="num" style="margin:0">124 800 kr</dd></div><div class="mt"><dt class="mt-l"><span class="sc-dot" style="background:var(--attention);width:8px;height:8px;border-radius:50%;display:inline-block"></span>Unpaid</dt><dd class="num" style="margin:0">26 600 kr</dd></div></dl></div></div>
-</div>
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { MoneyTotals } = window.Bibi;
+const flow = { locales: "sv-SE", format: { minimumFractionDigits: 0, maximumFractionDigits: 0 }, prefix: "", suffix: " kr" };
+const items = [
+  { key: "quoted", label: "Quoted", minor: 8600000 },
+  { key: "invoiced", label: "Invoiced", minor: 12480000, tone: "positive", hint: "Excl. VAT" },
+  { key: "unpaid", label: "Unpaid", minor: 2660000, tone: "pending", hint: "Net of refunds" },
+  { key: "credited", label: "Credited", minor: -406000, tone: "negative", hint: "This month" },
+];
+const section = (label, node) => h("div", { className: "ds-col" }, h("div", { className: "t-label" }, label), node);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    section("lg: a page's headline tiles", h(MoneyTotals, { size: "lg", flow, items })),
+    section("md: beside a heading or toolbar", h(MoneyTotals, { size: "md", flow, items: items.slice(0, 3) })),
+    section("sm: a lane header", h("div", { style: { maxWidth: 240 } }, h(MoneyTotals, { size: "sm", flow, items: [items[0], items[2]] }))),
+    section("No access to a figure", h(MoneyTotals, { size: "lg", flow, items: [items[1], { key: "out", label: "Outstanding", minor: null, fallback: "No access" }] })),
+    section("375px: tiles", h("div", { className: "ds-phone", style: { padding: 12 } }, h(MoneyTotals, { size: "lg", flow, items: items.slice(1, 3) })))
+  )
+);
+</script>

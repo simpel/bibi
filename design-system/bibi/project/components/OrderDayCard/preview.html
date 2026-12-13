@@ -1,57 +1,36 @@
 <!-- @dsCard group="Domain" height=520 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds">
-<style>
-svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.odc{display:grid;gap:var(--space-3);position:relative}
-.odc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3)}
-.odc-h .ttl{font:600 16px/22px var(--font-sans)}
-.odc-act{display:flex;gap:2px}
-.ib{width:28px;height:28px;display:grid;place-items:center;border-radius:var(--radius-control);color:var(--fg-muted)}
-.ib:hover{background:var(--bg-muted);color:var(--fg)}
-.stats{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);font:400 14px/20px var(--font-sans);color:var(--fg-muted)}
-.stats span{display:inline-flex;align-items:center;gap:6px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);align-items:start}
-@media (max-width:720px){.cards{grid-template-columns:1fr}}
-</style>
-<div class="cards">
-  <div class="ds-col">
-    <div class="t-label">Collapsed, status only</div>
-    <div class="card card-interactive odc">
-      <div><div class="t-caption">Thu 12 June · day 1 of 2</div>
-        <div class="odc-h"><div><div class="ttl">Lindqvist &amp; Co</div><div class="t-caption">Annual planning day</div></div>
-        <div class="odc-act">
-          <span class="ib"><svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
-          <span class="ib"><svg class="i" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg></span>
-          <span class="ib"><svg class="i" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></span>
-        </div></div></div>
-      <div class="stats"><span class="num">08:30–16:00</span><span>14 guests</span><span class="num">4 060 kr</span></div>
-      <div class="ds-row"><span class="badge badge-outline badge-dot" style="--c:#3b6ea5">Confirmed</span></div>
-    </div>
-    <div class="t-label">Now, with an attention badge</div>
-    <div class="card card-interactive odc">
-      <div class="odc-h"><div><div class="t-caption" style="display:flex;gap:6px;align-items:center"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Now, until 16:00</div><div class="ttl">Strand AB</div></div></div>
-      <div class="stats"><span class="num">09:00–16:00</span><span>8 guests</span></div>
-      <div class="ds-row"><span class="badge badge-outline badge-dot" style="--c:#c08a2e">Enquiry</span><span class="badge badge-attention">Soft hold, expires 10 June</span></div>
-    </div>
-  </div>
-  <div class="ds-col">
-    <div class="t-label">Expanded</div>
-    <div class="card odc">
-      <div class="odc-h"><div><div class="t-caption">Tue 17 June</div><div class="ttl">Ekeby Manor</div></div>
-        <div class="odc-act"><span class="ib"><svg class="i" viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" x2="21" y1="10" y2="3"/><line x1="3" x2="10" y1="21" y2="14"/></svg></span></div></div>
-      <div class="stats"><span class="num">10:00–15:00</span><span>22 guests</span><span class="num">9 400 kr</span></div>
-      <hr class="divider">
-      <div class="facts">
-        <div class="fact"><span class="t-label">Customer</span><span>Ekeby Manor AB</span></div>
-        <div class="fact"><span class="t-label">Assignee</span><span>Sara Nilsson</span></div>
-        <div class="fact"><span class="t-label">Room</span><span>Orangeriet</span></div>
-        <div class="fact"><span class="t-label">Balance</span><span class="num">9 400 kr due</span></div>
-      </div>
-      <div class="ds-row"><span class="badge badge-outline badge-dot" style="--c:#3b6ea5">Confirmed</span><span class="badge badge-danger">2 clashes</span></div>
-      <a class="link t-body-sm">Open order</a>
-    </div>
-  </div>
-</div>
-<div class="ds-note">At most one status badge plus one attention badge. No dashed edge, ring, pulse or legend.</div>
-</div>
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { OrderDayCard, TooltipProvider } = window.Bibi;
+const booking = {
+  id: "order_1042:2026-06-12", orderId: "order_1042", name: "Annual planning day", type: "", place: "Conservatory",
+  assetId: "room-1", assetName: "Conservatory", date: "2026-06-12", start: "08:30", end: "16:00",
+  setupMinutes: 0, teardownMinutes: 0,
+  state: { name: "Confirmed", color: "var(--chart-1)", ink: "var(--primary-foreground)", hold: "hard" },
+  quantity: 1, order: "1042", reference: "1042", customer: "Northwind Events", headcount: 14,
+};
+const soft = { ...booking, id: "order_1043:2026-06-12", customer: "Strand AB", headcount: 8, start: "09:00",
+  state: { name: "Enquiry", color: "var(--chart-3)", ink: "var(--primary-foreground)", hold: "soft" } };
+const facts = [
+  { key: "assignee", label: "Assigned to", value: "Johan Ek" },
+  { key: "total", label: "Total excl. VAT", value: "4 060 kr" },
+  { key: "issues", label: "Issues", value: "1", tone: "warning" },
+];
+function Card(props) {
+  const [expanded, setExpanded] = React.useState(!!props.startOpen);
+  return h(OrderDayCard, { ...props, expanded, onToggle: () => setExpanded(!expanded) });
+}
+const col = (label, node) => h("div", { className: "ds-col" }, h("div", { className: "t-label" }, label), node);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h("div", { className: "ds-row", style: { alignItems: "flex-start", gap: 24 } },
+    h("div", { className: "ds-col", style: { width: 360 } },
+      col("Collapsed", h(Card, { booking, href: "#", date: "Thu 12 June · day 1 of 2", subtitle: "Annual planning day", facts })),
+      col("Now, with a preliminary hold", h(Card, { booking: soft, href: "#", date: "Thu 12 June", live: "Now, until 16:00", subtitle: "Soft hold, expires 10 June" })),
+      col("Blocked", h(Card, { booking: { ...booking, issues: [{ key: "clash", level: "error", label: "Room blocked by #1049" }] }, href: "#", date: "Fri 13 June" }))),
+    h("div", { className: "ds-col", style: { width: 360 } },
+      col("Expanded: adds the order's facts", h(Card, { booking, href: "#", date: "Tue 17 June", subtitle: "Annual planning day", facts, startOpen: true })),
+      col("Following and done", h(Card, { booking, href: "#", date: "Mon 9 June", surface: { following: true, done: true }, subtitle: "Annual planning day" })))))
+);
+</script>

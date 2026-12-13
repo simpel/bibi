@@ -1,48 +1,41 @@
-<!-- @dsCard group="Domain" height=620 -->
+<!-- @dsCard group="Domain" height=900 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds">
-<style>
-svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.board{display:flex;gap:var(--space-4);align-items:flex-start}
-.lane{width:260px;flex:none;background:var(--bg-subtle);border-radius:var(--radius-surface);padding:var(--space-3);display:grid;gap:var(--space-3)}
-.lane.accepting{background:var(--accent-subtle);box-shadow:inset 0 0 0 1px var(--accent)}
-.lane-h{display:flex;justify-content:space-between;align-items:center;padding:0 var(--space-1)}
-.kc{background:var(--bg);border:1px solid var(--border-subtle);border-radius:var(--radius-surface);padding:var(--space-3);display:grid;gap:6px}
-.kc .ttl{font:600 14px/20px var(--font-sans)}
-.kc .row{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);font:400 13px/18px var(--font-sans);color:var(--fg-muted)}
-.kc.task{background:transparent;border-color:var(--border-control)}
-.kc.lift{box-shadow:var(--shadow-popover);border-color:var(--border)}
-.kc.focus{outline:2px solid var(--focus);outline-offset:2px}
-</style>
-<div class="ds-col">
-  <div class="t-label">Desktop: columns, one accepting a drop</div>
-  <div class="board">
-    <div class="lane">
-      <div class="lane-h"><span class="t-subheading">Enquiry</span><span class="badge badge-neutral badge-count">2</span></div>
-      <div class="kc focus"><span class="ttl">Lindqvist &amp; Co</span><div class="row"><span>Thu 12 June · 14 guests</span><span class="num">4 060 kr</span></div><div class="ds-row"><span class="badge badge-outline badge-dot" style="--c:#6b8e5a">Enquiry</span></div></div>
-      <div class="kc"><span class="ttl">Strand AB</span><div class="row"><span>Fri 13 June · 8 guests</span><span class="num">1 880 kr</span></div><div class="ds-row"><span class="badge badge-outline badge-dot" style="--c:#6b8e5a">Enquiry</span><span class="badge badge-attention">Soft hold, expires 10 June</span></div></div>
-    </div>
-    <div class="lane accepting">
-      <div class="lane-h"><span class="t-subheading">Confirmed</span><span class="badge badge-neutral badge-count">1</span></div>
-      <div class="kc lift"><span class="ttl">Ekeby Manor</span><div class="row"><span>Tue 17 June · 22 guests</span><span class="num">9 400 kr</span></div><div class="ds-row"><span class="badge badge-outline badge-dot" style="--c:#3b6ea5">Confirmed</span><span class="badge badge-danger">2 clashes</span></div></div>
-      <div class="kc task"><div class="ds-row" style="gap:6px"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span class="ttl">Call Ekeby about parking</span></div><div class="row"><span>Mon 16 June 14:00</span></div></div>
-    </div>
-    <div class="lane">
-      <div class="lane-h"><span class="t-subheading">Paid</span><span class="badge badge-neutral badge-count">0</span></div>
-      <div class="empty" style="padding:var(--space-6) 0"><span>Nothing here yet</span></div>
-    </div>
-  </div>
-</div>
-<div class="ds-col">
-  <div class="t-label">375px: one status at a time</div>
-  <div class="ds-phone">
-    <div class="appbar"><strong class="t-subheading" style="flex:1">Pipeline</strong></div>
-    <div style="padding:var(--space-3) var(--space-4)"><div class="segmented"><span class="is-active">Enquiry 2</span><span>Confirmed 1</span><span>Paid 0</span></div></div>
-    <div style="padding:0 var(--space-4) var(--space-4);display:grid;gap:var(--space-3)">
-      <div class="kc"><span class="ttl">Lindqvist &amp; Co</span><div class="row"><span>Thu 12 June · 14 guests</span><span class="num">4 060 kr</span></div></div>
-      <div class="kc"><span class="ttl">Strand AB</span><div class="row"><span>Fri 13 June · 8 guests</span><span class="num">1 880 kr</span></div><div class="ds-row"><span class="badge badge-attention">Soft hold</span></div></div>
-    </div>
-    <div class="bottom-bar"><button class="btn btn-primary btn-touch btn-block">Create order</button></div>
-  </div>
-</div>
-</div>
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { KanbanBoard, KanbanTaskCardContent, Badge } = window.Bibi;
+const labels = {
+  dragInstructions: "Press space to lift the card, arrow keys to move it, space to drop.",
+  emptyColumn: "Nothing here yet",
+  pickedUp: (c) => "Picked up " + c,
+  movedOver: (c, col) => c + " is over " + col,
+  dropped: (c, col) => c + " dropped in " + col,
+  cancelled: (c) => "Moving " + c + " cancelled",
+};
+const columns = [
+  { id: "enquiry", title: "Enquiry" },
+  { id: "confirmed", title: "Confirmed", zones: [{ id: "confirmed", title: "Confirmed" }, { id: "locked", title: "Final count locked" }] },
+  { id: "paid", title: "Paid" },
+];
+const cards = [
+  { id: "o1", columnId: "enquiry", title: "Northwind Events", meta: "Thu 12 June · 14 guests", total: "4 060 kr", badges: [] },
+  { id: "o2", columnId: "enquiry", title: "Strand AB", meta: "Fri 13 June · 8 guests", total: "1 880 kr", badges: [["attention", "Soft hold, expires 10 June"]] },
+  { id: "o3", columnId: "confirmed", zoneId: "confirmed", title: "Harbour Hall", meta: "Tue 17 June · 22 guests", total: "9 400 kr", badges: [["danger", "2 clashes"]] },
+  { id: "t1", kind: "task", columnId: "confirmed", zoneId: "confirmed", title: "Call about parking", meta: "Harbour Hall", total: "", badges: [] },
+];
+const renderCard = (card) => card.kind === "task"
+  ? h(KanbanTaskCardContent, { typeName: card.title, customerName: card.meta, timeLabel: "Mon 16 June 14:00", assigneeName: "Sara Berg" })
+  : h("div", { className: "grid gap-1.5" },
+      h("span", { className: "text-body-sm font-semibold" }, card.title),
+      h("div", { className: "flex items-center justify-between gap-2 text-caption text-fg-muted" }, h("span", null, card.meta), h("span", { className: "tabular-nums" }, card.total)),
+      card.badges.length ? h("div", { className: "flex flex-wrap gap-1" }, card.badges.map(([tone, text]) => h(Badge, { key: text, tone }, text))) : null);
+const board = (width) => h("div", { style: { height: 380, width, overflowX: "auto" } },
+  h(KanbanBoard, { columns, cards, labels, renderCard, onMove: () => {}, onOpenCard: () => {} }));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h("div", { className: "t-label" }, "Desktop: lanes with zones, order cards and a task card (drag to move)"),
+    board("100%"),
+    h("div", { className: "t-label" }, "375px: the board scrolls sideways"),
+    h("div", { className: "ds-phone", style: { padding: 8 } }, board("100%")))
+);
+</script>
