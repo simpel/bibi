@@ -1,48 +1,36 @@
 <!-- @dsCard group="Overlays" height=560 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds">
-<style>
-svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--space-6);align-items:start}
-@media (max-width:760px){.stage{grid-template-columns:1fr}}
-.bar{height:36px;border-radius:6px;padding:0 10px;display:flex;align-items:center;gap:6px;background:var(--bg-emphasis);font:500 12.5px/1 var(--font-sans);width:240px;margin-top:var(--space-4)}
-.bar .d{width:8px;height:8px;border-radius:50%;background:#6b8e5a}
-.hc{width:340px;max-width:100%;display:grid;gap:var(--space-3);padding:var(--space-4)}
-.hc h3{font:600 15px/22px var(--font-sans)}
-.hc .row{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3)}
-.ib{width:28px;height:28px;display:grid;place-items:center;border-radius:var(--radius-control);color:var(--fg-muted)}
-.ib.on{color:var(--fg)}
-.ib.on svg{fill:currentColor}
-.ib:hover{background:var(--bg-muted)}
-.touch{width:44px;height:44px}
-</style>
-<div class="stage">
-  <div class="ds-col">
-    <div class="t-label">Desktop: hover card above a bar</div>
-    <div class="popover hc">
-      <div class="row"><div><div class="t-caption">Thu 12 June · 09:00–13:00</div><h3>Lindqvist &amp; Co <span class="muted num" style="font-weight:400">#51</span></h3></div>
-        <div class="ds-row" style="gap:0"><span class="ib on"><svg class="i" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></span><span class="ib"><svg class="i" viewBox="0 0 24 24"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m15 3h6v6"/><path d="M10 14 21 3"/></svg></span></div></div>
-      <div class="ds-row"><span class="badge badge-outline badge-dot" style="--c:#6b8e5a">Booked</span><span class="badge badge-attention">Soft hold</span></div>
-      <div class="facts" style="gap:var(--space-3) var(--space-4)">
-        <div class="fact"><span class="t-label">Room</span><span class="t-body-sm">Orangeriet</span></div>
-        <div class="fact"><span class="t-label">Guests</span><span class="t-body-sm num">14</span></div>
-        <div class="fact"><span class="t-label">Contact</span><span class="t-body-sm">Sara Nilsson</span></div>
-        <div class="fact"><span class="t-label">Value</span><span class="t-body-sm num">4 060 kr</span></div>
-      </div>
-    </div>
-    <div class="bar"><span class="d"></span>Lindqvist &amp; Co · 14 guests</div>
-  </div>
-  <div class="ds-col">
-    <div class="t-label">375px: tap opens a sheet</div>
-    <div class="ds-phone" style="height:420px;display:grid;grid-template-rows:auto 1fr auto">
-      <div class="appbar"><strong class="t-subheading" style="flex:1">Lindqvist &amp; Co #51</strong><span class="ib touch"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
-      <div style="padding:var(--space-4);display:grid;gap:var(--space-3);align-content:start">
-        <span class="t-caption">Thu 12 June · 09:00–13:00</span>
-        <div class="ds-row"><span class="badge badge-outline badge-dot" style="--c:#6b8e5a">Booked</span></div>
-        <div class="facts"><div class="fact"><span class="t-label">Room</span><span>Orangeriet</span></div><div class="fact"><span class="t-label">Guests</span><span class="num">14</span></div></div>
-      </div>
-      <div class="bottom-bar"><button class="btn btn-primary btn-touch btn-block">Open order</button></div>
-    </div>
-  </div>
-</div>
-</div>
+<div class="ds"><div id="root" class="ds-col"></div></div>
+<script>
+const h = React.createElement;
+const { CalendarHoverDetails, CursorHoverCard, Badge, TooltipProvider } = window.Bibi;
+const panel = { width: 376, maxWidth: "100%", border: "1px solid var(--border)", borderRadius: "var(--radius-surface)", background: "var(--bg)", boxShadow: "var(--shadow-popover)", padding: 14 };
+const details = (extra) => h(CalendarHoverDetails, Object.assign({
+  title: "Lindqvist & Co",
+  order: "51",
+  date: "Thu 12 June",
+  time: "09:00–13:00",
+  resource: "Orangeriet",
+  state: { name: "Booked", color: "var(--chart-1)" },
+  customer: "Lindqvist & Co",
+  href: "#",
+  warnings: ["Soft hold"],
+  extraFacts: [
+    { key: "guests", label: "Guests", value: "14" },
+    { key: "contact", label: "Contact", value: "Sara Nilsson" },
+    { key: "value", label: "Value", value: "4 060 kr" },
+  ],
+}, extra));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h(React.Fragment, null,
+    h("div", { className: "t-label" }, "Hover card content (CalendarHoverDetails)"),
+    h("div", { style: panel }, details({})),
+    h("div", { className: "t-label" }, "Hover or focus the bar to open the real CursorHoverCard"),
+    h(CursorHoverCard, { content: details({}), side: "bottom", align: "start" },
+      h("div", { tabIndex: 0, className: "ds-row", style: { gap: 6, width: 240, height: 36, padding: "0 10px", borderRadius: 6, background: "var(--bg-emphasis)", fontSize: 12.5, fontWeight: 500, cursor: "pointer" } },
+        h("span", { style: { width: 8, height: 8, borderRadius: "50%", background: "var(--chart-1)" } }), "Lindqvist & Co · 14 guests")),
+    h("div", { className: "t-label" }, "375px: tap opens the same content"),
+    h("div", { className: "ds-phone", style: { padding: "var(--space-4)" } }, details({ time: "09:00–13:00", warnings: undefined })),
+  )),
+);
+</script>

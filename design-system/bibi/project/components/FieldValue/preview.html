@@ -1,12 +1,18 @@
 <!-- @dsCard group="Data" height=260 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds">
- <div class="facts" style="max-width:440px">
-  <div class="fact"><span class="t-label">Dress code</span><span>Smart casual</span></div>
-  <div class="fact"><span class="t-label">Table height</span><span class="num">74,5 cm</span></div>
-  <div class="fact"><span class="t-label">Date</span><span class="num">12 Mar 2026</span></div>
-  <div class="fact"><span class="t-label">Needs stage</span><span>Yes</span></div>
-  <div class="fact" style="grid-column:1/-1"><span class="t-label">Diets</span><span class="ds-row" style="gap:6px"><span class="badge badge-neutral">Vegetarian</span><span class="badge badge-neutral">Gluten-free</span></span></div>
-  <div class="fact"><span class="t-label">Parking</span><span class="muted">–</span></div>
- </div>
-</div>
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { FieldValue } = window.Bibi;
+const fact = (label, el, span) => h("div", { className: "fact", style: span ? { gridColumn: "1/-1" } : undefined }, h("span", { className: "t-label" }, label), el);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "facts", style: { maxWidth: 440 } },
+    fact("Dress code", h(FieldValue, { kind: "TEXT", value: "Smart casual" })),
+    fact("Table height", h(FieldValue, { kind: "NUMBER", value: "74.5 cm" })),
+    fact("Date", h(FieldValue, { kind: "DATE", value: "12 Mar 2026" })),
+    fact("Needs stage", h(FieldValue, { kind: "BOOLEAN", value: "Yes" })),
+    fact("Diets", h(FieldValue, { kind: "MULTI_CHOICE", value: ["Vegetarian", "Gluten-free"] }), true),
+    fact("Parking", h("span", { className: "muted" }, h(FieldValue, { kind: "TEXT", value: null }))),
+  ),
+);
+</script>

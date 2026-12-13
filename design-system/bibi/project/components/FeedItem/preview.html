@@ -1,36 +1,27 @@
 <!-- @dsCard group="Domain" height=420 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds">
-<style>
-svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.fi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:start;padding:var(--space-2) var(--space-3);border-radius:var(--radius-control);font:400 14px/20px var(--font-sans)}
-.fi.hover{background:var(--bg-subtle)}
-.fi.focus{outline:2px solid var(--focus);outline-offset:2px}
-.fi.muted{color:var(--fg-muted)}
-.circ{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg-muted);color:var(--fg-muted)}
-.circ.attn{background:var(--attention-subtle);color:var(--attention-fg)}
-.circ.dang{background:var(--danger-subtle);color:var(--danger-fg)}
-.fi .t{display:flex;gap:8px;align-items:center}
-.fi .t.em{font-weight:600}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--fg);flex:none}
-.fi .m{font:400 12.5px/18px var(--font-sans);color:var(--fg-muted)}
-.x{width:28px;height:28px;display:grid;place-items:center;color:var(--fg-muted);border-radius:var(--radius-control)}
-.touch .fi{min-height:64px}.touch .x{width:44px;height:44px}
-.list{max-width:560px;display:grid;gap:2px}
-</style>
-<div class="ds-col">
-  <div class="t-label">States</div>
-  <div class="list">
-    <div class="fi hover"><span class="circ attn"><svg class="i" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg></span><div><div class="t em">Payment of 4 060 kr is overdue<span class="dot"></span></div><div class="m">Lindqvist &amp; Co · 2 h ago</div></div><span class="x"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
-    <div class="fi"><span class="circ dang"><svg class="i" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><div><div class="t em">Kitchen order has 2 clashes<span class="dot"></span></div><div class="m">Ekeby Manor · Tue 17 June</div></div><span></span></div>
-    <div class="fi focus"><span class="circ"><svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><div><div class="t">Sara commented on the order</div><div class="m">Strand AB · yesterday</div></div><span></span></div>
-    <div class="fi muted"><span class="circ" style="opacity:.7"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="t">Run sheet sent to Head of kitchen</div><div class="m">Lindqvist &amp; Co · 10 June</div></div><span></span></div>
-  </div>
-</div>
-<div class="ds-col">
-  <div class="t-label">375px</div>
-  <div class="ds-phone touch" style="padding:var(--space-2)">
-    <div class="fi"><span class="circ attn"><svg class="i" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg></span><div><div class="t em">Payment of 4 060 kr is overdue<span class="dot"></span></div><div class="m">Lindqvist &amp; Co · 2 h ago</div></div><span class="x"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
-  </div>
-</div>
-</div>
+<div class="ds"><div id="root" class="ds-col"></div></div>
+<script>
+const h = React.createElement;
+const { FeedItem } = window.Bibi;
+const icon = (d) => (props) => h("svg", Object.assign({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" }, props), h("path", { d }));
+const Alert = icon("M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z");
+const Chat = icon("M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z");
+const Send = icon("M22 2 11 13M22 2l-7 20-4-9-9-4z");
+const Cross = icon("M6 6l12 12M18 6 6 18");
+const dot = h("span", { className: "size-2 rounded-full bg-fg", "aria-label": "Unread" });
+const list = (props) => h("div", Object.assign({ className: "ds-col", style: { maxWidth: 560, gap: 2 } }, props));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(React.Fragment, null,
+    h("div", { className: "t-label" }, "States"),
+    list({}, 
+      h(FeedItem, { icon: Alert, href: "#", tone: "warning", emphasis: true, title: "Payment link for order 2041 expires tomorrow", meta: "Lindqvist & Co · Mon 16 June", marker: dot }),
+      h(FeedItem, { icon: Alert, href: "#", tone: "destructive", emphasis: true, title: "Kitchen order has 2 clashes", meta: "Ekeby Manor · Tue 17 June", marker: dot }),
+      h(FeedItem, { icon: Chat, href: "#", title: "Sara commented on the order", meta: "Strand AB · yesterday" }),
+      h(FeedItem, { icon: Send, href: "#", muted: true, title: "Run sheet sent to Head of kitchen", meta: "Lindqvist & Co · 10 June", action: h("button", { className: "size-7 text-fg-muted", "aria-label": "Dismiss" }, h(Cross, { width: 14, height: 14 })) })),
+    h("div", { className: "t-label" }, "375px"),
+    h("div", { className: "ds-phone", style: { padding: "var(--space-2)" } },
+      h(FeedItem, { icon: Alert, href: "#", tone: "warning", emphasis: true, title: "Payment link for order 2041 expires tomorrow", meta: "Lindqvist & Co · Mon 16 June", marker: dot })),
+  ),
+);
+</script>

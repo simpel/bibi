@@ -1,16 +1,46 @@
 <!-- @dsCard group="Data" height=700 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<style>.dt-bar{display:flex;gap:var(--space-3);align-items:center;padding:var(--space-3) var(--space-4)}.dt-foot{display:flex;justify-content:space-between;align-items:center;padding:var(--space-3) var(--space-4);font:400 13px/18px var(--font-sans);color:var(--fg-muted)}.th-s{display:inline-flex;gap:4px;align-items:center}</style>
 <div class="ds">
- <div class="ds-col"><div class="t-label">768 and up: table with sortable, draggable columns</div>
- <div class="card card-flush">
-  <div class="dt-bar"><div class="input-group" style="max-width:260px;flex:1"><span class="input-addon"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input class="input" placeholder="Search orders"></div><span class="ds-note" style="margin-left:auto">1 selected</span><button class="btn btn-secondary btn-sm">Send quote</button></div>
-  <table class="table"><thead><tr><th>Order</th><th>Customer</th><th><span class="th-s">Date <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></th><th class="r">Guests</th><th class="r">Total</th><th>Status</th></tr></thead>
-  <tbody><tr class=is-selected><td><a href="#">2041</a></td><td>Lindqvist &amp; Co</td><td>12 Mar</td><td class="r num">14</td><td class="r num">4 060 kr</td><td><span class="badge badge-success">Confirmed</span></td></tr><tr><td><a href="#">2040</a></td><td>Nordkvist Bygg</td><td>11 Mar</td><td class="r num">32</td><td class="r num">11 520 kr</td><td><span class="badge badge-info">Quote sent</span></td></tr><tr><td><a href="#">2038</a></td><td>Ekeby Manor Events</td><td>9 Mar</td><td class="r num">60</td><td class="r num">24 800 kr</td><td><span class="badge badge-soft-hold">Soft hold</span></td></tr><tr><td><a href="#">2036</a></td><td>Sjöberg Revision</td><td>8 Mar</td><td class="r num">8</td><td class="r num">2 240 kr</td><td><span class="badge badge-success">Paid</span></td></tr></tbody></table>
-  <div class="dt-foot"><span>1–4 of 38</span><span class="ds-row" style="gap:var(--space-2)"><button class="btn btn-secondary btn-sm" disabled>Previous</button><button class="btn btn-secondary btn-sm">Next</button></span></div>
- </div></div>
- <div class="ds-col"><div class="t-label">375px: list rows, not a table (title, one meta line, status right)</div>
+<div id="root"></div>
+ <div class="ds-col"><div class="t-label">375px design target (static imitation, not yet built): list rows, not a table (title, one meta line, status right)</div>
  <div class="ds-phone"><div style="padding:var(--space-3) var(--space-4)"><div class="input-group"><span class="input-addon"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input class="input" placeholder="Search orders"></div></div>
  <div class="list-row"><div class="main"><div class="title">Lindqvist &amp; Co</div><div class="meta">2041 · 12 Mar · 14 guests · <span class="num">4 060 kr</span></div></div><span class="badge badge-success">Confirmed</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="list-row"><div class="main"><div class="title">Nordkvist Bygg</div><div class="meta">2040 · 11 Mar · 32 guests · <span class="num">11 520 kr</span></div></div><span class="badge badge-info">Quote sent</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="list-row"><div class="main"><div class="title">Ekeby Manor Events</div><div class="meta">2038 · 9 Mar · 60 guests · <span class="num">24 800 kr</span></div></div><span class="badge badge-soft-hold">Soft hold</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>
  <div class="bottom-bar"><button class="btn btn-primary btn-touch btn-block"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create order</button></div></div></div>
 </div>
+<script>
+const h = React.createElement;
+const { DataTable, StatusBadge, statusColumn, dateColumn, numberColumn, TooltipProvider } = window.Bibi;
+const rows = [
+  { id: "2041", customer: "Lindqvist & Co", date: "12 Mar", guests: 14, total: 4060, status: { label: "Confirmed", color: "var(--chart-1)" } },
+  { id: "2040", customer: "Nordkvist Bygg", date: "11 Mar", guests: 32, total: 11520, status: { label: "Quote sent", color: "var(--chart-2)" } },
+  { id: "2038", customer: "Ekeby Manor Events", date: "9 Mar", guests: 60, total: 24800, status: { label: "Soft hold", color: "var(--chart-3)" } },
+  { id: "2036", customer: "Sjoberg Revision", date: "8 Mar", guests: 8, total: 2240, status: { label: "Paid", color: "var(--chart-4)" } },
+];
+const money = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, " ") + " kr";
+const columns = [
+  { accessorKey: "id", header: "Order" },
+  { accessorKey: "customer", header: "Customer" },
+  dateColumn({ id: "date", header: "Date", cell: (r) => r.date }),
+  numberColumn({ id: "guests", header: "Guests", getValue: (r) => r.guests, align: "right" }),
+  numberColumn({ id: "total", header: "Total", getValue: (r) => r.total, cell: (r) => money(r.total), align: "right" }),
+  statusColumn({ header: "Status", getStatus: (r) => r.status }),
+];
+const textLabels = {
+  sortAscending: "Sort ascending", sortDescending: "Sort descending", clearSort: "Clear sorting",
+  columnHelp: (c) => "About " + c, dragColumn: (c) => "Move column " + c,
+  dragInstructions: "Press space to pick up the column, arrow keys to move it, space to drop.",
+  columnPickedUp: (c) => "Picked up column " + c,
+  columnMoved: (c, p, t) => "Column " + c + " is at " + p + " of " + t,
+  columnDropped: (c, p, t) => "Dropped column " + c + " at " + p + " of " + t,
+  selectAll: "Select all rows on the page", selectRow: "Select row", selected: (n) => n + " selected",
+};
+const pagination = {
+  pageIndex: 0, pageSize: 25, pageCount: 2, totalCount: 38, onPaginationChange() {}, pageSizeOptions: [25, 50, 100],
+  labels: { rowsPerPage: "Rows per page", pageOf: (p, c) => "Page " + p + " of " + c, first: "First page", previous: "Previous page", next: "Next page", last: "Last page", total: (n) => n + " rows" },
+};
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h("div", { className: "ds-col" },
+    h("div", { className: "t-label" }, "768 and up: table with sortable, draggable columns, selection and pagination"),
+    h(DataTable, { columns, data: rows, getRowId: (r) => r.id, selectable: true, pagination, textLabels, emptyText: "No orders yet", bulkActions: (sel) => null }))),
+);
+</script>

@@ -1,6 +1,15 @@
 <!-- @dsCard group="Forms" height=260 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds" style="max-width:420px">
- <div class="ds-note">Marked for removal: shown for reference only.</div>
- <div class="field"><label class="field-label">Company name <span class="muted" style="font-weight:400">(required)</span></label><input class="input is-invalid" value=""><span class="field-help">As it appears on the invoice.</span><span class="field-error" role="alert">Enter a company name.</span></div>
-</div>
+<div class="ds" style="max-width:420px"><div id="root" class="ds-col" style="gap:var(--space-5)"></div></div>
+<script>
+const h = React.createElement;
+const { FormField, Input } = window.Bibi;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(React.Fragment, null,
+    h(FormField, { id: "name", label: "Company name", description: "As it appears on the invoice." },
+      h(Input, { id: "name", defaultValue: "Lindqvist & Co" })),
+    h(FormField, { id: "company", label: "Company name", required: true, description: "As it appears on the invoice.", error: "Enter a company name." },
+      h(Input, { id: "company", "aria-invalid": true, "aria-describedby": "company-description company-error" })),
+  ),
+);
+</script>

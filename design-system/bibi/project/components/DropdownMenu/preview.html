@@ -1,13 +1,18 @@
 <!-- @dsCard group="Overlays" height=430 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<div class="ds"><div class="ds-row" style="align-items:flex-start;gap:var(--space-8)">
- <div style="position:relative;height:300px;width:240px"><button class="btn btn-secondary btn-icon" aria-label="More"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
-  <div class="popover" style="position:absolute;top:44px;left:0;width:220px">
-   <div class="t-label" style="padding:6px 12px">Order</div>
-   <div class="menu-item"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 20h4L19 9l-4-4L4 16z"/></svg> Edit</div><div class="menu-item is-active"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg> Copy payment link</div>
-   <div class="menu-item"><span style="width:16px"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M20 6 9 17l-5-5"/></svg></span> Show cancelled</div>
-   <div class="menu-sep"></div>
-   <div class="menu-item" style="color:var(--danger-fg)"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14V8M10 12h4"/></svg> Archive</div></div></div>
- <div class="ds-phone" style="height:300px;display:flex;align-items:flex-end"><div class="sheet" style="width:100%;padding:var(--space-3)">
-  <div class="menu-item" style="height:44px"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 20h4L19 9l-4-4L4 16z"/></svg> Edit</div><div class="menu-item" style="height:44px"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg> Copy payment link</div><div class="menu-item" style="height:44px;color:var(--danger-fg)"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14V8M10 12h4"/></svg> Archive</div><div class="menu-sep"></div><div class="menu-item" style="height:44px;justify-content:center">Cancel</div></div></div>
-</div></div>
+<div class="ds"><div id="root" style="min-height:260px"></div></div>
+<script>
+const h = React.createElement;
+const { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuCheckboxItem, DropdownMenuSeparator, Button } = window.Bibi;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(DropdownMenu, { defaultOpen: true, modal: false },
+    h(DropdownMenuTrigger, { asChild: true }, h(Button, { variant: "secondary", size: "icon", "aria-label": "More", tooltip: false }, "⋯")),
+    h(DropdownMenuContent, { align: "start", className: "w-56" },
+      h(DropdownMenuLabel, null, "Order"),
+      h(DropdownMenuItem, null, "Edit"),
+      h(DropdownMenuItem, null, "Copy payment link"),
+      h(DropdownMenuCheckboxItem, { checked: true }, "Show cancelled"),
+      h(DropdownMenuSeparator),
+      h(DropdownMenuItem, { destructive: true }, "Archive"))),
+);
+</script>
