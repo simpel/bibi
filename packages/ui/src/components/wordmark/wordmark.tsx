@@ -2,26 +2,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "../../lib/cn";
 
-export const wordmarkVariants = cva(
-  "inline-block shrink-0 fill-current text-foreground select-none",
-  {
-    variants: {
-      size: {
-        xs: "h-5 w-auto",
-        sm: "h-6 w-auto",
-        md: "h-8 w-auto",
-        lg: "h-10 w-auto",
-        xl: "h-12 w-auto",
-        "2xl": "h-16 w-auto",
-        "3xl": "h-20 w-auto",
-        custom: "",
-      },
-    },
-    defaultVariants: {
-      size: "md",
+export const wordmarkVariants = cva("inline-block shrink-0 fill-current text-fg select-none", {
+  variants: {
+    size: {
+      xs: "h-5 w-auto",
+      sm: "h-6 w-auto",
+      md: "h-8 w-auto",
+      lg: "h-10 w-auto",
+      xl: "h-12 w-auto",
+      "2xl": "h-16 w-auto",
+      "3xl": "h-20 w-auto",
+      custom: "",
     },
   },
-);
+  defaultVariants: {
+    size: "md",
+  },
+});
 
 export type WordmarkPresetSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
 

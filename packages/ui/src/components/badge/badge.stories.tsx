@@ -6,11 +6,8 @@ const meta = {
   component: Badge,
   args: { children: "Option" },
   argTypes: {
-    variant: {
-      control: "select",
-      options: ["default", "secondary", "outline", "destructive", "success", "warning"],
-    },
-    hue: { control: "select", options: ["none", 1, 2, 3, 4, 5] },
+    tone: { control: "select", options: ["neutral", "info", "success", "attention", "danger"] },
+    emphasis: { control: "select", options: ["subtle", "solid", "outline"] },
   },
 } satisfies Meta<typeof Badge>;
 
@@ -18,20 +15,33 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Success: Story = { args: { variant: "success", children: "Confirmed" } };
-export const Warning: Story = { args: { variant: "warning", children: "Expires soon" } };
-export const Destructive: Story = { args: { variant: "destructive", children: "Avbokad" } };
-export const Outline: Story = { args: { variant: "outline" } };
 
-/** Category colors, e.g. one per item type. */
-export const Hues: Story = {
+/** Every tone at every emphasis. Subtle is the default. */
+export const Matrix: Story = {
   render: () => (
-    <div className="flex flex-wrap gap-2">
-      {(["Meal", "Drink", "Conference room", "Dish", "Activity"] as const).map((name, index) => (
-        <Badge key={name} hue={((index % 5) + 1) as 1 | 2 | 3 | 4 | 5}>
-          {name}
-        </Badge>
+    <div className="grid gap-3">
+      {(["subtle", "solid", "outline"] as const).map((emphasis) => (
+        <div key={emphasis} className="flex flex-wrap items-center gap-2">
+          {(["neutral", "info", "success", "attention", "danger"] as const).map((tone) => (
+            <Badge key={tone} tone={tone} emphasis={emphasis}>
+              {tone}
+            </Badge>
+          ))}
+        </div>
       ))}
     </div>
   ),
 };
+
+/** An organisation status: outline badge, the organisation's colour only in the dot. */
+export const OrganisationColour: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-2">
+      <Badge dot="var(--chart-1)">Tentative</Badge>
+      <Badge dot="var(--chart-2)">Confirmed</Badge>
+      <Badge dot="var(--chart-4)">Invoiced</Badge>
+    </div>
+  ),
+};
+
+export const Count: Story = { args: { tone: "danger", emphasis: "solid", children: "12" } };

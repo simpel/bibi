@@ -13,7 +13,7 @@ export function Spinner({ label, className, ...props }: SpinnerProps) {
     <Loader2Icon
       role="status"
       aria-label={label}
-      className={cn("size-4 animate-spin", className)}
+      className={cn("size-4 animate-spin motion-reduce:animate-none", className)}
       {...props}
     />
   );

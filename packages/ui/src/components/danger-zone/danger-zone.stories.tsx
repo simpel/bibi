@@ -19,7 +19,7 @@ export const Default: Story = {
         title="Archive task"
         description="Site visit is removed from the calendar, the lists and My work."
         action={
-          <Button variant="outline" className="text-destructive">
+          <Button variant="outline" className="border-danger text-danger-fg">
             <ArchiveIcon aria-hidden />
             Archive task
           </Button>
@@ -29,7 +29,7 @@ export const Default: Story = {
         title="Delete task"
         description="Removes it for good. This cannot be undone."
         action={
-          <Button variant="destructive">
+          <Button variant="outline" className="border-danger text-danger-fg">
             <Trash2Icon aria-hidden />
             Delete task
           </Button>

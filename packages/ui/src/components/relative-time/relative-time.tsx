@@ -27,7 +27,7 @@ export function RelativeTime({ dateTime, label, exact, className, ...props }: Re
           data-slot="relative-time"
           onClick={() => setOpen(true)}
           className={cn(
-            "cursor-default rounded-sm underline decoration-dotted underline-offset-2 focus-visible:outline-2 focus-visible:outline-ring",
+            "cursor-default rounded-sm tabular-nums underline decoration-fg-subtle decoration-dotted underline-offset-2 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
             className,
           )}
         >
