@@ -57,7 +57,7 @@ export function MoneyTotalFigure({ item, flow, size, divided, memoryKey }: Money
         {item.minor === null ? item.fallback : <MoneyNumberFlow value={shown / 100} flow={flow} />}
       </dd>
       {item.hint && size === "lg" ? (
-        <dd className="text-xs text-muted-foreground">{item.hint}</dd>
+        <dd className="text-caption text-fg-muted">{item.hint}</dd>
       ) : null}
     </Root>
   );

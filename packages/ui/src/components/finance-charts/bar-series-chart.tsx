@@ -74,7 +74,7 @@ export function BarSeriesChart({
     <div data-slot="bar-series-chart" className={barSeriesChartVariants({ table })}>
       <ChartContainer label={label} style={style}>
         <BarChart data={toChartData({ rows })} layout={horizontal ? "vertical" : "horizontal"}>
-          <CartesianGrid vertical={horizontal} horizontal={!horizontal} />
+          <CartesianGrid strokeDasharray="0" vertical={horizontal} horizontal={!horizontal} />
           {ChartAxes({ horizontal, ...(domain ? { domain } : {}) })}
           <ChartTooltip content={(props) => <ChartTooltipBody {...props} series={series} />} />
           {seriesBars({ series, stacked })}

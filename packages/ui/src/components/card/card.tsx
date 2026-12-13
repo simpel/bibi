@@ -7,7 +7,10 @@ export function Card({ className, ...props }: CardProps) {
   return (
     <div
       data-slot="card"
-      className={cn("rounded-xl border bg-card text-card-foreground shadow-sm", className)}
+      className={cn(
+        "[--card-pad:1rem] rounded-xl border border-border-subtle bg-card text-card-foreground md:[--card-pad:1.25rem]",
+        className,
+      )}
       {...props}
     />
   );
@@ -22,7 +25,7 @@ export function CardHeader({ className, ...props }: CardProps) {
     <div
       data-slot="card-header"
       className={cn(
-        "grid auto-rows-min items-start gap-1.5 p-6 has-data-[slot=card-action]:grid-cols-[1fr_auto]",
+        "grid auto-rows-min items-start gap-1.5 p-(--card-pad) has-data-[slot=card-action]:grid-cols-[1fr_auto]",
         className,
       )}
       {...props}
@@ -46,34 +49,30 @@ export function CardAction({ className, ...props }: CardProps) {
 }
 
 export function CardTitle({ className, ...props }: ComponentProps<"h3">) {
-  return (
-    <h3
-      data-slot="card-title"
-      className={cn("font-serif text-xl leading-none tracking-tight", className)}
-      {...props}
-    />
-  );
+  return <h3 data-slot="card-title" className={cn("text-heading text-fg", className)} {...props} />;
 }
 
 export function CardDescription({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       data-slot="card-description"
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-body-sm text-fg-muted", className)}
       {...props}
     />
   );
 }
 
 export function CardContent({ className, ...props }: CardProps) {
-  return <div data-slot="card-content" className={cn("p-6 pt-0", className)} {...props} />;
+  return (
+    <div data-slot="card-content" className={cn("p-(--card-pad) pt-0", className)} {...props} />
+  );
 }
 
 export function CardFooter({ className, ...props }: CardProps) {
   return (
     <div
       data-slot="card-footer"
-      className={cn("flex items-center p-6 pt-0", className)}
+      className={cn("flex items-center p-(--card-pad) pt-0", className)}
       {...props}
     />
   );

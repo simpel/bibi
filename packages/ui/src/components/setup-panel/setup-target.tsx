@@ -5,13 +5,13 @@ import { Card } from "../card/card";
 import { Popover, PopoverContent, PopoverTrigger } from "../popover/popover";
 import { isSameTarget, type SetupTarget, useSetupSelection } from "./setup-selection";
 
-export const setupTargetVariants = cva("shadow-none transition-shadow", {
+export const setupTargetVariants = cva("transition-colors", {
   variants: {
     interactive: {
-      true: "cursor-pointer hover:border-primary/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
+      true: "cursor-pointer hover:border-border hover:bg-subtle has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
       false: "",
     },
-    selected: { true: "border-primary ring-2 ring-primary", false: "" },
+    selected: { true: "border-primary bg-accent-subtle", false: "" },
   },
   defaultVariants: { interactive: false, selected: false },
 });

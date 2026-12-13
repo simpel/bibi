@@ -26,14 +26,14 @@ function PriceBody({ amount, unit, vat, vatLabel, isPlain }: PriceBodyProps) {
         <span
           className={
             isPlain
-              ? "font-sans text-base font-semibold tracking-tight text-foreground tabular-nums"
-              : "font-sans text-2xl font-semibold tracking-tight text-foreground tabular-nums sm:text-3xl"
+              ? "font-wide text-body font-semibold text-fg tabular-nums"
+              : "font-wide text-figure text-fg tabular-nums"
           }
         >
           {amount}
         </span>
         {unit ? (
-          <span className="font-sans text-xs font-normal text-muted-foreground sm:text-sm">
+          <span className="font-sans text-caption font-normal text-fg-muted sm:text-body-sm">
             {unit}
           </span>
         ) : null}
@@ -41,7 +41,7 @@ function PriceBody({ amount, unit, vat, vatLabel, isPlain }: PriceBodyProps) {
 
       {vat ? (
         <div className="flex items-center gap-1.5 pt-0.5">
-          <span className="inline-flex items-center rounded-sm border border-border/50 bg-muted/40 px-1.5 py-0.5 font-sans text-[11px] font-normal text-muted-foreground">
+          <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 font-sans text-caption font-normal text-fg-muted">
             {vatLabel ? `${vatLabel}: ${vat}` : `VAT: ${vat}`}
           </span>
         </div>

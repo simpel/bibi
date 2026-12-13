@@ -1,4 +1,3 @@
-import { useId } from "react";
 import { cn } from "../../lib/cn";
 import type { StatPoint } from "./stat-card";
 import { statCardLineVariants } from "./stat-card-variants";
@@ -9,7 +8,8 @@ const HEIGHT = 40;
 
 export type StatCardLineProps = {
   series: readonly StatPoint[];
-  tone: "primary" | "good" | "bad" | "neutral";
+  /** @deprecated The line is always the primary colour; kept for callers. */
+  tone?: "primary" | "good" | "bad" | "neutral";
   /** The hovered point, or `null`. */
   activeIndex: number | null;
 };
@@ -26,68 +26,52 @@ function StatCardHover({ point, active }: StatCardHoverProps) {
   return (
     <>
       <span
-        className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-current ring-2 ring-card"
+        className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary ring-2 ring-card"
         style={position}
       />
       <span
         data-slot="stat-card-tooltip"
         className={cn(
-          "absolute z-20 mb-2 grid -translate-y-full gap-0.5 whitespace-nowrap rounded-md border bg-popover px-2 py-1 text-xs text-popover-foreground shadow-md",
+          "absolute z-20 mb-2 grid -translate-y-full gap-0.5 whitespace-nowrap rounded-md border bg-popover px-2 py-1 text-caption text-popover-foreground shadow-popover",
           tooltipShift({ ratio: point.x / WIDTH }),
         )}
         style={position}
       >
-        <span className="text-muted-foreground">{active.label}</span>
+        <span className="text-fg-muted">{active.label}</span>
         <span className="font-medium">{active.text}</span>
       </span>
     </>
   );
 }
 
-/** The fill under the line: the line's colour fading to nothing. */
-function StatLineGradient({ id }: { id: string }) {
-  return (
-    <defs>
-      <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="currentColor" stopOpacity="0.28" />
-        <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-      </linearGradient>
-    </defs>
-  );
-}
-
-/** The trend line with a gradient under it. Decorative: the data is in the sr-only list. */
-export function StatCardLine({ series, tone }: Omit<StatCardLineProps, "activeIndex">) {
-  const gradientId = useId();
-  const { line, area } = statLinePath({
+/** The trend line: a plain stroke, no fill. Decorative: the data is in the sr-only list. */
+export function StatCardLine({ series }: Omit<StatCardLineProps, "activeIndex">) {
+  const { line } = statLinePath({
     values: series.map((point) => point.value),
     width: WIDTH,
     height: HEIGHT,
     padY: 6,
   });
   return (
-    <div data-slot="stat-card-line" aria-hidden className={statCardLineVariants({ tone })}>
+    <div
+      data-slot="stat-card-line"
+      aria-hidden
+      className={statCardLineVariants({ tone: "primary" })}
+    >
       <svg
         aria-hidden
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         preserveAspectRatio="none"
         className="size-full overflow-visible"
       >
-        <StatLineGradient id={gradientId} />
-        <path
-          d={area}
-          fill={`url(#${gradientId})`}
-          className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700"
-        />
         <path
           d={line}
           fill="none"
-          stroke="currentColor"
           strokeWidth="1.5"
           vectorEffect="non-scaling-stroke"
           pathLength={1}
           strokeDasharray={1}
-          className="motion-safe:animate-[stat-line-draw_700ms_ease-out]"
+          className="stroke-primary motion-safe:animate-[stat-line-draw_700ms_ease-out]"
         />
       </svg>
     </div>

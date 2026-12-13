@@ -26,8 +26,8 @@ export type SetupPanelProps = {
 function EmptyState({ text }: { text: string }) {
   return (
     <div className="flex h-full items-center justify-center p-8">
-      <Card className="max-w-sm border-dashed">
-        <CardContent className="p-6 text-center text-sm text-muted-foreground">{text}</CardContent>
+      <Card className="max-w-sm">
+        <CardContent className="p-6 text-center text-body-sm text-fg-muted">{text}</CardContent>
       </Card>
     </div>
   );
@@ -36,10 +36,7 @@ function EmptyState({ text }: { text: string }) {
 function SellSection({ itemTypes, label }: { itemTypes: string[]; label: string }) {
   return (
     <section aria-labelledby="setup-sell" className="flex flex-col gap-3">
-      <h2
-        id="setup-sell"
-        className="font-serif text-2xl font-normal tracking-tight text-black dark:text-white"
-      >
+      <h2 id="setup-sell" className="text-heading text-fg">
         {label}
       </h2>
       <ul className="grid gap-3 sm:grid-cols-2">
@@ -47,7 +44,7 @@ function SellSection({ itemTypes, label }: { itemTypes: string[]; label: string 
           <li key={name}>
             <SetupTargetCard
               target={{ kind: "itemType", name }}
-              className="text-sm"
+              className="text-body-sm"
               contentClassName="px-4 py-3"
             >
               {name}
@@ -63,10 +60,7 @@ function PathSection({ statuses, label }: { statuses: PathStatus[]; label: strin
   const readOnly = useSetupSelection() === null;
   return (
     <section aria-labelledby="setup-path" className="flex flex-col gap-3">
-      <h2
-        id="setup-path"
-        className="font-serif text-2xl font-normal tracking-tight text-black dark:text-white"
-      >
+      <h2 id="setup-path" className="text-heading text-fg">
         {label}
       </h2>
       <StatusPath statuses={statuses} label={label} />
@@ -90,9 +84,9 @@ export function SetupPanel({ itemTypes, statuses, labels, selection }: SetupPane
         <SellSection itemTypes={itemTypes} label={labels.sell} />
         <PathSection statuses={statuses} label={labels.path} />
         {selection && labels.hint ? (
-          <p className="-mt-4 text-sm text-muted-foreground">{labels.hint}</p>
+          <p className="-mt-4 text-body-sm text-fg-muted">{labels.hint}</p>
         ) : null}
-        <footer className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        <footer className="flex flex-wrap items-center gap-2 text-body-sm text-fg-muted">
           <span>{labels.note}</span>
           <Badge variant="outline">{labels.unsaved}</Badge>
         </footer>

@@ -26,10 +26,8 @@ export function CompactCardHeader({
   return (
     <div data-slot="compact-card-header" className={cn("relative min-h-7 min-w-0", className)}>
       <div className={cn("min-w-0", actions && actionsInset)}>
-        <p className="truncate font-semibold text-foreground text-xs leading-snug">{title}</p>
-        {subtitle ? (
-          <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{subtitle}</p>
-        ) : null}
+        <p className="truncate text-body-sm font-semibold text-fg">{title}</p>
+        {subtitle ? <p className="mt-0.5 truncate text-caption text-fg-muted">{subtitle}</p> : null}
       </div>
       {actions ? (
         <div className="absolute top-0 right-0 flex items-center gap-1">{actions}</div>

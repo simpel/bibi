@@ -32,7 +32,7 @@ export function DataTableSortButton<TData>({
       type="button"
       aria-label={`${title}, ${next.label}`}
       onClick={next.run}
-      className="-mx-1 flex items-center gap-1 rounded-sm px-1 py-0.5 font-medium outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+      className="-mx-1 flex items-center gap-1 rounded-sm px-1 py-0.5 outline-none hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
       {children}
       <Icon className={cn("size-3.5 shrink-0", sorted === false && "opacity-40")} aria-hidden />

@@ -19,17 +19,19 @@ export const moneyTotalVariants = cva("flex min-w-0 flex-col", {
     size: {
       sm: "flex-row items-baseline justify-between gap-2",
       md: "gap-0.5",
-      lg: "gap-1 p-4 shadow-none",
+      lg: "gap-1 p-4 md:p-5",
     },
     /** A rule before every figure but the first, at `md` only: `sm` rows and `lg` tiles stand apart. */
     divided: { true: "", false: "" },
   },
-  compoundVariants: [{ size: "md", divided: true, className: "border-l pl-4" }],
+  compoundVariants: [
+    { size: "md", divided: true, className: "border-l border-border-subtle pl-4" },
+  ],
   defaultVariants: { size: "md", divided: false },
 });
 
 export const moneyTotalLabelVariants = cva(
-  "flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground",
+  "flex min-w-0 items-center gap-1.5 font-wide text-label text-fg-muted uppercase",
   {
     variants: { size: { sm: "", md: "", lg: "" } },
     defaultVariants: { size: "md" },
@@ -40,10 +42,10 @@ export const moneyTotalLabelVariants = cva(
 export const moneyTotalDotVariants = cva("size-2 shrink-0 rounded-full", {
   variants: {
     tone: {
-      neutral: "bg-muted-foreground/50",
+      neutral: "bg-fg-subtle",
       positive: "bg-success",
-      pending: "bg-warning",
-      negative: "bg-destructive",
+      pending: "bg-attention",
+      negative: "bg-danger",
     },
   },
   defaultVariants: { tone: "neutral" },
@@ -52,16 +54,16 @@ export const moneyTotalDotVariants = cva("size-2 shrink-0 rounded-full", {
 export const moneyTotalAmountVariants = cva("whitespace-nowrap tabular-nums", {
   variants: {
     size: {
-      sm: "font-sans text-xs",
-      md: "font-sans text-sm font-medium",
-      lg: "font-serif text-2xl font-light tracking-tight",
+      sm: "font-sans text-caption",
+      md: "font-sans text-body-sm font-medium",
+      lg: "font-wide text-figure",
     },
     /** Amber is too light for text, so a pending amount is muted and its dot carries the colour. */
     tone: {
-      neutral: "text-foreground",
-      positive: "text-success",
-      pending: "text-muted-foreground",
-      negative: "text-destructive",
+      neutral: "text-fg",
+      positive: "text-success-fg",
+      pending: "text-fg-muted",
+      negative: "text-danger-fg",
     },
   },
   defaultVariants: { size: "md", tone: "neutral" },

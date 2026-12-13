@@ -30,9 +30,7 @@ function FinancialAdjustments({ setAmount }: FinancialAdjustmentsProps) {
   ];
   return (
     <div className="flex flex-col gap-2 border-t pt-4">
-      <span className="text-xs text-muted-foreground">
-        Justera belopp (Number Flow transition):
-      </span>
+      <span className="text-caption text-fg-muted">Justera belopp (Number Flow transition):</span>
       <div className="flex flex-wrap items-center gap-2">
         {actions.map(({ label, apply }) => (
           <button
