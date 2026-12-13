@@ -12,6 +12,9 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
 } from "@bibi/ui";
 import { EllipsisIcon, PlusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -33,7 +36,8 @@ const MAIN_KEYS: readonly string[] = ["customer", "runSheet", "task", "reservati
 /**
  * The top bar's primary action: Create order (ADR 0081), joined to a ⋯ menu with everything
  * else the member may create (the `/new` hub's items: task, customer, item…). Icon only below
- * `sm`, so the breadcrumb keeps its room. Without `order:write` only the menu shows.
+ * `sm`, so the breadcrumb keeps its room; both halves are touch targets (44px) on phones.
+ * Without `order:write` only the menu shows.
  */
 export function HeaderCreateOrderButton({ access }: HeaderCreateOrderButtonProps) {
   const t = useTranslations("nav");
@@ -46,7 +50,7 @@ export function HeaderCreateOrderButton({ access }: HeaderCreateOrderButtonProps
   return (
     <ButtonGroup>
       {canOrder ? (
-        <Button asChild size="sm" className="max-sm:size-8 max-sm:p-0">
+        <Button asChild size="sm" className="max-sm:w-touch max-sm:px-0">
           <Link href={ROUTES.orderNew} aria-label={t("newOrder")}>
             <PlusIcon />
             <span className="max-sm:hidden">{t("newOrder")}</span>
@@ -78,16 +82,22 @@ function CreateMoreMenu({ items, primary }: CreateMoreMenuProps) {
   ).filter((inGroup) => inGroup.length > 0);
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          size="sm"
-          variant={primary ? "default" : "outline"}
-          className="size-8 p-0"
-          aria-label={t("moreToCreate")}
-        >
-          <EllipsisIcon />
-        </Button>
-      </DropdownMenuTrigger>
+      {/* The tooltip wraps the menu trigger (not the other way round), so both keep their props. */}
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DropdownMenuTrigger asChild>
+            <Button
+              size="icon-sm"
+              variant={primary ? "primary" : "secondary"}
+              aria-label={t("moreToCreate")}
+              tooltip={false}
+            >
+              <EllipsisIcon />
+            </Button>
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent>{t("moreToCreate")}</TooltipContent>
+      </Tooltip>
       <DropdownMenuContent align="end" className="min-w-52">
         <DropdownMenuLabel>{hub("title")}</DropdownMenuLabel>
         <CreateMenuItems items={main} />
