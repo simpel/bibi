@@ -9,6 +9,7 @@ import {
   type Room,
   rooms,
   textLabels,
+  zonedColumns,
 } from "./data-table-story-data";
 
 const meta = { title: "Components/DataTable", component: DataTable } satisfies Meta<
@@ -123,5 +124,48 @@ export const RowClassName: Story = {
       emptyText="No rooms"
       textLabels={textLabels}
     />
+  ),
+};
+
+function PhoneRowsDemo() {
+  const [opened, setOpened] = useState("");
+  return (
+    <div className="flex max-w-sm flex-col gap-2">
+      <DataTable
+        layout="rows"
+        columns={zonedColumns}
+        data={rooms.slice(0, 8)}
+        getRowId={(row: Room) => row.id}
+        selectable
+        onRowClick={(row) => setOpened(row.name)}
+        bulkActions={(rows) => <Button size="sm">Archive {rows.length}</Button>}
+        emptyText="No rooms"
+        textLabels={textLabels}
+      />
+      <p className="text-sm text-muted-foreground">Opened: {opened || "none"}</p>
+    </div>
+  );
+}
+
+/**
+ * Below 768px every table stacks its rows by column zone: the primary column as the title, status,
+ * the first date and the first number on one line, relations muted, row actions in ⋯ and a sort
+ * control in place of the header. `layout="rows"` forces it here; `layout="table"` opts out.
+ */
+export const PhoneRows: Story = { args, render: () => <PhoneRowsDemo /> };
+
+/** Phone rows with no data: the empty text, the sort control stays. */
+export const PhoneRowsEmpty: Story = {
+  args,
+  render: () => (
+    <div className="max-w-sm">
+      <DataTable
+        layout="rows"
+        columns={zonedColumns}
+        data={[]}
+        emptyText="No rooms"
+        textLabels={textLabels}
+      />
+    </div>
   ),
 };

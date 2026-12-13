@@ -29,6 +29,7 @@
       "selectAll": "Select all rows on the page",
       "selectRow": "Select row",
       "selected": "{count} selected",
+      "sortBy": "Sort by",
       "orderSaved": "Column order saved",
       "rowsPerPage": "Rows per page",
       "pageOf": "Page {page} of {pageCount}",

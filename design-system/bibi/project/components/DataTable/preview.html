@@ -2,14 +2,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
 <div class="ds">
 <div id="root"></div>
- <div class="ds-col"><div class="t-label">375px design target (static imitation, not yet built): list rows, not a table (title, one meta line, status right)</div>
+ <div class="ds-col"><div class="t-label">375px: the same DataTable stacks its rows (layout="rows" here; responsive below 768px): title, status, date and number, relations muted, actions in ⋯</div>
  <div class="ds-phone"><div style="padding:var(--space-3) var(--space-4)"><div class="input-group"><span class="input-addon"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input class="input" placeholder="Search orders"></div></div>
- <div class="list-row"><div class="main"><div class="title">Lindqvist &amp; Co</div><div class="meta">2041 · 12 Mar · 14 guests · <span class="num">4 060 kr</span></div></div><span class="badge badge-success">Confirmed</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="list-row"><div class="main"><div class="title">Nordkvist Bygg</div><div class="meta">2040 · 11 Mar · 32 guests · <span class="num">11 520 kr</span></div></div><span class="badge badge-info">Quote sent</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="list-row"><div class="main"><div class="title">Ekeby Manor Events</div><div class="meta">2038 · 9 Mar · 60 guests · <span class="num">24 800 kr</span></div></div><span class="badge badge-soft-hold">Soft hold</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>
+ <div id="phone-root"></div>
  <div class="bottom-bar"><button class="btn btn-primary btn-touch btn-block"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create order</button></div></div></div>
 </div>
 <script>
 const h = React.createElement;
-const { DataTable, StatusBadge, statusColumn, dateColumn, numberColumn, TooltipProvider } = window.Bibi;
+const { DataTable, StatusBadge, statusColumn, dateColumn, numberColumn, createTableColumns, TooltipProvider } = window.Bibi;
 const rows = [
   { id: "2041", customer: "Lindqvist & Co", date: "12 Mar", guests: 14, total: 4060, status: { label: "Confirmed", color: "var(--chart-1)" } },
   { id: "2040", customer: "Nordkvist Bygg", date: "11 Mar", guests: 32, total: 11520, status: { label: "Quote sent", color: "var(--chart-2)" } },
@@ -25,6 +25,13 @@ const columns = [
   numberColumn({ id: "total", header: "Total", getValue: (r) => r.total, cell: (r) => money(r.total), align: "right" }),
   statusColumn({ header: "Status", getStatus: (r) => r.status }),
 ];
+const zoned = createTableColumns({
+  primary: [{ accessorKey: "customer", header: "Customer" }],
+  relations: [{ accessorKey: "id", header: "Order" }],
+  status: [statusColumn({ header: "Status", getStatus: (r) => r.status })],
+  dates: [dateColumn({ id: "date", header: "Date", cell: (r) => r.date })],
+  numbers: [numberColumn({ id: "guests", header: "Guests", getValue: (r) => r.guests, align: "right" })],
+});
 const textLabels = {
   sortAscending: "Sort ascending", sortDescending: "Sort descending", clearSort: "Clear sorting",
   columnHelp: (c) => "About " + c, dragColumn: (c) => "Move column " + c,
@@ -32,7 +39,7 @@ const textLabels = {
   columnPickedUp: (c) => "Picked up column " + c,
   columnMoved: (c, p, t) => "Column " + c + " is at " + p + " of " + t,
   columnDropped: (c, p, t) => "Dropped column " + c + " at " + p + " of " + t,
-  selectAll: "Select all rows on the page", selectRow: "Select row", selected: (n) => n + " selected",
+  selectAll: "Select all rows on the page", selectRow: "Select row", selected: (n) => n + " selected", sortBy: "Sort by",
 };
 const pagination = {
   pageIndex: 0, pageSize: 25, pageCount: 2, totalCount: 38, onPaginationChange() {}, pageSizeOptions: [25, 50, 100],
@@ -42,5 +49,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   h(TooltipProvider, null, h("div", { className: "ds-col" },
     h("div", { className: "t-label" }, "768 and up: table with sortable, draggable columns, selection and pagination"),
     h(DataTable, { columns, data: rows, getRowId: (r) => r.id, selectable: true, pagination, textLabels, emptyText: "No orders yet", bulkActions: (sel) => null }))),
+);
+ReactDOM.createRoot(document.getElementById("phone-root")).render(
+  h(TooltipProvider, null,
+    h(DataTable, { layout: "rows", columns: zoned, data: rows, getRowId: (r) => r.id, onRowClick() {}, textLabels, emptyText: "No orders yet", flush: true })),
 );
 </script>

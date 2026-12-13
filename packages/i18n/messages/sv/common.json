@@ -29,6 +29,7 @@
       "selectAll": "Markera alla rader på sidan",
       "selectRow": "Markera raden",
       "selected": "{count} markerade",
+      "sortBy": "Sortera efter",
       "orderSaved": "Kolumnordningen sparades",
       "rowsPerPage": "Rader per sida",
       "pageOf": "Sida {page} av {pageCount}",

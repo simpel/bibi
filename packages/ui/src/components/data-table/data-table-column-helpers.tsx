@@ -2,6 +2,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { ColorSwatch } from "../color-swatch/color-swatch";
+import { tagZone } from "./data-table-zones";
 
 export type StatusBadgeProps = {
   label: ReactNode;
@@ -55,6 +56,7 @@ export function statusColumn<TData>({
   return {
     id,
     header,
+    meta: { zone: "status" },
     ...(enableSorting !== undefined ? { enableSorting } : {}),
     accessorFn: (row) => getStatus(row)?.label ?? "",
     cell: ({ row }) => {
@@ -85,6 +87,7 @@ export function dateColumn<TData>({
   return {
     id,
     header,
+    meta: { zone: "dates" },
     ...(enableSorting !== undefined ? { enableSorting } : {}),
     ...(getSortValue ? { accessorFn: getSortValue } : {}),
     cell: ({ row }) => <span className="whitespace-nowrap tabular-nums">{cell(row.original)}</span>,
@@ -117,7 +120,7 @@ export function numberColumn<TData>({
   return {
     id,
     header: align === "right" ? () => <div className="text-right">{header}</div> : header,
-    meta: { align, ...(help ? { help } : {}) },
+    meta: { align, zone: "numbers", title: header, ...(help ? { help } : {}) },
     ...(enableSorting !== undefined ? { enableSorting } : {}),
     accessorFn: getValue,
     cell: ({ row }) => (
@@ -148,6 +151,7 @@ export type TableColumnZones<TData> = {
 /**
  * Assembles a table's `ColumnDef<TData>[]` in the mandatory 7-zone canonical order
  * (ADR 0040): `[select] → [primary] → [relations] → [status] → [dates] → [numbers] → [actions]`.
+ * Each column carries its zone, which lays out the stacked phone row.
  */
 export function createTableColumns<TData>({
   select = [],
@@ -158,5 +162,13 @@ export function createTableColumns<TData>({
   numbers = [],
   actions = [],
 }: TableColumnZones<TData>): ColumnDef<TData>[] {
-  return [...select, ...primary, ...relations, ...status, ...dates, ...numbers, ...actions];
+  return [
+    ...tagZone({ columns: select, zone: "select" }),
+    ...tagZone({ columns: primary, zone: "primary" }),
+    ...tagZone({ columns: relations, zone: "relations" }),
+    ...tagZone({ columns: status, zone: "status" }),
+    ...tagZone({ columns: dates, zone: "dates" }),
+    ...tagZone({ columns: numbers, zone: "numbers" }),
+    ...tagZone({ columns: actions, zone: "actions" }),
+  ];
 }
