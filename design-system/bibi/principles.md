@@ -24,7 +24,7 @@ The rules Bibi is designed by. Written from the design handoff and the decisions
 - Mostly neutral: ink on white, cool tinted greys, no tint behind tables.
 - Blue (`accent`) means "you can act": the one primary button per view, links, focus, the selected item. Nothing else is blue.
 - Green, amber and red keep their meaning everywhere (success, attention, danger) and are shown as pale pills with dark text, never as decoration.
-- The organization's own status colours appear only as a dot in an outline badge, so they never look like an action or a meaning colour.
+- The organization's own status colours appear only as a dot beside the status name, so they never look like an action or a meaning colour.
 - The public booking page is lightly white-labelled: the venue's colour takes the accent's place and Bibi steps back to one footer line.
 
 ### 5. Type has fixed roles
@@ -36,7 +36,7 @@ The rules Bibi is designed by. Written from the design handoff and the decisions
 - Staff use the app all day: high contrast, light mode by default, dark mode available.
 
 ### 7. One status per record
-- A record shows one status badge and at most one attention badge. No dashed borders, rings, pulses or legends to decode.
+- A record shows one status (a dot and its name, not a badge) and at most one attention badge. No dashed borders, rings, pulses or legends to decode.
 
 ### 8. Honest and accessible
 - WCAG 2.2 AA: text 4.5:1, controls, focus and icons 3:1, in light and dark. Information is never carried by colour alone: every status has a word.
@@ -49,8 +49,8 @@ Each template is specified at phone width first, then how it expands. "Code toda
 | Template | Phone (375px) | Tablet / desktop | Built with | Code today |
 |---|---|---|---|---|
 | **App frame** (staff) | Sticky top app bar (title, search). Bottom tab bar: My work, Calendar, Orders, Assistant, More. Checklist, legend and tours hidden. | Icon sidebar from 768px; full sidebar (3 groups, ≤7 visible) from 1024px; ⌘K centred. | Sidebar, new BottomNav, top bar | No: sidebar only collapses; top bar not sticky; nested `<main>`. |
-| **List** | Title + count, search with chips, list rows (title, one meta line, status badge), Create pinned at the bottom. | 2–3 extra columns at 768px; DataTable from 1024px with Create in the header. | DataTable with phone rows, PageHeader, EmptyState | No: tables only scroll sideways; Create placement varies. |
-| **Record** | Serif title + reference, status badge, 2×2 key facts, one attention line, ≤5 tabs (segmented or scrollable), sections with sans h2, actions in ⋯, one next-step button pinned at the bottom. Edit opens a full-screen sheet. | Line tabs; facts 4 across; optional right rail for people and facts at 1024px. | RecordTabs, KeyFacts, Badge, Sheet | Partly: order page has 10 tabs, item 8; 9 separate `/update` pages. |
+| **List** | Title + count, search with chips, list rows (title, one meta line, status as dot and name), Create pinned at the bottom. | 2–3 extra columns at 768px; DataTable from 1024px with Create in the header. | DataTable with phone rows, PageHeader, EmptyState | No: tables only scroll sideways; Create placement varies. |
+| **Record** | Serif title + reference, status (dot and name), 2×2 key facts, one attention line, ≤5 tabs (segmented or scrollable), sections with sans h2, actions in ⋯, one next-step button pinned at the bottom. Edit opens a full-screen sheet. | Line tabs; facts 4 across; optional right rail for people and facts at 1024px. | RecordTabs, KeyFacts, Badge, Sheet | Partly: order page has 10 tabs, item 8; 9 separate `/update` pages. |
 | **Form / wizard** | Full-screen page, one column, sticky bottom bar (Cancel + Create X). Multi-step: one step per screen, "2 of 4". | Centred column (max 672px); accordion summary for long flows on desktop. | Wizard (one, replacing three), Form | No: three wizard systems. |
 | **Settings** | Index list of sections (title + current value) → section screen. | Today's admin section bands. | AdminSection | Partly. |
 | **Workspace** (calendar, pipeline, day, floor) | Agenda or list view by default, segmented control to switch; one toolbar row; Create pinned at the bottom. | Visual surface (kanban, floor plan) from 768px. | WorkspaceToolbar, AvailabilityCalendar, Kanban, FloorDrawing | No: canvases only. |
