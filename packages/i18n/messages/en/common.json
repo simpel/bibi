@@ -488,8 +488,8 @@
   "site": {
     "brand": "Bibi",
     "skipToContent": "Skip to content",
-    "metaTitle": "Bibi – the whole visit, from workshop to dinner",
-    "metaDescription": "One system for group visits, meetings, food and drink, and the restaurant's tables. Payments are booked in your accounting software. {amount} a month excl. VAT, {trialDays} days free.",
+    "metaTitle": "Bibi – booking system for conferences, food and drink",
+    "metaDescription": "Orders, payments, run sheets and table booking for venues without a hotel system. {amount} a month excl. VAT, {trialDays} days free.",
     "login": "Log in",
     "signUp": "Start free trial",
     "toApp": "To the app",
@@ -506,202 +506,81 @@
     "themeToDark": "Switch to dark theme",
     "nav": {
       "label": "Sections",
-      "visit": "Visits",
-      "restaurant": "Restaurant",
-      "assistant": "Assistant",
+      "menu": "Menu",
+      "orders": "Orders",
+      "runSheets": "Run sheets",
+      "tables": "Tables",
       "price": "Price"
     },
     "hero": {
-      "heading": "The whole visit. One system.",
-      "lead": "The workshop, the lunch, the meeting room and tonight's tables in one place. The customer pays through a link and the bookkeeping follows.",
-      "seeFeatures": "See the features",
-      "trialNote": "No credit card needed.",
-      "offer": "Launch offer: {firstYear} % off your first year"
+      "heading": "Booking system for conferences, food and drink at venues without a hotel system",
+      "lead": "For experience centres, museums, conference estates, manor houses and restaurants with private dining rooms.",
+      "caption": "The pipeline. You name the statuses yourself, and every room is either held until a set date or booked firmly.",
+      "alt": "The pipeline in Bibi: orders in columns by status, each showing the customer, the amount and who owns it."
     },
-    "highlights": {
-      "overview": {
-        "title": "Everything going on, in one view",
-        "body": "Everyone sees the same day. Every booking has a status and an owner."
+    "orders": {
+      "label": "Orders and payment",
+      "title": "Create the order and send a payment link",
+      "body": "Pick the room, the lunch and the activity, and the order is done. Small meetings need no quote. The customer pays by Swish or card through a link, or by invoice.",
+      "points": {
+        "accounting": "Invoices and deposits are raised and booked in Fortnox or Spiris (Visma eEkonomi).",
+        "accounts": "Card and Swish payments go to your own Stripe and Swish accounts.",
+        "refunds": "Refunds and credit notes start from the order."
       },
-      "finance": {
-        "title": "From quote to paid",
-        "body": "The customer gets a link and pays. Invoices and deposits are booked in your accounting software, and refunds follow."
-      },
-      "assistant": {
-        "title": "Ask the assistant",
-        "body": "Ask what is happening tomorrow or request a change, in plain words."
+      "alt": "An order in Bibi: a partner meeting with three rooms and a lunch on one day, with times, quantities and amounts."
+    },
+    "runSheets": {
+      "label": "Kitchen and setup",
+      "title": "Count the needs and send the run sheet",
+      "body": "You set up your own lists, such as diets, accessibility needs or equipment. On the order you note how many of each, never who.",
+      "items": {
+        "matched": {
+          "term": "Matched",
+          "text": "The counts are checked against the items on the order and gathered on the run sheet."
+        },
+        "responsibility": {
+          "term": "Sent to a responsibility",
+          "text": "Each run sheet goes to a responsibility, such as the head of kitchen."
+        },
+        "versions": {
+          "term": "Versioned",
+          "text": "Every change is published as a new version, so everyone works from the latest."
+        },
+        "export": {
+          "term": "Exported",
+          "text": "Print it, or export it as PDF, CSV or JSON."
+        }
       }
     },
-    "features": {
-      "visit": {
-        "eyebrow": "Group visits and meetings",
-        "title": "The whole visit in one order",
-        "body": "Workshop, lunch and room are booked in one step. The customer accepts the quote and pays through a link."
-      },
-      "day": {
-        "eyebrow": "The day",
-        "title": "The whole day on one page",
-        "body": "Everyone sees the same day: the workshop, the lunch and tonight's restaurant, each with its own status."
-      },
-      "restaurant": {
-        "eyebrow": "The restaurant",
-        "title": "Tonight's tables, booked on your own page",
-        "body": "It all runs by itself. Guests book on your page, land straight in tonight's overview and handle their own changes."
-      },
-      "assistant": {
-        "eyebrow": "The assistant",
-        "title": "Ask how the day looks",
-        "body": "The assistant answers questions about the day and proposes bookings within your permissions."
-      }
+    "tables": {
+      "label": "Restaurant",
+      "title": "Table booking on your own page",
+      "body": "Guests book, change and cancel on a booking page with your logo and colours. Staff see the evening on the floor plan, take phone bookings and seat walk-ins.",
+      "alt": "Reservations for one evening: the dining room's floor plan with its tables beside the list of bookings with time, name and table.",
+      "phoneAlt": "The same evening on a phone: the number of bookings and covers, and the bookings listed by time."
     },
     "price": {
-      "eyebrow": "Price",
-      "title": "One price, out in the open",
-      "lead": "Start today and pay when you want to continue.",
+      "label": "Price",
+      "title": "One plan with every feature",
+      "lead": "No sales call. Sign up, try it for {trialDays} days, then pay monthly or yearly.",
       "amount": "{amount}",
       "unit": "a month, excl. VAT",
-      "facts": {
-        "trial": "{trialDays} days free",
-        "seats": "{seats} seats included",
-        "extraSeats": "More seats at {seatAmount} a month each",
-        "yearly": "<b>{discount} %</b> off when you pay yearly"
-      },
-      "offer": {
-        "label": "Launch offer",
-        "amount": "−{firstYear} %",
-        "text": "off your whole first year when you pay yearly"
-      }
-    },
-    "cta": {
-      "title": "Run the whole visit from one system",
-      "body": "Start a {trialDays}-day trial and invite your team."
-    },
-    "mockup": {
-      "day": {
-        "title": "Friday 4 December",
-        "floor": "Kajen, dinner 19:30",
-        "visit": {
-          "lane": "Visits",
-          "title": "Study visit, Northwind",
-          "meta": "Workshop 10:00 · The Salon until 16:00 · 24 guests",
-          "status": "Confirmed"
+      "rows": {
+        "seats": {
+          "term": "Seats included",
+          "value": "{seats}"
         },
-        "food": {
-          "lane": "Food and drink",
-          "title": "Lunch, fish soup",
-          "meta": "12:00 · 24 portions · 3 gluten free",
-          "status": "Version 3"
+        "extraSeat": {
+          "term": "Extra seat",
+          "value": "{seatAmount} a month"
         },
-        "restaurant": {
-          "lane": "The restaurant",
-          "title": "Dinner at Kajen",
-          "meta": "17:00–22:00 · 38 guests booked",
-          "status": "Open"
-        }
-      },
-      "floor": {
-        "title": "Kajen, dinner",
-        "table": "Table {label}",
-        "legend": {
-          "booked": "Booked",
-          "held": "Kept for walk-ins",
-          "free": "Free"
-        }
-      },
-      "order": {
-        "title": "Study visit, Northwind",
-        "status": "Confirmed",
-        "room": "The Salon, 09:00–16:00",
-        "lunch": "Lunch, fish soup",
-        "activity": "Workshop",
-        "guests": "24 guests",
-        "total": "Total",
-        "amount": "31 200 kr",
-        "payment": "Payment link, Swish or card",
-        "paid": "Paid"
-      },
-      "needs": {
-        "title": "Needs for Friday",
-        "lists": {
-          "diet": "List: Diet",
-          "allergens": "List: Allergens"
+        "yearly": {
+          "term": "Paid yearly",
+          "value": "{discount} % off"
         },
-        "vegan": "Vegan",
-        "vegetarian": "Vegetarian",
-        "gluten": "Gluten",
-        "nuts": "Nuts",
-        "matched": "Matched to the lunch and dinner menus"
-      },
-      "assistant": {
-        "title": "The assistant",
-        "question": "How many covers tonight, and any allergies?",
-        "answer": "Dinner at Kajen has 38 guests. The kitchen needs to know about 3 gluten free and 1 nut allergy.",
-        "request": "Book Anna Lind, 2 people, 19:30.",
-        "card": "Book table",
-        "detail": "Table 3 for 2, Fri 19:30, Anna Lind",
-        "approve": "Approve",
-        "decline": "Decline"
-      }
-    },
-    "more": {
-      "eyebrow": "Everything else",
-      "title": "Everything in Bibi",
-      "lead": "The same monthly price for every feature.",
-      "groups": {
-        "sales": {
-          "title": "Sales and booking",
-          "items": {
-            "packages": "Packages for the requests you get most",
-            "quotes": "Quotes accepted on a link, with reminders",
-            "holds": "Soft and hard holds with an expiry date",
-            "boards": "Pipeline boards of your own, shared with the team",
-            "tasks": "Tasks such as site visits, with the rooms held",
-            "inbox": "Booking mail straight into the inbox",
-            "versions": "Every version of an order, and a way back"
-          }
-        },
-        "money": {
-          "title": "Payments and invoicing",
-          "items": {
-            "accounting": "Fortnox or Spiris raises and books every invoice",
-            "swish": "Swish and card through your own accounts",
-            "deposits": "Deposits as prepayment invoices",
-            "refunds": "Refunds, credit notes and cancelled payment links",
-            "transfers": "Bank transfers recorded by hand",
-            "reference": "Business or private, with the buyer's reference"
-          }
-        },
-        "day": {
-          "title": "The day and the rooms",
-          "items": {
-            "layouts": "Drawn room layouts with capacity and setup time",
-            "lists": "Your own lists, counted per visit",
-            "runSheets": "Versioned run sheets to the kitchen, printed or exported",
-            "comments": "Comments and mentions on orders and lines",
-            "follow": "Follow orders you are not working on",
-            "search": "Saved searches across orders and customers"
-          }
-        },
-        "restaurant": {
-          "title": "The restaurant",
-          "items": {
-            "page": "A booking page in your own logo and colours",
-            "manage": "Guests change or cancel from their email",
-            "phone": "Phone bookings and seating on arrival",
-            "walkIns": "Tables held back for walk-ins",
-            "noShows": "No-shows and late arrivals",
-            "needs": "Guests tell you what they need when they book"
-          }
-        },
-        "team": {
-          "title": "Your team and setup",
-          "items": {
-            "config": "Your own types, fields, statuses and words",
-            "roles": "Roles, with access fine-tuned per person",
-            "hours": "Working hours per person",
-            "api": "REST API, GraphQL and MCP for your own tools",
-            "languages": "Swedish and English"
-          }
+        "offer": {
+          "term": "Launch offer",
+          "value": "{firstYear} % off the first yearly invoice"
         }
       }
     }

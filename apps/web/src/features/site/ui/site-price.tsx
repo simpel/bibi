@@ -1,55 +1,43 @@
 import { PageContainer } from "@bibi/ui";
-import { Check } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { SiteActions } from "./site-actions";
-import { SiteLaunchOfferCard } from "./site-launch-offer";
 import { getSitePlanText } from "./site-plan-text";
 import { SiteSectionHeading } from "./site-section-heading";
 
-const FACTS = ["trial", "seats", "extraSeats", "yearly"] as const;
+const ROWS = ["seats", "extraSeat", "yearly", "offer"] as const;
 
 export type SitePriceProps = { locale: string; appUrl: string };
 
-/** The published price (ADR 0095): one plan, no sales call. Amounts come from Stripe. */
+/** The published price (ADR 0095) as one table: the monthly amount, then each term. Amounts come from Stripe. */
 export async function SitePrice({ locale, appUrl }: SitePriceProps) {
   const [t, plan] = await Promise.all([getTranslations("site.price"), getSitePlanText()]);
   const { hasYearlyDiscount, ...values } = plan;
-  const facts = FACTS.filter((fact) => fact !== "yearly" || hasYearlyDiscount);
+  const rows = ROWS.filter((row) => row !== "yearly" || hasYearlyDiscount);
   return (
-    <section
-      id="price"
-      aria-labelledby="price-title"
-      className="scroll-mt-20 border-t py-20 sm:py-28"
-    >
-      <PageContainer className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <section id="price" aria-labelledby="price-title" className="scroll-mt-6 border-t">
+      <PageContainer className="grid items-start gap-10 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
         <SiteSectionHeading
           id="price-title"
-          eyebrow={t("eyebrow")}
+          label={t("label")}
           title={t("title")}
-          lead={t("lead")}
+          lead={t("lead", values)}
         />
-        <div className="grid gap-6 rounded-2xl border bg-card p-6 shadow-lg sm:p-10">
-          <SiteLaunchOfferCard />
+        <div className="grid gap-6 rounded-lg border p-6 md:p-8">
           <p className="grid gap-1">
-            <span className="font-wide text-5xl tabular-nums sm:text-6xl">
-              {t("amount", values)}
-            </span>
-            <span className="text-muted-foreground">{t("unit")}</span>
+            <span className="font-wide text-figure-lg tabular-nums">{t("amount", values)}</span>
+            <span className="text-fg-muted">{t("unit")}</span>
           </p>
-          <ul className="grid gap-3">
-            {facts.map((fact) => (
-              <li key={fact} className="flex gap-3">
-                <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
-                <span>
-                  {t.rich(`facts.${fact}`, {
-                    ...values,
-                    b: (chunks) => <strong className="font-semibold">{chunks}</strong>,
-                  })}
-                </span>
-              </li>
+          <dl className="grid divide-y border-y">
+            {rows.map((row) => (
+              <div key={row} className="grid gap-1 py-3 sm:grid-cols-2 sm:items-baseline sm:gap-4">
+                <dt className="font-wide text-label text-fg-muted uppercase">
+                  {t(`rows.${row}.term`)}
+                </dt>
+                <dd className="text-pretty">{t(`rows.${row}.value`, values)}</dd>
+              </div>
             ))}
-          </ul>
-          <SiteActions locale={locale} appUrl={appUrl} size="xl" />
+          </dl>
+          <SiteActions locale={locale} appUrl={appUrl} />
         </div>
       </PageContainer>
     </section>
