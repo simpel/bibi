@@ -110,6 +110,8 @@ function PlainPhoneRow<TData>({
         rowClassName?.(row.original),
         surface ? rowSurfaceProps({ surface }).className : undefined,
         className,
+        // A table's fixed row height (e.g. `h-16`) would clip the stacked lines: grow with them.
+        "h-auto",
       )}
       onClick={() => onRowClick?.(row.original)}
       onKeyDown={(event) => openOnKey({ event, open: () => onRowClick?.(row.original) })}
