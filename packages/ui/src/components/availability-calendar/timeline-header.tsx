@@ -11,10 +11,12 @@ import { WeekHeading } from "./week-heading";
 const dateOf = ({ frame, index }: { frame: TimelineFrame; index: number }) =>
   addDays({ date: frame.start, days: index });
 
-/** Today's bar along the top, drawn over the column so nothing under it moves. */
+/** Today: a pale accent ground behind the day's heading, never a bar. */
 function TodayBar({ date, frame }: { date: string; frame: TimelineFrame }) {
   if (date !== frame.today) return null;
-  return <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-primary" />;
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-accent-subtle" />
+  );
 }
 
 type DayProps = { frame: TimelineFrame; index: number; total: DayTotal | undefined };
@@ -29,7 +31,10 @@ function DayHeading({ frame, index, total }: DayProps) {
   const date = dateOf({ frame, index });
   const day = formatDay({ date, format: frame.formatDate });
   return (
-    <div className="absolute inset-y-0" style={{ left: index * frame.pitch, width: frame.dayPx }}>
+    <div
+      className="absolute inset-y-0 isolate"
+      style={{ left: index * frame.pitch, width: frame.dayPx }}
+    >
       <TodayBar date={date} frame={frame} />
       <div className="absolute inset-x-0 top-0 h-[3.25rem] pt-2">
         <div className="sticky left-[calc(var(--label)+0.5rem)] flex w-max max-w-[calc(100%-1rem)] items-center gap-2">
@@ -39,7 +44,7 @@ function DayHeading({ frame, index, total }: DayProps) {
             // A tap on the name zooms in; on touch only the bar opens the amounts.
             onPointerUp={(event) => event.stopPropagation()}
             className={cn(
-              "truncate rounded-sm text-xs leading-5 font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "truncate rounded-sm text-xs leading-5 font-medium whitespace-nowrap outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               date === frame.today && "font-bold text-primary",
             )}
           >
@@ -72,7 +77,7 @@ function DayNumber({ frame, index }: DayProps) {
   return (
     <div
       className={cn(
-        "absolute inset-y-0 grid content-end pb-0.5 text-center text-[0.625rem] leading-tight tabular-nums",
+        "absolute inset-y-0 isolate grid content-end pb-0.5 text-center text-label leading-tight tabular-nums",
         weekdayOf({ date }) >= 5 && "text-muted-foreground",
         date === frame.today && "font-bold text-primary",
       )}
@@ -80,7 +85,7 @@ function DayNumber({ frame, index }: DayProps) {
     >
       <TodayBar date={date} frame={frame} />
       <span>{Number(date.slice(8))}</span>
-      <span className="opacity-70">{weekday}</span>
+      <span className="text-fg-muted">{weekday}</span>
     </div>
   );
 }

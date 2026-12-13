@@ -14,9 +14,9 @@ export type KanbanColumnHeaderProps = {
 export function KanbanColumnHeader({ column, count, summary }: KanbanColumnHeaderProps) {
   return (
     <header className="grid gap-0.5 px-1">
-      <div className="flex items-center justify-between gap-2 text-sm font-medium">
+      <div className="flex items-center justify-between gap-2 text-subheading">
         <span className="truncate">{column.title}</span>
-        <Badge variant="secondary" className="font-sans tabular-nums">
+        <Badge>
           <NumberFlow value={count} />
         </Badge>
       </div>

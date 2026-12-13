@@ -28,7 +28,7 @@ export function KanbanUnphasedColumn({
     <section
       data-slot="kanban-unphased-column"
       aria-label={labels.unphased}
-      className="flex w-72 shrink-0 snap-start flex-col gap-2 rounded-xl border border-dashed p-2"
+      className="flex w-72 shrink-0 snap-start flex-col gap-2 rounded-xl border border-border-subtle p-2"
     >
       <h2 className="px-1 py-1 text-sm font-medium text-muted-foreground">{labels.unphased}</h2>
       <KanbanChipList

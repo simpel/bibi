@@ -33,20 +33,20 @@ export function OrderViewFacts({ facts, hidden, bare, className }: OrderViewFact
     >
       {facts.map(({ key, label, value, tone, onSelect }) => (
         <div key={key} className="contents">
-          <dt className="whitespace-nowrap text-muted-foreground">{label}</dt>
+          <dt className="whitespace-nowrap text-fg-muted">{label}</dt>
           <dd
             className={cn(
               "min-w-0",
               !bare && "truncate",
-              value === null && "text-muted-foreground",
-              tone === "warning" && value !== null && "font-medium text-destructive",
+              value === null && "text-fg-muted",
+              tone === "warning" && value !== null && "font-medium text-danger-fg",
             )}
           >
             {onSelect && value !== null ? (
               <button
                 type="button"
                 onClick={onSelect}
-                className="text-left underline-offset-4 outline-none hover:underline focus-visible:underline"
+                className="rounded-sm text-left text-accent-fg underline underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 {value}
               </button>

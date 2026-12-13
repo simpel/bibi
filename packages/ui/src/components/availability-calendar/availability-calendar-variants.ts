@@ -7,7 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 export const availabilityCalendarVariants = cva("@container grid min-w-0 gap-3 sm:gap-4", {
   variants: {
     layout: {
-      card: "rounded-xl border bg-card p-3 shadow-xs sm:p-5",
+      card: "rounded-xl border border-border bg-card p-3 sm:p-5",
       // The grid runs edge to edge; the toolbar, the strip and the names keep the gutter.
       page: "h-full min-h-0 grid-rows-[auto_auto_minmax(0,1fr)] bg-card pt-3 [--gutter:1rem] *:not-last:px-(--gutter) sm:pt-4 sm:[--gutter:1.5rem]",
     },

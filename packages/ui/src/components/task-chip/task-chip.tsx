@@ -7,14 +7,14 @@ import { TASK_EDGE, TASK_ICON, taskTimeVariants, taskTitleVariants } from "../ta
 export const taskChipVariants = cva(
   cn(
     TASK_EDGE,
-    "inline-flex w-fit max-w-full min-w-0 items-center gap-1.5 rounded-md text-xs [&>svg]:size-3 [&>svg]:shrink-0 [&>svg]:text-task",
+    "inline-flex w-fit max-w-full min-w-0 items-center gap-1.5 rounded-full text-caption [&>svg]:size-3 [&>svg]:shrink-0 [&>svg]:text-fg-muted",
   ),
   {
     variants: {
-      size: { default: "px-2 py-0.5", sm: "px-1.5 py-px" },
-      /** Opens the task: a faint ground on hover and the focus ring. */
+      size: { default: "h-6 px-2.5", sm: "h-5 px-2" },
+      /** Opens the task: a subtle ground on hover and the focus outline. */
       linked: {
-        true: "outline-none hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring",
+        true: "outline-none hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         false: "",
       },
     },
@@ -35,8 +35,8 @@ export type TaskChipProps = Omit<ComponentProps<"span">, "title"> &
   };
 
 /**
- * An order card's next step in one line: the task icon, the due time, the title. Outlined in the
- * task colour, never filled, so it never reads as part of the order's own colour.
+ * An order card's next step in one line: the task icon, the due time, the title. A neutral
+ * outline pill, never filled, so it never reads as part of the order's status colour.
  */
 export function TaskChip({
   timeLabel,
@@ -53,7 +53,7 @@ export function TaskChip({
     <>
       <Icon aria-hidden />
       <span className={taskTimeVariants({ overdue, done })}>{timeLabel}</span>
-      <span aria-hidden className="text-muted-foreground">
+      <span aria-hidden className="text-fg-muted">
         ·
       </span>
       <span className={taskTitleVariants({ done })}>{title}</span>

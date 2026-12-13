@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import type { PinnedBooking } from "../availability-calendar/pins-context";
-import { Badge } from "../badge/badge";
 import type { CardSurface } from "../booking-tone/booking-tone";
 import { OrderDayCard, type OrderDayCardProps } from "./order-day-card";
 
@@ -61,14 +60,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Confirmed: Story = {};
 
-/** Something needs fixing: an amber badge in the header, the most urgent flag in the bottom row. */
+/** Something needs fixing: the one amber attention badge in the header, beside the status. */
 export const Warning: Story = {
   args: {
     booking: {
       ...booking,
       issues: [{ key: "run-sheet", level: "warning", label: "Kitchen order changed" }],
     },
-    footer: <Badge variant="warning">Kitchen order changed</Badge>,
   },
 };
 
@@ -100,7 +98,10 @@ const SURFACES: { name: string; surface: CardSurface; tentative?: boolean }[] = 
   },
 ];
 
-/** Each fact has its own cue on the surface, and the cues combine (spec: home, Tone). */
+/**
+ * Following has no fill, done has muted text; a preliminary hold is the one attention badge.
+ * No dashed edge, ring or legend (spec: home, Tone).
+ */
 export const Surfaces: Story = {
   render: (args) => (
     <div className="grid gap-3">
@@ -117,14 +118,18 @@ export const Surfaces: Story = {
   ),
 };
 
-/** Happening now: the pulsing Live in the footer, never the surface. */
-export const Live: Story = {
+/** Happening now: a plain caption with a clock by the icons, no ring or pulse. */
+export const Live: Story = { args: { live: "Now, until 16:00" } };
+
+/** Several issues: still one attention badge (the blocking one); the rest are in its tooltip. */
+export const ManyIssues: Story = {
   args: {
-    footer: (
-      <span className="inline-flex items-center gap-1.5 font-semibold text-[10px] text-success uppercase tracking-wide">
-        <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-success" />
-        Live
-      </span>
-    ),
+    booking: {
+      ...booking,
+      issues: [
+        { key: "run-sheet", level: "warning", label: "Kitchen order changed" },
+        { key: "clash", level: "error", label: "Room blocked by #1049" },
+      ],
+    },
   },
 };

@@ -3,7 +3,6 @@ import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { Badge } from "../badge/badge";
 import { Card } from "../card/card";
-import { StatusBadge } from "../data-table/data-table-column-helpers";
 
 export type ReservationViewState = { label: string; color?: string | null };
 
@@ -45,12 +44,12 @@ export function ReservationCard({
   return (
     <Card
       data-slot="reservation-card"
-      className={cn("gap-2 p-3 text-sm shadow-none", className)}
+      className={cn("gap-2 p-3 border-border-subtle text-body-sm", className)}
       {...props}
     >
       <div className="flex items-center justify-between gap-2">
         <span className="font-medium tabular-nums">{time}</span>
-        <StatusBadge label={state.label} color={state.color} />
+        <Badge dot={state.color ?? true}>{state.label}</Badge>
       </div>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span>{name ?? anonymousLabel}</span>
@@ -70,7 +69,7 @@ export function ReservationCard({
       ) : null}
       {note ? <p className="text-muted-foreground">{note}</p> : null}
       {warnings.length > 0 ? (
-        <p className="flex items-center gap-1.5 text-warning-foreground">
+        <p className="flex items-center gap-1.5 text-attention-fg">
           <TriangleAlertIcon aria-hidden className="size-3.5 shrink-0" />
           {warnings.join(" · ")}
         </p>

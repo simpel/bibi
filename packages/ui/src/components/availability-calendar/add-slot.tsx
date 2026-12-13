@@ -57,7 +57,7 @@ function SlotPreview({
     : clock({ minutes: slot.from });
   return (
     <span
-      className="pointer-events-none absolute top-1.5 h-8 flex whitespace-nowrap items-center gap-1 overflow-hidden rounded-md border border-dashed border-muted-foreground/50 bg-card px-1.5 text-xs text-muted-foreground"
+      className="pointer-events-none absolute top-1.5 h-8 flex whitespace-nowrap items-center gap-1 overflow-hidden rounded-md border border-control bg-card px-1.5 text-caption text-fg-muted"
       style={edgeOf({ place, dragging })}
     >
       <PlusIcon aria-hidden className="size-3 shrink-0" />
@@ -118,7 +118,7 @@ function useSlotGesture({ lines, window, onAdd }: Omit<AddSlotProps, "assetName"
 }
 
 /**
- * The empty track itself: point at free time and a dashed slot offers "+ 10:30"; click to book an
+ * The empty track itself: point at free time and an outlined slot offers "+ 10:30"; click to book an
  * hour, or drag left or right to book a timespan. It sits under the blocks, so a booking always
  * wins the pointer.
  */

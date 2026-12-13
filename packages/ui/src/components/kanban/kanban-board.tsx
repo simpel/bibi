@@ -97,7 +97,7 @@ function KanbanOverlay<TCard extends KanbanCardData>({
   return (
     <DragOverlay>
       {active ? (
-        <div className={cn(kanbanCardVariants({ kind: active.kind }), "shadow-lg")}>
+        <div className={cn(kanbanCardVariants({ kind: active.kind }), "shadow-popover")}>
           {renderCard(active)}
         </div>
       ) : null}

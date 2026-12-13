@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { StatusBadge } from "../data-table/data-table-column-helpers";
-import type { OrderViewStatus } from "./order-view";
+import { OrderStatusBadge, type OrderViewStatus } from "./order-view";
 
 export type OrderViewMetaRow = {
   key: string;
@@ -17,14 +16,14 @@ export type OrderViewMetaProps = {
 
 export function OrderViewMeta({ rows, status }: OrderViewMetaProps) {
   return (
-    <div className="grid gap-2 text-muted-foreground text-xs">
+    <div className="grid gap-2 text-caption text-fg-muted">
       {rows.map(({ key, icon: Icon, text }, index) => (
         <div key={key} className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
-            <Icon aria-hidden className="size-3.5 shrink-0 opacity-70" />
+            <Icon aria-hidden className="size-3.5 shrink-0" />
             <span className="tabular-nums">{text}</span>
           </div>
-          {index === 0 && status ? <StatusBadge label={status.name} color={status.color} /> : null}
+          {index === 0 && status ? <OrderStatusBadge status={status} /> : null}
         </div>
       ))}
     </div>

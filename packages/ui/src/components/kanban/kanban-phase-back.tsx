@@ -24,7 +24,7 @@ export type KanbanPhaseBackProps = {
 };
 
 const HANDLE =
-  "cursor-grab rounded-md p-1 text-muted-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring";
+  "cursor-grab rounded-md p-1 text-fg-muted outline-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 /** The back of a column in customize mode: drag handle, header slot, status chips and footer. */
 export function KanbanPhaseBack({ phase, statuses, labels, slots, handle }: KanbanPhaseBackProps) {

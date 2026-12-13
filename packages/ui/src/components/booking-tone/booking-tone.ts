@@ -17,13 +17,13 @@ export type CardIssue = {
 export type CardAttention = "error" | "warning" | null;
 
 /**
- * The facts a booking or order card's surface shows (spec: home, Tone). Colour is the order
- * status's (its badge) and attention's:
- * - `following` (the member only follows the order): no fill or shadow, a plain inner edge.
- * - `done` (over): dimmed, no shadow.
- * - `attention`: a dashed border in the colour of the card's badges beside its icons: red when
- *   something blocks it, amber when something needs fixing or the booking is only preliminary.
- * Live is the footer's pulse. A card with no facts is the plain card.
+ * The facts a booking or order card's surface shows (spec: home, Tone). The card stays flat with
+ * its 1px edge; colour is the status badge's and, at most, one attention badge's (`IssueBadge`):
+ * - `following` (the member only follows the order): no fill, the edge stays.
+ * - `done` (over): muted text, no fade.
+ * - `attention`: no longer drawn on the surface; it picks the one attention badge's tone (red when
+ *   something blocks, amber when something needs fixing or the hold is only preliminary).
+ * A card with no facts is the plain card.
  */
 export type CardSurface = {
   following?: boolean;
@@ -33,27 +33,11 @@ export type CardSurface = {
 
 export const cardSurfaceVariants = cva("", {
   variants: {
-    // No fill, so it keeps a plain edge; drawn inside so the header's edge covers it.
-    following: {
-      true: "border-0 bg-transparent shadow-none inset-ring inset-ring-border",
-      false: "border-0",
-    },
-    done: { true: "opacity-60 shadow-none", false: "" },
+    following: { true: "bg-transparent", false: "" },
+    done: { true: "text-fg-muted", false: "" },
   },
   defaultVariants: { following: false, done: false },
 });
-
-/** The attention border: dashed, in the colour of the card's badges. */
-const ATTENTION_BORDER = {
-  error: "border-2 border-dashed border-destructive inset-ring-0",
-  warning: "border-2 border-dashed border-warning inset-ring-0",
-} as const;
-
-/** The same on a table row: a bar on its first cell (a row has no border of its own). */
-const ATTENTION_ROW = {
-  error: "[&>td:first-child]:inset-shadow-[5px_0_0_0_var(--destructive)]",
-  warning: "[&>td:first-child]:inset-shadow-[5px_0_0_0_var(--warning)]",
-} as const;
 
 export type AttentionOfInput = {
   issues?: readonly Pick<CardIssue, "level">[] | undefined;
@@ -68,24 +52,18 @@ export const attentionOf = ({ issues, blocked, tentative }: AttentionOfInput): C
   return issues?.length || tentative ? "warning" : null;
 };
 
-/** Every card's surface in one call: the cues' classes and the attention border. */
+/** Every card's surface in one call: the following and done classes, and the attention level. */
 export const cardSurfaceProps = ({ surface }: { surface?: CardSurface | undefined }) => ({
   attention: surface?.attention ?? null,
-  className: cn(
-    cardSurfaceVariants(surface ?? {}),
-    surface?.attention && ATTENTION_BORDER[surface.attention],
-  ),
+  className: cardSurfaceVariants({ following: surface?.following, done: surface?.done }),
 });
 
 /**
- * A table row's surface, the same cues as a card where a row can show them: the attention bar
- * on the first cell and dimmed when over. A row has no fill to drop, so following shows nothing.
+ * A table row's surface: muted text when over. Attention is the badge in the row's first cell,
+ * never a stripe; a row has no fill to drop, so following shows nothing.
  */
 export const rowSurfaceProps = ({ surface }: { surface?: CardSurface | undefined }) => ({
-  className: cn(
-    surface?.attention && ATTENTION_ROW[surface.attention],
-    surface?.done && "opacity-60",
-  ),
+  className: cn(surface?.done && "text-fg-muted"),
 });
 
 export type SurfaceOfLineInput = { line: Pick<CalendarLine, "state" | "issues" | "blocked"> };

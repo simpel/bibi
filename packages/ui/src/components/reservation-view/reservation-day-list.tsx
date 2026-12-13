@@ -3,7 +3,6 @@ import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { Badge } from "../badge/badge";
 import { Card } from "../card/card";
-import { StatusBadge } from "../data-table/data-table-column-helpers";
 import type { ReservationViewData } from "./reservation-card";
 
 export type ReservationDayListProps = Omit<ComponentProps<"div">, "children"> & {
@@ -33,7 +32,7 @@ export function ReservationDayList({
   return (
     <Card
       data-slot="reservation-day-list"
-      className={cn("gap-0 overflow-hidden p-0 text-sm shadow-none", className)}
+      className={cn("gap-0 overflow-hidden p-0 border-border-subtle text-body-sm", className)}
       {...props}
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b px-3 py-2">
@@ -65,11 +64,11 @@ export function ReservationDayList({
                 {row.warnings.length > 0 ? (
                   <TriangleAlertIcon
                     aria-label={row.warnings.join(" · ")}
-                    className="ml-1.5 inline size-3.5 text-warning-foreground"
+                    className="ml-1.5 inline size-3.5 text-attention-fg"
                   />
                 ) : null}
               </span>
-              <StatusBadge label={row.state.label} color={row.state.color} />
+              <Badge dot={row.state.color ?? true}>{row.state.label}</Badge>
             </li>
           ))}
         </ul>

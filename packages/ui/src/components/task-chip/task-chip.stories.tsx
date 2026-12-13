@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Badge } from "../badge/badge";
 import { TaskChip } from "./task-chip";
 
 const meta = {
@@ -25,15 +26,13 @@ export const Overdue: Story = {
 export const Done: Story = { args: { done: true } };
 export const Linked: Story = { args: { href: "#" } };
 
-/** On an order card, under its filled status badge: the two never look alike. */
+/** On an order card, under its status badge (a dot in an outline badge): the two never look alike. */
 export const OnOrderCard: Story = {
   render: (args) => (
-    <div className="grid gap-2 rounded-lg border bg-card p-3 text-sm">
+    <div className="grid gap-2 rounded-xl border border-border-subtle bg-card p-3 text-body-sm">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-medium">#1042 Board day</span>
-        <span className="rounded-md bg-primary px-2 py-0.5 text-xs text-primary-foreground">
-          Confirmed
-        </span>
+        <span className="font-semibold">#1042 Board day</span>
+        <Badge dot="var(--chart-5)">Confirmed</Badge>
       </div>
       <TaskChip {...args} href="#" />
     </div>

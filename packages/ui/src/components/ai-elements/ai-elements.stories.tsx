@@ -18,6 +18,7 @@ import {
   PromptInputSubmit,
   PromptInputTextarea,
 } from "./prompt-input";
+import { Shimmer } from "./shimmer";
 import { Suggestion, Suggestions } from "./suggestion";
 
 const meta = { title: "Components/AI Elements" } satisfies Meta;
@@ -81,7 +82,7 @@ const ConfirmationExample = ({ state }: { state: "requested" | "accepted" | "rej
     <ConfirmationRejected>Not saved.</ConfirmationRejected>
     <ConfirmationActions>
       <ConfirmationAction>Create my first version</ConfirmationAction>
-      <ConfirmationAction variant="outline">Change something</ConfirmationAction>
+      <ConfirmationAction variant="secondary">Change something</ConfirmationAction>
     </ConfirmationActions>
   </Confirmation>
 );
@@ -95,3 +96,6 @@ export const ConfirmationApproved: Story = {
 export const ConfirmationDeclined: Story = {
   render: () => <ConfirmationExample state="rejected" />,
 };
+
+/** "Thinking": static muted text with a spinner, no shimmer or pulse. */
+export const Thinking: Story = { render: () => <Shimmer>Thinking…</Shimmer> };

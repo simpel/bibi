@@ -27,23 +27,22 @@ export function PurposeNodeView({ data }: NodeProps<PurposeNode>) {
       data-slot="mapping-purpose"
       style={{ width: PURPOSE_WIDTH }}
       className={cn(
-        "relative rounded-lg border bg-card p-3 text-card-foreground shadow-xs",
-        purpose.state === "attention" && "border-warning",
-        purpose.state === "ok" && "border-success",
+        "relative rounded-lg border border-border-subtle bg-card p-3 text-card-foreground",
+        purpose.state === "attention" && "border-attention-edge",
       )}
     >
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-sm font-medium">{purpose.label}</span>
         {unmapped ? (
-          <span className="shrink-0 text-xs text-muted-foreground">
+          <span className="shrink-0 text-xs text-fg-muted">
             {purpose.required ? labels.required : labels.unmapped}
           </span>
         ) : null}
       </div>
-      {purpose.hint ? <p className="text-xs text-muted-foreground">{purpose.hint}</p> : null}
+      {purpose.hint ? <p className="text-xs text-fg-muted">{purpose.hint}</p> : null}
       {purpose.stateText ? (
-        <p className="mt-1 flex items-start gap-1 text-xs text-foreground">
-          <TriangleAlertIcon aria-hidden className="mt-0.5 size-3 shrink-0 text-warning" />
+        <p className="mt-1 flex items-start gap-1 text-caption text-attention-fg">
+          <TriangleAlertIcon aria-hidden className="mt-0.5 size-3 shrink-0 text-attention-fg" />
           {purpose.stateText}
         </p>
       ) : null}
@@ -75,7 +74,7 @@ export function PurposeNodeView({ data }: NodeProps<PurposeNode>) {
         type="source"
         position={Position.Right}
         isConnectable={!disabled}
-        className="size-3! border-2! border-background! bg-muted-foreground!"
+        className="size-3! border-2! border-background! bg-fg-muted!"
       />
     </div>
   );

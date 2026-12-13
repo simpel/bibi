@@ -36,7 +36,7 @@ export function ClashCards({ bookings, stretch, onOpen }: ClashCardsProps) {
   const labels = useCalendarLabels();
   return (
     <div className="grid">
-      <p className="-mx-3 -mt-3 mb-3 flex items-center gap-1.5 rounded-t-md border-b border-destructive/30 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive tabular-nums">
+      <p className="-mx-3 -mt-3 mb-3 flex items-center gap-1.5 rounded-t-md border-b border-border-subtle bg-danger-subtle px-3 py-2 text-caption font-medium text-danger-fg tabular-nums">
         <TriangleAlertIcon aria-hidden className="size-3.5 shrink-0" />
         {labels.clash({
           from: labels.clock({ minutes: stretch.from }),

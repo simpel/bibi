@@ -9,15 +9,15 @@ import { TASK_EDGE, TASK_ICON, taskTimeVariants, taskTitleVariants } from "../ta
 export const taskRowVariants = cva(
   cn(
     TASK_EDGE,
-    "relative grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-start gap-x-2.5 rounded-md text-sm",
+    "relative grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-start gap-x-2.5 rounded-md text-body-sm",
   ),
   {
     variants: {
       size: { default: "px-3 py-2", compact: "px-2 py-1.5" },
       /** Done: the row is muted, its words struck through. */
-      done: { true: "text-muted-foreground", false: "" },
+      done: { true: "text-fg-muted", false: "" },
       /** The whole row opens the task. */
-      linked: { true: "hover:bg-accent/40 focus-within:bg-accent/40", false: "" },
+      linked: { true: "hover:bg-subtle focus-within:bg-subtle", false: "" },
     },
     defaultVariants: { size: "default", done: false, linked: false },
   },
@@ -34,8 +34,8 @@ export type TaskCheckboxProps = {
 
 /**
  * The task's done toggle: a ghost icon button with a check, like the checkmark on a Needs you
- * row. Open: a faint check that firms up on hover; done: the check in the task colour. The
- * label says what a click does now and is the button's tooltip.
+ * row. Open: a muted check that firms up on hover; done: the check in success green. 44px to
+ * tap on touch, 28px with a pointer. The label says what a click does now and is its tooltip.
  */
 export function TaskCheckbox({
   checked,
@@ -54,8 +54,8 @@ export function TaskCheckbox({
       disabled={disabled}
       onClick={() => onCheckedChange?.(!checked)}
       className={cn(
-        "relative z-10 -my-1 size-7",
-        checked ? "text-task" : "text-muted-foreground/50 hover:text-foreground",
+        "relative z-10 -my-2.5 size-touch md:-my-1 md:size-7",
+        checked ? "text-success-fg" : "text-fg-muted hover:text-fg",
         className,
       )}
     >
@@ -130,13 +130,13 @@ export function TaskRow({
         disabled={disabled}
         label={checkboxLabel}
       />
-      <Icon aria-hidden className={cn("mt-0.5 size-4 text-task", checked && "opacity-60")} />
+      <Icon aria-hidden className="mt-0.5 size-4 text-fg-muted" />
       <span className="grid min-w-0 gap-0.5">
         {href ? (
           <AppLink
             href={href}
             onClick={onOpen}
-            className="min-w-0 outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-ring"
+            className="min-w-0 outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-focus"
           >
             {heading}
           </AppLink>
@@ -144,9 +144,7 @@ export function TaskRow({
           heading
         )}
         {meta ? (
-          <span className="flex min-w-0 gap-1.5 truncate text-xs text-muted-foreground">
-            {meta}
-          </span>
+          <span className="flex min-w-0 gap-1.5 truncate text-caption text-fg-muted">{meta}</span>
         ) : null}
       </span>
       {trailing ? <span className="relative z-10 flex items-center">{trailing}</span> : <span />}

@@ -21,12 +21,10 @@ export function KanbanZone({ zone, accepting }: KanbanZoneProps) {
       data-slot="kanban-zone"
       data-accepting={accepting || undefined}
       className={cn(
-        "flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg border-2 border-dashed",
-        "bg-background/90 px-2 text-center text-xs font-medium transition-colors",
-        accepting
-          ? "border-border text-foreground"
-          : "border-transparent text-muted-foreground opacity-60",
-        isOver && accepting && "border-ring bg-accent",
+        "flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg border",
+        "bg-background px-2 text-center text-caption font-medium transition-colors",
+        accepting ? "border-border text-fg" : "border-transparent text-fg-subtle",
+        isOver && accepting && "border-primary bg-accent-subtle",
       )}
     >
       {zone.color ? (

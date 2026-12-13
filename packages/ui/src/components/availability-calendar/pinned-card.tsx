@@ -2,12 +2,7 @@
 
 import { Maximize2Icon, Minimize2Icon, SquareArrowOutUpRightIcon, XIcon } from "lucide-react";
 import { cn } from "../../lib/cn";
-import {
-  attentionOf,
-  type CardIssue,
-  cardSurfaceProps,
-  surfaceOfLine,
-} from "../booking-tone/booking-tone";
+import type { CardIssue } from "../booking-tone/booking-tone";
 import { Button } from "../button/button";
 import { CompactCardHeader } from "../compact-card-header/compact-card-header";
 import { CalendarHoverDetails } from "../cursor-hover/cursor-hover-details";
@@ -38,10 +33,9 @@ function Controls({ booking, minimized, onMinimize, onClose, onOpen }: PinnedCar
         <Button
           size="icon"
           variant="ghost"
-          className="size-7 text-muted-foreground hover:text-foreground"
+          className="size-touch text-fg-muted hover:text-fg md:size-7"
           onClick={onOpen}
           aria-label={labels.pinCard.seeOrder}
-          title={labels.pinCard.seeOrder}
         >
           <SquareArrowOutUpRightIcon aria-hidden className="size-3.5" />
         </Button>
@@ -49,11 +43,10 @@ function Controls({ booking, minimized, onMinimize, onClose, onOpen }: PinnedCar
       <Button
         size="icon"
         variant="ghost"
-        className="size-7 text-muted-foreground hover:text-foreground"
+        className="size-touch text-fg-muted hover:text-fg md:size-7"
         onClick={onMinimize}
         aria-expanded={!minimized}
         aria-label={toggle}
-        title={toggle}
       >
         {minimized ? (
           <Maximize2Icon aria-hidden className="size-3.5" />
@@ -64,10 +57,9 @@ function Controls({ booking, minimized, onMinimize, onClose, onOpen }: PinnedCar
       <Button
         size="icon"
         variant="ghost"
-        className="size-7 text-muted-foreground hover:text-foreground"
+        className="size-touch text-fg-muted hover:text-fg md:size-7"
         onClick={onClose}
         aria-label={close}
-        title={close}
       >
         <XIcon aria-hidden className="size-3.5" />
       </Button>
@@ -108,23 +100,12 @@ export function PinnedCard(props: PinnedCardProps) {
   const dateStr = formatDay({ date: booking.date, format: formatDate, year: true });
   const labels = useCalendarLabels();
   const issues = pinnedIssues({ facts: extraFacts, openIssues: labels.pinCard.openIssues });
-  const look = cardSurfaceProps({
-    surface: {
-      ...surfaceOfLine({ line: booking }),
-      attention: attentionOf({
-        issues: [...(booking.issues ?? []), ...(issues ?? [])],
-        blocked: booking.blocked,
-        tentative: booking.state.hold === "soft",
-      }),
-    },
-  });
 
   return (
     <div
       className={cn(
-        "shrink-0 overflow-hidden rounded-xl border bg-popover/95 p-3.5 text-xs text-popover-foreground shadow-2xl backdrop-blur-md transition-all",
+        "shrink-0 overflow-hidden rounded-xl border border-border bg-popover p-3.5 text-xs text-popover-foreground shadow-popover transition-[width]",
         minimized ? "w-56 p-3" : "w-[23.5rem] max-w-[calc(100vw-2rem)]",
-        look.className,
       )}
     >
       {minimized ? (

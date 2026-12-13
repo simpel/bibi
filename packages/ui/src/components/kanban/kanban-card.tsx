@@ -10,7 +10,7 @@ export type KanbanCardProps = {
   children: ReactNode;
   /** A click anywhere on the card, or Enter on it, opens it; a drag (5 px) does not. */
   onOpen?: (() => void) | undefined;
-  /** Soft, following and done, the same cues as the timeline cards and its attention bar (`cardSurfaceProps`). */
+  /** Following and done, the same as the timeline cards (`cardSurfaceProps`); attention is a badge. */
   surface?: CardSurface | undefined;
   /** The card's look; default an order card. */
   kind?: KanbanCardKind | undefined;
@@ -41,7 +41,7 @@ export function KanbanCard({ id, children, onOpen, surface, kind }: KanbanCardPr
       className={cn(
         onOpen ? "cursor-pointer" : "cursor-grab",
         kanbanCardVariants({ kind }),
-        "focus-visible:ring-2 focus-visible:ring-ring",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         surface && cardSurfaceProps({ surface }).className,
         isDragging && "opacity-40",
       )}

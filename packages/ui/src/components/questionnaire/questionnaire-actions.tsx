@@ -13,7 +13,7 @@ export function QuestionnaireActions({ className, ...props }: ComponentProps<"di
     <div
       data-slot="questionnaire-actions"
       className={cn(
-        "grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 sm:min-h-8",
+        "grid min-h-touch w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 md:min-h-8",
         className,
       )}
       {...props}
@@ -24,7 +24,7 @@ export function QuestionnaireActions({ className, ...props }: ComponentProps<"di
 export function QuestionnairePrevious({
   className,
   size = "default",
-  variant = "outline",
+  variant = "secondary",
   ...props
 }: ComponentProps<typeof QuestionnairePrimitive.Previous> & ButtonLook) {
   return (
@@ -32,7 +32,7 @@ export function QuestionnairePrevious({
       data-slot="questionnaire-previous"
       className={cn(
         buttonVariants({ size, variant }),
-        "col-start-1 row-start-1 min-h-11 justify-self-start sm:min-h-0",
+        "col-start-1 row-start-1 min-h-touch justify-self-start md:min-h-0",
         className,
       )}
       {...props}
@@ -43,7 +43,7 @@ export function QuestionnairePrevious({
 export function QuestionnaireSkip({
   className,
   size = "default",
-  variant = "outline",
+  variant = "ghost",
   ...props
 }: ComponentProps<typeof QuestionnairePrimitive.Skip> & ButtonLook) {
   return (
@@ -51,7 +51,7 @@ export function QuestionnaireSkip({
       data-slot="questionnaire-skip"
       className={cn(
         buttonVariants({ size, variant }),
-        "col-start-2 row-start-1 min-h-11 justify-self-end sm:min-h-0",
+        "col-start-2 row-start-1 min-h-touch justify-self-end md:min-h-0",
         className,
       )}
       {...props}
@@ -62,7 +62,7 @@ export function QuestionnaireSkip({
 export function QuestionnaireNext({
   className,
   size = "default",
-  variant = "default",
+  variant = "primary",
   ...props
 }: ComponentProps<typeof QuestionnairePrimitive.Next> & ButtonLook) {
   return (
@@ -70,7 +70,7 @@ export function QuestionnaireNext({
       data-slot="questionnaire-next"
       className={cn(
         buttonVariants({ size, variant }),
-        "col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0",
+        "col-start-3 row-start-1 min-h-touch justify-self-end md:min-h-0",
         className,
       )}
       {...props}
@@ -81,7 +81,7 @@ export function QuestionnaireNext({
 export function QuestionnaireSubmit({
   className,
   size = "default",
-  variant = "default",
+  variant = "primary",
   ...props
 }: ComponentProps<typeof QuestionnairePrimitive.Submit> & ButtonLook) {
   return (
@@ -89,7 +89,7 @@ export function QuestionnaireSubmit({
       data-slot="questionnaire-submit"
       className={cn(
         buttonVariants({ size, variant }),
-        "col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0",
+        "col-start-3 row-start-1 min-h-touch justify-self-end md:min-h-0",
         className,
       )}
       {...props}

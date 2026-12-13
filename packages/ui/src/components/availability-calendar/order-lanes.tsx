@@ -31,14 +31,14 @@ function LaneLabel({ line }: { line: CalendarLine }) {
     <div
       className={cn(
         "flex min-w-0 items-baseline gap-2 pt-2 pr-4 @2xl:block @2xl:py-2.5",
-        line.parentId && "border-l-2 border-border pl-3",
+        line.parentId && "pl-4",
       )}
     >
       <p className="flex min-w-0 items-center gap-1.5">
         <span className={cn("truncate text-sm", !line.parentId && "font-medium")}>{line.name}</span>
         {line.guests ? <GuestMark /> : null}
       </p>
-      <p className="truncate text-xs text-muted-foreground">{sub}</p>
+      <p className="truncate text-caption text-fg-muted">{sub}</p>
     </div>
   );
 }
@@ -96,14 +96,12 @@ export function OrderLanes({ order, audience, locale }: OrderLanesProps) {
   const window = axisWindow({ lines, audience });
   const labels = useCalendarLabels();
   return (
-    <div className="@container rounded-xl border bg-card p-4 shadow-xs sm:p-5">
+    <div className="@container rounded-xl border border-border bg-card p-4 sm:p-5">
       <div className="mb-4 flex items-center gap-3">
         <DateLeaf date={order.date} locale={locale} />
         <div>
-          <h3 className="font-serif text-xl font-light text-black dark:text-white">
-            {order.purpose}
-          </h3>
-          <p className="text-xs text-muted-foreground">
+          <h3 className="text-subheading text-fg">{order.purpose}</h3>
+          <p className="text-caption text-fg-muted">
             {summary({ order, lines: lines.length, labels })}
           </p>
         </div>

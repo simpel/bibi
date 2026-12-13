@@ -39,15 +39,15 @@ const ROW_DEPTH = 50;
 export const floorBodyVariants = cva("stroke-[2.5]", {
   variants: {
     kind: {
-      piece: "fill-card stroke-foreground",
-      fixed: "fill-muted stroke-muted-foreground",
-      zone: "fill-accent stroke-primary [stroke-dasharray:10_8]",
+      piece: "fill-background stroke-control",
+      fixed: "fill-muted stroke-control",
+      zone: "fill-accent-subtle stroke-border",
       row: "fill-transparent stroke-transparent",
     },
     tone: {
       default: "",
       selected: "stroke-primary stroke-[6]",
-      warning: "stroke-warning stroke-[5]",
+      warning: "stroke-attention-fg stroke-[5]",
       muted: "",
       ghost: "",
     },
@@ -85,7 +85,7 @@ function Chair({ seat }: { seat: FloorDrawingSeat }) {
   return (
     <g transform={`translate(${seat.x} ${seat.y}) rotate(${seat.rotationDeg})`}>
       <rect
-        className="fill-muted stroke-muted-foreground stroke-2"
+        className="fill-muted stroke-control stroke-2"
         x={-CHAIR / 2}
         y={-CHAIR / 2 + 2}
         width={CHAIR}
@@ -93,7 +93,7 @@ function Chair({ seat }: { seat: FloorDrawingSeat }) {
         rx={8}
       />
       <line
-        className="stroke-muted-foreground stroke-[5] [stroke-linecap:round]"
+        className="stroke-control stroke-[5] [stroke-linecap:round]"
         x1={-CHAIR / 2 + 4}
         y1={CHAIR / 2}
         x2={CHAIR / 2 - 4}
@@ -122,7 +122,7 @@ export function FloorPiece({ element, interactive = false }: FloorPieceProps) {
     >
       {keepClearCm && !opening ? (
         <rect
-          className="fill-warning/20"
+          className="fill-attention-subtle"
           x={-w / 2 - 20}
           y={d / 2}
           width={w + 40}
@@ -149,7 +149,8 @@ export function FloorPiece({ element, interactive = false }: FloorPieceProps) {
       )}
       {label ? (
         <text
-          className="fill-muted-foreground font-sans text-[24px]"
+          className="fill-fg-muted font-sans"
+          fontSize={24}
           textAnchor="middle"
           dominantBaseline="central"
           transform={`rotate(${-rotationDeg})`}
@@ -216,10 +217,11 @@ export function FloorDrawing({
       </defs>
       <polygon className="fill-card" points={points} />
       <rect width={widthCm} height={depthCm} fill={`url(#${grid})`} clipPath={`url(#${walls})`} />
-      <polygon className="fill-none stroke-foreground stroke-[6]" points={points} />
+      <polygon className="fill-none stroke-fg stroke-[6]" points={points} />
       {widthLabel ? (
         <text
-          className="fill-muted-foreground font-sans text-[24px]"
+          className="fill-fg-muted font-sans"
+          fontSize={24}
           x={widthCm / 2}
           y={-22}
           textAnchor="middle"

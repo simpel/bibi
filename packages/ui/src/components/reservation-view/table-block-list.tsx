@@ -33,7 +33,7 @@ export function TableBlockList({
   return (
     <Card
       data-slot="table-block-list"
-      className={cn("gap-0 overflow-hidden p-0 text-sm shadow-none", className)}
+      className={cn("gap-0 overflow-hidden p-0 border-border-subtle text-body-sm", className)}
       {...props}
     >
       {items.length === 0 ? <p className="px-3 py-2 text-muted-foreground">{emptyLabel}</p> : null}
@@ -44,7 +44,7 @@ export function TableBlockList({
               <span className="font-medium">
                 {tablesLabel} {item.tables.join(", ")}
               </span>
-              <Badge variant={item.blocking ? "destructive" : "secondary"}>{item.kind}</Badge>
+              <Badge tone={item.blocking ? "danger" : "neutral"}>{item.kind}</Badge>
             </div>
             <span className="tabular-nums text-muted-foreground">{item.period}</span>
             {item.note ? <span>{item.note}</span> : null}

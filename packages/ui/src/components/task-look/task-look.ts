@@ -5,23 +5,26 @@ import { ClipboardCheckIcon } from "lucide-react";
 export const TASK_ICON = ClipboardCheckIcon;
 
 /**
- * A task's surface: never filled, a solid hairline in the task colour. Dashed is taken: it means
- * blocked or preliminary on a booking (`booking-tone`).
+ * A task's surface: never filled, a solid control hairline; no task hue, so blue stays for
+ * actions. Dashed is reserved for soft holds on calendar bars.
  */
-export const TASK_EDGE = "border border-solid border-task bg-transparent";
+export const TASK_EDGE = "border border-solid border-control bg-transparent";
+
+/** The task icon's colour wherever a task shows: muted ink, never a hue. */
+export const TASK_ICON_TONE = "text-fg-muted";
 
 /** The time a task leads with: red text when overdue (never a red fill), muted once done. */
 export const taskTimeVariants = cva("shrink-0 tabular-nums", {
   variants: {
-    overdue: { true: "font-medium text-destructive", false: "" },
-    done: { true: "text-muted-foreground", false: "" },
+    overdue: { true: "font-medium text-danger-fg", false: "" },
+    done: { true: "text-fg-muted", false: "" },
   },
-  compoundVariants: [{ overdue: true, done: true, className: "font-normal text-muted-foreground" }],
+  compoundVariants: [{ overdue: true, done: true, className: "font-normal text-fg-muted" }],
   defaultVariants: { overdue: false, done: false },
 });
 
 /** A done task's words: struck through and muted. */
 export const taskTitleVariants = cva("min-w-0 truncate", {
-  variants: { done: { true: "text-muted-foreground line-through", false: "" } },
+  variants: { done: { true: "text-fg-muted line-through", false: "" } },
   defaultVariants: { done: false },
 });

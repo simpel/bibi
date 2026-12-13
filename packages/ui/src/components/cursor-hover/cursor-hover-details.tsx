@@ -217,8 +217,13 @@ export function CalendarHoverDetails(props: CalendarHoverDetailsProps) {
           setupMinutes: 0,
           teardownMinutes: 0,
           state: state
-            ? { name: state.name, color: state.color, ink: "#ffffff", hold: "hard" }
-            : { name: "Booked", color: "#16a34a", ink: "#ffffff", hold: "hard" },
+            ? { name: state.name, color: state.color, ink: "var(--ink-on-dark)", hold: "hard" }
+            : {
+                name: "Booked",
+                color: "var(--fg-muted)",
+                ink: "var(--ink-on-dark)",
+                hold: "hard",
+              },
           quantity: 1,
           order: orderRef ?? null,
           orderId: props.orderId,
@@ -314,8 +319,8 @@ export function CalendarHoverDetails(props: CalendarHoverDetailsProps) {
       warnings={
         warnings?.length
           ? warnings.map((warning) => (
-              <Badge key={warning} variant="warning" className="text-[10px]">
-                <TriangleAlertIcon className="mr-1 size-3" />
+              <Badge key={warning} tone="attention">
+                <TriangleAlertIcon aria-hidden />
                 {warning}
               </Badge>
             ))

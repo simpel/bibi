@@ -40,7 +40,7 @@ export function DayCell(props: DayCellProps) {
       aria-label={labels.openDay({ label })}
       title={label}
       onClick={() => props.onDrill({ date: props.date })}
-      className="group absolute inset-0.5 cursor-zoom-in overflow-hidden rounded-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+      className="group absolute inset-0.5 cursor-zoom-in overflow-hidden rounded-sm outline-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
       {state ? (
         <span
@@ -51,7 +51,7 @@ export function DayCell(props: DayCellProps) {
           }}
         />
       ) : null}
-      {clash ? <span className="absolute inset-x-0 top-0 h-1 bg-destructive" /> : null}
+      {clash ? <span className="absolute top-1 right-1 size-1.5 rounded-full bg-danger" /> : null}
     </button>
   );
 }

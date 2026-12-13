@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { Badge } from "../badge/badge";
 import type { CardIssue } from "../booking-tone/booking-tone";
-import { IssueBadge } from "../booking-tone/issue-badge";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../card/card";
-import { StatusBadge } from "../data-table/data-table-column-helpers";
+import { IssueBadge, oneIssue } from "../booking-tone/issue-badge";
+import { Card, CardContent, CardFooter, CardHeader } from "../card/card";
 import { type OrderViewFact, OrderViewFacts } from "./order-view-facts";
 import { OrderViewMeta, type OrderViewMetaRow } from "./order-view-meta";
 
@@ -38,7 +38,7 @@ export type OrderViewProps = {
   headerActions?: ReactNode;
   /** No card chrome, for popovers and trays that bring their own surface. */
   bare?: boolean;
-  /** What is wrong, as error or warning badges beside the header icons. */
+  /** What is wrong; the card shows one attention badge (the first that blocks) beside its icons. */
   issues?: readonly CardIssue[] | undefined;
   className?: string;
 };
@@ -48,22 +48,22 @@ function Header({ title, reference, eyebrow, subtitle, bare }: OrderViewProps) {
     <>
       <span>{title}</span>
       {reference ? (
-        <span className="ml-1.5 font-normal text-muted-foreground tabular-nums">{reference}</span>
+        <span className="ml-1.5 font-normal text-fg-muted tabular-nums">{reference}</span>
       ) : null}
     </>
   );
   return (
     <div className="min-w-0 flex-1">
-      {eyebrow ? (
-        <p className="mb-0.5 font-medium text-[11px] text-muted-foreground">{eyebrow}</p>
-      ) : null}
+      {eyebrow ? <p className="mb-0.5 text-caption text-fg-muted">{eyebrow}</p> : null}
       {bare ? (
-        <div className="break-words font-semibold text-sm leading-snug">{heading}</div>
+        <div className="break-words font-semibold text-body-sm">{heading}</div>
       ) : (
-        <CardTitle className="text-base">{heading}</CardTitle>
+        <div data-slot="card-title" className="break-words text-subheading">
+          {heading}
+        </div>
       )}
       {subtitle ? (
-        <p className="mt-0.5 break-words text-muted-foreground text-xs tabular-nums">{subtitle}</p>
+        <p className="mt-0.5 break-words text-caption text-fg-muted tabular-nums">{subtitle}</p>
       ) : null}
     </div>
   );
@@ -76,7 +76,7 @@ function Body(props: OrderViewProps) {
       {highlight}
       {meta?.length ? <OrderViewMeta rows={meta} status={null} /> : null}
       {notes ? (
-        <p className="border-t border-border/60 pt-1.5 text-muted-foreground italic leading-relaxed">
+        <p className="border-t border-border-subtle pt-1.5 text-fg-muted italic leading-relaxed">
           {notes}
         </p>
       ) : null}
@@ -98,16 +98,16 @@ function BareOrderView({ actions, ...props }: OrderViewProps & { actions: ReactN
       <div
         className={cn(
           "flex items-start justify-between gap-2",
-          hasBody && "border-b border-border/60 pb-2",
+          hasBody && "border-b border-border-subtle pb-2",
         )}
       >
         <Header {...props} />
         {actions}
       </div>
-      <div className="grid divide-y divide-border/60 *:py-2 *:last:pb-0">
+      <div className="grid divide-y divide-border-subtle *:py-2 *:last:pb-0">
         {highlight}
         {meta?.length ? <OrderViewMeta rows={meta} status={status} /> : null}
-        {notes ? <p className="text-muted-foreground italic leading-relaxed">{notes}</p> : null}
+        {notes ? <p className="text-fg-muted italic leading-relaxed">{notes}</p> : null}
         {facts?.length ? <OrderViewFacts facts={facts} hidden={hidden} bare /> : null}
         {warnings ? <div className="flex flex-wrap gap-1">{warnings}</div> : null}
         {footer ? <div>{footer}</div> : null}
@@ -116,23 +116,30 @@ function BareOrderView({ actions, ...props }: OrderViewProps & { actions: ReactN
   );
 }
 
-/** One order at a glance (`order.view`): status, party, people, program totals and balance. */
+/**
+ * The order's one status badge: the organisation's colour as a dot inside an outline badge.
+ */
+export function OrderStatusBadge({ status }: { status: OrderViewStatus }) {
+  return (
+    <Badge data-slot="status-badge" dot={status.color} className="min-w-0">
+      <span className="truncate">{status.name}</span>
+    </Badge>
+  );
+}
+
+/**
+ * One order at a glance (`order.view`): one status badge and at most one attention badge, then
+ * party, people, program totals and balance.
+ */
 export function OrderView(props: OrderViewProps) {
   const { footer, headerActions, bare, className, status, meta, issues } = props;
   // In `bare` the badge sits on the first meta row, unless there is none.
-  const badge =
-    status && (!bare || !meta?.length) ? (
-      <StatusBadge label={status.name} color={status.color} />
-    ) : null;
-  // Issues sit beside the icons, so a glance down a list shows what needs you.
-  const issueBadges = issues?.length ? (
-    <div
-      data-slot="order-view-issues"
-      className="flex min-w-0 max-w-44 flex-wrap justify-end gap-1"
-    >
-      {issues.map((issue) => (
-        <IssueBadge key={issue.key} issue={issue} />
-      ))}
+  const badge = status && (!bare || !meta?.length) ? <OrderStatusBadge status={status} /> : null;
+  // One attention badge beside the icons, so a glance down a list shows what needs you.
+  const issue = oneIssue({ issues });
+  const issueBadges = issue ? (
+    <div data-slot="order-view-issues" className="flex min-w-0 max-w-44 justify-end">
+      <IssueBadge issue={issue} />
     </div>
   ) : null;
   const actions =
@@ -147,7 +154,7 @@ export function OrderView(props: OrderViewProps) {
   if (bare) return <BareOrderView {...props} actions={actions} />;
 
   return (
-    <Card data-slot="order-view" className={cn("shadow-none", className)}>
+    <Card data-slot="order-view" className={className}>
       <CardHeader className="flex-row items-start justify-between gap-2 p-4 pb-2">
         <Header {...props} />
         {actions}
