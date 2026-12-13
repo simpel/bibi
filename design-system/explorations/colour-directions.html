@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibi colour directions</title>
+<meta name="claude:search" content="Three colour directions for the Bibi booking system, each shown on the same three surfaces: the public site's first screen, a dense staff order table with organization-defined status colours and hold states, and a white-labelled restaurant booking page. Each direction lists its swatches with measured contrast. A design exploration and palette comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef0,#17191c);--chrome:light-dark(#121417,#eceef0);--chrome2:light-dark(#5f6670,#a3a9b1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--chrome);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-optical-sizing:auto;margin:0;line-height:1.08}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:40px 0 24px}
+header.top h1{font-size:clamp(32px,4.4vw,48px);max-width:22ch}
+header.top p{max-width:68ch;color:var(--chrome2);margin:14px 0 0}
+.lab{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:600;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+nav.pick{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+nav.pick a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid color-mix(in srgb,var(--chrome) 25%,transparent);border-radius:6px;color:var(--chrome);text-decoration:none;font-weight:500}
+nav.pick a[aria-current=true]{background:var(--chrome);color:var(--bg);border-color:var(--chrome)}
+nav.pick i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid #0003}
+.why{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding:28px 0 8px}
+.why h2{font-size:30px}
+.why p{margin:10px 0 0;max-width:62ch}
+.why ul{margin:0;padding-left:18px;color:var(--chrome2)}
+.why li{margin:4px 0}
+@media(max-width:820px){.why{grid-template-columns:1fr}}
+
+/* the specimen: always the light product, whatever the viewer's theme */
+.spec{color-scheme:light;--paper:#fff;--ink:#121417;--ink2:#4a5058;--ink3:#6b7178;--line:#eef0f2;--line2:#d5d9de;--well:#fafbfb;
+  --soft:#9a5b00;--softbg:#fff6e0;--hard:#121417;--paid:#1b7a3d;--paidbg:#e7f5ec;--over:#b3261e;--overbg:#fdecea;
+  background:var(--paper);color:var(--ink);border-radius:10px;overflow:hidden;margin:24px 0 48px;box-shadow:0 1px 0 #0000000d}
+.spec section{padding:clamp(28px,6vw,88px) clamp(20px,6vw,80px)}
+.spec section+section{border-top:1px solid var(--line)}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:40px;color:var(--ink3)}
+
+.btn{border-radius:999px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:6px;font:500 15px/1 "Schibsted Grotesk",sans-serif;border:1px solid transparent;cursor:pointer}
+.btn.p{background:var(--acc);color:var(--onacc);border-color:var(--accb)}
+.btn.s{background:var(--paper);color:var(--ink);border-color:var(--line2)}
+.btn:focus-visible,.focus-demo{outline:none;box-shadow:var(--ring)}
+
+/* site hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,7vw,112px);align-items:center;padding:24px 0 16px}
+.hero h2{font-size:clamp(32px,4.2vw,52px);line-height:1.04;max-width:16ch}
+.hero p{font-size:18px;line-height:1.6;color:var(--ink2);max-width:44ch;margin:28px 0 36px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.shot{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:28px;font-size:14px}
+.shot .lab{color:var(--ink3);font-size:10px}
+.shot .big{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:600;font-size:26px;line-height:1;margin:12px 0 6px}
+.shot .row{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:12px 0}
+.ph{margin-top:8px;color:var(--ink3);font-size:12px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.nav{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin:-8px 0 72px;font-size:15px}
+.nav .wm{font-family:"Source Serif 4",serif;font-size:24px}
+.nav .links{display:flex;gap:32px;color:var(--ink2);flex-wrap:wrap}
+.nav .links a{color:inherit;text-decoration:none}
+.nav .links a.cur{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc-line);text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* app */
+.app{display:grid;grid-template-columns:216px minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.side{background:var(--paper);border-right:1px solid var(--line);padding:24px 14px;font-size:14px}
+.side .lab{color:var(--ink3);font-size:10px;padding:18px 10px 8px}
+.side a{display:block;padding:9px 10px;border-radius:6px;color:var(--ink2);text-decoration:none}
+.side a.cur{background:var(--selbg);color:var(--ink);font-weight:500}
+.main{padding:32px 36px;background:var(--paper)}
+.main .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.main h3{font-size:28px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--ink3);padding:10px 14px;border-bottom:1px solid var(--line2);white-space:nowrap}
+th.lab{font-size:10px}
+td{padding:15px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.r,th.r{text-align:right}
+tr.sel td{background:var(--selbg)}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--ink)}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.hold{display:inline-flex;align-items:center;font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:999px}
+.hold.soft{color:var(--soft);background:var(--softbg);border:1px dashed var(--soft)}
+.hold.hard{color:var(--ink);background:#eceef1}
+.hold.paid{color:var(--paid);background:var(--paidbg)}
+.hold.over{color:var(--over);background:var(--overbg)}
+a.lk{color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{display:none}}
+
+/* booking page */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,7vw,104px)}
+.book .venue{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.book .logo{width:40px;height:40px;border-radius:50%;background:var(--venue);color:#fff;display:grid;place-items:center;font:600 15px "Source Serif 4",serif}
+.book h3{font-size:30px}
+.book p{color:var(--ink2);margin:8px 0 0;max-width:42ch}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 28px}
+.slot{min-height:52px;border:1px solid var(--line2);border-radius:10px;display:grid;place-items:center;font-size:15px;background:var(--paper)}
+.slot.on{border-color:var(--venue);box-shadow:inset 0 0 0 1px var(--venue);font-weight:600}
+.slot.off{color:#9aa0a7;border-color:var(--line);text-decoration:line-through}
+.bv{background:var(--venue);color:#fff;width:100%}
+.pow{margin-top:14px;font-size:12px;color:var(--ink3)}
+@media(max-width:820px){.book{grid-template-columns:1fr}}
+
+/* swatches */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.sw div{border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:13px}
+.sw b{display:block;height:52px}
+.sw span{display:block;padding:8px 10px}
+.sw small{color:var(--ink3);display:block}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;margin-top:48px}
+.notes h4{margin:0 0 6px;font:600 15px "Schibsted Grotesk",sans-serif}
+.notes ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15px}
+.dir{display:none}.dir.on{display:block}
+.mark{font-size:12px;color:var(--chrome2);margin:-32px 0 40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="lab" style="color:var(--chrome2)">Bibi design system · step 1 · colour</div>
+  <h1>Round three: ten accents on a lighter base</h1>
+  <p>Type is settled: Source Serif 4 for headings, Schibsted Grotesk for everything you read and click, Archivo Expanded for labels and key figures. All three directions share the same neutral base and the same meaning colours for holds and payments. Round one felt heavy next to the type, so the base is now airier: twice the padding, taller table rows, hairline borders, rounded controls, lighter labels and pale accent fills with dark text. The ten directions differ only in the hue of the primary button, links and keyboard focus.</p>
+  <nav class="pick" id="pick"></nav>
+</header>
+
+<div class="why">
+  <div>
+    <h2>Shared by all three</h2>
+    <p>Near-black ink on white with cool greys, no tint behind tables, light mode only. Meaning colours come first and are the same everywhere: a soft hold is amber and dashed, a hard hold is a quiet grey pill, paid is green, overdue is red. The organization's own status colours sit as an outline chip with a colour square, so any hue they choose stays readable and never looks like a button.</p>
+  </div>
+  <ul>
+    <li>Ink #121417 on white: 18.4:1</li>
+    <li>Secondary text #4a5058: 8.1:1</li>
+    <li>Muted text #6b7178: 4.9:1</li>
+    <li>Borders #d5d9de on controls, #eef0f2 between rows</li>
+    <li>The booking page swaps the accent for the venue's own colour; Bibi shrinks to one line in the footer</li>
+  </ul>
+</div>
+
+<div id="dirs"></div>
+<p class="mark">The order names, guest counts and venue on this page are sample content.</p>
+</div>
+
+<script>
+{
+const D=[
+ {id:"glacier",name:"A · Glacier",tag:"A pale ice-blue fill for the one primary action; a clear mid-blue ring for focus. Cool and quiet.",
+  acc:"#d4ebf7",onacc:"#0e2a3a",accBorder:"#a9d3ea",accLine:"#2a7db3",link:"#1f6a9a",nav:"#2a7db3",sel:"#f3f9fc",
+  ring:"0 0 0 2px #fff,0 0 0 4px #2a7db3",
+  sw:[["Primary fill","#d4ebf7","#0e2a3a"],["Hover","#bfe1f3","#0e2a3a"],["Focus / link","#2a7db3","#ffffff"]],
+  plus:["Feels like daylight on water: the lightest of the three","Pale fill keeps the serif as the heaviest thing on screen","Focus blue reads instantly"],
+  minus:["Venues often pick blue for a status; the primary is a pale fill and statuses are outline chips, so they look different, but the hue is shared"]},
+ {id:"apricot",name:"B · Apricot",tag:"A soft apricot fill for the primary action, a deeper orange ring for focus. Warm without earth tones.",
+  acc:"#ffd9c2",onacc:"#3a1a08",accBorder:"#f5b48c",accLine:"#c85a1e",link:"#a84c18",nav:"#c85a1e",sel:"#fff7f2",
+  ring:"0 0 0 2px #fff,0 0 0 4px #c85a1e",
+  sw:[["Primary fill","#ffd9c2","#3a1a08"],["Hover","#ffc8a6","#3a1a08"],["Focus / link","#c85a1e","#ffffff"]],
+  plus:["Hospitable: food, candlelight, a set table, without cream or olive","Most ownable among booking tools","Pairs well with photography of rooms and food"],
+  minus:["Close to the amber of a soft hold; the hold keeps its dashed border and clock icon to stay distinct"]},
+ {id:"rose",name:"C · Rose",tag:"A pale rose fill for the primary action, a raspberry ring for focus. Light and unexpected.",
+  acc:"#ffd6e1",onacc:"#3d0f1e",accBorder:"#f4a9bf",accLine:"#c2335f",link:"#a82a52",nav:"#c2335f",sel:"#fff6f8",
+  ring:"0 0 0 2px #fff,0 0 0 4px #c2335f",
+  sw:[["Primary fill","#ffd6e1","#3d0f1e"],["Hover","#ffc2d3","#3d0f1e"],["Focus / link","#c2335f","#ffffff"]],
+  plus:["The most distinctive: no Nordic booking or POS tool uses it","Soft fill with dark text stays calm on dense staff screens","Pink sits clear of amber and green meanings"],
+  minus:["Raspberry focus is a cousin of overdue red; overdue keeps its filled red pill and text so they don't mix","Needs care so it reads as confident, not playful"]},
+ {id:"mint",name:"D · Mint",tag:"A pale mint fill for the primary action, a deep green ring for focus. Fresh and calm.",
+  acc:"#cfeedd",onacc:"#0b2e1f",accBorder:"#9fd9bb",accLine:"#1d7a52",link:"#1d7a52",nav:"#1d7a52",sel:"#f3fbf7",
+  ring:"0 0 0 2px #fff,0 0 0 4px #1d7a52",
+  sw:[["Primary fill","#cfeedd","#0b2e1f"],["Hover","#bce6cf","#0b2e1f"],["Focus / link","#1d7a52","#ffffff"]],
+  plus:["Fresh and calm; reads as 'go' without shouting","Pairs naturally with room and garden photography"],
+  minus:["Shares its hue with 'Paid' and with the green venues pick for 'Confirmed'; paid would move to a filled pill with a check icon to stay apart"]},
+ {id:"pistachio",name:"E · Pistachio",tag:"A pale yellow-green fill, an olive-free leaf green for focus. Brighter than mint.",
+  acc:"#e3f4b5",onacc:"#22300a",accBorder:"#c6e37a",accLine:"#4f7a00",link:"#4f7a00",nav:"#4f7a00",sel:"#f9fdee",
+  ring:"0 0 0 2px #fff,0 0 0 4px #4f7a00",
+  sw:[["Primary fill","#e3f4b5","#22300a"],["Hover","#d6ee93","#22300a"],["Focus / link","#4f7a00","#ffffff"]],
+  plus:["More energy than mint while staying light","Further from the blue-green of 'Paid' than mint is"],
+  minus:["Close to the lime that felt too loud in round one if pushed brighter","Still in the green family venues use for statuses"]},
+ {id:"forest",name:"F · Forest",tag:"A deep green filled button with white text, the only solid accent here. Green as an anchor, not a tint.",
+  acc:"#1f5e45",onacc:"#ffffff",accBorder:"#1f5e45",accLine:"#1f5e45",link:"#1f5e45",nav:"#1f5e45",sel:"#f2f7f4",
+  ring:"0 0 0 2px #fff,0 0 0 4px #1f5e45",
+  sw:[["Primary fill","#1f5e45","#ffffff"],["Hover","#184c38","#ffffff"],["Focus / link","#1f5e45","#ffffff"]],
+  plus:["The strongest call to action of all ten","Solid green carries the brand on the site even without photos"],
+  minus:["Heavier: a solid fill adds weight beside the serif, the opposite of round two's goal","Closest to the old spruce green the handoff moves away from","Collides with 'Paid' and 'Confirmed' greens"]},
+ {id:"teal",name:"G · Teal",tag:"A pale aqua fill, a deep teal ring for focus. Between blue and green.",
+  acc:"#c8ecea",onacc:"#0a2b2a",accBorder:"#93d6d2",accLine:"#147a77",link:"#147a77",nav:"#147a77",sel:"#f2fbfa",
+  ring:"0 0 0 2px #fff,0 0 0 4px #147a77",
+  sw:[["Primary fill","#c8ecea","#0a2b2a"],["Hover","#b2e3e0","#0a2b2a"],["Focus / link","#147a77","#ffffff"]],
+  plus:["Rarely picked by venues for statuses, so few clashes","Clean and clinical without being cold"],
+  minus:["Can read as healthcare or fintech rather than hospitality"]},
+ {id:"lemon",name:"H · Lemon",tag:"A pale lemon fill, a mustard-free dark gold ring for focus. Sunny and light.",
+  acc:"#fff1a6",onacc:"#2e2600",accBorder:"#f2d95c",accLine:"#8a6d00",link:"#8a6d00",nav:"#8a6d00",sel:"#fffcec",
+  ring:"0 0 0 2px #fff,0 0 0 4px #8a6d00",
+  sw:[["Primary fill","#fff1a6","#2e2600"],["Hover","#ffe97a","#2e2600"],["Focus / link","#8a6d00","#ffffff"]],
+  plus:["The brightest, most cheerful option","Works with food photography"],
+  minus:["Sits on top of the amber of a soft hold; holds would need a different meaning colour","Dark gold focus ring can look dirty on some screens"]},
+ {id:"coral",name:"I · Coral",tag:"A pale coral fill, a brick-free tomato ring for focus. Warmer and pinker than apricot.",
+  acc:"#ffd2c8",onacc:"#3a120a",accBorder:"#f6a998",accLine:"#c0442c",link:"#c0442c",nav:"#c0442c",sel:"#fff6f4",
+  ring:"0 0 0 2px #fff,0 0 0 4px #c0442c",
+  sw:[["Primary fill","#ffd2c8","#3a120a"],["Hover","#ffbfb1","#3a120a"],["Focus / link","#c0442c","#ffffff"]],
+  plus:["Warm and inviting, between apricot and rose","Distinctive in the Nordic market"],
+  minus:["Focus colour is close to overdue red; overdue keeps its filled red pill and text"]},
+ {id:"steel",name:"J · Steel",tag:"A pale cool-grey fill and a slate ring: almost no hue. The type and photos carry all the character.",
+  acc:"#e3e7ec",onacc:"#121417",accBorder:"#c5ccd4",accLine:"#4a5866",link:"#4a5866",nav:"#4a5866",sel:"#f5f7f9",
+  ring:"0 0 0 2px #fff,0 0 0 4px #4a5866",
+  sw:[["Primary fill","#e3e7ec","#121417"],["Hover","#d3d9e0","#121417"],["Focus / link","#4a5866","#ffffff"]],
+  plus:["Never clashes with any venue colour or meaning","The lightest way to stay neutral; airier than round one's ink"],
+  minus:["The primary button can get lost among secondary buttons; it needs weight or size to stand out","Least ownable"]}
+];
+const ST=[["Inquiry","#8a929c"],["Tentative","#3b82f6"],["Confirmed","#16a34a"],["Invoiced","#7c3aed"],["Cancelled","#dc2626"]];
+const ROWS=[
+ ["Board day, Lindqvist & Co","Thu 14 Jan","08:30–16:00",14,"Confirmed","hard","42 600"],
+ ["Kick-off, Region Halland","Fri 15 Jan","09:00–17:00",62,"Tentative","soft","118 400"],
+ ["Supplier dinner","Fri 15 Jan","18:30–23:00",28,"Invoiced","paid","36 960"],
+ ["Strategy workshop","Mon 18 Jan","10:00–15:00",9,"Inquiry","",""],
+ ["Wedding tasting","Tue 19 Jan","17:00–19:00",4,"Confirmed","over","6 200"]];
+const HL={soft:"Soft hold · until 8 Jan",hard:"Hard hold",paid:"Paid",over:"Overdue 12 days"};
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1)};
+
+const spec=d=>`
+<div class="dir" id="d-${d.id}">
+<div class="spec" style="--acc:${d.acc};--accb:${d.accBorder};--onacc:${d.onacc};--acc-line:${d.accLine};--link:${d.link};--navmark:${d.nav};--selbg:${d.sel};--ring:${d.ring};--venue:#2f5d50">
+ <section>
+  <div class="cap"><span class="lab">Public site · first screen</span><span>${d.name}</span></div>
+  <div class="nav"><span class="wm">bibi</span><span class="links"><a class="cur" href="#${d.id}">Product</a><a href="#${d.id}">Prices</a><a href="#${d.id}">Support</a><a href="#${d.id}">Sign in</a></span></div>
+  <div class="hero">
+   <div>
+    <h2>Book rooms, food and staff for a meeting in one order</h2>
+    <p>Bibi is the booking system for venues without a hotel system. Create the order, send a Swish or card link, and the kitchen gets its run sheet.</p>
+    <div class="ctas"><button class="btn p">Start 14 days free</button><button class="btn s">See prices</button></div>
+   </div>
+   <div class="shot">
+    <div class="lab">Order · Thu 14 Jan</div>
+    <div class="big num">14 guests</div>
+    <div style="color:var(--ink3);margin-bottom:8px">08:30–16:00 · Board day</div>
+    <div class="row"><span>Room Älvsalen, hard hold</span><span class="num">12 000</span></div>
+    <div class="row"><span>Lunch, 3 vegetarian, 1 nut-free</span><span class="num">4 060</span></div>
+    <div class="row"><span>Coffee ×2</span><span class="num">1 540</span></div>
+    <div class="ph">A real product screenshot goes here.</div>
+   </div>
+  </div>
+ </section>
+ <section>
+  <div class="cap"><span class="lab">Staff app · orders</span><span>Status colours are the organization's own</span></div>
+  <div class="app">
+   <div class="side"><div class="lab">Work</div><a href="#${d.id}">Today</a><a class="cur" href="#${d.id}">Orders</a><a href="#${d.id}">Calendar</a><a href="#${d.id}">Run sheets</a><div class="lab">Setup</div><a href="#${d.id}">Lists</a><a href="#${d.id}">Statuses</a></div>
+   <div class="main">
+    <div class="bar"><h3>Orders</h3><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s">Export</button><button class="btn p">Create order</button><button class="btn s focus-demo" title="Keyboard focus">Focused</button></span></div>
+    <div class="tablewrap"><table>
+     <thead><tr><th class="lab">Order</th><th class="lab">Date</th><th class="lab">Time</th><th class="lab r">Guests</th><th class="lab">Status</th><th class="lab">Hold / payment</th><th class="lab r">Total SEK</th></tr></thead>
+     <tbody>${ROWS.map((r,i)=>`<tr${i===1?' class="sel"':''}><td><a class="lk" href="#${d.id}">${r[0]}</a></td><td>${r[1]}</td><td class="num">${r[2]}</td><td class="r num">${r[3]}</td><td><span class="chip" style="--c:${ST.find(s=>s[0]===r[4])[1]}">${r[4]}</span></td><td>${r[5]?`<span class="hold ${r[5]}">${HL[r[5]]}</span>`:''}</td><td class="r num">${r[6]}</td></tr>`).join('')}</tbody>
+    </table></div>
+   </div>
+  </div>
+ </section>
+ <section>
+  <div class="cap"><span class="lab">Public booking page · white-labelled</span><span>Venue colour replaces the accent</span></div>
+  <div class="book">
+   <div>
+    <div class="venue"><span class="logo">S</span><span><b>Restaurant Skeppet</b><br><span style="color:var(--ink3);font-size:14px">Private dining and tables</span></span></div>
+    <h3>Book a table</h3>
+    <p>Choose a time. You can change or cancel from the link in your confirmation.</p>
+   </div>
+   <div>
+    <div class="lab" style="color:var(--ink3)">Sat 16 Jan · 4 guests</div>
+    <div class="slots num"><div class="slot">17:00</div><div class="slot off">17:30</div><div class="slot on">18:00</div><div class="slot">18:30</div><div class="slot off">19:00</div><div class="slot">19:30</div><div class="slot">20:00</div><div class="slot">20:30</div></div>
+    <button class="btn bv">Book 18:00</button>
+    <div class="pow">Bookings by Bibi</div>
+   </div>
+  </div>
+ </section>
+ <section>
+  <div class="cap"><span class="lab">Swatches and contrast</span><span>${d.tag}</span></div>
+  <div class="sw">${d.sw.map(s=>`<div><b style="background:${s[1]}"></b><span>${s[0]}<small>${s[1]} · ${s[0].startsWith("Focus")?cr(s[1],"#ffffff")+":1 on white":"text "+cr(s[1],s[2])+":1"}</small></span></div>`).join('')}
+   ${[["Soft hold","#9a5b00","#fff6e0"],["Hard hold","#121417","#eceef1"],["Paid","#1b7a3d","#e7f5ec"],["Overdue","#b3261e","#fdecea"]].map(s=>`<div><b style="background:${s[2]};border-bottom:3px solid ${s[1]}"></b><span>${s[0]}<small>${s[1]} on ${s[2]} · ${cr(s[1],s[2])}:1</small></span></div>`).join('')}
+  </div>
+  <div class="notes">
+   <div><h4>For</h4><ul>${d.plus.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div><h4>Against</h4><ul>${d.minus.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  </div>
+ </section>
+</div></div>`;
+
+document.getElementById('dirs').innerHTML=D.map(spec).join('');
+document.getElementById('pick').innerHTML=D.map(d=>`<a href="#${d.id}" id="p-${d.id}"><i style="background:${d.acc}"></i>${d.name}</a>`).join('');
+const show=()=>{const h=location.hash.slice(1);const cur=D.some(d=>d.id===h)?h:"glacier";
+ D.forEach(d=>{document.getElementById('d-'+d.id).classList.toggle('on',d.id===cur);document.getElementById('p-'+d.id).setAttribute('aria-current',d.id===cur)})};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
