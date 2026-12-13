@@ -1,4 +1,4 @@
-import { Badge } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { type AiFeatureRow, FEATURE_KEY } from "./model-options";
 
@@ -18,9 +18,7 @@ export function FeatureCell({ row: { setting, models } }: FeatureCellProps) {
       </span>
       {setting.modelId === null ? (
         <div role="alert" className="grid gap-1">
-          <Badge variant="destructive" className="w-fit">
-            {t("notConfigured")}
-          </Badge>
+          <StatusBadge label={t("notConfigured")} color="var(--destructive)" />
           <span className="text-xs whitespace-normal text-destructive">
             {t("notConfiguredHint")}
           </span>

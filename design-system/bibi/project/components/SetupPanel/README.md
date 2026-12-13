@@ -12,7 +12,7 @@ The onboarding "first version" panel: the draft's item types and status path, se
 - `StatusPath`: `statuses`, `label`; a read-only React Flow path (ADR 0045).
 
 ## Target design
-- Cards are flat; selected = `--accent` border; focus 2px `--focus`. Status nodes show the organisation's colour as a dot inside an outline badge. The comment box is a popover.
+- Cards are flat; selected = `--accent` border; focus 2px `--focus`. Status nodes show the organisation's colour as a dot and name, no frame. The unsaved marker is a standalone warning-coloured state. The comment box is a popover.
 - Headings are sans h2 (600), not serif.
 - 375px: the path renders as a vertical list, the comment box as a bottom sheet.
 

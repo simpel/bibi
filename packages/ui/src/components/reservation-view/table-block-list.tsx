@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
-import { Badge } from "../badge/badge";
 import { Card } from "../card/card";
+import { StatusBadge } from "../data-table/data-table-column-helpers";
 
 export type TableBlockViewData = {
   id: string;
@@ -44,7 +44,7 @@ export function TableBlockList({
               <span className="font-medium">
                 {tablesLabel} {item.tables.join(", ")}
               </span>
-              <Badge tone={item.blocking ? "danger" : "neutral"}>{item.kind}</Badge>
+              <StatusBadge label={item.kind} color={item.blocking ? "var(--destructive)" : null} />
             </div>
             <span className="tabular-nums text-muted-foreground">{item.period}</span>
             {item.note ? <span>{item.note}</span> : null}

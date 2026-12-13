@@ -15,7 +15,6 @@ import type {
   CalendarLine,
 } from "../availability-calendar/calendar-types";
 import { type PinnedBooking, usePins } from "../availability-calendar/pins-context";
-import { Badge } from "../badge/badge";
 import type { CardIssue } from "../booking-tone/booking-tone";
 import { OrderView, type OrderViewFact, type OrderViewMetaRow } from "../order-view/order-view";
 import { BookingStats, bookingFacts, openable } from "./booking-extras";
@@ -319,10 +318,10 @@ export function CalendarHoverDetails(props: CalendarHoverDetailsProps) {
       warnings={
         warnings?.length
           ? warnings.map((warning) => (
-              <Badge key={warning} tone="attention">
-                <TriangleAlertIcon aria-hidden />
+              <p key={warning} className="flex items-center gap-1.5 text-body-sm text-attention-fg">
+                <TriangleAlertIcon aria-hidden className="size-3.5 shrink-0" />
                 {warning}
-              </Badge>
+              </p>
             ))
           : undefined
       }

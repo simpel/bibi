@@ -1,5 +1,5 @@
-import { Badge } from "../badge/badge";
 import { Card, CardContent } from "../card/card";
+import { StatusBadge } from "../data-table/data-table-column-helpers";
 import { type SetupSelection, SetupSelectionContext, useSetupSelection } from "./setup-selection";
 import { SetupTargetCard } from "./setup-target";
 import { type PathStatus, StatusPath } from "./status-path";
@@ -88,7 +88,7 @@ export function SetupPanel({ itemTypes, statuses, labels, selection }: SetupPane
         ) : null}
         <footer className="flex flex-wrap items-center gap-2 text-body-sm text-fg-muted">
           <span>{labels.note}</span>
-          <Badge variant="outline">{labels.unsaved}</Badge>
+          <StatusBadge label={labels.unsaved} color="var(--warning)" />
         </footer>
       </div>
     </SetupSelectionContext>

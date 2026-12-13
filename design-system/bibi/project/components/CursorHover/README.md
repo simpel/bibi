@@ -9,11 +9,11 @@ The pointer-anchored hover card for bookings on the timeline: a floating summary
 
 ## Anatomy and props
 - `CursorHoverCard`: `children` (the trigger), `content`, `disabled`, `asChild`, `side` (default `top`), `align`, `sideOffset` (8), `className`, `surface: CardSurface`. Opens after 150 ms, closes after 120 ms, collision padding 16, width 23.5rem max.
-- `CalendarHoverDetails` (about 330 lines): `booking` or `line`, `audience: internal | external`, `title`, `date`, `time`, `resource`, `group`, `state`, `order`, `customer`, `href`, `onOpen`, `notes`, `warnings`, `footer`, `headerActions`, `extraActions`, `detailed`, `extraFacts`, `hideFacts`, `issues`, `stretchTitle`.
+- `CalendarHoverDetails` (about 330 lines): `booking` or `line`, `audience: internal | external`, `title`, `date`, `time`, `resource`, `group`, `state`, `order`, `customer`, `href`, `onOpen`, `notes`, `warnings` (plain amber text with a triangle, not badges), `footer`, `headerActions`, `extraActions`, `detailed`, `extraFacts`, `hideFacts`, `issues`, `stretchTitle`.
 - `PinAction` (`booking`, `name`), `VisitAction` (`href`, `onOpen`, `title`), `BookingStats`, `bookingFacts`, `contactFacts`, `openable`, `cleanTitle`.
 
 ## Target design
-- A popover: `--bg`, `--border`, `--radius-surface`, `--shadow-popover` (one of the few shadows allowed), no blur, no translucency. Content is `OrderView` bare: title, one state badge (dot in an outline badge), one attention badge, facts.
+- A popover: `--bg`, `--border`, `--radius-surface`, `--shadow-popover` (one of the few shadows allowed), no blur, no translucency. Content is `OrderView` bare: title, one state (dot plus name, no frame), one attention badge, facts.
 - Pin and open are 28px ghost icon buttons with a pointer, 44px on touch; pinned = `--fg` icon with a filled glyph. Focus 2px `--focus`.
 - Never the only way to reach the facts: every block is also keyboard focusable and opens the same content.
 - 375px: hover does not exist; a tap opens the content as a full-screen sheet with a close button and the open-order action pinned at the bottom.

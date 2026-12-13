@@ -1,5 +1,5 @@
 import type { PipelineProblem } from "@bibi/core/schemas";
-import { Badge } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 
 export type ProblemListProps = { ready: boolean; problems: PipelineProblem[] };
@@ -21,9 +21,10 @@ export function ProblemList({ ready, problems }: ProblemListProps) {
               key={`${problem.code}-${placeOf({ problem })}`}
               className="flex flex-wrap items-center gap-2"
             >
-              <Badge variant={problem.severity === "error" ? "destructive" : "secondary"}>
-                {t(`severity.${problem.severity}`)}
-              </Badge>
+              <StatusBadge
+                label={t(`severity.${problem.severity}`)}
+                color={problem.severity === "error" ? "var(--destructive)" : "var(--warning)"}
+              />
               <span>{t(`problems.${problem.code}`)}</span>
               {placeOf({ problem }) ? (
                 <span className="text-muted-foreground">{placeOf({ problem })}</span>
