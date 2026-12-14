@@ -21,22 +21,33 @@ describe("parseEnv", () => {
   });
 
   it("serves MCP from the web app's URL unless MCP_ORIGIN names its own host", () => {
-    const web = { ...base, WEB_ORIGIN: "https://app.heybibi.se" };
-    expect(parseEnv({ source: web }).MCP_ORIGIN).toBe("https://app.heybibi.se");
-    expect(parseEnv({ source: { ...web, MCP_ORIGIN: "" } }).MCP_ORIGIN).toBe(
-      "https://app.heybibi.se",
-    );
+    const web = { ...base, WEB_ORIGIN: "https://heybibi.se" };
+    expect(parseEnv({ source: web }).MCP_ORIGIN).toBe("https://heybibi.se");
+    expect(parseEnv({ source: { ...web, MCP_ORIGIN: "" } }).MCP_ORIGIN).toBe("https://heybibi.se");
     expect(parseEnv({ source: { ...web, MCP_ORIGIN: "https://mcp.heybibi.se" } }).MCP_ORIGIN).toBe(
       "https://mcp.heybibi.se",
     );
   });
 
-  it("leaves PUBLIC_ORIGIN unset unless a URL is given", () => {
-    expect(parseEnv({ source: base }).PUBLIC_ORIGIN).toBeUndefined();
-    expect(parseEnv({ source: { ...base, PUBLIC_ORIGIN: "" } }).PUBLIC_ORIGIN).toBeUndefined();
-    expect(
-      parseEnv({ source: { ...base, PUBLIC_ORIGIN: "https://heybibi.se" } }).PUBLIC_ORIGIN,
-    ).toBe("https://heybibi.se");
+  it("reads REDIRECT_HOSTS as a lowercased host list, empty when unset", () => {
+    expect(parseEnv({ source: base }).REDIRECT_HOSTS).toEqual([]);
+    expect(parseEnv({ source: { ...base, REDIRECT_HOSTS: "" } }).REDIRECT_HOSTS).toEqual([]);
+    const hosts = " App.heybibi.se, www.heybibi.se ,,heybibi.tech:8443";
+    expect(parseEnv({ source: { ...base, REDIRECT_HOSTS: hosts } }).REDIRECT_HOSTS).toEqual([
+      "app.heybibi.se",
+      "www.heybibi.se",
+      "heybibi.tech:8443",
+    ]);
+  });
+
+  it("rejects a redirect host with a scheme or one that is WEB_ORIGIN's own host", () => {
+    const web = { ...base, WEB_ORIGIN: "https://heybibi.se" };
+    expect(() =>
+      parseEnv({ source: { ...web, REDIRECT_HOSTS: "https://app.heybibi.se" } }),
+    ).toThrow();
+    expect(() =>
+      parseEnv({ source: { ...web, REDIRECT_HOSTS: "app.heybibi.se,heybibi.se" } }),
+    ).toThrow();
   });
 
   it("treats empty optional and defaulted vars as unset", () => {
@@ -124,7 +135,7 @@ describe("parseEnv storage", () => {
   });
 
   it("rejects an origin with a path or trailing slash", () => {
-    for (const value of ["https://mcp.heybibi.se/mcp", "https://app.heybibi.se/"]) {
+    for (const value of ["https://mcp.heybibi.se/mcp", "https://heybibi.se/"]) {
       expect(() => parseEnv({ source: { ...base, MCP_ORIGIN: value } })).toThrow();
       expect(() => parseEnv({ source: { ...base, WEB_ORIGIN: value } })).toThrow();
     }

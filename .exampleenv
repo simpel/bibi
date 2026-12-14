@@ -21,8 +21,9 @@ WEB_ORIGIN=http://localhost:3330
 # MCP's origin; its endpoint is <MCP_ORIGIN>/mcp, served by the web app (ADR 0104). Unset = WEB_ORIGIN.
 # Production: https://mcp.heybibi.se
 # MCP_ORIGIN=
-# Public site on its own host (ADR 0073). Unset locally: one host serves everything.
-# PUBLIC_ORIGIN=
+# Hosts that 308 every page to WEB_ORIGIN (ADR 0125), comma-separated. Unset locally.
+# Production: app.heybibi.se,mcp.heybibi.se,www.heybibi.se,heybibi.tech,www.heybibi.tech
+# REDIRECT_HOSTS=
 # Dev server ports; `pnpm wt:new` sets them per worktree.
 # WEB_PORT=3330
 # STORYBOOK_PORT=3332

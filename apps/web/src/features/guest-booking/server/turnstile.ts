@@ -87,7 +87,7 @@ export async function checkCaptcha({ token, ip }: CheckCaptchaInput): Promise<Re
   const passed = await verifyTurnstile({
     ...{ token: token ?? "", secret: TURNSTILE_SECRET_KEY, origin: TURNSTILE_ORIGIN, ip },
     action: BOOKING_CAPTCHA_ACTION,
-    // The booking pages are served from the app host, also when embedded in an iframe.
+    // The booking pages are served from `WEB_ORIGIN`, also when embedded in an iframe.
     hostnames: [new URL(WEB_ORIGIN).hostname],
   });
   if (passed) return ok({ value: true });

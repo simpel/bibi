@@ -48,7 +48,7 @@ async function ContactLinks({ brand }: { brand: PublicBrand }) {
  */
 export async function BrandShell({ brand, title, children }: BrandShellProps) {
   const t = await getTranslations("quotePage");
-  const { PUBLIC_ORIGIN, WEB_ORIGIN } = getEnv();
+  const { WEB_ORIGIN } = getEnv();
   const accent = brand.accentColor;
   const style = accent ? ({ "--brand": accent } as CSSProperties) : undefined;
   return (
@@ -83,7 +83,7 @@ export async function BrandShell({ brand, title, children }: BrandShellProps) {
         <footer className="mt-auto flex flex-col items-center gap-3 pt-12 text-sm text-muted-foreground">
           <ContactLinks brand={brand} />
           <a
-            href={PUBLIC_ORIGIN ?? WEB_ORIGIN}
+            href={WEB_ORIGIN}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 rounded-sm text-xs outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"

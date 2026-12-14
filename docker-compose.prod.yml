@@ -1,5 +1,5 @@
 # Production service definition (ADR 0013). Deployed by Coolify. No host ports are published: the proxy
-# routes app. and mcp. to the web container (ADR 0104). To run it directly, add a reverse proxy or a temporary ports mapping:
+# routes the apex and mcp. to the web container (ADR 0104). To run it directly, add a reverse proxy or a temporary ports mapping:
 #   IMAGE_TAG=<git sha> docker compose -f docker-compose.prod.yml --env-file .env.prod up -d
 # Images are built in GitHub Actions and published to GHCR tagged with the git SHA.
 # Secrets come from the environment (Coolify / --env-file), never from the repo.
@@ -17,8 +17,8 @@ x-app-env: &app-env
   BETTER_AUTH_URL: ${BETTER_AUTH_URL:?set BETTER_AUTH_URL}
   WEB_ORIGIN: ${WEB_ORIGIN:?set WEB_ORIGIN}
   MCP_ORIGIN: ${MCP_ORIGIN:?set MCP_ORIGIN}
-  # ADR 0073: the public site's host (apex). Empty = no host rules.
-  PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+  # ADR 0125: hosts that 308 every page to WEB_ORIGIN, comma-separated. Empty = none.
+  REDIRECT_HOSTS: ${REDIRECT_HOSTS:-}
   SMTP_URL: ${SMTP_URL:-}
   MAIL_FROM: ${MAIL_FROM:-}
   # ADR 0012: set MAIL_PROVIDER=resend with RESEND_API_KEY (EU region) for production mail.

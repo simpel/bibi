@@ -12,6 +12,18 @@ const origin = z
     "must be an origin: scheme://host[:port], no path",
   );
 
+/** A comma-separated list of hosts (`host[:port]`, no scheme), lowercased; unset = none. */
+const hostList = z
+  .string()
+  .transform((value) =>
+    value
+      .split(",")
+      .map((host) => host.trim().toLowerCase())
+      .filter(Boolean),
+  )
+  .pipe(z.array(z.string().regex(/^[a-z0-9.-]+(:\d+)?$/, "must be host[:port], no scheme")))
+  .default([]);
+
 const S3_REQUIRED = ["S3_REGION", "S3_BUCKET", "S3_ACCESS_KEY", "S3_SECRET_KEY"] as const;
 /** Each provider's hosts come only from env, required once its credentials are set. */
 const PROVIDER_HOSTS = {
@@ -122,10 +134,10 @@ const envSchema = z
     AI_GATEWAY_API_KEY: z.string().optional(),
     WEB_ORIGIN: origin.default("http://localhost:3330"),
     /**
-     * Public site on its own host (ADR 0073), e.g. `https://heybibi.se`, while `WEB_ORIGIN` is the app host.
-     * Unset: one host serves everything and the public site is only reachable at `/<locale>/site`.
+     * Hosts that 308 every page to the same path on `WEB_ORIGIN` (ADR 0125), e.g.
+     * `app.heybibi.se,www.heybibi.se,heybibi.tech`. API, MCP and webhook paths are not redirected.
      */
-    PUBLIC_ORIGIN: origin.optional(),
+    REDIRECT_HOSTS: hostList,
     /** Address shown on the public `/support` page. Unset: the page points to the assistant and admins only. */
     SUPPORT_EMAIL: z.string().email().optional(),
     /**
@@ -198,6 +210,10 @@ const envSchema = z
         });
       }
     }
+  })
+  .refine((env) => !env.REDIRECT_HOSTS.includes(new URL(env.WEB_ORIGIN).host), {
+    message: "REDIRECT_HOSTS must not include WEB_ORIGIN's host",
+    path: ["REDIRECT_HOSTS"],
   })
   .refine((env) => env.MAIL_PROVIDER !== "resend" || env.RESEND_API_KEY, {
     message: "RESEND_API_KEY is required when MAIL_PROVIDER=resend",

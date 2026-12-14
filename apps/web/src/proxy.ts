@@ -10,21 +10,19 @@ import { syncActiveOrganization } from "./server/sync-active-organization";
 type CreateProxyInput = { intl: ReturnType<typeof createMiddleware> };
 type HostRoutingInput = { request: NextRequest };
 
-/** The public site and the app live on different hosts (ADR 0073); null = no host rule applies. */
+/** Old and alias hosts redirect to `WEB_ORIGIN` (ADR 0125); null = no host rule applies. */
 function routeByHost({ request }: HostRoutingInput): NextResponse | null {
-  const { PUBLIC_ORIGIN, WEB_ORIGIN } = getEnv();
+  const { REDIRECT_HOSTS, WEB_ORIGIN } = getEnv();
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "";
   const { pathname, search } = request.nextUrl;
   const action = resolveHostAction({
     host,
     pathname,
     search,
-    publicUrl: PUBLIC_ORIGIN,
+    redirectHosts: REDIRECT_HOSTS,
     webUrl: WEB_ORIGIN,
   });
-  if (action.type === "redirect") return NextResponse.redirect(action.url, 308);
-  if (action.type === "rewrite") return NextResponse.rewrite(new URL(action.pathname, request.url));
-  return null;
+  return action.type === "redirect" ? NextResponse.redirect(action.url, 308) : null;
 }
 
 /** Next calls the proxy with the request alone, so the handler is built here. */
@@ -43,7 +41,7 @@ function createProxy({ intl }: CreateProxyInput) {
 }
 
 /**
- * Host routing first (ADR 0073), then next-intl locale routing (`/` → `/sv`, `/en/...`), then the
+ * Host routing first (ADR 0125), then next-intl locale routing (`/` → `/sv`, `/en/...`), then the
  * active organization follows the slug in the URL (ADR 0062). Next 16 calls this file `proxy`; it runs on the Node.js runtime.
  */
 export const proxy = createProxy({ intl: createMiddleware(routing) });

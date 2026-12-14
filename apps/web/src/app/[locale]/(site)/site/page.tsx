@@ -10,7 +10,7 @@ type SiteRouteProps = { params: Promise<{ locale: string }> };
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: SiteRouteProps): Promise<Metadata> {
-  const { PUBLIC_ORIGIN } = getEnv();
+  const { WEB_ORIGIN } = getEnv();
   const locale = resolveLocale({ value: (await params).locale });
   const t = await getTranslations({ locale, namespace: "site" });
   const common = await getTranslations({ locale, namespace: "common" });
@@ -22,13 +22,12 @@ export async function generateMetadata({ params }: SiteRouteProps): Promise<Meta
     description,
     openGraph: { siteName: common("appName"), title, description, type: "website", locale },
     twitter: { card: "summary_large_image", title, description },
-    ...(PUBLIC_ORIGIN
-      ? { metadataBase: new URL(PUBLIC_ORIGIN), alternates: { canonical: `/${locale}` } }
-      : {}),
+    metadataBase: new URL(WEB_ORIGIN),
+    alternates: { canonical: `/${locale}` },
   };
 }
 
-/** The public front page (ADR 0073): `/`, `/sv` and `/en` render it on every host, never a redirect. */
+/** The public front page (ADR 0073, 0125): `/`, `/sv` and `/en` render it, never a redirect. */
 export default async function SiteRoute({ params }: SiteRouteProps) {
   const locale = resolveLocale({ value: (await params).locale });
   setRequestLocale(locale);
