@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.1.2](https://github.com/simpel/bibi/compare/@bibi/db-v5.1.1...@bibi/db-v5.1.2) (2026-12-14)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.4.0
+
 ## [5.1.1](https://github.com/simpel/bibi/compare/@bibi/db-v5.1.0...@bibi/db-v5.1.1) (2026-12-14)
 
 

@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.2.4](https://github.com/simpel/bibi/compare/@bibi/api-v4.2.3...@bibi/api-v4.2.4) (2026-12-14)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/core bumped to 7.3.1
+    * @bibi/logger bumped to 0.2.5
+  * devDependencies
+    * @bibi/config bumped to 1.4.0
+    * @bibi/db bumped to 5.1.2
+
 ## [4.2.3](https://github.com/simpel/bibi/compare/@bibi/api-v4.2.2...@bibi/api-v4.2.3) (2026-12-14)
 
 
