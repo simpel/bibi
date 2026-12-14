@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.6.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.5.0...@bibi/i18n-v5.6.0) (2026-12-14)
+
+
+### Features
+
+* rework the public front page around what Bibi does ([#548](https://github.com/simpel/bibi/issues/548)) ([06d4ec5](https://github.com/simpel/bibi/commit/06d4ec5e3f8635d2fa84e2ec517ce07fdb6841d9))
+
+
+### Bug Fixes
+
+* the worker starts again in production ([#546](https://github.com/simpel/bibi/issues/546)) ([1049ac1](https://github.com/simpel/bibi/commit/1049ac1c0865d9bbf494084fdfae0e34d1ad05df))
+
 ## [5.5.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.4.0...@bibi/i18n-v5.5.0) (2026-12-14)
 
 

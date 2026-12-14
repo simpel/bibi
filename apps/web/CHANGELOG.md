@@ -1,5 +1,23 @@
 # Changelog
 
+## [6.6.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.5.0...@bibi/web-v6.6.0) (2026-12-14)
+
+
+### Features
+
+* rework the public front page around what Bibi does ([#548](https://github.com/simpel/bibi/issues/548)) ([06d4ec5](https://github.com/simpel/bibi/commit/06d4ec5e3f8635d2fa84e2ec517ce07fdb6841d9))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.2.3
+    * @bibi/auth bumped to 1.4.2
+    * @bibi/i18n bumped to 5.6.0
+    * @bibi/mail bumped to 1.2.6
+    * @bibi/mcp bumped to 6.2.3
+
 ## [6.5.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.4.0...@bibi/web-v6.5.0) (2026-12-14)
 
 
