@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.2](https://github.com/simpel/bibi/compare/@bibi/core-v7.2.1...@bibi/core-v7.2.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* main is green again: seed date drift, welcome messages and stale e2e ([#543](https://github.com/simpel/bibi/issues/543)) ([b5de6a8](https://github.com/simpel/bibi/commit/b5de6a8395d01d3e929d6f61745958132b378330))
+* the setup checklist card no longer covers page buttons ([#545](https://github.com/simpel/bibi/issues/545)) ([0ec523e](https://github.com/simpel/bibi/commit/0ec523edc0d771a04c13a1c696592750b9cfde4a))
+
 ## [7.2.1](https://github.com/simpel/bibi/compare/@bibi/core-v7.2.0...@bibi/core-v7.2.1) (2026-11-30)
 
 

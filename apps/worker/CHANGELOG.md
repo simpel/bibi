@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.2.5](https://github.com/simpel/bibi/compare/@bibi/worker-v2.2.4...@bibi/worker-v2.2.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* worker declares nodemailer and next-intl so its image can load them ([71a0380](https://github.com/simpel/bibi/commit/71a0380ca071d3ec9bd52da68382442d77262018))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/auth bumped to 1.4.1
+    * @bibi/core bumped to 7.2.2
+    * @bibi/mail bumped to 1.2.5
+
 ## [2.2.4](https://github.com/simpel/bibi/compare/@bibi/worker-v2.2.3...@bibi/worker-v2.2.4) (2026-11-30)
 
 

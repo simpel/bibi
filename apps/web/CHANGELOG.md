@@ -1,5 +1,33 @@
 # Changelog
 
+## [6.5.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.4.0...@bibi/web-v6.5.0) (2026-12-14)
+
+
+### Features
+
+* startpage hero links to the features and says no credit card is needed ([bc3f527](https://github.com/simpel/bibi/commit/bc3f527c7e7bfabe7c052d2f19442af17aeceba0))
+
+
+### Bug Fixes
+
+* main is green again: seed date drift, welcome messages and stale e2e ([#543](https://github.com/simpel/bibi/issues/543)) ([b5de6a8](https://github.com/simpel/bibi/commit/b5de6a8395d01d3e929d6f61745958132b378330))
+* the setup checklist card no longer covers page buttons ([#545](https://github.com/simpel/bibi/issues/545)) ([0ec523e](https://github.com/simpel/bibi/commit/0ec523edc0d771a04c13a1c696592750b9cfde4a))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.2.2
+    * @bibi/api bumped to 4.2.2
+    * @bibi/auth bumped to 1.4.1
+    * @bibi/core bumped to 7.2.2
+    * @bibi/graphql bumped to 4.2.2
+    * @bibi/i18n bumped to 5.5.0
+    * @bibi/mail bumped to 1.2.5
+    * @bibi/mcp bumped to 6.2.2
+    * @bibi/storage bumped to 0.2.15
+
 ## [6.4.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.3.0...@bibi/web-v6.4.0) (2026-11-30)
 
 
