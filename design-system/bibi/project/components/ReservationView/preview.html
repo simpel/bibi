@@ -1,0 +1,25 @@
+<!-- @dsCard group="Domain" height=760 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { ReservationCard, ReservationDayList, AvailabilityGrid, TableBlockList, TooltipProvider } = window.Bibi;
+const booked = { time: "Thu 19:00–21:00", party: "4 guests", tables: ["12", "13"], name: "Sara Lind", state: { label: "Booked", color: "var(--primary)" }, needs: ["Gluten 2", "Vegan 1"], warnings: ["Over the pace limit"], note: "Birthday" };
+const erased = { ...booked, time: "20:30", name: null, tables: [], warnings: [], needs: [], note: null, party: "2 guests", state: { label: "Seated", color: "var(--success)" } };
+const col = (label, node) => h("div", { className: "ds-col", style: { maxWidth: 560 } }, h("div", { className: "t-label" }, label), node);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null,
+    h("div", { className: "ds-col" },
+      col("Reservation card", h(ReservationCard, { reservation: booked, tablesLabel: "Table", noTablesLabel: "No table", anonymousLabel: "Erased" })),
+      col("Day list", h(ReservationDayList, { reservationsLabel: "2 reservations", coversLabel: "6 covers", needs: ["Gluten 2", "Vegan 1"], emptyLabel: "No reservations", tablesLabel: "Table", anonymousLabel: "Erased",
+        rows: [{ ...booked, id: "1" }, { ...erased, id: "2" }] })),
+      col("Availability for a day", h(AvailabilityGrid, { emptyLabel: "No sittings", unavailableLabel: "Not available",
+        groups: [{ id: "dinner", name: "Dinner", slots: [
+          { time: "17:00", available: true, warnings: [] }, { time: "17:30", available: false, warnings: [] },
+          { time: "18:00", available: true, warnings: ["Over the pace limit"] }, { time: "18:30", available: true, warnings: [] }] }] })),
+      col("Table blocks", h(TableBlockList, { emptyLabel: "No blocks", tablesLabel: "Table",
+        items: [{ id: "1", tables: ["1", "2"], kind: "Blocked", blocking: true, period: "Thu 17:00–22:00", note: "Private party" },
+                { id: "2", tables: ["5"], kind: "Kept for walk-ins", blocking: false, period: "Fri 12:00–14:00", note: null }] })))
+  )
+);
+</script>

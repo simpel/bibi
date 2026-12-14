@@ -23,7 +23,7 @@ function StatusNodeView({ data }: NodeProps<StatusNode>) {
   return (
     <SetupTargetCard
       target={{ kind: "status", name: data.name }}
-      className="text-sm"
+      className="text-body-sm"
       contentClassName="flex items-center gap-2 px-3 py-2"
       before={
         <Handle

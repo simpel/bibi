@@ -4,6 +4,8 @@ import { type createExecuteContext, createSystemContext } from "../../operations
 import { provisionOrganization } from "../../organization/provision";
 import { kvarnby } from "./data/kvarnby/kvarnby";
 import { lindholmen } from "./data/lindholmen/lindholmen";
+import { locauraAb } from "./data/locaura-ab/locaura-ab";
+import { locauraInc } from "./data/locaura-inc/locaura-inc";
 import { vingaleden } from "./data/vingaleden/vingaleden";
 import { refuseProduction } from "./guard";
 import { postSeedLogging } from "./post-seed";
@@ -24,8 +26,11 @@ import { seedDemoStaff } from "./seed-staff";
 import type { DemoOrg } from "./types";
 import { bootstrapDemoOrg, demoCreator } from "./users";
 
-/** The demo organizations, in seed order (`docs/demo-seed.md`). */
-export const DEMO_ORGS: readonly DemoOrg[] = [lindholmen, vingaleden];
+/**
+ * The demo organizations, in seed order (`docs/demo-seed.md`): Lindholmen and Vingaleden, then
+ * Locaura Inc (English) and Locaura AB (Swedish) for product screenshots.
+ */
+export const DEMO_ORGS: readonly DemoOrg[] = [lindholmen, vingaleden, locauraInc, locauraAb];
 
 /** Every slug `seed:demo` owns: the demo organizations and the blank Kvarnby Manor. */
 export const DEMO_ORG_SLUGS: readonly string[] = [...DEMO_ORGS, kvarnby].map((org) => org.slug);
@@ -125,6 +130,9 @@ async function seedOne({ db, org, skipPipeline }: SeedOneInput): Promise<Result<
   const slices = await seedSlices({ context, org, members, userIds, skipPipeline });
   if (!slices.ok) return slices;
   const ranParts = slices.value;
+  // A fresh database has no planner statistics until autovacuum runs, and without them the
+  // occupancy trigger's query can take ten times longer, timing out the checks' transactions.
+  await db.$executeRaw`ANALYZE`;
   const reads = await seedNotificationReads({ db, context, org, userIds });
   if (!reads.ok) return reads;
   const postSeed = await postSeedLogging({ context, org, ranParts, skipPipeline });

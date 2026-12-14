@@ -31,9 +31,9 @@ export function MessageContent({ className, ...props }: MessageContentProps) {
     <div
       data-slot="message-content"
       className={cn(
-        "flex w-fit min-w-0 max-w-full flex-col gap-3 text-sm",
-        "group-[.is-user]:ml-auto group-[.is-user]:whitespace-pre-wrap group-[.is-user]:rounded-lg",
-        "group-[.is-user]:bg-secondary group-[.is-user]:px-4 group-[.is-user]:py-3",
+        "flex w-fit min-w-0 max-w-full flex-col gap-3 text-body-sm text-fg",
+        "group-[.is-user]:ml-auto group-[.is-user]:whitespace-pre-wrap group-[.is-user]:rounded-xl",
+        "group-[.is-user]:bg-muted group-[.is-user]:px-4 group-[.is-user]:py-3",
         "group-[.is-assistant]:w-full",
         className,
       )}

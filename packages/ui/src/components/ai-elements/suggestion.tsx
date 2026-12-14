@@ -33,9 +33,12 @@ export function Suggestion({
     <Button
       data-slot="suggestion"
       type="button"
-      variant="outline"
+      variant="secondary"
       size="sm"
-      className={cn("h-auto whitespace-normal rounded-full px-4 py-1.5 font-normal", className)}
+      className={cn(
+        "h-auto min-h-touch whitespace-normal rounded-full px-4 py-1.5 font-normal md:min-h-8",
+        className,
+      )}
       onClick={() => onClick?.({ suggestion })}
       {...props}
     >

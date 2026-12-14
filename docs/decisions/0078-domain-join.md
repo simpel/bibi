@@ -22,12 +22,12 @@
 9. Offering, joining, redeeming a code and choosing the primary run before the user is in an organization, so they are web actions, not org-scoped operations on every surface. The switch is an ordinary operation.
 
 ## Rejected
-- The admin types the domain. Anyone could claim `worldofvolvo.com`.
+- The admin types the domain. Anyone could claim `example.com`.
 - Verify the domain with a DNS record. Heavy for a first admin, and the creator's verified address gives the same evidence.
 - Add silently on sign-in. The user lands in an organization they never chose.
 - A reusable code per organization. Easy to leak; a per-invitation code is tied to one address.
 - Offer removed members again. An admin could then never remove a colleague.
-- Join with an unverified email. Anyone could register `ceo@worldofvolvo.com`.
+- Join with an unverified email. Anyone could register `ceo@example.com`.
 
 ## Consequences
 - Two organizations may claim the same domain; the user picks.

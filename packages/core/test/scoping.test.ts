@@ -10,7 +10,7 @@ describe("organization scoping", () => {
 
   it("never exposes another organization's rows through operations", async () => {
     const venue = unwrap({
-      result: await execute({ operation: createVenue, input: { name: "Volvo" }, context: orgA }),
+      result: await execute({ operation: createVenue, input: { name: "Alder" }, context: orgA }),
     });
     expect(venue.organizationId).toBe(orgA.organizationId);
     const listB = unwrap({

@@ -1,0 +1,30 @@
+<!-- @dsCard group="Layout" height=620 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { PageContainer, PageSection, PageBands, PageBand, Card, Button } = window.Bibi;
+const tier = (label, width) => h(PageContainer, { width, gutter: false },
+  h("div", { className: "ds-note", style: { textAlign: "center", border: "1px dashed var(--border-control)", borderRadius: 8, padding: "8px 0" } }, label));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h("div", { className: "t-label" }, "PageContainer width tiers"),
+    h("div", { style: { border: "1px solid var(--border-subtle)", borderRadius: 8, overflow: "hidden" } },
+      h(PageSection, null, h("div", { className: "ds-col", style: { padding: 16, gap: 8 } },
+        tier("narrow: forms", "narrow"), tier("default: lists, records", "default"), tier("wide: boards, dashboards", "wide")))),
+    h("div", { className: "t-label" }, "PageBands: every other band muted"),
+    h("div", { style: { border: "1px solid var(--border-subtle)", borderRadius: 8, overflow: "hidden" } },
+      h(PageBands, null,
+        h(PageBand, null, h("div", { className: "ds-col", style: { gap: 2 } }, h("span", { className: "t-heading" }, "Venue details"), h("span", { className: "ds-note" }, "Name, address and opening hours."))),
+        h(PageBand, null, h("div", { className: "ds-col", style: { gap: 2 } }, h("span", { className: "t-heading" }, "Rooms"), h("span", { className: "ds-note" }, "Three rooms, 8 to 60 guests."))),
+        h(PageBand, null, h("div", { className: "ds-col", style: { gap: 2 } }, h("span", { className: "t-heading" }, "Danger zone"), h("span", { className: "ds-note" }, "Archive Harbour Hall."))))),
+    h("div", { className: "t-label" }, "At 375px"),
+    h("div", { className: "ds-phone" },
+      h(PageSection, null, h(PageContainer, { className: "grid gap-3" },
+        h("span", { className: "t-title", style: { fontSize: 28 } }, "Northwind Events"),
+        h("span", { className: "ds-note" }, "Order 2041 · 14 guests · 08:30–16:00"),
+        h(Card, { className: "p-4" }, h("span", { className: "muted t-body-sm" }, "One column, 16px gutter, no frame around the page.")),
+        h(Button, { className: "w-full" }, "Send quote"))))
+  )
+);
+</script>

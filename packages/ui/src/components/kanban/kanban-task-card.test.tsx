@@ -31,18 +31,18 @@ describe("kanban task card", () => {
     const html = renderToString(
       <KanbanTaskCardContent typeName="Call" customerName={null} timeLabel="Mon 09:00" overdue />,
     );
-    expect(html).toContain("text-destructive");
-    expect(html).not.toContain("bg-destructive");
+    expect(html).toContain("text-danger-fg");
+    expect(html).not.toContain("bg-danger");
   });
 
-  it("is outlined in the task colour and never filled", () => {
+  it("is outlined with a control hairline and never filled", () => {
     const task = kanbanCardVariants({ kind: "task" });
-    expect(task).toContain("border-task");
+    expect(task).toContain("border-control");
     expect(task).toContain("bg-transparent");
     expect(task).not.toContain("bg-card");
     expect(kanbanCardVariants({ kind: "order" })).toContain("bg-card");
     expect(
       renderToString(<KanbanTaskCardStatic typeName="Call" customerName={null} timeLabel="-" />),
-    ).toContain("border-task");
+    ).toContain("border-control");
   });
 });

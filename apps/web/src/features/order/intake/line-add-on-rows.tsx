@@ -1,4 +1,4 @@
-import { Badge, Button } from "@bibi/ui";
+import { Button, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { CheckField } from "@/components/form/check-field";
 import { TextField } from "@/components/form/text-field";
@@ -23,7 +23,7 @@ export function AddOnRow({ form, index, price, lineQuantity, onRemove }: AddOnRo
     <div className="grid gap-3 rounded-md border px-3 py-2">
       <div className="flex items-center justify-between gap-2 text-sm">
         <span className="flex min-w-0 items-center gap-2">
-          <Badge variant="outline">{t("addOn")}</Badge>
+          <StatusBadge label={t("addOn")} />
           {row.itemId ? <span className="truncate">{row.name}</span> : null}
           {price ? <span className="text-muted-foreground">{price}</span> : null}
         </span>

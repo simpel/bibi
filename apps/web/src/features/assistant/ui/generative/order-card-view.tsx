@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { desiredPeriod } from "@/features/order/ui/desired-period";
 import { Link } from "@/lib/navigation";
@@ -29,7 +29,7 @@ export function OrderCardView({ order }: OrderCardViewProps) {
             })}
           </Link>
         </CardTitle>
-        <Badge variant="secondary">{t("singular")}</Badge>
+        <StatusBadge label={t("singular")} />
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm text-muted-foreground">
         <p>{desiredPeriod({ order, format })}</p>

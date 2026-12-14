@@ -87,7 +87,7 @@ export function SlotSheet({ slot, assets, onClose }: SlotSheetProps) {
       >
         <div className="flex items-start justify-between gap-2 p-4">
           <div className="grid gap-1">
-            <h3 className="font-serif text-lg">{slot.order ?? slot.name ?? t("title")}</h3>
+            <h3 className="text-lg">{slot.order ?? slot.name ?? t("title")}</h3>
             <p className="text-sm text-muted-foreground">{t("description")}</p>
           </div>
           <Button

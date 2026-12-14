@@ -1,0 +1,34 @@
+<!-- @dsCard group="AI" height=700 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" id="root"></div>
+<script>
+const h = React.createElement;
+const { Message, MessageContent, MessageResponse, Confirmation, ConfirmationTitle, ConfirmationRequest, ConfirmationAccepted, ConfirmationRejected, ConfirmationActions, ConfirmationAction,
+  Suggestions, Suggestion, PromptInput, PromptInputBody, PromptInputTextarea, PromptInputFooter, PromptInputSubmit, Shimmer, Spinner, ConversationEmptyState, TooltipProvider } = window.Bibi;
+const confirmation = (state, children) => h(Confirmation, { state }, children);
+const diff = h("div", { className: "grid gap-x-4 gap-y-1 text-body-sm", style: { gridTemplateColumns: "auto 1fr" } },
+  ...[["When", "Thu 12 June, 11:30–13:30"], ["Room", "Conservatory"], ["Guests", "14"], ["Total", "4 060 kr"]].flatMap(([k, v]) => [h("span", { key: k, className: "text-fg-muted" }, k), h("span", { key: v, className: "tabular-nums" }, v)]));
+const proposal = (state, title, accepted, rejected) => confirmation(state, [
+  h(ConfirmationTitle, { key: "t" }, title),
+  h(ConfirmationRequest, { key: "r" }, diff),
+  h(ConfirmationAccepted, { key: "a", className: "text-success-fg" }, accepted),
+  h(ConfirmationRejected, { key: "x", className: "text-fg-muted" }, rejected),
+  h(ConfirmationActions, { key: "c" }, h(ConfirmationAction, null, "Approve"), h(ConfirmationAction, { variant: "secondary" }, "Reject")),
+]);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h("div", { className: "ds-col", style: { maxWidth: 560, gap: "var(--space-4)" } },
+    h(Message, { from: "user" }, h(MessageContent, null, "Create a lunch for 14 guests on Thursday in the Conservatory.")),
+    h(Message, { from: "assistant" }, h(MessageContent, null,
+      h("div", { className: "flex items-center gap-2 text-fg-muted" }, h(Spinner, null), h(Shimmer, null, "Checking availability")),
+      h(MessageResponse, null, "The Conservatory is free **09:00–16:00** on Thursday. I can create this order for you to approve."),
+      proposal("requested", "Create order for Lindqvist & Co?", "You approved: order #52 created", "You rejected"),
+      proposal("accepted", "Create order for Lindqvist & Co?", "You approved: order #52 created", "You rejected"),
+      proposal("rejected", "Send quote to Strand AB?", "You approved", "You rejected: send quote to Strand AB"))),
+    h(Suggestions, { className: "justify-start" }, h(Suggestion, { suggestion: "Show Friday's reservations" }), h(Suggestion, { suggestion: "Find a free room for 30" }), h(Suggestion, { suggestion: "What needs my attention?" })),
+    h(PromptInput, { onSubmit: () => {} }, h(PromptInputBody, null, h(PromptInputTextarea, { placeholder: "Ask or tell the assistant…" })), h(PromptInputFooter, null, h("span"), h(PromptInputSubmit, { "aria-label": "Send" }))),
+    h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "Empty state"),
+      h("div", { className: "rounded-xl border border-border-subtle" }, h(ConversationEmptyState, { title: "What can I help you with?", description: "I can search, show and propose changes." },
+        ))),
+  )),
+);
+</script>

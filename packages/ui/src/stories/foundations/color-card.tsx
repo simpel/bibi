@@ -1,31 +1,31 @@
 import type { ColorTokenDef } from "./color-types";
 
-export function ColorCard({ token }: { token: ColorTokenDef }) {
+type ColorCardProps = {
+  token: ColorTokenDef;
+};
+
+export function ColorCard({ token }: ColorCardProps) {
   const hasFg = Boolean(token.fgVariable);
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border bg-card text-card-foreground shadow-xs">
+    <div className="flex flex-col overflow-hidden rounded-surface border border-border-subtle bg-card text-card-foreground">
       <div
-        className="flex h-24 items-center justify-between p-4"
+        className="flex h-20 items-center justify-between border-b border-border-subtle p-4"
         style={{
           background: `var(--${token.variable})`,
           color: hasFg ? `var(--${token.fgVariable})` : undefined,
         }}
       >
-        <span className="font-serif text-sm font-light tracking-wide">
-          {hasFg ? "Aa Sample" : ""}
-        </span>
-        <span className="rounded bg-black/10 px-2 py-0.5 font-sans text-[10px] backdrop-blur-xs">
+        <span className="text-body-sm font-semibold">{hasFg ? "Aa Sample" : ""}</span>
+        <code className="rounded-sm bg-background px-1.5 py-0.5 text-caption text-foreground">
           --{token.variable}
-        </span>
+        </code>
       </div>
       <div className="flex flex-col gap-1 p-3">
-        <div className="flex items-center justify-between">
-          <span className="font-serif text-sm font-normal text-black dark:text-white">
-            {token.name}
-          </span>
-          <span className="font-sans text-xs text-muted-foreground">{token.role}</span>
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-body-sm font-semibold text-foreground">{token.name}</span>
+          <span className="text-caption text-muted-foreground">{token.role}</span>
         </div>
-        <p className="text-xs text-muted-foreground leading-relaxed">{token.description}</p>
+        <p className="text-caption text-muted-foreground">{token.description}</p>
       </div>
     </div>
   );

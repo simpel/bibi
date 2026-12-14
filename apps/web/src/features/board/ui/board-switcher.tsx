@@ -1,11 +1,11 @@
 import type { BoardDto } from "@bibi/core/schemas";
 import {
-  Badge,
   Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  StatusBadge,
 } from "@bibi/ui";
 import { ChevronDownIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -37,11 +37,7 @@ export function BoardSwitcher({ boards, boardId, customize = false }: BoardSwitc
           <DropdownMenuItem key={board.id} asChild>
             <Link href={pipelineHref({ boardId: board.isDefault ? null : board.id, customize })}>
               {board.name}
-              {board.isDefault ? (
-                <Badge variant="secondary" className="ml-auto">
-                  {t("default")}
-                </Badge>
-              ) : null}
+              {board.isDefault ? <StatusBadge label={t("default")} className="ml-auto" /> : null}
             </Link>
           </DropdownMenuItem>
         ))}

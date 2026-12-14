@@ -90,7 +90,7 @@ export async function seedDemoReservations({
     kind: "ONLINE_ONLY" as const,
     startsAt: atDaysAhead({ now, days: 0, time: "17:00", timeZone }),
     endsAt: atDaysAhead({ now, days: 0, time: "23:00", timeZone }),
-    note: "Kept for walk-ins",
+    note: dining.reservations.blockNote ?? "Kept for walk-ins",
   };
   if (elementIds.length > 0) {
     const blocked = await execute({ operation: createTableBlock, input: block, context });

@@ -8,7 +8,7 @@ import type { OrderTab } from "../order-tabs";
 /** The page tour's target on each tab, where it has one. */
 const TOUR: Partial<Record<OrderTab, string>> = {
   program: "order.program",
-  "run-sheets": "order.runSheets",
+  work: "order.runSheets",
   money: "order.money",
   details: "order.details",
 };
@@ -16,15 +16,10 @@ const TOUR: Partial<Record<OrderTab, string>> = {
 /** The i18n key of each tab's label under `order.tabs`. */
 const LABEL = {
   program: "program",
-  customer: "customer",
-  tasks: "tasks",
-  "run-sheets": "runSheets",
   money: "money",
+  work: "work",
+  conversation: "conversation",
   details: "details",
-  comments: "comments",
-  messages: "messages",
-  activity: "activity",
-  danger: "danger",
 } as const satisfies Record<OrderTab, string>;
 
 /** A small icon after a tab's label that something there needs a look, and what, in words. */
@@ -34,7 +29,7 @@ export type OrderTabNavProps = {
   orderId: string;
   tabs: readonly OrderTab[];
   current: OrderTab;
-  /** An icon per tab, e.g. on Run sheets when one is not sent or out of date. */
+  /** An icon per tab, e.g. on Work when one is not sent or out of date. */
   marks?: Partial<Record<OrderTab, OrderTabMark>>;
 };
 

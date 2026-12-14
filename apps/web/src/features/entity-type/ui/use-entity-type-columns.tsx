@@ -1,5 +1,5 @@
 import type { EntityTypeDto } from "@bibi/core";
-import { actionsColumn, Badge, type ColumnDef } from "@bibi/ui";
+import { actionsColumn, type ColumnDef, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useMemo } from "react";
 import { entityTypeRoute } from "@/lib/configuration-routes";
@@ -47,7 +47,7 @@ export function useEntityTypeColumns({
         id: "base",
         header: t("fields.base"),
         accessorFn: (type) => t(`bases.${type.base}`),
-        cell: ({ row }) => <Badge variant="outline">{t(`bases.${row.original.base}`)}</Badge>,
+        cell: ({ row }) => <StatusBadge label={t(`bases.${row.original.base}`)} />,
       },
       ...(groups.length > 0
         ? [

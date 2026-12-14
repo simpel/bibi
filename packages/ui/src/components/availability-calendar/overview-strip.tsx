@@ -52,19 +52,16 @@ function DayBar({
   const first = date.endsWith("-01");
   return (
     <span
-      className={cn("absolute inset-y-0", first && "border-l border-muted-foreground/40")}
+      className={cn("absolute inset-y-0", first && "border-l border-border")}
       style={{ left: `${(index / view.count) * 100}%`, width: `${100 / view.count}%` }}
     >
       {first ? (
-        <span className="absolute top-0 left-0.5 text-[0.5625rem] leading-none text-muted-foreground">
+        <span className="absolute top-0 left-0.5 text-label leading-none text-fg-muted">
           {formatDate({ date, locale, options: { month: "short" } })}
         </span>
       ) : null}
       <span
-        className={cn(
-          "absolute inset-x-px bottom-0",
-          date === today ? "bg-primary" : "bg-muted-foreground/45",
-        )}
+        className={cn("absolute inset-x-px bottom-0", date === today ? "bg-fg" : "bg-border")}
         style={{ height: `${Math.max(share, 0.04) * 70}%` }}
       />
     </span>
@@ -118,7 +115,7 @@ export function OverviewStrip({ view, scroll, trackPx, ...props }: OverviewStrip
       {...sliderProps({ scroll, trackPx, total, onScrollTo: props.onScrollTo })}
       aria-label={labels.jumpInTime}
       aria-valuetext={props.shownLabel}
-      className="relative h-8 touch-none cursor-pointer overflow-hidden bg-muted outline-none select-none focus-visible:ring-2 focus-visible:ring-ring sm:h-7"
+      className="relative h-8 touch-none cursor-pointer overflow-hidden bg-muted outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:h-7"
     >
       {Array.from({ length: view.count }, (_, index) => {
         const date = addDays({ date: view.start, days: index });

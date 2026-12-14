@@ -1,4 +1,4 @@
-import { CalendarLegend, type CalendarState } from "@bibi/ui";
+import { CalendarLegend, type CalendarState, cn } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { HelpHint } from "@/components/help/help-hint";
 
@@ -27,7 +27,7 @@ export function AppCalendarLegend({
     text: t(`${kind}.text`),
   });
   return (
-    <HelpHint id="calendar-legend" floating className={className}>
+    <HelpHint id="calendar-legend" floating className={cn("max-md:hidden", className)}>
       <CalendarLegend
         states={states}
         {...(withBlocked ? { withBlocked } : {})}

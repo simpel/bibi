@@ -28,6 +28,7 @@ export * from "./components/booking-tone/booking-tone";
 export * from "./components/booking-tone/card-legend";
 export * from "./components/booking-tone/issue-badge";
 export * from "./components/booking-tone/legend-item";
+export * from "./components/bottom-nav/bottom-nav";
 export { Button, type ButtonProps, buttonVariants } from "./components/button/button";
 export * from "./components/button-group/button-group";
 export * from "./components/calendar/calendar";
@@ -65,6 +66,7 @@ export * from "./components/data-table/data-table-actions";
 export * from "./components/data-table/data-table-column-helpers";
 export * from "./components/data-table/data-table-order";
 export * from "./components/data-table/data-table-pagination";
+export * from "./components/data-table/data-table-row-actions";
 export type * from "./components/data-table/data-table-types";
 export * from "./components/date-picker/date-button";
 export * from "./components/day-snapshot/day-snapshot";
@@ -99,7 +101,13 @@ export * from "./components/help-panel/help-panel";
 export * from "./components/hero-number/hero-number";
 export * from "./components/hero-number/money-number-flow";
 export * from "./components/hover-card/hover-card";
-export { Input, type InputProps } from "./components/input/input";
+export {
+  Input,
+  type InputProps,
+  inputFrame,
+  inputGroupField,
+  inputGroupFrame,
+} from "./components/input/input";
 export * from "./components/kanban/kanban-board";
 export * from "./components/kanban/kanban-column";
 export * from "./components/kanban/kanban-customize-board";

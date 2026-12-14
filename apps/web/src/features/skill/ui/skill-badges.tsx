@@ -1,13 +1,13 @@
 "use client";
 
-import { Badge } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import {
   type SkillScopeValue,
   type SkillStatusValue,
   scopeKey,
+  statusColor,
   statusKey,
-  statusVariant,
 } from "@/lib/skill-labels";
 
 export type SkillBadgesProps = {
@@ -20,9 +20,9 @@ export function SkillBadges({ scope, status }: SkillBadgesProps) {
   const t = useTranslations("skills");
   return (
     <span className="flex flex-wrap gap-1">
-      {scope ? <Badge variant="outline">{t(`scope.${scopeKey({ scope })}`)}</Badge> : null}
+      {scope ? <StatusBadge label={t(`scope.${scopeKey({ scope })}`)} /> : null}
       {status ? (
-        <Badge variant={statusVariant({ status })}>{t(`status.${statusKey({ status })}`)}</Badge>
+        <StatusBadge label={t(`status.${statusKey({ status })}`)} color={statusColor({ status })} />
       ) : null}
     </span>
   );

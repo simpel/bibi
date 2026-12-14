@@ -1,0 +1,22 @@
+<!-- @dsCard group="Data" height=420 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { KeyFacts, Card } = window.Bibi;
+const facts = [
+  { label: "Guests", value: "14" },
+  { label: "Time", preheader: "Fri 12 March", value: "08:30–16:00" },
+  { label: "Customer", value: h("a", { href: "#" }, "Northwind Events"), onSelect: undefined },
+  { label: "Total", value: "4 060 kr" },
+];
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "Page size (lg): labels under values"), h(KeyFacts, { facts })),
+    h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "Small (sm), in a card: label on top"),
+      h(Card, { className: "p-4", style: { maxWidth: 380 } }, h(KeyFacts, { size: "sm", facts }))),
+    h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "375px"),
+      h("div", { className: "ds-phone", style: { padding: 16 } }, h(KeyFacts, { size: "sm", facts })))
+  )
+);
+</script>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { MarkdownView } from "@/components/markdown-view";
 import { SkillBadges } from "@/features/skill/ui/skill-badges";
@@ -34,9 +34,7 @@ export function SkillCardView({ skill }: SkillCardViewProps) {
           <ul className="flex flex-wrap gap-1" aria-label={t("allowedTools")}>
             {tools.map((tool) => (
               <li key={tool}>
-                <Badge variant="secondary" className="font-mono">
-                  {tool}
-                </Badge>
+                <StatusBadge label={tool} />
               </li>
             ))}
           </ul>

@@ -92,7 +92,7 @@ export function DayValueStrip({
       type="button"
       aria-label={labels.value.rate({ percent: percent({ share: fill.booked }) })}
       className={cn(
-        "flex items-start rounded-sm pt-1 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "flex items-start rounded-sm pt-1 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,
       )}
     >

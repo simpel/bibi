@@ -1,10 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { canPermission } from "@/lib/can";
 import { usePathname } from "@/lib/navigation";
 import { NavGroup } from "./nav-group";
-import { NAV_GROUPS, type NavAudience, type NavGroupId, type NavItem } from "./nav-items";
+import { NAV_GROUPS, type NavGroupId } from "./nav-items";
+import { isNavItemVisible } from "./nav-visibility";
 import type { ShellAccess } from "./shell-types";
 import { activeHref } from "./sidebar-link";
 
@@ -17,22 +17,6 @@ export type SidebarNavProps = {
   closed?: readonly NavGroupId[];
 };
 
-const VISIBLE: Record<NavAudience, (access: ShellAccess) => boolean> = {
-  everyone: () => true,
-  configure: (access) => access.canConfigure,
-};
-
-type IsVisibleInput = { item: NavItem; access: ShellAccess };
-
-function isVisible({ item, access }: IsVisibleInput): boolean {
-  if (!VISIBLE[item.audience](access)) return false;
-  if (item.requires === "diningRoom" && !access.hasDiningRooms) return false;
-  return (
-    !item.permission ||
-    canPermission({ permissions: access.permissions, permission: item.permission })
-  );
-}
-
 /** Sidebar groups, filtered by what the member may see (ADR 0036, 0050). */
 export function SidebarNav({ groups, access, headings, closed = [] }: SidebarNavProps) {
   const t = useTranslations("nav");
@@ -40,7 +24,7 @@ export function SidebarNav({ groups, access, headings, closed = [] }: SidebarNav
   const visible = groups
     .map((group) => ({
       group,
-      items: NAV_GROUPS[group].filter((item) => isVisible({ item, access })),
+      items: NAV_GROUPS[group].filter((item) => isNavItemVisible({ item, access })),
     }))
     .filter(({ items }) => items.length > 0);
   const hrefs = visible.flatMap(({ items }) =>

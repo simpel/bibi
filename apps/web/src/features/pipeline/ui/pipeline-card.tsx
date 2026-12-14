@@ -1,4 +1,4 @@
-import { Avatar, CompactCardHeader, IssueBadge, PinAction, StatusBadge } from "@bibi/ui";
+import { Avatar, CompactCardHeader, IssueBadge, oneIssue, PinAction, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { useFlagIssues } from "@/features/my-work/ui/my-work-flag";
 import { useTentativeIssue } from "@/features/my-work/ui/use-tentative-issue";
@@ -55,7 +55,10 @@ export function PipelineCardContent({ card }: PipelineCardContentProps) {
   const value = useValue({ card });
   const flagged = useFlagIssues({ flags: card.flags, timeZone, dates });
   const tentativeIssue = useTentativeIssue();
-  const issues = isTentative({ card }) ? [...flagged, tentativeIssue] : flagged;
+  // One attention badge per card; the others are named in its tooltip.
+  const issue = oneIssue({
+    issues: isTentative({ card }) ? [...flagged, tentativeIssue] : flagged,
+  });
   const days = daysSince({ instant: card.statusChangedAt });
   const stale = days >= STALE_DAYS;
   const hasFooter = Boolean(value || card.statusTitle || stale || card.assigneeName);
@@ -64,12 +67,10 @@ export function PipelineCardContent({ card }: PipelineCardContentProps) {
       <CompactCardHeader
         title={card.title}
         subtitle={subtitle}
-        actionsInset={issues.length > 0 ? "pr-24" : "pr-16"}
+        actionsInset={issue ? "pr-24" : "pr-16"}
         actions={
           <>
-            {issues.map((issue) => (
-              <IssueBadge key={issue.key} issue={issue} iconOnly />
-            ))}
+            {issue ? <IssueBadge issue={issue} iconOnly /> : null}
             <PinAction
               booking={boardCardPin({ card, timeZone, issues: flagged })}
               name={card.title}
@@ -84,7 +85,7 @@ export function PipelineCardContent({ card }: PipelineCardContentProps) {
             <span className="font-medium text-foreground text-xs tabular-nums">{value}</span>
           ) : null}
           {card.statusTitle ? (
-            <StatusBadge tinted label={card.statusTitle} color={card.statusColor} />
+            <StatusBadge label={card.statusTitle} color={card.statusColor} />
           ) : null}
           {stale ? <span>{t("daysInStatus", { count: days })}</span> : null}
           {card.assigneeName ? (

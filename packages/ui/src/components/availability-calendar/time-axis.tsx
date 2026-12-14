@@ -15,7 +15,7 @@ export function HourLabels({ window }: { window: CalendarWindow }) {
         <span
           key={hour}
           className={cn(
-            "absolute text-[0.6875rem] text-muted-foreground tabular-nums",
+            "absolute text-label text-fg-muted tabular-nums",
             index === 0 ? "" : index === all.length - 1 ? "-translate-x-full" : "-translate-x-1/2",
           )}
           style={{ left: `${at({ window, hour })}%` }}
@@ -61,7 +61,7 @@ export function HourGutter({ window }: { window: CalendarWindow }) {
       {hoursIn({ window }).map((hour, index) => (
         <span
           key={hour}
-          className="absolute right-2 -translate-y-1/2 text-[0.6875rem] text-muted-foreground tabular-nums"
+          className="absolute right-2 -translate-y-1/2 text-label text-fg-muted tabular-nums"
           style={{ top: `${index * HOUR_REM}rem` }}
         >
           {labels.clock({ minutes: hour * 60 })}

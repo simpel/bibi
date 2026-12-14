@@ -87,7 +87,7 @@ describe("reservation mail templates", () => {
     expect(branded.html).toContain("#8a1c3c");
     expect(branded.html).toContain("https://cdn.test/logo.png");
     const plain = renderReservationEmail({ ...input });
-    expect(plain.html).toContain("#1a4e30");
+    expect(plain.html).toContain("#0169cd");
     expect(plain.html).not.toContain("#8a1c3c");
     const bad = renderReservationEmail({
       ...input,

@@ -1,0 +1,16 @@
+<!-- @dsCard group="Data" height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { VisualTile } = window.Bibi;
+const sized = (size, icon, caption) => h("div", { key: size, className: "ds-col", style: { justifyItems: "center" } }, h(VisualTile, { size, icon }), h("span", { className: "t-caption" }, caption));
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+  h("div", { className: "ds-row", style: { alignItems: "flex-end", gap: "var(--space-6)" } },
+    sized("xs", "utensils", "xs 20"), sized("sm", "coffee", "sm 36"), sized("md", "door-open", "md 48"), sized("lg", "presentation", "lg 96"),
+    h("div", { className: "ds-col", style: { justifyItems: "center" } }, h(VisualTile, { size: "md" }), h("span", { className: "t-caption" }, "no icon"))),
+  h("div", { style: { display: "flex", alignItems: "center", gap: 12, padding: 12, border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-surface)", maxWidth: 360 } },
+    h(VisualTile, { size: "md", icon: "door-open" }),
+    h("div", null, h("div", { className: "t-subheading" }, "Garden room"), h("div", { className: "t-caption" }, "Up to 40 guests \u00b7 2 400 kr"))),
+  h("div", { className: "ds-note" }, "Image wins over icon; no icon falls back to a package icon. Decorative unless given an alt text.")));
+</script>

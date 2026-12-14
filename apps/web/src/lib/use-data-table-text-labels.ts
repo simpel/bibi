@@ -17,5 +17,6 @@ export function useDataTableTextLabels(): DataTableTextLabels {
     selectAll: t("selectAll"),
     selectRow: t("selectRow"),
     selected: (count) => t("selected", { count }),
+    sortBy: t("sortBy"),
   };
 }

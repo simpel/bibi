@@ -133,14 +133,14 @@ export async function DayScreen({ locale, date, room, createOpen = false }: DayS
     <FullscreenFrame className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3 sm:p-4 lg:overflow-hidden">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <DayToolbar rooms={rooms} roomItemId={roomItemId} date={date} today={today} />
-        <p className="flex flex-wrap gap-x-3 text-sm">
+        <p className="flex min-w-0 flex-1 flex-wrap gap-x-3 text-sm md:flex-none">
           <span className="font-medium">
             {t("totals.reservations", { count: totals.reservations })}
           </span>
           <span className="font-medium">{t("totals.covers", { count: totals.covers })}</span>
           {needsSummary ? <span className="text-muted-foreground">{needsSummary}</span> : null}
         </p>
-        <div className="ml-auto flex items-center gap-2">{actions}</div>
+        <div className="ml-auto flex shrink-0 items-center gap-2">{actions}</div>
       </div>
       <DayWorkspace
         key={`${roomItemId}-${date}`}

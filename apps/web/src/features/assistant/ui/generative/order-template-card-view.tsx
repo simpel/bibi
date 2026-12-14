@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { Link } from "@/lib/navigation";
 import { ROUTES } from "@/lib/routes";
@@ -16,9 +16,10 @@ export function OrderTemplateCardView({ template }: OrderTemplateCardViewProps) 
     <Card data-slot="order-template-card" className="shadow-none">
       <CardHeader className="flex-row items-start justify-between gap-2 p-4 pb-2">
         <CardTitle className="text-base">{template.name}</CardTitle>
-        <Badge variant={active ? "secondary" : "outline"}>
-          {active ? t("singular") : t("archived")}
-        </Badge>
+        <StatusBadge
+          label={active ? t("singular") : t("archived")}
+          color={active ? "var(--success)" : undefined}
+        />
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm text-muted-foreground">
         <p>{t("lines", { count: template.lines.length })}</p>

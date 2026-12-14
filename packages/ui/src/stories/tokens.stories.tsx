@@ -12,10 +12,8 @@ import {
 function OverviewTitle() {
   return (
     <div className="flex items-center gap-3">
-      <Wordmark size="lg" name="Bibi" />
-      <span className="font-serif text-3xl font-light tracking-tight text-black dark:text-white">
-        Design System
-      </span>
+      <Wordmark size="lg" label="Bibi" />
+      <span className="font-serif text-title font-normal text-foreground">Design system</span>
     </div>
   );
 }
@@ -25,13 +23,13 @@ function OverviewPage() {
     <div className="flex w-[64rem] max-w-full flex-col gap-10 p-6 font-sans">
       <PageHeader
         title={<OverviewTitle />}
-        description="The Nordic Manor & Heritage visual foundation. Built on luminous alabaster surfaces, deep Nordic Spruce brand accents, Fraunces serif headings and grand totals, and Inter interface copy with OpenType tabular figures."
+        description="Tinted greys, one interactive blue and flat surfaces. Source Serif 4 for page titles, Schibsted Grotesk for text, Archivo Expanded for labels and key figures. Light by default, dark selectable."
       />
 
       <section className="flex flex-col gap-4">
         <SectionHeading
-          title="Harmonized Composition (Editorial Estate)"
-          description="A realistic conference booking card showing typography, color, spacing, and elevation working in unison without decorative clutter."
+          title="Composition"
+          description="An order summary using the tokens together: a serif title, status in a pale pill, labels and key figures in Archivo Expanded, one primary button and hairline borders."
         />
         <BookingCompositionCard />
       </section>

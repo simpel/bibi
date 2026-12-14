@@ -1,5 +1,5 @@
 import type { VenueDto } from "@bibi/core";
-import { Badge } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { PageHeader } from "@/components/states/page-header";
@@ -26,7 +26,7 @@ export async function VenueDetailHeader({ venue, access, history }: VenueDetailH
           ) : undefined
         }
       />
-      <Badge variant="success">{common("active")}</Badge>
+      <StatusBadge label={common("active")} color={"var(--success)"} />
     </div>
   );
 }

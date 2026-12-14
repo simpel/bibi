@@ -1,7 +1,7 @@
 "use client";
 
 import { STATUS_FLAGS } from "@bibi/core/schemas";
-import { Badge, Card, CardContent, CardHeader, CardTitle, ColorSwatch } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, ColorSwatch, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { orderStatusesRoute } from "@/lib/configuration-routes";
 import { Link } from "@/lib/navigation";
@@ -22,9 +22,10 @@ export function OrderStatusCardView({ orderStatus }: OrderStatusCardViewProps) {
           <ColorSwatch color={orderStatus.color} size="md" />
           {orderStatus.name}
         </CardTitle>
-        <Badge variant={active ? "secondary" : "outline"}>
-          {active ? t("singular") : t("archived")}
-        </Badge>
+        <StatusBadge
+          label={active ? t("singular") : t("archived")}
+          color={active ? "var(--success)" : undefined}
+        />
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm text-muted-foreground">
         {set.length > 0 ? (

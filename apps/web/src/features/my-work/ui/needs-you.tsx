@@ -29,7 +29,7 @@ export function NeedsYou({ tasks, numbers, empty, dimmed, action }: NeedsYouProp
   for (const task of tasks) groups.set(task.group, [...(groups.get(task.group) ?? []), task]);
   return (
     <section data-slot="needs-you" className="grid gap-2">
-      <h2 className="flex items-baseline gap-2 px-3 pt-2 font-serif text-xl">
+      <h2 className="flex items-baseline gap-2 px-3 pt-2 text-xl">
         {t("title")}
         {tasks.length > 0 ? (
           <span className="font-sans text-sm text-muted-foreground tabular-nums">

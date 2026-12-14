@@ -1,0 +1,19 @@
+<!-- @dsCard group="Status" height=230 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { LiveBorder, LiveBadge, Card, Badge } = window.Bibi;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h("div", { className: "ds-note" }, "LiveBorder is deprecated and draws nothing: it renders its children as they are. \"Now\" is the status badge or a LiveBadge caption."),
+    h(LiveBorder, null,
+      h(Card, { className: "p-4" },
+        h("div", { className: "ds-row", style: { justifyContent: "space-between" } },
+          h("div", { className: "ds-col", style: { gap: 2 } },
+            h("strong", null, "Board lunch"),
+            h("span", { className: "t-caption" }, "Northwind Events · 11:30–13:30 · 14 guests")),
+          h("div", { className: "ds-row" }, h(LiveBadge, { label: "Now" }), h(Badge, { tone: "info" }, "Under way")))))
+  )
+);
+</script>

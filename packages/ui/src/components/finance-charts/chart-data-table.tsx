@@ -41,7 +41,9 @@ export function ChartDataTable({
           <TableRow>
             <TableHead>{categoryLabel}</TableHead>
             {series.map(({ label }) => (
-              <TableHead key={label}>{label}</TableHead>
+              <TableHead key={label} className="text-right">
+                {label}
+              </TableHead>
             ))}
           </TableRow>
         </TableHeader>
@@ -50,7 +52,9 @@ export function ChartDataTable({
             <TableRow key={label}>
               <TableCell>{label}</TableCell>
               {points.map((point, index) => (
-                <TableCell key={series[index]?.label ?? index}>{point.text}</TableCell>
+                <TableCell key={series[index]?.label ?? index} className="text-right tabular-nums">
+                  {point.text}
+                </TableCell>
               ))}
             </TableRow>
           ))}

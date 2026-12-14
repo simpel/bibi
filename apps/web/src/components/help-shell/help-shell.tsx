@@ -75,7 +75,7 @@ export function HelpShell({
               <Link href={ROUTES.login}>{labels.signIn}</Link>
             </Button>
           </header>
-          <div className="min-w-0 flex-1 p-4 md:p-8">{children}</div>
+          <main className="min-w-0 flex-1 p-4 md:p-8">{children}</main>
         </CrumbNamesProvider>
       </SidebarInset>
     </SidebarProvider>

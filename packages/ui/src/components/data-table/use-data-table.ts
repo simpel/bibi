@@ -9,6 +9,7 @@ import { columnIdOf, columnTitles } from "./data-table-columns";
 import type { DataTableProps } from "./data-table-props";
 import { selectColumn } from "./data-table-select-column";
 import { compareRows } from "./data-table-sorting";
+import { columnZones } from "./data-table-zones";
 import {
   useColumnOrderState,
   useRowSelectionState,
@@ -58,5 +59,11 @@ export function useDataTable<TData, TValue>({ props }: { props: DataTableProps<T
     getSortedRowModel: getSortedRowModel(),
   });
   useSelectionNotify({ table, rowSelection, onSelectionChange: props.onSelectionChange });
-  return { table, order, setOrder, titles: columnTitles({ columns }) };
+  return {
+    table,
+    order,
+    setOrder,
+    titles: columnTitles({ columns }),
+    zones: columnZones({ columns }),
+  };
 }

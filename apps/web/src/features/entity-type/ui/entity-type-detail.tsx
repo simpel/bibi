@@ -1,5 +1,5 @@
 import type { Locale } from "@bibi/i18n";
-import { Badge } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
 import { CrumbName } from "@/components/shell/crumb-name";
 import { ErrorState } from "@/components/states/error-state";
@@ -31,9 +31,7 @@ export async function EntityTypeDetail({ locale, id }: EntityTypeDetailProps) {
       <PageTour tour="item-type" />
       <div className="grid gap-4">
         <PageHeader title={entityType.name} />
-        <Badge variant="outline" className="w-fit">
-          {t(`bases.${entityType.base}`)}
-        </Badge>
+        <StatusBadge label={t(`bases.${entityType.base}`)} />
       </div>
       {can({ abilities, permission: "configuration:write" }) ? (
         <section className="grid max-w-xl gap-4">

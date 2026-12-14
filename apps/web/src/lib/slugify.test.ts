@@ -3,7 +3,7 @@ import { slugify } from "./slugify";
 
 describe("slugify (ADR 0062)", () => {
   it("lowercases and strips diacritics", () => {
-    expect(slugify({ name: "World of Volvo AB" })).toBe("world-of-volvo-ab");
+    expect(slugify({ name: "Harbour Experience Centre AB" })).toBe("harbour-experience-centre-ab");
     expect(slugify({ name: "Säröhus Konferens" })).toBe("sarohus-konferens");
     expect(slugify({ name: "STR" })).toBe("str");
   });

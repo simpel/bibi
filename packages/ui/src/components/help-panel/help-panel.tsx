@@ -9,7 +9,10 @@ export type HelpPanelProps = {
   onDismiss: () => void;
   /** The close button's accessible name, e.g. "Hide this help". */
   dismissLabel: string;
-  /** Fixed at the bottom centre of the screen, above the page; else in the page's flow. */
+  /**
+   * Fixed at the bottom centre of the screen, above the page; else in the page's flow.
+   * @deprecated Help is inline in the design system; kept for the legends that float.
+   */
   floating?: boolean;
   className?: string;
 };
@@ -30,10 +33,10 @@ export function HelpPanel({
       data-slot="help-panel"
       role="note"
       className={cn(
-        "flex items-center gap-3 rounded-lg border py-2.5 pr-2 pl-4 text-popover-foreground",
+        "flex items-center gap-3 rounded-xl border py-2.5 pr-2 pl-4 text-body-sm text-popover-foreground",
         floating
-          ? "pointer-events-auto max-w-full bg-popover shadow-xl ring-1 ring-foreground/5"
-          : "bg-muted/40",
+          ? "pointer-events-auto max-w-full border-border bg-popover shadow-popover"
+          : "border-border-subtle bg-subtle",
         className,
       )}
     >
@@ -41,12 +44,11 @@ export function HelpPanel({
       <Button
         size="icon"
         variant="ghost"
-        className="size-6 shrink-0 self-start text-muted-foreground hover:text-foreground"
+        className="shrink-0 self-start text-fg-muted hover:text-fg"
         onClick={onDismiss}
         aria-label={dismissLabel}
-        title={dismissLabel}
       >
-        <XIcon aria-hidden className="size-3.5" />
+        <XIcon aria-hidden />
       </Button>
     </div>
   );

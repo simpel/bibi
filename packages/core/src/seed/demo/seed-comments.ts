@@ -4,13 +4,20 @@ import { createExecuteContext, type ExecuteContext } from "../../operations/cont
 import { execute } from "../../operations/execute";
 import { PRESET_PERMISSIONS } from "../../permissions/presets";
 import { ALL_RECORDS } from "../../permissions/record-scope";
+import type { DemoTexts } from "./types";
 import type { DemoUserIds } from "./users";
 
-export type SeedDemoCommentsInput = { context: ExecuteContext; userIds: DemoUserIds };
+export type SeedDemoCommentsInput = {
+  context: ExecuteContext;
+  userIds: DemoUserIds;
+  texts?: DemoTexts;
+};
 
-const ORDER_COMMENT = "The group arrives by bus; the driver needs parking for two hours.";
-const LINE_COMMENT = "Serve the vegetarian plates first, the speaker leaves at 13:30.";
-const REPLY = "Parking is booked by the loading bay.";
+const COMMENTS = {
+  order: "The group arrives by bus; the driver needs parking for two hours.",
+  line: "Serve the vegetarian plates first, the speaker leaves at 13:30.",
+  reply: "Parking is booked by the loading bay.",
+};
 
 type StaffInput = { context: ExecuteContext; userId: string };
 
@@ -35,7 +42,9 @@ function staffContext({ context, userId }: StaffInput) {
 export async function seedDemoComments({
   context,
   userIds,
+  texts,
 }: SeedDemoCommentsInput): Promise<Result<number>> {
+  const words = texts?.comments ?? COMMENTS;
   const [userId, colleagueId] = [...userIds.values()];
   const types = await context.db.runSheetDefinitionEntityType.findMany({
     where: { runSheetDefinition: { status: "ACTIVE" } },
@@ -53,11 +62,11 @@ export async function seedDemoComments({
   const staff = staffContext({ context, userId });
   const first = await execute({
     operation: createComment,
-    input: { orderId: line.orderId, body: ORDER_COMMENT },
+    input: { orderId: line.orderId, body: words.order },
     context: staff,
   });
   if (!first.ok) return first;
-  const input = { orderId: line.orderId, lineId: line.id, body: LINE_COMMENT };
+  const input = { orderId: line.orderId, lineId: line.id, body: words.line };
   const second = await execute({ operation: createComment, input, context: staff });
   if (!second.ok) return second;
   if (!colleagueId) return ok({ value: 2 });
@@ -71,7 +80,7 @@ export async function seedDemoComments({
     input: {
       orderId: line.orderId,
       parentCommentId: first.value.id,
-      body: `@${author?.user.name ?? ""} ${REPLY}`,
+      body: `@${author?.user.name ?? ""} ${words.reply}`,
       mentionUserIds: [userId],
     },
     context: staffContext({ context, userId: colleagueId }),

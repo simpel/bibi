@@ -10,7 +10,7 @@ export function FormLabel({ className, ...props }: LabelProps) {
     <Label
       data-slot="form-label"
       data-error={!!error}
-      className={cn("data-[error=true]:text-destructive", className)}
+      className={cn("data-[error=true]:text-danger-fg", className)}
       htmlFor={formItemId}
       {...props}
     />

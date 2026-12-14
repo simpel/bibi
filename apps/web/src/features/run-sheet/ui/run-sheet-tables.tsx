@@ -1,8 +1,8 @@
 "use client";
 
-import type { DateTimeFormat } from "@bibi/core/schemas";
 import { useTranslations } from "next-intl";
 import { PersistedDataTable } from "@/components/data-table/persisted-data-table";
+import { useDateTimeFormat } from "@/lib/time/use-date-time-format";
 import type { RunSheetNeedRow, RunSheetTaskRow } from "../document-rows";
 import { useRunSheetNeedColumns } from "./use-run-sheet-need-columns";
 import { type RunSheetFieldColumn, useRunSheetTaskColumns } from "./use-run-sheet-task-columns";
@@ -10,12 +10,15 @@ import { type RunSheetFieldColumn, useRunSheetTaskColumns } from "./use-run-shee
 export type RunSheetTaskTableProps = {
   tasks: RunSheetTaskRow[];
   fields: readonly RunSheetFieldColumn[];
-  dates: DateTimeFormat;
 };
 
-/** What to deliver: one row per line on the run sheet, in time order. */
-export function RunSheetTaskTable({ tasks, fields, dates }: RunSheetTaskTableProps) {
+/**
+ * What to deliver: one row per line on the run sheet, in time order. Formats its own dates: a
+ * server parent cannot pass `DateTimeFormat` (functions) across the client boundary.
+ */
+export function RunSheetTaskTable({ tasks, fields }: RunSheetTaskTableProps) {
   const t = useTranslations("runSheet.document");
+  const dates = useDateTimeFormat();
   const columns = useRunSheetTaskColumns({ fields, dates });
   return (
     <PersistedDataTable

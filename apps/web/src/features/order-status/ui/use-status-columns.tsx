@@ -1,5 +1,11 @@
 import type { OrderStatusDto } from "@bibi/core/schemas";
-import { actionsColumn, Badge, ColorSwatch, type ColumnDef, createTableColumns } from "@bibi/ui";
+import {
+  actionsColumn,
+  ColorSwatch,
+  type ColumnDef,
+  createTableColumns,
+  StatusBadge,
+} from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import type { RowAccess } from "@/lib/can";
@@ -19,9 +25,7 @@ const flagsColumn = ({ t }: { t: Translate }): Column => ({
   cell: ({ row: { original: row } }) => (
     <span className="flex flex-wrap gap-1">
       {row.flags.map((flag) => (
-        <Badge key={flag} variant="outline">
-          {t(`flags.${flag}`)}
-        </Badge>
+        <StatusBadge key={flag} label={t(`flags.${flag}`)} />
       ))}
     </span>
   ),

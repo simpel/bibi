@@ -1,0 +1,20 @@
+<!-- @dsCard group="Data" height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { RelativeTime, TooltipProvider, Card } = window.Bibi;
+const row = (title, meta) => h("div", { className: "ds-col", style: { gap: 2, padding: "12px 16px" } }, h("div", { className: "t-body-sm", style: { fontWeight: 600 } }, title), meta);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null,
+    h("div", { className: "ds-col" },
+      h("div", { className: "t-label" }, "In a feed row (hover, focus or tap to open the exact time)"),
+      h(Card, { className: "max-w-md" }, row("Anna Berg approved the offer",
+        h("div", { className: "t-caption" }, h(RelativeTime, { dateTime: "2026-03-11T08:12:00.000Z", label: "3 h ago", exact: "Wed 11 Mar 2026, 09:12" }), " · Board lunch"))),
+      h("div", { className: "ds-note" }, "Open tooltip (static imitation of the tooltip content):"),
+      h("div", { style: { background: "var(--fg)", color: "var(--bg)", font: "400 12px/16px var(--font-sans)", padding: "6px 12px", borderRadius: 8, width: "fit-content" } }, "Wed 11 Mar 2026, 09:12"),
+      h("div", { className: "ds-phone" }, row("Offer approved",
+        h("div", { className: "t-caption" }, h(RelativeTime, { dateTime: "2026-03-10T09:12:00.000Z", label: "2 days ago", exact: "Tue 10 Mar 2026, 10:12" })))))
+  )
+);
+</script>

@@ -1,6 +1,6 @@
 /**
  * One search word: an optional `-`, an optional `key:` (any letters, so a UI can map its own
- * language's words, ADR 0009), then quoted and bare pieces (`"Volvo Cars",Lead`).
+ * language's words, ADR 0009), then quoted and bare pieces (`"Alder Motors",Lead`).
  */
 export const QUERY_TOKEN = /(-)?(?:(\p{L}+):)?((?:"[^"]*"?|[^\s"]+)+)/giu;
 

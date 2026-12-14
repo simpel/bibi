@@ -1,5 +1,5 @@
 import type { OrderVersionDto } from "@bibi/core/schemas";
-import { actionsColumn, Badge, type ColumnDef, StatusBadge } from "@bibi/ui";
+import { actionsColumn, type ColumnDef, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { QuoteStatusBadge } from "@/features/quote/ui/quote-status-badge";
@@ -19,7 +19,7 @@ const versionColumn = ({ t }: { t: Translate }): Column => ({
     <span className="grid gap-0.5">
       <span className="flex items-center gap-2 font-medium">
         {t("versionLabel", { number: version.number })}
-        {version.isCurrent ? <Badge variant="secondary">{t("current")}</Badge> : null}
+        {version.isCurrent ? <StatusBadge label={t("current")} /> : null}
       </span>
       {version.name ? <span className="text-sm">{version.name}</span> : null}
       {version.restoredFromNumber ? (

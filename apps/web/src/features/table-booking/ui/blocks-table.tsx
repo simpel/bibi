@@ -2,12 +2,12 @@
 
 import {
   actionsColumn,
-  Badge,
   type ColumnDef,
   ContextMenuItem,
   createTableColumns,
   DataTableRowActions,
   dateColumn,
+  StatusBadge,
 } from "@bibi/ui";
 import { UnlockIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -48,9 +48,10 @@ export function BlocksTable({ rows, canEdit }: BlocksTableProps) {
             header: t("kind"),
             accessorFn: (row) => row.kind,
             cell: ({ row }) => (
-              <Badge variant={row.original.kind === "BLOCK" ? "destructive" : "secondary"}>
-                {block(`kinds.${row.original.kind}`)}
-              </Badge>
+              <StatusBadge
+                label={block(`kinds.${row.original.kind}`)}
+                color={row.original.kind === "BLOCK" ? "var(--destructive)" : undefined}
+              />
             ),
           },
           { id: "note", header: t("note"), accessorFn: (row) => row.note },

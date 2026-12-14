@@ -1,4 +1,4 @@
-import { Badge } from "../badge/badge";
+import { StatusBadge } from "../data-table/data-table-column-helpers";
 
 export type FieldValueKind =
   | "TEXT"
@@ -27,9 +27,7 @@ export function FieldValue({ kind, value, empty = "–" }: FieldValueProps) {
     return (
       <span data-slot="field-value" className="flex flex-wrap gap-1">
         {list.map((entry) => (
-          <Badge key={entry} variant="secondary">
-            {entry}
-          </Badge>
+          <StatusBadge key={entry} label={entry} />
         ))}
       </span>
     );

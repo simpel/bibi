@@ -1,5 +1,5 @@
 import { BLOCKING_ISSUE_KINDS, type LayoutIssue } from "@bibi/core/schemas";
-import { Badge, Button } from "@bibi/ui";
+import { Button } from "@bibi/ui";
 import { OctagonXIcon, TriangleAlertIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -33,16 +33,16 @@ export function LayoutSummary({
   return (
     <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-2 max-sm:top-3 max-sm:bottom-auto">
       {seats === null ? null : (
-        <Badge variant="secondary" className="h-8 border bg-card px-3 text-sm shadow-sm">
+        <span className="inline-flex h-8 items-center rounded-full border bg-card px-3 text-sm shadow-sm">
           {capacity === null
             ? t("seats", { count: seats })
             : t("seatsAndCapacity", { count: seats, capacity })}
-        </Badge>
+        </span>
       )}
       {maxPeople === null || seats === null ? null : (
-        <Badge variant="secondary" className="h-8 border bg-card px-3 text-sm shadow-sm">
+        <span className="inline-flex h-8 items-center rounded-full border bg-card px-3 text-sm shadow-sm">
           {t("limit", { max: maxPeople })}
-        </Badge>
+        </span>
       )}
       {warnings > 0 ? (
         <Button

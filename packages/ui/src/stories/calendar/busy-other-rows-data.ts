@@ -8,14 +8,14 @@ export const OTHER_ROWS: readonly BusyRow[] = [
   { a: "omar", t: 48, c: C.massan, n: "AV technician", s: "17:30", e: "21:00", st: "prebooked" },
   { a: "mona", t: 18, c: C.hisingen, n: "Waiter", s: "12:00", e: "14:00", st: "estimated" },
   { a: "mona", t: 49, c: C.vgr, n: "Waiter", s: "18:00", e: "23:00", st: "booked" },
-  { a: "leo", t: 47, c: C.volvo, n: "Waiter", s: "11:00", e: "13:00", st: "booked" },
+  { a: "leo", t: 47, c: C.alder, n: "Waiter", s: "11:00", e: "13:00", st: "booked" },
   { a: "leo", t: 49, c: C.vgr, n: "Waiter", s: "18:00", e: "23:00", st: "booked" },
   { a: "ali", t: 49, c: C.vgr, n: "Head of kitchen", s: "15:00", e: "23:00", st: "booked" },
   { a: "nora", t: 50, c: C.massan, n: "Host", s: "08:30", e: "17:00", st: "booked" },
   { a: "elin", t: 41, c: C.sca, n: "Guide", s: "13:00", e: "14:30", st: "ordered" },
   { a: "jonas", t: 48, c: C.massan, n: "Bartender", s: "17:00", e: "21:30", st: "prebooked" },
   // Clash 3: one projector, two hard holds 10:00–12:00.
-  { a: "projector-1", t: 21, c: C.volvo, n: "Projector", s: "08:00", e: "12:00", st: "booked" },
+  { a: "projector-1", t: 21, c: C.alder, n: "Projector", s: "08:00", e: "12:00", st: "booked" },
   {
     a: "projector-1",
     t: 26,

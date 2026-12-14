@@ -1,0 +1,50 @@
+# Warns when design-system sources changed since the last sync.
+# Reads design-system/source.json; never publishes, needs no credentials.
+name: Design system sync check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare with last sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=design-system/source.json
+          [ -f "$src" ] || { echo "No $src, nothing to check."; exit 0; }
+          stale=0
+          for i in $(jq -r '.systems | keys[]' "$src"); do
+            name=$(jq -r ".systems[$i].name" "$src")
+            sha=$(jq -r ".systems[$i].lastSync.commit // empty" "$src")
+            if [ -z "$sha" ]; then
+              echo "::warning::Design system '$name' has never been synced. Run /design:system."
+              stale=1; continue
+            fi
+            if ! git cat-file -e "$sha^{commit}" 2>/dev/null; then
+              echo "::warning::Design system '$name': last synced commit $sha is not in this history."
+              stale=1; continue
+            fi
+            mapfile -t paths < <(jq -r ".systems[$i].watch[] | \":(glob)\" + ." "$src")
+            changed=$(git diff --name-only "$sha" HEAD -- "${paths[@]}")
+            n=$(printf "%s\n" "$changed" | grep -c . || true)
+            if [ -n "$changed" ]; then
+              echo "::warning::Design system '$name' is out of date: $n watched file(s) changed since ${sha:0:10}. Run /design:system to re-sync (new components are offered then)."
+              printf "%s\n" "$changed" | head -20
+              [ "$n" -gt 20 ] && echo "... and $((n - 20)) more"
+              stale=1
+            else
+              echo "Design system '$name' is up to date with its sources."
+            fi
+          done
+          echo "stale=$stale" >> "$GITHUB_OUTPUT"

@@ -36,7 +36,7 @@ export function FrameBand({ line, window }: { line: CalendarLine; window: Calend
       className="absolute inset-x-0 rounded-lg ring-1 ring-border ring-inset"
       style={{ top: `${offset}%`, height: `${size}%` }}
     >
-      <span className="absolute -top-2.5 right-2 rounded-sm bg-card px-1.5 text-[0.6875rem] font-medium text-muted-foreground">
+      <span className="absolute -top-2.5 right-2 rounded-sm bg-card px-1.5 text-label font-medium text-fg-muted">
         {line.name} {line.start}–{line.end}
       </span>
     </div>

@@ -6,13 +6,13 @@ import { Button } from "../button/button";
 import { StepSectionFooter } from "./step-section-footer";
 
 export const stepSectionVariants = cva(
-  "grid gap-4 rounded-lg border bg-card p-4 transition-colors",
+  "grid gap-4 rounded-xl border bg-card p-4 transition-colors md:p-5",
   {
     variants: {
       state: {
-        open: "border-primary/40 shadow-xs",
+        open: "border-primary",
         done: "border-border",
-        locked: "border-dashed border-border bg-transparent text-muted-foreground",
+        locked: "border-border-subtle bg-subtle text-fg-muted",
       },
     },
     defaultVariants: { state: "open" },
@@ -20,13 +20,13 @@ export const stepSectionVariants = cva(
 );
 
 export const stepNumberVariants = cva(
-  "inline-flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-medium tabular-nums",
+  "inline-flex size-7 shrink-0 items-center justify-center rounded-full text-body-sm font-medium tabular-nums",
   {
     variants: {
       state: {
         open: "bg-primary text-primary-foreground",
-        done: "bg-success/15 text-success",
-        locked: "border border-border text-muted-foreground",
+        done: "bg-success-subtle text-success-fg",
+        locked: "border border-border text-fg-muted",
       },
     },
     defaultVariants: { state: "open" },
@@ -67,9 +67,9 @@ function StepHeader(props: StepHeaderProps) {
         {done ? <CheckIcon className="size-4" aria-hidden="true" /> : number}
       </span>
       <div className="grid min-w-0 flex-1 gap-0.5">
-        <h2 className="text-base leading-snug">{title}</h2>
+        <h2 className="text-subheading text-fg">{title}</h2>
         {done && summary ? (
-          <p data-slot="step-section-summary" className="truncate text-sm text-muted-foreground">
+          <p data-slot="step-section-summary" className="truncate text-body-sm text-fg-muted">
             {summary}
           </p>
         ) : null}

@@ -32,7 +32,7 @@ export type AvailabilityGridProps = Pick<
 function GroupHeading({ group, count }: { group: string; count: number }) {
   return (
     <div className="sticky left-0 w-fit bg-card pt-4 pb-1.5 pl-[var(--gutter,0px)]">
-      <CollapsibleTrigger className="group flex items-center gap-1 rounded-sm text-xs font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+      <CollapsibleTrigger className="group flex items-center gap-1 rounded-sm text-xs font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
         <ChevronRightIcon className="size-3 transition-transform group-data-[state=open]:rotate-90" />
         {group} <span className="tabular-nums">· {count}</span>
       </CollapsibleTrigger>

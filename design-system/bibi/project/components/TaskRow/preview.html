@@ -1,0 +1,19 @@
+<!-- @dsCard group="Domain" height=420 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { TaskRow, Avatar, TooltipProvider } = window.Bibi;
+const noop = () => {};
+const row = (props) => h(TaskRow, { onCheckedChange: noop, checkboxLabel: props.checked ? "Mark as not done" : "Mark as done", ...props });
+ReactDOM.createRoot(document.getElementById("root")).render(h(TooltipProvider, null, h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+  h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "States"),
+    h("div", { style: { maxWidth: 560, display: "grid", gap: 8 } },
+      row({ timeLabel: "Thu 14:00", title: "Site visit", meta: "Main hall \u00b7 Sara", href: "#", trailing: h(Avatar, { name: "Sara N", size: "sm" }) }),
+      row({ timeLabel: "Mon 09:00", title: "Order wine for the dinner", meta: "Lindqvist & Co", overdue: true }),
+      row({ timeLabel: "Fri 10:00", title: "Send menu to customer", checked: true }),
+      row({ timeLabel: "No time", title: "Compact row", size: "compact" }))),
+  h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "375px, 44px tap target"),
+    h("div", { className: "ds-phone", style: { padding: "var(--space-3)" } },
+      row({ timeLabel: "Mon 09:00", title: "Order wine for the dinner", meta: "Lindqvist & Co", overdue: true }))))));
+</script>

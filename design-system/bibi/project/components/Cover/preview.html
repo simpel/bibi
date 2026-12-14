@@ -1,0 +1,28 @@
+<!-- @dsCard height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="cv">
+<style>
+.cv{position:relative;width:960px;height:300px;background:var(--bg);overflow:hidden}
+.cv svg{position:absolute;left:480px;top:0;width:480px;height:300px}
+.cv .acc{fill:var(--accent)}.cv .ink{fill:var(--fg)}.cv .tint{fill:var(--accent-subtle)}.cv .well{fill:var(--bg-muted)}
+.cv .rule{stroke:var(--border);stroke-width:1}
+.cv .tile{rx:var(--radius-surface)}
+.cv .name{position:absolute;left:48px;bottom:72px;font:400 120px/.92 "Source Serif 4",Georgia,serif;font-variation-settings:'opsz' 60;color:var(--fg);letter-spacing:-0.02em}
+.cv .tag{position:absolute;left:52px;bottom:40px;max-width:440px;font:400 14px/20px "Schibsted Grotesk",system-ui,sans-serif;color:var(--fg-muted)}
+</style>
+<svg viewBox="0 0 480 300" aria-hidden="true">
+<!--
+blocks: accent (blue-9) 232×196, fg (ink) 112×112, accent-subtle 112×156, bg-muted 232×64; corners radius-surface
+arrangement: one tall blue slab with satellites, bleeding off the top and right edges like a layout grid
+pattern: editorial serif, "borders not shadows" → four hairline rules in border, crossing the blocks as a baseline grid
+steps: gaps space-4 (16), rows on a 48px (space-12) pitch, radius-surface 12
+-->
+<line class="rule" x1="0" y1="48" x2="480" y2="48"/><line class="rule" x1="0" y1="144" x2="480" y2="144"/><line class="rule" x1="0" y1="240" x2="480" y2="240"/><line class="rule" x1="0" y1="288" x2="480" y2="288"/>
+<rect class="tint tile" x="40" y="-12" width="112" height="156"/>
+<rect class="acc tile" x="168" y="-12" width="232" height="196"/>
+<rect class="ink tile" x="416" y="72" width="112" height="112"/>
+<rect class="well tile" x="168" y="200" width="232" height="64"/>
+</svg>
+<div class="name">Bibi</div>
+<div class="tag">Conference and dining bookings for venues without a hotel system.</div>
+</div>

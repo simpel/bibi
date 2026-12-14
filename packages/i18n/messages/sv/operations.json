@@ -339,7 +339,7 @@
       "empty": "Ingen historik än",
       "changesSummary": "{count, plural, one {# ändring} other {# ändringar}}",
       "events": {
-        "created": "Order skapad",
+        "created": "Körschema skapat",
         "revised": "Revision skapad",
         "published": "Publicerad till teamet",
         "fulfilled": "Markerad som klar"
@@ -364,7 +364,7 @@
     "changes": "{count, plural, =0 {Inga ändringar} one {# ändring} other {# ändringar}} sedan version {version}",
     "order": "Bokning {reference}",
     "facts": {
-      "order": "Order",
+      "order": "Bokning",
       "when": "När",
       "published": "Publicerad",
       "fulfilled": "Klar"

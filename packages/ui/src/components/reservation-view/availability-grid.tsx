@@ -25,7 +25,10 @@ export type AvailabilityGridProps = Omit<ComponentProps<"div">, "children"> & {
   unavailableLabel: string;
 };
 
-/** Slots per sitting: free ones as chips, taken ones greyed, warnings marked. */
+/**
+ * Slots per sitting: free ones as plain outline chips (free is the normal state, never tinted),
+ * taken ones muted and struck through, warnings an amber icon. Chips are 44px tall on touch.
+ */
 export function AvailabilityGrid({
   groups,
   emptyLabel,
@@ -36,10 +39,10 @@ export function AvailabilityGrid({
   return (
     <Card
       data-slot="availability-grid"
-      className={cn("gap-3 p-3 text-sm shadow-none", className)}
+      className={cn("gap-3 border-border-subtle p-3 text-body-sm", className)}
       {...props}
     >
-      {groups.length === 0 ? <p className="text-muted-foreground">{emptyLabel}</p> : null}
+      {groups.length === 0 ? <p className="text-fg-muted">{emptyLabel}</p> : null}
       {groups.map((group) => (
         <section key={group.id} className="flex flex-col gap-1.5">
           <h4 className="font-medium">{group.name}</h4>
@@ -51,17 +54,17 @@ export function AvailabilityGrid({
                   .filter(Boolean)
                   .join(" · ")}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs tabular-nums",
+                  "inline-flex h-touch items-center gap-1 rounded-md border px-2.5 text-caption tabular-nums md:h-7",
                   slot.available
-                    ? "border-success/40 bg-success/10 text-foreground"
-                    : "border-transparent bg-muted text-muted-foreground line-through",
+                    ? "border-control bg-transparent text-fg"
+                    : "border-transparent bg-muted text-fg-muted line-through",
                 )}
               >
                 {slot.time}
                 {slot.warnings.length > 0 ? (
                   <TriangleAlertIcon
                     aria-label={slot.warnings.join(" · ")}
-                    className="size-3 text-warning-foreground"
+                    className="size-3 text-attention-fg"
                   />
                 ) : null}
               </li>

@@ -21,7 +21,7 @@ export function DataTablePagination(props: DataTablePaginationProps) {
       data-slot="data-table-pagination"
       className={cn("flex flex-wrap items-center justify-between gap-4 px-2 py-3", props.className)}
     >
-      <span className="font-sans text-sm tabular-nums text-muted-foreground">
+      <span className="font-sans text-body-sm tabular-nums text-fg-muted">
         {labels.total(props.totalCount)}
       </span>
       <div className="flex flex-wrap items-center gap-4">

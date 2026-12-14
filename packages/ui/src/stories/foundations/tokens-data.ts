@@ -1,25 +1,48 @@
 export const CORE_COLORS = [
-  { name: "background", fg: "foreground", label: "Canvas" },
-  { name: "card", fg: "card-foreground", label: "Card Surface" },
-  { name: "primary", fg: "primary-foreground", label: "Spruce Primary" },
-  { name: "accent", fg: "accent-foreground", label: "Aged Brass" },
-  { name: "secondary", fg: "secondary-foreground", label: "Limestone" },
-  { name: "muted", fg: "muted-foreground", label: "Muted" },
-  { name: "success", fg: "success-foreground", label: "Meadow Sage" },
-  { name: "warning", fg: "warning-foreground", label: "Amber Honey" },
-  { name: "destructive", fg: "destructive-foreground", label: "Madder Red" },
+  { name: "background", fg: "foreground", label: "Page (bg)" },
+  { name: "subtle", fg: "foreground", label: "Subtle (bg-subtle)" },
+  { name: "muted", fg: "muted-foreground", label: "Muted (bg-muted)" },
+  { name: "primary", fg: "primary-foreground", label: "Primary" },
+  { name: "accent-subtle", fg: "accent-fg", label: "Accent subtle" },
+  { name: "success-subtle", fg: "success-fg", label: "Success" },
+  { name: "attention-subtle", fg: "attention-fg", label: "Attention" },
+  { name: "danger-subtle", fg: "danger-fg", label: "Danger" },
 ] as const;
 
 export const RADIUS_TOKENS = [
   { name: "sm", label: "4px", className: "rounded-sm" },
-  { name: "md", label: "6px", className: "rounded-md" },
-  { name: "lg", label: "8px (Base)", className: "rounded-lg" },
-  { name: "xl", label: "12px", className: "rounded-xl" },
+  { name: "control", label: "8px", className: "rounded-control" },
+  { name: "surface", label: "12px", className: "rounded-surface" },
 ] as const;
 
 export const SHADOW_TOKENS = [
-  { name: "xs", label: "1px Subtle", className: "shadow-xs" },
-  { name: "sm", label: "3px Lift", className: "shadow-sm" },
-  { name: "md", label: "10px Floating", className: "shadow-md" },
-  { name: "lg", label: "28px Modal", className: "shadow-lg" },
+  { name: "sm", label: "None", className: "shadow-sm" },
+  { name: "popover", label: "Floating", className: "shadow-popover" },
+] as const;
+
+export const PURPOSE_CARDS = [
+  {
+    label: "Page title",
+    sample: "Autumn planning day",
+    sampleClass: "font-serif font-normal text-title text-foreground",
+    text: "Source Serif 4, 400. The page's one h1.",
+  },
+  {
+    label: "Headings and body",
+    sample: "Rooms and setup",
+    sampleClass: "text-heading text-foreground",
+    text: "Schibsted Grotesk. Headings at 600, text at 400.",
+  },
+  {
+    label: "Label",
+    sample: "Guests",
+    sampleClass: "font-wide text-label uppercase text-muted-foreground",
+    text: "Archivo Expanded. Fact labels and table headers.",
+  },
+  {
+    label: "Key figure",
+    sample: "184 500 kr",
+    sampleClass: "font-wide text-figure tabular-nums text-foreground",
+    text: "Archivo Expanded with tabular figures. Totals, times, counts.",
+  },
 ] as const;

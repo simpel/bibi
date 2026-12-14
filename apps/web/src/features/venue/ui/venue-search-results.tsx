@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, Skeleton } from "@bibi/ui";
+import { Card, Skeleton, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { InlineLoadError } from "@/components/states/inline-load-error";
 import { hitRoute, type SearchHitView } from "@/features/search/search-hit-view";
@@ -37,7 +37,7 @@ export function VenueSearchResults({ hits, pending, errorKey, query }: VenueSear
             <span className="font-medium">{hit.title}</span>
             <span className="text-sm text-muted-foreground">{hit.snippet}</span>
           </span>
-          <Badge variant="secondary">{t(`entity.${hit.entityType}`)}</Badge>
+          <StatusBadge label={t(`entity.${hit.entityType}`)} />
         </Link>
       ))}
     </Card>

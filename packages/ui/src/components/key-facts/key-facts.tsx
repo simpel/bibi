@@ -27,13 +27,13 @@ export const keyFactsVariants = cva("flex", {
   defaultVariants: { size: "lg" },
 });
 
-const valueVariants = cva(
-  "font-serif tracking-tight [&_a]:underline-offset-4 [&_a:hover]:underline",
-  {
-    variants: { size: { lg: "font-light text-2xl", sm: "font-light text-base leading-tight" } },
-    defaultVariants: { size: "lg" },
+// Values in sans, so they never share the labels' wide face.
+const valueVariants = cva("font-sans tabular-nums [&_a]:underline-offset-4 [&_a:hover]:underline", {
+  variants: {
+    size: { lg: "font-semibold text-heading", sm: "font-medium text-body leading-tight" },
   },
-);
+  defaultVariants: { size: "lg" },
+});
 
 export type KeyFactsProps = VariantProps<typeof keyFactsVariants> & {
   facts: readonly KeyFact[];
@@ -61,16 +61,13 @@ export function KeyFacts({ facts, size, className }: KeyFactsProps) {
           )}
         >
           <dt
-            className={cn(
-              "text-muted-foreground",
-              small ? "font-medium text-[11px] leading-4" : "order-last text-xs",
-            )}
+            className={cn("font-wide text-label text-fg-muted uppercase", !small && "order-last")}
           >
             {label}
           </dt>
           <dd title={title} className={cn(valueVariants({ size }), truncate && "truncate")}>
             {!small && preheader ? (
-              <span className="block font-medium font-sans text-foreground/80 text-xs leading-4">
+              <span className="block font-medium font-sans text-caption text-fg-muted tracking-normal">
                 {preheader}
               </span>
             ) : null}
@@ -86,7 +83,7 @@ export function KeyFacts({ facts, size, className }: KeyFactsProps) {
               value
             )}
             {small && preheader ? (
-              <span className="mt-0.5 block font-medium font-sans text-[11px] text-muted-foreground leading-4 tracking-normal">
+              <span className="mt-0.5 block font-medium font-sans text-caption text-fg-muted tracking-normal">
                 {preheader}
               </span>
             ) : null}

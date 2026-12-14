@@ -21,7 +21,7 @@ export type CustomerHintInput = { fromEmail: string | null };
 
 /**
  * What the customer search starts with when the intake opens from a message (ADR 0085): the
- * company part of the sender's mail domain (`anna@volvocars.com` → `volvocars`). Null for a free
+ * company part of the sender's mail domain (`anna@aldermotors.com` → `aldermotors`). Null for a free
  * mail domain or no email, so the search starts empty.
  */
 export function customerHint({ fromEmail }: CustomerHintInput): string | null {

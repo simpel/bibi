@@ -1,0 +1,25 @@
+<!-- @dsCard group="Domain" height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { TaskCalendarMarker } = window.Bibi;
+const hours = ["08","09","10","11","12","13","14","15","16","17"];
+const track = (children) => h("div", { style: { position: "relative", height: 44, borderBottom: "1px solid var(--border-subtle)" } }, children);
+const at = (left, width) => ({ position: "absolute", top: 6, height: 32, left, width });
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "ds-col", style: { maxWidth: 720 } },
+  h("div", { className: "t-label" }, "Tasks lane"),
+  h("div", { style: { display: "grid", gridTemplateColumns: "repeat(10,1fr)", borderBottom: "1px solid var(--border)" }, className: "t-label" }, hours.map((x) => h("span", { key: x, style: { padding: "4px 0" } }, x))),
+  track([
+    h(TaskCalendarMarker, { key: 1, label: "Site visit", timeLabel: "10:00", onClick: () => {}, style: at("20%", "22%") }),
+    h(TaskCalendarMarker, { key: 2, label: "Order wine", timeLabel: "13:00", overdue: true, style: at("50%", "22%") }),
+    h(TaskCalendarMarker, { key: 3, label: "Call", timeLabel: "16:00", done: true, style: at("80%", "16%") }),
+  ]),
+  h("div", { className: "t-label" }, "Narrow widths and the bare echo on an asset row"),
+  track([
+    h(TaskCalendarMarker, { key: 1, label: "Site visit", timeLabel: "10:00", style: at("10%", "3%") }),
+    h(TaskCalendarMarker, { key: 2, label: "Site visit", timeLabel: "11:00", style: at("30%", "9%") }),
+    h(TaskCalendarMarker, { key: 3, label: "Site visit", timeLabel: "14:00", bare: true, style: at("60%", "2%") }),
+  ]),
+  h("div", { className: "ds-note" }, "Icon only, icon and time, and the outline-only echo.")));
+</script>

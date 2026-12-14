@@ -1,0 +1,23 @@
+<!-- @dsCard group="Inputs" height=620 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" style="max-width:520px"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { DateButton, DateRangeButton, Calendar, TooltipProvider } = window.Bibi;
+const day = new Date(2026, 2, 12);
+const range = { from: new Date(2026, 2, 9), to: new Date(2026, 2, 13) };
+const none = () => {};
+const field = (label, child) => h("div", { className: "field" }, h("label", { className: "field-label" }, label), child);
+const surface = { border: "1px solid var(--border)", borderRadius: "var(--radius-surface)", background: "var(--bg)", boxShadow: "var(--shadow-popover)", padding: 8, width: "fit-content" };
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h("div", { className: "ds-col", style: { gap: "var(--space-5)" } },
+    field("Delivery date", h(DateButton, { value: day, onChange: none, label: "12 March 2026", placeholder: "Pick a date" })),
+    field("Valid until", h(DateButton, { value: undefined, onChange: none, label: "", placeholder: "Pick a date" })),
+    field("Reporting period", h(DateRangeButton, { range, onChange: none, presets: [], label: "9–13 Mar 2026", placeholder: "Pick a period" })),
+    h("div", { className: "t-label" }, "Calendar panel as it opens"),
+    h("div", { style: surface }, h(Calendar, { mode: "single", defaultMonth: day, selected: day })),
+    h("div", { className: "t-label" }, "Range calendar"),
+    h("div", { style: surface }, h(Calendar, { mode: "range", defaultMonth: day, selected: range })),
+  )),
+);
+</script>

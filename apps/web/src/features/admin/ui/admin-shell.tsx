@@ -25,7 +25,7 @@ export function AdminShell({ user, organizationId, children }: AdminShellProps) 
             <Separator orientation="vertical" className="h-4" />
             <Breadcrumb />
           </header>
-          <div className="min-w-0 flex-1 p-4 md:p-6">{children}</div>
+          <main className="min-w-0 flex-1 p-4 md:p-6">{children}</main>
         </CrumbNamesProvider>
       </SidebarInset>
     </SidebarProvider>

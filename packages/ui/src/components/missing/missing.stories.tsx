@@ -16,7 +16,10 @@ export const Button: Story = {
 export const Field: Story = {
   render: () => (
     <MissingField hint="No time yet: set when it starts and ends">
-      <input className="h-9 rounded-md border px-3" placeholder="Starts" />
+      <input
+        className="h-10 rounded-md border border-control bg-background px-3"
+        placeholder="Starts"
+      />
     </MissingField>
   ),
 };

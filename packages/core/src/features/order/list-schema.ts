@@ -72,7 +72,7 @@ export const OrderListInputSchema = z.object({
         "organization's zone: `when:` (desired start) and `created:` take `2026-12`, " +
         "`>=2026-12-01` or `2026-11-01..2026-11-30`; `holds:expired|soon` or a date; numbers: " +
         "`guests:>50`, `budget:10000..50000` (whole currency units). " +
-        'Prefix `-` to exclude, quote spaces (`customer:"Volvo Cars"`), ' +
+        'Prefix `-` to exclude, quote spaces (`customer:"Alder Motors"`), ' +
         "commas for alternatives (`status:Lead,Offer`).",
     ),
   sort: z.enum(ORDER_LIST_SORTS).default("reference").describe("Order by this column"),

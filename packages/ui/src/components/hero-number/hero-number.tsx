@@ -23,10 +23,10 @@ export type HeroNumberProps = Omit<ComponentProps<"div">, "children"> & {
 };
 
 const SIZE_CLASSES: Record<HeroNumberSize, string> = {
-  sm: "text-2xl",
-  md: "text-3xl",
-  lg: "text-4xl",
-  xl: "text-5xl",
+  sm: "text-heading",
+  md: "text-figure",
+  lg: "text-figure-lg",
+  xl: "text-figure-lg",
 };
 
 type HeroNumberHeaderProps = Pick<HeroNumberProps, "label" | "statusBadge">;
@@ -35,9 +35,13 @@ function HeroNumberHeader({ label, statusBadge }: HeroNumberHeaderProps) {
   if (!label && !statusBadge) return null;
   return (
     <div className="flex items-center justify-between gap-3">
-      {label ? <span className="text-xs text-muted-foreground">{label}</span> : <span />}
+      {label ? (
+        <span className="font-wide text-label text-fg-muted uppercase">{label}</span>
+      ) : (
+        <span />
+      )}
       {statusBadge ? (
-        <span className="rounded-sm bg-success/15 px-2 py-0.5 text-xs font-medium text-success">
+        <span className="rounded-full bg-success-subtle px-2 py-0.5 text-caption font-medium text-success-fg">
           {statusBadge}
         </span>
       ) : null}
@@ -73,11 +77,7 @@ export function HeroNumber({
           format={format}
           prefix={prefix}
           suffix={suffix}
-          className={cn(
-            "font-serif font-light tracking-tight text-black dark:text-white",
-            SIZE_CLASSES[size],
-            numberClassName,
-          )}
+          className={cn("font-wide text-fg tabular-nums", SIZE_CLASSES[size], numberClassName)}
         />
       </div>
     </div>

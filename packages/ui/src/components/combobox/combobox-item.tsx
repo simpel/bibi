@@ -20,11 +20,11 @@ export function ComboboxItem(props: ComboboxItemProps) {
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="truncate">{option.label}</span>
         {option.description && (
-          <span className="truncate text-xs text-muted-foreground">{option.description}</span>
+          <span className="truncate text-caption text-fg-muted">{option.description}</span>
         )}
       </div>
       {option.trailing ? (
-        <span className="shrink-0 text-muted-foreground tabular-nums">{option.trailing}</span>
+        <span className="shrink-0 text-fg-muted tabular-nums">{option.trailing}</span>
       ) : null}
       <CheckIcon className={cn("ml-auto", selected ? "opacity-100" : "opacity-0")} />
     </CommandItem>

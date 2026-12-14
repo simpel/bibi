@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { pipelineHref } from "@/features/pipeline/lib/pipeline-href";
 import { Link } from "@/lib/navigation";
@@ -18,7 +18,7 @@ export function BoardPhaseCardView({ phase }: BoardPhaseCardViewProps) {
         <CardTitle className="inline-flex items-center gap-2 text-base">
           {t("column", { name: phase.name })}
         </CardTitle>
-        {active ? null : <Badge variant="outline">{t("archived")}</Badge>}
+        {active ? null : <StatusBadge label={t("archived")} />}
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm text-muted-foreground">
         <p>{t("statuses", { count: phase.statusIds.length })}</p>

@@ -1,4 +1,4 @@
-import { ChevronRightIcon } from "lucide-react";
+import { ChevronRightIcon, TriangleAlertIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { AppLink } from "../app-link/app-link";
@@ -53,14 +53,15 @@ function Bar({ block, ...span }: Span & { block: LanedBlock }) {
   };
   const className = cn(
     daySnapshotBlockVariants({ tone: block.tone }),
-    "cursor-pointer select-none no-underline hover:no-underline hover:opacity-90 transition-opacity",
+    "cursor-pointer select-none no-underline outline-none hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
   );
-  // A striped bar's label sits centered on a solid chip so the stripes do not cut through it.
+  // A line with no time says so with an alert icon beside its words.
   const label =
     block.tone === "missing" ? (
-      <span className="absolute left-1/2 top-1/2 max-w-full -translate-x-1/2 -translate-y-1/2 truncate rounded-sm bg-card px-2 leading-4">
-        {block.label}
-      </span>
+      <>
+        <TriangleAlertIcon aria-hidden />
+        <span className="truncate">{block.label}</span>
+      </>
     ) : (
       block.label
     );
@@ -96,7 +97,7 @@ function Axis({ hourLabel, ...span }: Span & Pick<DaySnapshotProps, "hourLabel">
   const align = ({ index }: { index: number }) =>
     index === 0 ? "" : index === shown.length - 1 ? "-translate-x-full" : "-translate-x-1/2";
   return (
-    <div className="relative h-5 text-xs text-muted-foreground">
+    <div className="relative h-5 font-wide text-label text-fg-muted uppercase">
       {shown.map((hour, index) => (
         <span
           key={hour}
@@ -116,7 +117,7 @@ function Row({ row, ...span }: Span & { row: DaySnapshotRow }) {
     <div className={cn(COLUMNS, "items-start")}>
       <DaySnapshotLabel label={row.label} href={row.href} />
       <div
-        className="relative overflow-hidden rounded-md border bg-card"
+        className="relative overflow-hidden rounded-md border border-border-subtle bg-card"
         style={{ height: `${lanes * LANE + PAD * 2 - 0.25}rem` }}
       >
         {blocks.map((block) => (
@@ -149,7 +150,10 @@ export function DaySnapshot({
     <div
       data-slot="day-snapshot"
       // Calendar UI always sits on the card surface (white), wherever it is placed.
-      className={cn("grid min-w-0 gap-2 rounded-xl border bg-card p-3 text-sm sm:p-4", className)}
+      className={cn(
+        "grid min-w-0 gap-2 rounded-xl border border-border bg-card p-3 text-body-sm sm:p-4",
+        className,
+      )}
       {...props}
     >
       <div className={COLUMNS}>
@@ -165,10 +169,10 @@ export function DaySnapshot({
             return (
               <Collapsible key={group} defaultOpen className="grid gap-1">
                 <div className={COLUMNS}>
-                  <CollapsibleTrigger className="group flex items-center gap-1.5 py-1 text-xs font-semibold text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+                  <CollapsibleTrigger className="group flex items-center gap-1.5 py-1 text-caption font-semibold text-fg-muted outline-none hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                     <ChevronRightIcon className="size-3.5 transition-transform group-data-[state=open]:rotate-90" />
                     <span>{group}</span>
-                    <span className="tabular-nums opacity-75">· {members.length}</span>
+                    <span className="tabular-nums">· {members.length}</span>
                   </CollapsibleTrigger>
                   <div />
                 </div>

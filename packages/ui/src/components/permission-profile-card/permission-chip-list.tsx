@@ -1,12 +1,12 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 
-export const permissionChipVariants = cva("rounded-md px-2 py-0.5 text-xs", {
+export const permissionChipVariants = cva("rounded-md px-2 py-0.5 text-caption", {
   variants: {
     tone: {
-      neutral: "bg-secondary text-secondary-foreground",
-      allow: "bg-primary/10 text-foreground",
-      deny: "bg-destructive/10 text-destructive",
+      neutral: "bg-muted text-fg",
+      allow: "bg-accent-subtle text-accent-fg",
+      deny: "bg-danger-subtle text-danger-fg",
     },
   },
   defaultVariants: { tone: "neutral" },
@@ -25,9 +25,7 @@ export function PermissionChipList({ title, chips, tone, className }: Permission
   if (chips.length === 0) return null;
   return (
     <section data-slot="permission-chip-list" className={cn("grid gap-1", className)}>
-      <h4 className="font-sans text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {title}
-      </h4>
+      <h4 className="font-wide text-label text-fg-muted uppercase">{title}</h4>
       <ul className="flex flex-wrap gap-1">
         {chips.map((chip) => (
           <li key={chip} className={permissionChipVariants({ tone })}>

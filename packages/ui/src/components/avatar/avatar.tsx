@@ -4,15 +4,15 @@ import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 
 export const avatarVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted font-medium text-muted-foreground",
+  "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-emphasis font-semibold text-fg",
   {
     variants: {
       size: {
-        xs: "size-5 text-[0.5625rem]",
-        sm: "size-6 text-[0.625rem]",
-        md: "size-8 text-xs",
-        lg: "size-16 text-lg",
-        xl: "size-24 text-2xl",
+        xs: "size-5 text-label tracking-normal",
+        sm: "size-6 text-label tracking-normal",
+        md: "size-8 text-caption",
+        lg: "size-16 text-body-lg",
+        xl: "size-24 text-heading",
       },
     },
     defaultVariants: { size: "md" },
@@ -55,7 +55,10 @@ export function AvatarFallback({
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
-      className={cn("flex size-full items-center justify-center rounded-full bg-muted", className)}
+      className={cn(
+        "flex size-full items-center justify-center rounded-full bg-emphasis",
+        className,
+      )}
       {...props}
     />
   );

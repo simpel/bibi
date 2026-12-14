@@ -45,7 +45,7 @@ tar xzf mp.tgz mailpit && (nohup ./mailpit > mailpit.log 2>&1 &)   # SMTP :1025,
 pnpm --filter @bibi/core seed:demo
 ```
 
-Creates `lindholmen-demo` and `vingaleden-demo`. Users are `firstname.lastname@<slug>.bibi.test`, e.g. `anna.berg@lindholmen-demo.bibi.test` (admin). Spec: `docs/demo-seed.md`.
+Creates `lindholmen-demo`, `vingaleden-demo`, the screenshot organizations `locaura-inc-demo` (English data) and `locaura-ab-demo` (Swedish data), and the blank `kvarnby-demo`. Users are `firstname.lastname@<slug>.bibi.test`, e.g. `anna.berg@lindholmen-demo.bibi.test` (admin); for screenshots sign in as `alex.morgan@locaura-inc-demo.bibi.test` (use `/en/locaura-inc-demo/...`) or `astrid.lund@locaura-ab-demo.bibi.test` (use `/sv/locaura-ab-demo/...`). Spec: `docs/demo-seed.md`.
 
 ## 5. Start the apps
 

@@ -14,6 +14,6 @@ export const scopeKey = ({ scope }: { scope: SkillScopeValue }) => SCOPE_KEYS[sc
 /** `skills.status.*` message key of a skill status. */
 export const statusKey = ({ status }: { status: SkillStatusValue }) => STATUS_KEYS[status];
 
-/** Badge variant per lifecycle status. */
-export const statusVariant = ({ status }: { status: SkillStatusValue }) =>
-  status === "PUBLISHED" ? ("success" as const) : ("secondary" as const);
+/** Dot colour per lifecycle status. */
+export const statusColor = ({ status }: { status: SkillStatusValue }) =>
+  status === "PUBLISHED" ? "var(--success)" : "var(--muted-foreground)";

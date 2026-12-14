@@ -1,0 +1,75 @@
+<!-- @dsCard group="Domain" height=1100 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" id="root"></div>
+<script>
+const h = React.createElement;
+const { AvailabilityCalendar, CalendarLegend, CalendarLabelsProvider, TooltipProvider } = window.Bibi;
+const plural = ({ count, one, many }) => `${count} ${count === 1 ? one : many}`;
+const labels = {
+  levels: { day: "Day", week: "Week", month: "Month", custom: "Custom" },
+  range: "Range", earlier: "Earlier", today: "Today", later: "Later",
+  rangePresets: { last7Days: "Last 7 days", last30Days: "Last 30 days", last3Months: "Last 3 months", last6Months: "Last 6 months" },
+  jumpInTime: "Jump in time", search: "Search", searchPlaceholder: "Search assets, customers, orders", searchLabel: "Search assets, customers and orders",
+  assetGroups: "Asset groups", allAssets: "All assets", groupCount: ({ count }) => `${count} groups`, searchGroups: "Search groups", noGroupMatch: "No group matches.",
+  noMatch: ({ query, groups }) => `Nothing matches “${query}”${groups.length === 0 ? "" : ` in ${groups.join(", ")}`}.`,
+  addBooking: ({ asset }) => `Add a booking on ${asset}`, clash: ({ from, to }) => `Clash ${from}–${to}`,
+  dayCell: ({ asset, day, percent, count, clash }) => `${asset}, ${day}: ${count === 0 ? "free" : `${percent}% booked, ${plural({ count, one: "booking", many: "bookings" })}`}${clash ? ", clash" : ""}`,
+  openDay: ({ label }) => `${label}. Open the day`, client: "Client", internal: "Internal", blocked: "Blocked",
+  blockedDetail: "Another booking holds the same room or item hard at this time. Move the time or free the other booking.",
+  notSold: "not sold", guests: ({ count }) => plural({ count, one: "guest", many: "guests" }),
+  guestsHere: ({ count }) => (count ? `${count} guests here` : "Guests here"), guestsAt: ({ place }) => `Guests: ${place}`,
+  lineCount: ({ count }) => plural({ count, one: "line", many: "lines" }), unscheduled: "Not scheduled",
+  clock: ({ minutes }) => `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`,
+  hour: ({ hour }) => String(hour).padStart(2, "0"),
+  money: ({ amount, currency }) => new Intl.NumberFormat("en-GB", { style: "currency", currency, currencyDisplay: "code", maximumFractionDigits: 0 }).format(amount),
+  exclVat: ({ amount }) => `${amount} excl. VAT`,
+  moneyFlow: () => ({ locales: "en-GB", format: { minimumFractionDigits: 2, maximumFractionDigits: 2 }, prefix: "SEK ", suffix: "" }),
+  value: { booked: "Booked", prebooked: "Prebooked", open: "Still open", note: "Excl. VAT. Still open is free time in opening hours at hourly prices.", rate: ({ percent }) => `${percent}% booked` },
+  open: ({ order }) => `Open ${order}`, pin: ({ name }) => `Pin ${name} to compare`, unpin: ({ name }) => `Unpin ${name}`, pinned: "Pinned bookings",
+  pinCard: { when: "When", where: "Where", state: "State", status: "Status", tentative: "Preliminary", tentativeDetail: "Only booked preliminarily: confirm or release it", guests: "Guests", value: "Value", exclVat: "excl. VAT",
+    openIssues: ({ count }) => `${count} open issues`, hold: "Hold", minutes: ({ count }) => `${count} min`, seeOrder: "See order", minimize: ({ name }) => `Minimize ${name}`, expand: ({ name }) => `Expand ${name}` },
+  openLine: "Open line", notes: "Notes", staff: "Staff", fromOrder: ({ via }) => `${via}, from order`,
+  holds: { hard: "hard hold, blocks", soft: "soft hold, may overlap", none: "no hold" },
+  buffers: "Setup / teardown", buffersText: "space taken, not sold", tasks: "Tasks",
+};
+const formatDate = ({ instant, timeZone, year = true, weekday }) =>
+  new Intl.DateTimeFormat("en-GB", { timeZone, day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}), ...(weekday ? { weekday } : {}) }).format(instant).replace(",", "");
+const day = "2026-11-12";
+const STATES = {
+  booked: { name: "Booked", color: "var(--success)", ink: "var(--success-foreground)", hold: "hard" },
+  prebooked: { name: "Prebooked", color: "var(--warning)", ink: "var(--warning-foreground)", hold: "soft" },
+  ordered: { name: "Ordered", color: "var(--chart-4)", ink: "var(--primary-foreground)", hold: "none" },
+  maintenance: { name: "Maintenance", color: "var(--input)", ink: "var(--foreground)", hold: "hard" },
+};
+const sara = { id: "sara", name: "Sara Berg", role: "Head of kitchen" };
+const erik = { id: "erik", name: "Erik Karlsson", role: "Event manager" };
+const lead = { person: erik, via: "Order assignee" };
+const asset = (id, name, group, detail) => ({ id, name, group, detail });
+const assets = [
+  asset("garden", "Garden room", "Spaces", "12 seats"), asset("studio", "Studio", "Spaces", "20 seats"),
+  asset("hall", "Hall", "Spaces", "Auditorium, 120"), asset("cellar", "Cellar", "Spaces", "30 seats"),
+  asset("restaurant", "Restaurant", "Spaces", "80 covers"),
+  { id: "sara", name: sara.name, group: "Staff", detail: sara.role, person: sara },
+];
+const base = { type: "Room", place: null, setupMinutes: 0, teardownMinutes: 0, quantity: 20, contact: lead, date: day };
+const booking = (o) => ({ ...base, name: o.assetName, ...o });
+const bookings = [
+  booking({ id: "b1", assetId: "garden", assetName: "Garden room", start: "08:00", end: "12:00", teardownMinutes: 30, state: STATES.booked, order: "Order 2041", customer: "Group A", headcount: 12 }),
+  booking({ id: "b2", assetId: "studio", assetName: "Studio", start: "13:00", end: "16:00", setupMinutes: 30, state: STATES.prebooked, order: "Order 2042", customer: "Group B", headcount: 18 }),
+  booking({ id: "b3", assetId: "hall", assetName: "Hall", start: "10:00", end: "15:30", setupMinutes: 60, teardownMinutes: 45, state: STATES.booked, order: "Order 2040", customer: "Group C", headcount: 120 }),
+  booking({ id: "b4", assetId: "sara", assetName: "AV technician", type: "Staff", start: "09:45", end: "15:30", state: STATES.booked, order: "Order 2040", customer: "Group C" }),
+  booking({ id: "b5", assetId: "restaurant", assetName: "Lunch", type: "Food", start: "11:30", end: "13:30", state: STATES.ordered, order: "Order 2040", customer: "Group C", headcount: 120 }),
+  booking({ id: "b6", assetId: "cellar", assetName: "Wine tasting", start: "17:00", end: "20:00", state: STATES.booked, order: "Order 2043", customer: "Group D", headcount: 24 }),
+  booking({ id: "m1", assetId: "garden", assetName: "Maintenance", start: "14:00", end: "16:00", state: STATES.maintenance, order: null, customer: null }),
+];
+const calendar = (extra) => h(AvailabilityCalendar, { assets, bookings, today: day, locale: "en-GB", formatDate, labels, initialLevel: "day", onAdd: () => {}, onOpen: () => {}, ...extra });
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+    h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "Desktop: day timeline"),
+      calendar({}),
+      h(CalendarLabelsProvider, { labels }, h(CalendarLegend, { states: [STATES.booked, STATES.prebooked, STATES.ordered], withBlocked: STATES.maintenance }))),
+    h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "375px: Day keeps readable hours and scrolls inside the day"),
+      h("div", { className: "ds-phone" }, calendar({ className: "border-0 rounded-none" }))),
+  )),
+);
+</script>

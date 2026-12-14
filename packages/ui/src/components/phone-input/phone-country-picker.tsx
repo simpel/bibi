@@ -44,9 +44,9 @@ export function PhoneCountryPicker({
           disabled={disabled}
           aria-label={`Select country code (current: ${country.name} ${country.dialCode})`}
           className={cn(
-            "group flex h-7 items-center gap-1 -ml-1 rounded px-1.5 text-xs text-muted-foreground transition-colors",
-            "hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
-            "disabled:cursor-not-allowed disabled:opacity-50",
+            "group flex h-7 items-center gap-1 -ml-1 rounded-sm px-1.5 text-caption text-fg-muted transition-colors",
+            "hover:bg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-focus",
+            "disabled:cursor-not-allowed disabled:opacity-45",
           )}
         >
           <span className="text-base leading-none select-none" aria-hidden="true">
@@ -79,7 +79,7 @@ export function PhoneCountryPicker({
                     {c.flag}
                   </span>
                   <span className="flex-1 truncate text-sm">{c.name}</span>
-                  <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                  <span className="shrink-0 text-caption text-fg-muted tabular-nums">
                     {c.dialCode}
                   </span>
                   <CheckIcon

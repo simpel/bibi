@@ -9,33 +9,39 @@ const meta = {
   argTypes: {
     variant: {
       control: "select",
-      options: [
-        "default",
-        "destructive",
-        "outline",
-        "secondary",
-        "ghost",
-        "link",
-        "stripe",
-        "fortnox",
-      ],
+      options: ["primary", "secondary", "ghost", "danger", "danger-outline", "link"],
     },
-    size: { control: "select", options: ["default", "sm", "lg", "icon"] },
+    size: { control: "select", options: ["md", "sm", "icon", "icon-sm", "icon-xs"] },
   },
 } satisfies Meta<typeof Button>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
-export const Destructive: Story = { args: { variant: "destructive", children: "Avboka" } };
-export const Outline: Story = { args: { variant: "outline" } };
+export const Primary: Story = {};
 export const Secondary: Story = { args: { variant: "secondary" } };
 export const Ghost: Story = { args: { variant: "ghost" } };
+export const Danger: Story = { args: { variant: "danger", children: "Cancel booking" } };
+export const DangerOutline: Story = {
+  args: { variant: "danger-outline", children: "Remove guest" },
+};
 export const Link: Story = { args: { variant: "link" } };
-export const Stripe: Story = { args: { variant: "stripe", children: "Connect Stripe" } };
-export const Fortnox: Story = { args: { variant: "fortnox", children: "Connect Fortnox" } };
 export const Small: Story = { args: { size: "sm" } };
+export const IconSizes: Story = {
+  render: () => (
+    <div className="flex items-center gap-3">
+      <Button variant="secondary" size="icon" aria-label="Save">
+        <SaveIcon />
+      </Button>
+      <Button variant="secondary" size="icon-sm" aria-label="Save">
+        <SaveIcon />
+      </Button>
+      <Button variant="secondary" size="icon-xs" aria-label="Save">
+        <SaveIcon />
+      </Button>
+    </div>
+  ),
+};
 export const Disabled: Story = { args: { disabled: true } };
 export const PendingWithIcon: Story = {
   args: {

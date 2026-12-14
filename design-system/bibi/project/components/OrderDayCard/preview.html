@@ -1,0 +1,36 @@
+<!-- @dsCard group="Domain" height=520 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { OrderDayCard, TooltipProvider } = window.Bibi;
+const booking = {
+  id: "order_1042:2026-06-12", orderId: "order_1042", name: "Annual planning day", type: "", place: "Conservatory",
+  assetId: "room-1", assetName: "Conservatory", date: "2026-06-12", start: "08:30", end: "16:00",
+  setupMinutes: 0, teardownMinutes: 0,
+  state: { name: "Confirmed", color: "var(--chart-1)", ink: "var(--primary-foreground)", hold: "hard" },
+  quantity: 1, order: "1042", reference: "1042", customer: "Northwind Events", headcount: 14,
+};
+const soft = { ...booking, id: "order_1043:2026-06-12", customer: "Strand AB", headcount: 8, start: "09:00",
+  state: { name: "Enquiry", color: "var(--chart-3)", ink: "var(--primary-foreground)", hold: "soft" } };
+const facts = [
+  { key: "assignee", label: "Assigned to", value: "Johan Ek" },
+  { key: "total", label: "Total excl. VAT", value: "4 060 kr" },
+  { key: "issues", label: "Issues", value: "1", tone: "warning" },
+];
+function Card(props) {
+  const [expanded, setExpanded] = React.useState(!!props.startOpen);
+  return h(OrderDayCard, { ...props, expanded, onToggle: () => setExpanded(!expanded) });
+}
+const col = (label, node) => h("div", { className: "ds-col" }, h("div", { className: "t-label" }, label), node);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h("div", { className: "ds-row", style: { alignItems: "flex-start", gap: 24 } },
+    h("div", { className: "ds-col", style: { width: 360 } },
+      col("Collapsed", h(Card, { booking, href: "#", date: "Thu 12 June · day 1 of 2", subtitle: "Annual planning day", facts })),
+      col("Now, with a preliminary hold", h(Card, { booking: soft, href: "#", date: "Thu 12 June", live: "Now, until 16:00", subtitle: "Soft hold, expires 10 June" })),
+      col("Blocked", h(Card, { booking: { ...booking, issues: [{ key: "clash", level: "error", label: "Room blocked by #1049" }] }, href: "#", date: "Fri 13 June" }))),
+    h("div", { className: "ds-col", style: { width: 360 } },
+      col("Expanded: adds the order's facts", h(Card, { booking, href: "#", date: "Tue 17 June", subtitle: "Annual planning day", facts, startOpen: true })),
+      col("Following and done", h(Card, { booking, href: "#", date: "Mon 9 June", surface: { following: true, done: true }, subtitle: "Annual planning day" })))))
+);
+</script>

@@ -1,15 +1,12 @@
 import { AppError } from "../../errors/app-error";
 import { err, ok, type Result } from "../../errors/result";
-import {
-  importFloorElementKinds,
-  listFloorElementKinds,
-} from "../../features/floor-plan/kind-operations";
 import { createLayout, saveLayout } from "../../features/floor-plan/layout-operations";
 import { saveFloorPlan } from "../../features/floor-plan/plan-operations";
 import type { ExecuteContext } from "../../operations/context";
 import { execute } from "../../operations/execute";
 import type { DemoConfig, DemoFloorPiece, DemoLayout } from "./config-types";
 import type { DemoRefs } from "./demo-refs";
+import { seedFurniture } from "./seed-furniture";
 import type { DemoCatalog } from "./seed-items";
 
 export type SeedFloorPlansInput = {
@@ -130,16 +127,9 @@ export async function seedDemoFloorPlans({
   const created = await seedItemLayouts({ context, config, catalog });
   if (!created.ok) return created;
   if (!config.floorPlans?.length) return ok({ value: true });
-  const template = { template: "conference-banquet" as const };
-  const imported = await execute({ operation: importFloorElementKinds, input: template, context });
-  if (!imported.ok) return imported;
-  const listed = await execute({
-    operation: listFloorElementKinds,
-    input: { limit: 100 },
-    context,
-  });
-  if (!listed.ok) return listed;
-  const kinds = new Map(listed.value.items.map((kind) => [kind.name, kind.id]));
+  const library = await seedFurniture({ context, config });
+  if (!library.ok) return library;
+  const kinds = library.value;
   for (const plan of config.floorPlans) {
     const itemId = catalog.items.get(plan.item);
     if (!itemId) return missing({ what: `item ${plan.item}` });

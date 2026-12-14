@@ -57,7 +57,7 @@ export const WithActionsAndFooter: Story = {
 export const Done: Story = {
   args: {
     state: "done",
-    summary: "Volvo Cars · Anna Berg",
+    summary: "Alder Motors · Anna Berg",
     changeLabel: "Change",
     onChangeStep: () => {},
   },
@@ -76,7 +76,7 @@ export const Flow: Story = {
         number={1}
         title="Who"
         state="done"
-        summary="Volvo Cars · Anna Berg"
+        summary="Alder Motors · Anna Berg"
         changeLabel="Change"
         onChangeStep={() => {}}
       />

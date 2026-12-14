@@ -23,7 +23,7 @@ export function TimeSlotButton({ label, chosen, load, onChoose, buttonRef }: Tim
       ref={buttonRef}
       variant={chosen ? "default" : "outline"}
       aria-pressed={chosen}
-      className="relative h-12 w-full px-4 pb-2.5 text-base tabular-nums"
+      className="relative h-10 w-full px-3 pb-2.5 text-sm tabular-nums md:h-12 md:px-4 md:text-base"
       onClick={onChoose}
     >
       {label}

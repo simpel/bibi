@@ -1,0 +1,20 @@
+<!-- @dsCard group="Inputs" height=400 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" id="root"></div>
+<script>
+const h = React.createElement;
+const { Calendar, calendarLocales, TooltipProvider } = window.Bibi;
+const march = new Date(2026, 2, 1);
+const today = new Date(2026, 2, 9);
+const common = { defaultMonth: march, today, locale: calendarLocales.en, weekStartsOn: 1 };
+const frame = (label, node) => h("div", { className: "ds-col" }, h("div", { className: "ds-note" }, label), h("div", { className: "rounded-xl border border-border-subtle" }, node));
+const Demo = () => {
+  const [day, setDay] = React.useState(new Date(2026, 2, 12));
+  return h(TooltipProvider, null, h("div", { className: "ds-row", style: { alignItems: "flex-start", gap: "var(--space-6)" } },
+    frame("Single day, today ringed", h(Calendar, { ...common, mode: "single", selected: day, onSelect: setDay })),
+    frame("Range, 16 to 20 March", h(Calendar, { ...common, mode: "range", selected: { from: new Date(2026, 2, 16), to: new Date(2026, 2, 20) } })),
+    frame("Past days disabled", h(Calendar, { ...common, mode: "single", disabled: { before: today } })),
+  ));
+};
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>

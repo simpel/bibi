@@ -27,14 +27,14 @@ export type KanbanColumnProps = {
 };
 
 export const kanbanColumnVariants = cva(
-  "flex w-72 shrink-0 snap-start flex-col gap-2 rounded-xl bg-muted/50 p-2 transition-colors",
+  "flex w-72 shrink-0 snap-start flex-col gap-2 rounded-xl bg-subtle p-2 transition-colors",
   {
     variants: {
       drop: {
         idle: "",
         refused: "opacity-60",
-        open: "ring-1 ring-border",
-        over: "bg-accent ring-2 ring-ring",
+        open: "ring-1 ring-border ring-inset",
+        over: "bg-accent-subtle ring-1 ring-primary ring-inset",
       },
     },
     defaultVariants: { drop: "idle" },

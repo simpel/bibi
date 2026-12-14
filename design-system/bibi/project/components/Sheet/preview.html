@@ -1,0 +1,25 @@
+<!-- @dsCard group="Overlays" height=520 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div>
+ <div class="ds-note">The open sheet is the real component, rendered non-modally over this frame. Below 640px it is full-screen with the close button at the top right.</div>
+</div>
+<script>
+const h = React.createElement;
+const { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose, Button, Input, FormField } = window.Bibi;
+const form = () => [
+  h(FormField, { key: "n", id: "sh-name", label: "Name" }, h(Input, { id: "sh-name", defaultValue: "Lindqvist & Co" })),
+  h(FormField, { key: "g", id: "sh-guests", label: "Guests" }, h(Input, { id: "sh-guests", className: "tabular-nums", defaultValue: "14" })),
+  h(FormField, { key: "t", id: "sh-time", label: "Time" }, h(Input, { id: "sh-time", defaultValue: "08:30\u201316:00" })),
+];
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(Sheet, { open: true, modal: false },
+    h(SheetTrigger, { asChild: true }, h(Button, { variant: "secondary" }, "Create reservation")),
+    h(SheetContent, null,
+      h(SheetHeader, null,
+        h(SheetTitle, null, "Create reservation"),
+        h(SheetDescription, null, "Held for the guest until you confirm.")),
+      h("div", { className: "grid gap-4" }, ...form()),
+      h(SheetFooter, { className: "flex-row justify-end" },
+        h(SheetClose, { asChild: true }, h(Button, { variant: "secondary" }, "Cancel")),
+        h(Button, null, "Save")))));
+</script>

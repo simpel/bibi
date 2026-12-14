@@ -1,0 +1,26 @@
+<!-- @dsCard group="Navigation" height=600 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds">
+ <div class="ds-col"><div class="t-label">Full sidebar, 3 groups (collapsible="none" so it sits in the page)</div>
+  <div id="root"></div></div>
+ <div class="ds-col"><div class="t-label">375px: bottom tab bar, 4 destinations + More (static imitation; the app shell builds this)</div>
+  <div class="ds-phone"><div class="appbar"><strong class="t-subheading">My work</strong></div><div style="height:96px;padding:var(--space-4)" class="ds-note">Page content</div>
+   <nav class="tabbar" aria-label="Main"><div class="is-active">My work</div><div>Day</div><div>Orders</div><div>Assistant</div><div>More</div></nav></div></div>
+</div>
+<script>
+const h = React.createElement;
+const { SidebarProvider, Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuBadge } = window.Bibi;
+const item = (label, props, badge) => h(SidebarMenuItem, { key: label },
+  h(SidebarMenuButton, { isActive: Boolean(props && props.active) }, h("span", null, label)),
+  badge ? h(SidebarMenuBadge, null, badge) : null);
+const group = (title, items) => h(SidebarGroup, { key: title },
+  h(SidebarGroupLabel, null, title),
+  h(SidebarGroupContent, null, h(SidebarMenu, null, items)));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(SidebarProvider, { style: { minHeight: 0, height: 340, width: 256, border: "1px solid var(--border)", borderRadius: "var(--radius-surface)", overflow: "hidden" } },
+    h(Sidebar, { collapsible: "none", "aria-label": "Main" },
+      h(SidebarContent, null,
+        group("Work", [item("My work", { active: true }), item("Day"), item("Orders", null, "12")]),
+        group("Tools", [item("Assistant"), item("Run sheets")]),
+        group("Admin", [item("Settings")])))));
+</script>

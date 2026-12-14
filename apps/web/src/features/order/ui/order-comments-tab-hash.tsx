@@ -8,7 +8,7 @@ import { COMMENTS_TAB } from "../order-tabs";
 export type OrderCommentsTabHashProps = { active: boolean };
 
 /**
- * Comments live in the Activity tab. A `#comments` or `#comment-<lineId>` hash (a notification,
+ * Comments live in the Conversation tab. A `#comments` or `#comment-<lineId>` hash (a notification,
  * a comment icon on a line) on another tab opens that tab and keeps the hash, so the composer
  * picks the line there (ADR 0115). Renders nothing.
  */

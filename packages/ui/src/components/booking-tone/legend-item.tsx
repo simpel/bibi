@@ -16,7 +16,7 @@ export function LegendItem({ children, name, text }: LegendItemProps) {
   const body = (
     <span className="flex items-center gap-1.5">
       {children}
-      <span className="text-foreground">{name}</span>
+      <span className="text-fg">{name}</span>
     </span>
   );
   if (!text) return <li>{body}</li>;
@@ -26,7 +26,7 @@ export function LegendItem({ children, name, text }: LegendItemProps) {
         <TooltipTrigger asChild>
           <button
             type="button"
-            className="cursor-help rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="cursor-help rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             {body}
           </button>

@@ -1,5 +1,5 @@
 import type { DateTimeFormat, RunSheetDto } from "@bibi/core/schemas";
-import { Badge } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 
 export type RunSheetHistoryProps = {
@@ -73,7 +73,7 @@ export function RunSheetHistory({ versions, dates: format }: RunSheetHistoryProp
 
   return (
     <section data-slot="run-sheet-history" className="grid gap-3 border-t pt-6">
-      <h3 className="font-serif text-lg font-medium">{t("history.title")}</h3>
+      <h3 className="text-lg font-medium">{t("history.title")}</h3>
       <ol className="divide-y rounded-md border">
         {events.map((event) => (
           <li
@@ -81,9 +81,7 @@ export function RunSheetHistory({ versions, dates: format }: RunSheetHistoryProp
             className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline" className="tabular-nums">
-                v{event.version}
-              </Badge>
+              <StatusBadge label={<>v{event.version}</>} />
               <span className="font-medium">
                 {t(
                   `history.events.${event.kind.toLowerCase() as "created" | "revised" | "published" | "fulfilled"}`,

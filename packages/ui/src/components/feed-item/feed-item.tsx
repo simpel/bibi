@@ -9,9 +9,9 @@ export const feedItemIconVariants = cva(
   {
     variants: {
       tone: {
-        default: "bg-muted text-muted-foreground",
-        warning: "bg-warning/15 text-warning-foreground",
-        destructive: "bg-destructive/10 text-destructive",
+        default: "bg-muted text-fg-muted",
+        warning: "bg-attention-subtle text-attention-fg",
+        destructive: "bg-danger-subtle text-danger-fg",
       },
     },
     defaultVariants: { tone: "default" },
@@ -31,7 +31,7 @@ export type FeedItemProps = VariantProps<typeof feedItemIconVariants> & {
   emphasis?: boolean;
   /** Already dealt with (read): the row is muted. */
   muted?: boolean;
-  /** At the end of the title line, e.g. the unread dot. */
+  /** At the end of the title line, e.g. the unread dot (ink `bg-fg`, never red, no motion). */
   marker?: ReactNode;
   /**
    * A small icon button over the end of the row (e.g. dismiss), shown on hover or keyboard focus,
@@ -43,7 +43,7 @@ export type FeedItemProps = VariantProps<typeof feedItemIconVariants> & {
 };
 
 /**
- * One row of a feed, the shape a notification and a task share: the subject's icon in a tinted
+ * One row of a feed, the shape a notification and a task share: the subject's icon in a pale
  * circle, a one-line title, a muted line under it, and an optional marker. The whole row links.
  */
 export function FeedItem({
@@ -65,18 +65,20 @@ export function FeedItem({
       onClick={onClick}
       data-slot="feed-item"
       className={cn(
-        "grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 rounded-md px-3 py-2 text-sm hover:bg-accent focus-visible:bg-accent focus-visible:outline-none",
-        muted && "text-muted-foreground",
+        "grid min-h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 rounded-md px-3 py-2 text-body-sm outline-none hover:bg-subtle md:min-h-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+        muted && "text-fg-muted",
         className,
       )}
     >
-      <span className={cn(feedItemIconVariants({ tone }), muted && "opacity-70")}>
+      <span className={feedItemIconVariants({ tone })}>
         <Icon aria-hidden />
       </span>
       <span className="grid min-w-0 gap-0.5">
-        <span className={cn("truncate", emphasis && "font-medium")}>{title}</span>
+        <span className={cn("line-clamp-2 md:truncate", emphasis && "font-semibold")}>{title}</span>
         {meta ? (
-          <span className="flex min-w-0 gap-1.5 text-xs text-muted-foreground">{meta}</span>
+          <span className="flex min-w-0 gap-1.5 text-caption text-fg-muted tabular-nums">
+            {meta}
+          </span>
         ) : null}
       </span>
       <span className="pt-1.5">{marker}</span>

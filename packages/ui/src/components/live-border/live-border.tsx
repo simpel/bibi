@@ -1,48 +1,31 @@
-import type { CSSProperties } from "react";
+import { ClockIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
+export type LiveBorderProps = { className?: string; children?: ReactNode };
+
 /**
- * The green ring of something happening now, with a light running slowly round it. Placed inside
- * a `relative` card with rounded corners; it takes the card's corners and lets clicks through.
+ * @deprecated Cards no longer ring or pulse while they happen (design decision "Fewer features
+ * per page"); "now" is the status badge or a `LiveBadge` caption. Renders its children as they
+ * are and draws nothing; kept so callers still compile.
  */
-const RING: CSSProperties = {
-  background:
-    // The Live badge's two greens: its pale fill all round, its strong green as the moving light.
-    "conic-gradient(from var(--live-angle), color-mix(in oklch, var(--success) 15%, transparent) 0deg 220deg, var(--success) 300deg, color-mix(in oklch, var(--success) 15%, transparent) 360deg)",
-  mask: "linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)",
-  WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
-  WebkitMaskComposite: "xor",
-};
-
-export type LiveBorderProps = { className?: string };
-
-export function LiveBorder({ className }: LiveBorderProps) {
-  return (
-    <span
-      aria-hidden
-      data-slot="live-border"
-      style={RING}
-      className={cn(
-        "pointer-events-none absolute inset-0 rounded-[inherit] p-0.5 motion-safe:animate-live-shimmer",
-        className,
-      )}
-    />
-  );
+export function LiveBorder({ children }: LiveBorderProps) {
+  return children ?? null;
 }
 
 export type LiveBadgeProps = { label: string; className?: string };
 
-/** "Live" beside a card's icons: a green badge with a pulsing dot. */
+/** "Now" beside a card's icons: a plain muted caption with a clock, no pill and no motion. */
 export function LiveBadge({ label, className }: LiveBadgeProps) {
   return (
     <span
       data-slot="live-badge"
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md bg-success/15 px-1.5 py-0.5 font-semibold text-[10px] text-success uppercase tracking-wide",
+        "inline-flex items-center gap-1 text-caption text-fg-muted tabular-nums",
         className,
       )}
     >
-      <span aria-hidden className="size-1.5 rounded-full bg-success motion-safe:animate-pulse" />
+      <ClockIcon aria-hidden className="size-3.5 shrink-0" />
       {label}
     </span>
   );

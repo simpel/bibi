@@ -65,7 +65,7 @@ function Card({ checklist }: { checklist: Promise<SetupChecklist | null> }) {
     <aside
       aria-label={t("title")}
       data-slot="setup-checklist"
-      className="fixed right-4 bottom-4 z-40 flex max-h-[calc(100vh-6rem)] w-[min(24rem,calc(100vw-2rem))] flex-col rounded-xl border bg-popover text-popover-foreground shadow-xl ring-1 ring-foreground/5 group-has-[[data-layout=canvas]]/main:hidden"
+      className="fixed right-4 bottom-4 z-40 hidden max-h-[calc(100vh-6rem)] w-[min(24rem,calc(100vw-2rem))] flex-col rounded-xl border bg-popover text-popover-foreground shadow-xl ring-1 ring-foreground/5 md:flex group-has-[[data-layout=canvas]]/main:hidden"
     >
       <CardHeader checklist={value} expanded={expanded} onToggle={() => setExpanded(!expanded)} />
       <div id="setup-checklist-body" className="min-h-0 flex-1 overflow-y-auto px-4 pb-2">
@@ -101,8 +101,8 @@ function Card({ checklist }: { checklist: Promise<SetupChecklist | null> }) {
 
 /**
  * The setup checklist at the bottom right (spec: setup-checklist): progress and the next open
- * step, expanding to every step. Gone once every step is done or the member hid it. Mounted
- * last in `main`: scrolling pages pad their end clear of it, canvas pages leave it out.
+ * step, expanding to every step. Gone once every step is done or the member hid it, and on
+ * phones. Mounted last in `main`: scrolling pages pad their end clear of it, canvas pages leave it out.
  */
 export function SetupChecklistCard() {
   const checklist = useSetupChecklistPromise();

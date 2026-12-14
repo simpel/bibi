@@ -2,7 +2,7 @@
 
 ## Product
 - SaaS booking system for conferences + food & drink at venues without a hotel PMS: experience centres, museums, conference estates, manor houses, restaurants with private rooms.
-- Reference customer in mind: World of Volvo (Gothenburg).
+- Reference customer in mind: a large experience centre in Gothenburg.
 - Main competitor: Lega Online (Multinet Interactive AB). See `docs/market/`.
 
 ## Differentiators (drive prioritisation)
@@ -17,6 +17,11 @@
 
 ## Domain model
 - Source: `docs/domain-model.md`. Update it and `docs/artifacts/domain-model.html` together.
+
+## Design system
+- **Design system:** `design-system/bibi/` (published as the Bibi design system, link in `design-system/source.json`). Read its README and `principles.md` before designing UI; it supersedes `DESIGN.md`. Re-sync with `/design:system` after changing tokens, fonts, logos or components.
+- Design principles and patterns: `design-system/bibi/principles.md`. Design context: `design-system/bibi/context.md`. Design decisions: `design-system/bibi/decisions.md`.
+- Done means changes to design-system sources are re-synced (`/design:system`).
 
 ## Language
 - **English everywhere.** Code, comments, test names, log and error messages, docs, ADRs, CLAUDE.md/AGENTS.md, skills, AI prompts, commit messages, issues and PRs are written in English.
@@ -138,6 +143,6 @@
 - `pnpm --filter @bibi/web test:e2e`: Playwright with a scripted model (`E2E_MOCK_MODEL`), see `apps/web/CLAUDE.md`.
 
 ## Open questions
-- Claude Design export (tokens) for `packages/ui` not delivered. Placeholder tokens are used until then.
+- Design system tokens and fonts are in `packages/ui`; the components and pages still move to them (role utilities, the merged components in the design system).
 - Staging: production only until the first paying venue (ADR 0031). Hosting per `docs/decisions/0013-hosting-and-deploy.md` (Hetzner + Coolify, accepted; runbook `docs/runbooks/deploy.md`).
 - Payments and invoicing run through providers behind ports (`docs/decisions/0100-payment-providers-as-ports.md`, amending 0028, 0029, 0087 and 0090): Stripe, Swish, Fortnox and Visma. Peppol is sent by Fortnox or Visma, never by Bibi (ADR 0106). Open for the accountant: `docs/specs/payments.md`.

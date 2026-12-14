@@ -82,6 +82,6 @@ describe("requestIdFrom", () => {
 
 describe("maskEmail", () => {
   it("keeps only the domain", () => {
-    expect(maskEmail({ email: "anna@volvo.se" })).toBe("***@volvo.se");
+    expect(maskEmail({ email: "anna@example.se" })).toBe("***@example.se");
   });
 });

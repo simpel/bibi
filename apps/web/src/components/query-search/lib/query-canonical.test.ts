@@ -19,13 +19,13 @@ describe("toCanonicalQuery", () => {
   });
 
   it("keeps names, quotes, unknown words and free text as typed", () => {
-    expect(sv({ q: 'kund:"Volvo Cars",jag status:Lead rum:12 "jag"' })).toBe(
-      'customer:"Volvo Cars",jag status:Lead rum:12 "jag"',
+    expect(sv({ q: 'kund:"Alder Motors",jag status:Lead rum:12 "jag"' })).toBe(
+      'customer:"Alder Motors",jag status:Lead rum:12 "jag"',
     );
   });
 
   it("leaves an English search untouched", () => {
-    const q = "assignee:me -status:Lost customer:volvo";
+    const q = "assignee:me -status:Lost customer:alder";
     expect(toCanonicalQuery({ q, vocabulary: EN_VOCABULARY })).toBe(q);
   });
 });

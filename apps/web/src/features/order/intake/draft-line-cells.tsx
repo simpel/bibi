@@ -1,4 +1,4 @@
-import { Badge, cn } from "@bibi/ui";
+import { cn, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import type { DraftLineRow } from "./review-rows";
 import { lineTone, TONE_CLASS, useIssueText } from "./use-issue-text";
@@ -11,7 +11,7 @@ function AddOnName({ row }: { row: DraftLineRow }) {
   return (
     <span className="flex min-w-0 items-center gap-2 pl-4">
       <span className="truncate">{row.name}</span>
-      <Badge variant="outline">{t("addOn")}</Badge>
+      <StatusBadge label={t("addOn")} />
     </span>
   );
 }

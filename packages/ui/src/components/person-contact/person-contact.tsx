@@ -8,11 +8,11 @@ export const personContactVariants = cva("flex min-w-0", {
   variants: {
     size: {
       /** Who to reach and how: name, why them, phone and email. */
-      default: "items-start gap-3 text-sm",
+      default: "items-start gap-3 text-body-sm",
       /** Dense: name, then why them and the number on one line, for cards and popovers. */
-      compact: "items-start gap-2 text-xs",
+      compact: "items-start gap-2 text-caption",
       /** Who is there: name and role only, for lists of staff. */
-      mini: "items-center gap-2 text-xs",
+      mini: "items-center gap-2 text-caption",
     },
   },
   defaultVariants: { size: "default" },
@@ -34,8 +34,7 @@ export type PersonContactProps = Omit<ComponentProps<"div">, "children"> &
     opensCard?: boolean;
   };
 
-const linkClass =
-  "w-fit max-w-full truncate underline underline-offset-2 hover:text-muted-foreground";
+const linkClass = "w-fit max-w-full truncate underline underline-offset-2 hover:text-fg-muted";
 
 function Links({ phone, email }: Pick<PersonContactProps, "phone" | "email">) {
   return (

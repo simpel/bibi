@@ -7,7 +7,7 @@ export function DataTableToolbar({ selectedLabel, children }: DataTableToolbarPr
   return (
     <div
       data-slot="data-table-toolbar"
-      className="mb-2 flex flex-wrap items-center gap-2 rounded-md border bg-muted/50 px-3 py-2"
+      className="mb-2 flex flex-wrap items-center gap-2 rounded-md border bg-subtle px-3 py-2"
     >
       <span className="text-sm font-medium">{selectedLabel}</span>
       {children}

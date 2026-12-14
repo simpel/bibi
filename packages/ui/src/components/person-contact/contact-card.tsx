@@ -35,7 +35,7 @@ function Actions({ ways }: { ways: Way[] }) {
           href={href}
           aria-label={`${label} ${value}`}
           title={value}
-          className="inline-flex size-9 items-center justify-center rounded-full bg-muted text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex size-9 items-center justify-center rounded-full bg-muted text-fg outline-none hover:bg-accent max-md:size-touch focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           <Icon className="size-4" aria-hidden />
         </a>
@@ -47,16 +47,16 @@ function Actions({ ways }: { ways: Way[] }) {
 /** The numbers and addresses themselves, one per row under its label, copy at the end. */
 function List({ ways }: { ways: Way[] }) {
   return (
-    <ul className="grid grid-cols-1 divide-y rounded-lg bg-muted/60">
+    <ul className="grid grid-cols-1 divide-y divide-border-subtle rounded-lg bg-subtle">
       {ways.map(({ href, label, value }) => (
         <li key={href} className="flex min-w-0 items-center gap-1 pr-1.5">
           <a
             href={href}
             title={value}
-            className="flex min-w-0 flex-1 items-center gap-2 py-2 pl-3 outline-none hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex min-w-0 flex-1 items-center gap-2 py-2 pl-3 outline-none hover:text-fg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <span className="grid min-w-0 flex-1">
-              <span className="text-xs text-muted-foreground">{label}</span>
+              <span className="text-caption text-fg-muted">{label}</span>
               <span className="truncate tabular-nums">{value}</span>
             </span>
           </a>
@@ -72,12 +72,12 @@ export function ContactCard({ contact }: { contact: NamedContact }) {
   const labels = useContactLabels();
   const ways = waysToReach({ ...contact, labels });
   return (
-    <div data-slot="contact-card" className="grid min-w-0 grid-cols-1 gap-3 text-sm">
+    <div data-slot="contact-card" className="grid min-w-0 grid-cols-1 gap-3 text-body-sm">
       <div className="grid min-w-0 justify-items-center gap-1 text-center">
         {contact.avatar === false ? null : (
           <Avatar name={contact.name} photoUrl={contact.photoUrl} size="lg" className="mb-1" />
         )}
-        <span className="max-w-full truncate text-base font-medium">{contact.name}</span>
+        <span className="max-w-full truncate text-subheading">{contact.name}</span>
         {contact.description ? (
           <span className="max-w-full truncate text-muted-foreground">{contact.description}</span>
         ) : null}

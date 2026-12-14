@@ -1,0 +1,50 @@
+<!-- @dsCard group="Forms" height=520 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" style="max-width:420px">
+ <div class="t-heading">Create venue</div>
+ <div id="root"></div>
+</div>
+<script>
+const h = React.createElement;
+const {
+  useForm, Form, FormController, FormItem, FormLabel, FormControl, FormDescription, FormMessage,
+  Input, Button, Select, SelectTrigger, SelectValue, SelectContent, SelectItem,
+} = window.Bibi;
+
+function field({ form, name, label, help, rules, control }) {
+  return h(FormController, {
+    control: form.control, name, rules,
+    render: ({ field: f }) => h(FormItem, null,
+      h(FormLabel, null, label),
+      h(FormControl, null, control(f)),
+      help ? h(FormDescription, null, help) : null,
+      h(FormMessage, null)),
+  });
+}
+
+function VenueForm() {
+  const form = useForm({
+    defaultValues: { name: "Ekeby Manor", capacity: "", timeZone: "Europe/Stockholm" },
+    errors: { capacity: { type: "required", message: "Enter how many guests the venue holds." } },
+    mode: "onBlur",
+  });
+  return h(Form, form,
+    h("form", { className: "grid gap-4", onSubmit: form.handleSubmit(() => {}) },
+      field({ form, name: "name", label: "Name", help: "Shown on invoices and the booking page.",
+        rules: { required: "Enter a name." }, control: (f) => h(Input, f) }),
+      field({ form, name: "capacity", label: "Capacity",
+        rules: { required: "Enter how many guests the venue holds." },
+        control: (f) => h(Input, Object.assign({ inputMode: "numeric", className: "tabular-nums" }, f)) }),
+      field({ form, name: "timeZone", label: "Time zone",
+        control: (f) => h(Select, { value: f.value, onValueChange: f.onChange },
+          h(SelectTrigger, { className: "w-full" }, h(SelectValue, null)),
+          h(SelectContent, null,
+            h(SelectItem, { value: "Europe/Stockholm" }, "Europe/Stockholm"),
+            h(SelectItem, { value: "Europe/Oslo" }, "Europe/Oslo"))) }),
+      h("div", { className: "ds-row", style: { justifyContent: "flex-end" } },
+        h(Button, { type: "button", variant: "secondary" }, "Cancel"),
+        h(Button, { type: "submit" }, "Save"))));
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(h(VenueForm));
+</script>

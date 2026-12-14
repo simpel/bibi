@@ -1,0 +1,19 @@
+<!-- @dsCard group="Navigation" height=330 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { ViewSwitcher, ViewSwitcherItem } = window.Bibi;
+const icon = (d) => h("svg", { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, h("path", { d }));
+const items = () => [
+  h(ViewSwitcherItem, { key: "c", href: "#", active: true, label: "Capacity", description: "Room use", icon: icon("M4 20V10M10 20V4M16 20v-7M22 20H2") }),
+  h(ViewSwitcherItem, { key: "r", href: "#", label: "Revenue", description: "Invoiced and paid", icon: icon("M3 17l6-6 4 4 8-8") }),
+  h(ViewSwitcherItem, { key: "k", href: "#", label: "Kitchen", description: "Covers per day", icon: icon("M5 3v8a3 3 0 0 0 3 3v7M11 3v8M19 3c-2 2-3 5-3 8h3v10") }),
+];
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+  h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "Tablet and desktop: icon, label and one line"),
+    h(ViewSwitcher, { "aria-label": "Dashboards" }, ...items())),
+  h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "375px: description hidden, scrolls sideways (max 5)"),
+    h("div", { className: "ds-phone", style: { padding: "var(--space-3)" } }, h(ViewSwitcher, { "aria-label": "Dashboards" }, ...items()))),
+  h("div", { className: "ds-note" }, "The active view is marked with ink text and a pale-blue icon chip. It is never a solid blue fill.")));
+</script>

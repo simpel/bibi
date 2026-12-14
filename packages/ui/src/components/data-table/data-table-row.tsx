@@ -61,7 +61,8 @@ function PlainRow<TData>({
       tabIndex={clickable ? 0 : undefined}
       className={cn(
         "group/row",
-        clickable && "cursor-pointer focus-visible:bg-muted focus-visible:outline-none",
+        clickable &&
+          "cursor-pointer focus-visible:bg-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
         rowClassName?.(row.original),
         look?.className,
       )}

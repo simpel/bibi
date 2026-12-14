@@ -23,7 +23,7 @@ export function columnTitles<TData, TValue>({
   const titles: Record<string, string> = {};
   for (const column of columns) {
     const id = columnIdOf({ column });
-    titles[id] = typeof column.header === "string" ? column.header : id;
+    titles[id] = typeof column.header === "string" ? column.header : (column.meta?.title ?? id);
   }
   return titles;
 }

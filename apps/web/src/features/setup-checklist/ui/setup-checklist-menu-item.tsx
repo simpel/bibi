@@ -14,14 +14,17 @@ function ShowItem({ checklist }: { checklist: Promise<SetupChecklist | null> }) 
   const { setHidden } = useSetupChecklistAction();
   if (!value?.hidden || value.complete || value.total === 0) return null;
   return (
-    <DropdownMenuItem onSelect={() => setHidden({ hidden: false })}>
+    <DropdownMenuItem className="max-md:hidden" onSelect={() => setHidden({ hidden: false })}>
       <ListChecksIcon />
       {t("show")}
     </DropdownMenuItem>
   );
 }
 
-/** In the user menu while the member has hidden an unfinished setup checklist: shows it again. */
+/**
+ * In the user menu while the member has hidden an unfinished setup checklist: shows it again.
+ * Hidden on phones, where the checklist box itself is not shown.
+ */
 export function SetupChecklistMenuItem() {
   const checklist = useSetupChecklistPromise();
   return (

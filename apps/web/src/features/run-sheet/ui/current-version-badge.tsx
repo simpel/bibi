@@ -1,5 +1,4 @@
-import { Badge } from "@bibi/ui";
-import { CircleCheckIcon, HistoryIcon } from "lucide-react";
+import { StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 
 export type CurrentVersionBadgeProps = { current: boolean; version: number };
@@ -11,13 +10,11 @@ export type CurrentVersionBadgeProps = { current: boolean; version: number };
 export function CurrentVersionBadge({ current, version }: CurrentVersionBadgeProps) {
   const t = useTranslations("runSheet");
   return (
-    <Badge
-      data-slot="current-version-badge"
-      variant={current ? "success" : "warning"}
-      title={t("version", { version })}
-    >
-      {current ? <CircleCheckIcon /> : <HistoryIcon />}
-      {current ? t("currentVersion") : t("notCurrentVersion")}
-    </Badge>
+    <span data-slot="current-version-badge" title={t("version", { version })}>
+      <StatusBadge
+        label={current ? t("currentVersion") : t("notCurrentVersion")}
+        color={current ? "var(--success)" : "var(--warning)"}
+      />
+    </span>
   );
 }

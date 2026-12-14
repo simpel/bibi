@@ -27,7 +27,7 @@ export type AppSidebarProps = {
  * The app's shadcn sidebar (ADR 0036): My work on top, then the daily work in collapsible
  * Work and Catalog groups; the Administration entry, the superadmin card (sidebar-06) and the
  * account at the bottom. Inside `/admin/*` the middle swaps to the administration area's own
- * groups. A sheet on mobile; on desktop the top bar's trigger collapses it to icons, each with a
+ * groups. On phones a bottom sheet opened by the tab bar's More; on desktop the top bar's trigger collapses it to icons, each with a
  * tooltip. While the free trial runs, its countdown sits above the account.
  */
 export function AppSidebar({ organizationId, user, access, trial }: AppSidebarProps) {
@@ -35,11 +35,16 @@ export function AppSidebar({ organizationId, user, access, trial }: AppSidebarPr
   const nav = useTranslations("nav");
   const shell = useTranslations("shell");
   return (
-    <Sidebar collapsible="icon" mobileTitle={nav("openMenu")} mobileDescription={nav("openMenu")}>
+    <Sidebar
+      collapsible="icon"
+      mobileSide="bottom"
+      mobileTitle={nav("more")}
+      mobileDescription={nav("openMenu")}
+    >
       <SidebarHeader className="flex flex-col items-stretch gap-2">
         <Wordmark
           size="lg"
-          className="my-4 group-data-[collapsible=icon]:hidden"
+          className="my-4 group-data-[collapsible=icon]:hidden in-data-[mobile=true]:hidden"
           label={common("appName")}
         />
         <Wordmark

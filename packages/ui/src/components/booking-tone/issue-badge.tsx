@@ -11,13 +11,16 @@ export type IssueBadgeProps = {
   iconOnly?: boolean;
 };
 
-/** An issue in words: red with a stop sign when it blocks, amber with a triangle to fix. */
+/**
+ * The card's one attention badge, in words: danger with a stop sign when it blocks, attention
+ * with a triangle (or a clock for a preliminary hold) when it needs fixing.
+ */
 export function IssueBadge({ issue, className, iconOnly }: IssueBadgeProps) {
   const error = issue.level === "error";
   const Icon = error ? OctagonAlertIcon : issue.icon === "clock" ? ClockIcon : TriangleAlertIcon;
   const badge = (
     <Badge
-      variant={error ? "destructive" : "warning"}
+      tone={error ? "danger" : "attention"}
       className={cn(
         "min-w-0 max-w-full gap-1",
         (issue.detail || iconOnly) && "cursor-help",
@@ -27,7 +30,7 @@ export function IssueBadge({ issue, className, iconOnly }: IssueBadgeProps) {
       {...(issue.detail || iconOnly ? { tabIndex: 0 } : {})}
       {...(iconOnly ? { "aria-label": issue.label } : {})}
     >
-      <Icon aria-hidden className="size-3 shrink-0" />
+      <Icon aria-hidden />
       {iconOnly ? null : <span className="truncate">{issue.label}</span>}
     </Badge>
   );
@@ -41,3 +44,18 @@ export function IssueBadge({ issue, className, iconOnly }: IssueBadgeProps) {
     </Tooltip>
   );
 }
+
+export type OneIssueInput = { issues?: readonly CardIssue[] | undefined };
+
+/**
+ * A card shows at most one attention badge: the first that blocks, else the first to fix. Any
+ * others are named in its tooltip, so nothing is lost.
+ */
+export const oneIssue = ({ issues }: OneIssueInput): CardIssue | null => {
+  if (!issues?.length) return null;
+  const first = issues.find((issue) => issue.level === "error") ?? issues[0];
+  if (!first) return null;
+  const others = issues.filter((issue) => issue !== first).map((issue) => issue.label);
+  if (!others.length) return first;
+  return { ...first, detail: [first.detail, ...others].filter(Boolean).join(". ") };
+};

@@ -1,0 +1,26 @@
+<!-- @dsCard group="Charts" height=640 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root" class="ds-col" style="gap:var(--space-6)"></div></div>
+<script>
+const h = React.createElement;
+const { MoneyByMonthChart, RevenueByTypeChart, AgingChart, Card } = window.Bibi;
+const p = (v) => ({ value: v, text: String(v).replace(/\B(?=(\d{3})+$)/g, " ") + " kr" });
+const section = (title, chart) => h("div", { className: "ds-col" }, h("div", { className: "t-label" }, title), h(Card, { className: "p-4", style: { maxWidth: 480 } }, chart));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(React.Fragment, null,
+    section("MoneyByMonthChart: grouped series per month",
+      h(MoneyByMonthChart, { label: "Invoiced and paid per month", categoryLabel: "Month", invoicedLabel: "Invoiced", receivedLabel: "Paid", months: [
+        { label: "Oct", invoiced: p(24000), received: p(18000) },
+        { label: "Nov", invoiced: p(31000), received: p(22000) },
+        { label: "Dec", invoiced: p(46000), received: p(30000) },
+        { label: "Jan", invoiced: p(38000), received: p(35000) } ] })),
+    section("RevenueByTypeChart: horizontal bars",
+      h(RevenueByTypeChart, { label: "Invoiced per type", categoryLabel: "Type", amountLabel: "Invoiced", types: [
+        { label: "Rooms", point: p(62000) }, { label: "Food", point: p(48000) }, { label: "Drinks", point: p(21000) }, { label: "Activities", point: p(14000) } ] })),
+    section("AgingChart: open amount per age",
+      h(AgingChart, { label: "Open invoices by age", categoryLabel: "Age", amountLabel: "Open", buckets: [
+        { label: "Not due", point: p(52000) }, { label: "1–30 days", point: p(18000) }, { label: "31–60 days", point: p(6000) }, { label: "60+ days", point: p(2400) } ] })),
+    h("div", { className: "ds-note" }, "Every chart also writes its numbers out as a table for screen readers. 375px: charts full width and stacked."),
+  ),
+);
+</script>

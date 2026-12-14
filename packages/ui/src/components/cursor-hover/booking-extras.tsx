@@ -51,10 +51,10 @@ export function BookingStats({
   const facts: KeyFact[] = [];
   const { state, status } = booking;
   if (status) {
-    const value = <StatusBadge tinted label={status.name} color={status.color} />;
+    const value = <StatusBadge label={status.name} color={status.color} />;
     facts.push({ label: pinCard.status, value, onSelect: onOpen });
   } else if (state.name) {
-    const value = <StatusBadge tinted label={state.name} color={state.color} />;
+    const value = <StatusBadge label={state.name} color={state.color} />;
     facts.push({ label: pinCard.state, value, onSelect: onOpen });
   }
   if (booking.headcount) {

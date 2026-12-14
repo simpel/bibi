@@ -1,0 +1,26 @@
+<!-- @dsCard group="Inputs" height=470 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" style="max-width:420px"><div id="root"></div>
+ <div class="ds-note" style="margin-top:12px">Open list (static imitation: the real list portals to the page on click):</div>
+ <div style="position:relative;height:150px;margin-top:8px">
+  <div class="input is-focus" style="display:flex;align-items:center;justify-content:space-between"><span>Boardroom</span><span>&#9662;</span></div>
+  <div class="popover" style="position:absolute;top:44px;left:0;right:0">
+   <div class="menu-item">Theatre</div>
+   <div class="menu-item" style="background:var(--accent-subtle)"><span style="flex:1">Boardroom</span><span>&#10003;</span></div>
+   <div class="menu-item">Banquet</div>
+  </div>
+ </div>
+</div>
+<script>
+const h = React.createElement;
+const { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, FormField } = window.Bibi;
+const pick = (id, label, props, placeholder) => h(FormField, { id, label },
+  h(Select, props, h(SelectTrigger, { id, className: "w-full" }, h(SelectValue, { placeholder })),
+    h(SelectContent, null, h(SelectItem, { value: "theatre" }, "Theatre"), h(SelectItem, { value: "boardroom" }, "Boardroom"), h(SelectItem, { value: "banquet" }, "Banquet"))));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    pick("setup", "Room setup", { defaultValue: "boardroom" }),
+    pick("empty", "Room setup (empty)", {}, "Select setup"),
+    pick("locked", "Room setup (disabled)", { defaultValue: "theatre", disabled: true }))
+);
+</script>

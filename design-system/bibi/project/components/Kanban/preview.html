@@ -1,0 +1,41 @@
+<!-- @dsCard group="Domain" height=900 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { KanbanBoard, KanbanTaskCardContent, Badge } = window.Bibi;
+const labels = {
+  dragInstructions: "Press space to lift the card, arrow keys to move it, space to drop.",
+  emptyColumn: "Nothing here yet",
+  pickedUp: (c) => "Picked up " + c,
+  movedOver: (c, col) => c + " is over " + col,
+  dropped: (c, col) => c + " dropped in " + col,
+  cancelled: (c) => "Moving " + c + " cancelled",
+};
+const columns = [
+  { id: "enquiry", title: "Enquiry" },
+  { id: "confirmed", title: "Confirmed", zones: [{ id: "confirmed", title: "Confirmed" }, { id: "locked", title: "Final count locked" }] },
+  { id: "paid", title: "Paid" },
+];
+const cards = [
+  { id: "o1", columnId: "enquiry", title: "Northwind Events", meta: "Thu 12 June · 14 guests", total: "4 060 kr", badges: [] },
+  { id: "o2", columnId: "enquiry", title: "Strand AB", meta: "Fri 13 June · 8 guests", total: "1 880 kr", badges: [["attention", "Soft hold, expires 10 June"]] },
+  { id: "o3", columnId: "confirmed", zoneId: "confirmed", title: "Harbour Hall", meta: "Tue 17 June · 22 guests", total: "9 400 kr", badges: [["danger", "2 clashes"]] },
+  { id: "t1", kind: "task", columnId: "confirmed", zoneId: "confirmed", title: "Call about parking", meta: "Harbour Hall", total: "", badges: [] },
+];
+const renderCard = (card) => card.kind === "task"
+  ? h(KanbanTaskCardContent, { typeName: card.title, customerName: card.meta, timeLabel: "Mon 16 June 14:00", assigneeName: "Sara Berg" })
+  : h("div", { className: "grid gap-1.5" },
+      h("span", { className: "text-body-sm font-semibold" }, card.title),
+      h("div", { className: "flex items-center justify-between gap-2 text-caption text-fg-muted" }, h("span", null, card.meta), h("span", { className: "tabular-nums" }, card.total)),
+      card.badges.length ? h("div", { className: "flex flex-wrap gap-1" }, card.badges.map(([tone, text]) => h(Badge, { key: text, tone }, text))) : null);
+const board = (width) => h("div", { style: { height: 380, width, overflowX: "auto" } },
+  h(KanbanBoard, { columns, cards, labels, renderCard, onMove: () => {}, onOpenCard: () => {} }));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h("div", { className: "t-label" }, "Desktop: lanes with zones, order cards and a task card (drag to move)"),
+    board("100%"),
+    h("div", { className: "t-label" }, "375px: the board scrolls sideways"),
+    h("div", { className: "ds-phone", style: { padding: 8 } }, board("100%")))
+);
+</script>

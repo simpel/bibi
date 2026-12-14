@@ -7,13 +7,13 @@ import { Button } from "../button/button";
 
 export type ConfirmationState = "requested" | "pending" | "accepted" | "rejected";
 
-const confirmationVariants = cva("grid gap-3 rounded-lg border p-4 text-sm", {
+const confirmationVariants = cva("grid gap-3 rounded-xl border p-4 text-body-sm", {
   variants: {
     state: {
-      requested: "border-primary/40 bg-card",
-      pending: "border-primary/40 bg-card",
-      accepted: "border-border bg-muted/40",
-      rejected: "border-border bg-muted/40",
+      requested: "border-border bg-card",
+      pending: "border-border bg-card",
+      accepted: "border-border-subtle bg-subtle",
+      rejected: "border-border-subtle bg-subtle",
     },
   },
   defaultVariants: { state: "requested" },
@@ -41,7 +41,7 @@ export function Confirmation({ state, className, children, ...props }: Confirmat
 }
 
 export function ConfirmationTitle({ className, ...props }: ComponentProps<"p">) {
-  return <p data-slot="confirmation-title" className={cn("font-medium", className)} {...props} />;
+  return <p data-slot="confirmation-title" className={cn("font-semibold", className)} {...props} />;
 }
 
 type WhenProps = ComponentProps<"div"> & { states: readonly ConfirmationState[] };
@@ -71,12 +71,16 @@ export function ConfirmationActions({ className, ...props }: ComponentProps<"div
     <When
       states={["requested", "pending"]}
       data-slot="confirmation-actions"
-      className={cn("flex flex-wrap gap-2", className)}
+      className={cn("flex flex-col gap-2 sm:flex-row sm:flex-wrap", className)}
       {...props}
     />
   );
 }
 
-export function ConfirmationAction(props: ComponentProps<typeof Button>) {
-  return <Button type="button" size="sm" {...props} />;
+/**
+ * One answer. Approve is the one primary (the default); pass `variant="secondary"` for Reject.
+ * Full width and 44px tall on phones.
+ */
+export function ConfirmationAction({ className, ...props }: ComponentProps<typeof Button>) {
+  return <Button type="button" size="sm" className={cn("max-sm:w-full", className)} {...props} />;
 }

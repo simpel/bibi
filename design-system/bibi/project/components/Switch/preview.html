@@ -1,0 +1,18 @@
+<!-- @dsCard group="Inputs" height=220 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" style="max-width:380px"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { Switch, Label } = window.Bibi;
+const row = (id, title, meta, props) =>
+  h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "12px 0", borderBottom: "1px solid var(--border-subtle)" } },
+    h("div", { style: { display: "grid", gap: 2 } },
+      h(Label, { htmlFor: id }, title),
+      meta ? h("span", { className: "t-caption" }, meta) : null),
+    h(Switch, { id, ...props }));
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null,
+  row("s1", "Email me when a payment arrives", "Swish, card and invoice", { defaultChecked: true }),
+  row("s2", "Show prices on the booking page", null, {}),
+  row("s3", "Auto-expire soft holds", null, { defaultChecked: true, autoFocus: true }),
+  row("s4", "Managed by your plan", null, { disabled: true })));
+</script>

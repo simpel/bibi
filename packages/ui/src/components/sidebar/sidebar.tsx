@@ -9,6 +9,7 @@ import { SidebarDesktop } from "./sidebar-desktop";
 import {
   type SidebarCollapsible,
   SidebarMobile,
+  type SidebarMobileSide,
   type SidebarSide,
   SidebarStatic,
   type SidebarVariant,
@@ -20,6 +21,8 @@ export type SidebarProps = ComponentProps<"div"> & {
   collapsible?: SidebarCollapsible;
   mobileTitle?: string;
   mobileDescription?: string;
+  /** Where the sheet comes from on phones; `bottom` pairs with a `BottomNav` More tab. */
+  mobileSide?: SidebarMobileSide;
 };
 
 export function Sidebar({
@@ -28,6 +31,7 @@ export function Sidebar({
   collapsible = "offcanvas",
   mobileTitle = "Sidebar",
   mobileDescription = "Navigation",
+  mobileSide,
   children,
   ...props
 }: SidebarProps) {
@@ -37,7 +41,7 @@ export function Sidebar({
   if (isMobile) {
     return (
       <SidebarMobile
-        side={side}
+        side={mobileSide ?? side}
         open={openMobile}
         onOpenChange={setOpenMobile}
         title={mobileTitle}
@@ -123,13 +127,17 @@ export function SidebarRail({ className, label = "Toggle sidebar", ...props }: S
   );
 }
 
-export function SidebarInset({ className, ...props }: ComponentProps<"main">) {
+/**
+ * The column beside the sidebar. A plain container: the shell puts its top bar here and wraps its
+ * content in the page's one `<main>`, so the header is not inside the main landmark.
+ */
+export function SidebarInset({ className, ...props }: ComponentProps<"div">) {
   return (
-    <main
+    <div
       data-slot="sidebar-inset"
       className={cn(
         "relative flex w-full flex-1 flex-col bg-background",
-        "md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+        "md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className,
       )}
       {...props}

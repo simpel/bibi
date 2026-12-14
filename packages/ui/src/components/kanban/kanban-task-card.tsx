@@ -30,14 +30,12 @@ export function KanbanTaskCardContent({
   const Icon = TASK_ICON;
   return (
     <div data-slot="kanban-task-card" className="grid min-w-0 gap-1.5">
-      <p className="flex min-w-0 items-center gap-1.5 font-semibold text-foreground text-xs leading-snug">
-        <Icon aria-hidden className="size-3.5 shrink-0 text-task" />
+      <p className="flex min-w-0 items-center gap-1.5 font-semibold text-caption text-fg">
+        <Icon aria-hidden className="size-3.5 shrink-0 text-fg-muted" />
         <span className="truncate">{typeName}</span>
       </p>
-      {customerName ? (
-        <p className="truncate text-[11px] text-muted-foreground">{customerName}</p>
-      ) : null}
-      <div className="flex min-w-0 items-center gap-2 text-[11px]">
+      {customerName ? <p className="truncate text-caption text-fg-muted">{customerName}</p> : null}
+      <div className="flex min-w-0 items-center gap-2 text-caption">
         <span className={cn(taskTimeVariants({ overdue }), "truncate")}>{timeLabel}</span>
         {assigneeName ? (
           <Avatar

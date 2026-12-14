@@ -7,7 +7,10 @@ import type { FieldKind } from "../../features/field-definition/field-kinds";
 import type { PRICE_EFFECTS } from "../../features/item/customisation-group-schema";
 import type { PRICE_UNITS } from "../../features/item/schema";
 import type { HoursPattern } from "../../hours/schema";
-import type { ItemStateTemplateKey } from "../../templates/item-states/item-state-templates";
+import type {
+  ItemStateTemplateKey,
+  ItemStateTemplateState,
+} from "../../templates/item-states/item-state-templates";
 import type { VocabularyTemplateKey } from "../../templates/vocabularies/vocabulary-templates";
 
 /** A field on a demo type. `list` is the name of one of the org's lists. */
@@ -27,8 +30,13 @@ export type DemoType = {
   pluralName?: string;
   capabilities?: readonly ItemCapability[];
   fields?: readonly DemoField[];
-  /** Item types: the states the type gets from a template (ADR 0044); default one "Active". */
-  states?: ItemStateTemplateKey;
+  /**
+   * Item types: the states the type gets (ADR 0044), from a template by key or the organization's
+   * own in its language, initial state first; default one "Active".
+   */
+  states?: ItemStateTemplateKey | readonly ItemStateTemplateState[];
+  /** Item types: the item type group by name (ADR 0101); left out = `groupOfDemoType`. */
+  group?: string;
   /** Item types: default setup and teardown minutes around each booking (ADR 0059). */
   setupMinutes?: number;
   teardownMinutes?: number;
@@ -202,6 +210,8 @@ export type DemoDining = {
     outcomes: boolean;
     /** Tables kept online-only tonight (17:00-23:00). */
     blockTables?: readonly string[];
+    /** The block's note; left out = "Kept for walk-ins". */
+    blockNote?: string;
   };
   /** Guests the seeded reservations rotate through, and list values for need counts. */
   guests: readonly { name: string; phone: string }[];
@@ -242,6 +252,10 @@ export type DemoConfig = {
   venueHours: HoursPattern;
   /** Seeded in the venue. Slice 2 seeds the bookable spaces, slice 3 the rest of the catalog. */
   items: readonly DemoItem[];
+  /** The item type groups in order (ADR 0101); left out = `DEMO_TYPE_GROUPS`. */
+  typeGroups?: readonly string[];
+  /** The starter furniture library's names renamed after the import (ADR 0099), by template name. */
+  furnitureNames?: Readonly<Record<string, string>>;
   /** Drawn rooms (ADR 0099), seeded after the items with the starter furniture library. */
   floorPlans?: readonly DemoFloorPlan[];
   /** A restaurant room open for table booking (ADR 0119), seeded after the floor plans. */

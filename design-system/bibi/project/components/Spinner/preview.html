@@ -1,0 +1,14 @@
+<!-- @dsCard group="Feedback" height=200 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { Spinner, Button } = window.Bibi;
+const size = (px) => h("span", { className: "ds-row" }, h(Spinner, { label: "Loading", style: { width: px, height: px } }), h("span", { className: "t-caption" }, px + "px"));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+    h("div", { className: "ds-row", style: { gap: "var(--space-6)" } }, size(16), size(20), size(28)),
+    h("div", { className: "ds-row" },
+      h(Button, { disabled: true }, h(Spinner, { label: "Sending" }), "Sending"),
+      h(Button, { variant: "secondary", disabled: true }, h(Spinner, { label: "Saving" }), "Saving"))));
+</script>
