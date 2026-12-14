@@ -1,5 +1,26 @@
 # Changelog
 
+## [6.6.1](https://github.com/simpel/bibi/compare/@bibi/web-v6.6.0...@bibi/web-v6.6.1) (2026-12-14)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.3.0
+    * @bibi/api bumped to 4.2.3
+    * @bibi/auth bumped to 1.5.0
+    * @bibi/config bumped to 1.3.0
+    * @bibi/core bumped to 7.3.0
+    * @bibi/db bumped to 5.1.1
+    * @bibi/graphql bumped to 4.2.3
+    * @bibi/i18n bumped to 5.6.1
+    * @bibi/logger bumped to 0.2.4
+    * @bibi/mail bumped to 1.2.7
+    * @bibi/mcp bumped to 6.3.0
+    * @bibi/storage bumped to 0.2.16
+    * @bibi/ui bumped to 3.3.1
+
 ## [6.6.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.5.0...@bibi/web-v6.6.0) (2026-12-14)
 
 
