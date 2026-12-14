@@ -489,8 +489,8 @@
   "site": {
     "brand": "Bibi",
     "skipToContent": "Hoppa till innehållet",
-    "metaTitle": "Bibi – bokningssystem för konferens, mat och dryck",
-    "metaDescription": "Bokningar, betalningar, körscheman och bordsbokning för anläggningar utan hotellsystem. {amount} i månaden exkl. moms, {trialDays} dagar gratis.",
+    "metaTitle": "Bibi – bokning, betalning och körscheman för konferens, mat och dryck",
+    "metaDescription": "Boka lokal, mat och aktivitet i en bokning, ta betalt med Swish, kort eller faktura och skicka körschemat till köket. {amount} i månaden exkl. moms, {trialDays} dagar gratis.",
     "login": "Logga in",
     "signUp": "Testa gratis",
     "toApp": "Till appen",
@@ -505,18 +505,9 @@
     "languageEn": "English",
     "themeToLight": "Byt till ljust tema",
     "themeToDark": "Byt till mörkt tema",
-    "nav": {
-      "label": "Avsnitt",
-      "menu": "Meny",
-      "orders": "Bokningar",
-      "runSheets": "Körscheman",
-      "tables": "Bord",
-      "price": "Pris"
-    },
     "hero": {
-      "heading": "Bokningssystem för konferens, mat och dryck på anläggningar utan hotellsystem",
-      "lead": "För upplevelsecenter, museer, konferensgårdar, herrgårdar och restauranger med sällskapsrum.",
-      "caption": "Pipelinen. Ni bestämmer själva vilka statusar som finns, och varje lokal är antingen preliminärt bokad till ett visst datum eller fast bokad.",
+      "heading": "Konferens, mat och aktiviteter i en bokning, från förfrågan till betalning",
+      "lead": "Lägg in lokal, fika och aktivitet i ett steg. Kunden betalar med Swish, kort eller faktura, och köket jobbar efter den senaste versionen av körschemat.",
       "alt": "Pipelinen i Bibi: bokningar i kolumner efter status, med kund, belopp och ansvarig på varje."
     },
     "orders": {
@@ -524,47 +515,64 @@
       "title": "Skapa bokningen och skicka en betallänk",
       "body": "Välj lokal, lunch och aktivitet, så är bokningen klar. Mindre möten behöver ingen offert. Kunden betalar med Swish eller kort via en länk, eller mot faktura.",
       "points": {
-        "accounting": "Fakturor och förskott skapas och bokförs i Fortnox eller Spiris (Visma eEkonomi).",
-        "accounts": "Kort- och Swishbetalningar går till era egna konton hos Stripe och Swish.",
-        "refunds": "Återbetalningar och kreditfakturor gör du direkt från bokningen."
+        "accounting": {
+          "term": "Bokförs åt er",
+          "text": "Fakturor och förskott skapas och bokförs i Fortnox eller Spiris (Visma eEkonomi)."
+        },
+        "accounts": {
+          "term": "Pengarna till era konton",
+          "text": "Kort- och Swishbetalningar går direkt till era egna konton hos Stripe och Swish."
+        },
+        "refunds": {
+          "term": "Återbetala från bokningen",
+          "text": "Återbetalningar och kreditfakturor gör du direkt på bokningen."
+        }
       },
       "alt": "En bokning i Bibi: ett styrelsemöte med lokal, projektor, förmiddagsfika och arbetslunch under en dag, med tider, antal och belopp."
     },
     "runSheets": {
-      "label": "Kök och möblering",
-      "title": "Räkna behoven och skicka körschemat",
-      "body": "Ni lägger upp egna listor, till exempel kost, tillgänglighet eller utrustning. På bokningen anger ni hur många av varje, aldrig vem.",
+      "label": "Samordning",
+      "title": "Alla vet vad som ska göras, och när",
+      "body": "Varje bokning har en ansvarig och följare. Körschemat samlar det köket och resten av huset ska leverera, med tider och antal.",
       "alt": "Ett körschema för köket i Bibi: vad som ska levereras med tider och antal, behoven för hela bokningen och en stjärnmärkt ändring sedan förra versionen.",
       "items": {
-        "matched": {
-          "term": "Matchas",
-          "text": "Antalen stäms av mot artiklarna på bokningen och samlas i körschemat."
+        "needsYou": {
+          "term": "Behöver dig",
+          "text": "Var och en ser vad som är blockerat, försenat eller ska göras i dag, och kommer direkt dit det löses."
         },
         "responsibility": {
-          "term": "Går till en ansvarsroll",
+          "term": "Till rätt ansvarig",
           "text": "Varje körschema skickas till en ansvarsroll, till exempel köksansvarig."
         },
         "versions": {
           "term": "Versioner",
-          "text": "Varje ändring publiceras som en ny version, så alla jobbar efter den senaste."
+          "text": "Varje ändring publiceras som en ny version och markeras, så ingen jobbar efter ett gammalt schema."
         },
-        "export": {
-          "term": "Export",
-          "text": "Skriv ut eller exportera som PDF, CSV eller JSON."
+        "matched": {
+          "term": "Behov som antal",
+          "text": "Kost, tillgänglighet och utrustning anges som antal mot era egna listor, aldrig vem."
         }
       }
     },
     "tables": {
-      "label": "Restaurang",
-      "title": "Bordsbokning på er egen sida",
-      "body": "Gästerna bokar, ändrar och avbokar på en bokningssida med er logga och era färger. Personalen ser kvällen på planritningen, tar telefonbokningar och placerar drop-in-gäster.",
+      "label": "Bordsbokning",
+      "title": "En bokningssida i ert varumärke, bord efter rummets möblering",
+      "body": "Gästerna bokar, ändrar och avbokar på en sida med er logga, era färger och texter. Ni ritar matsalen som en möblering på planritningen, med bordens storlek och stolar, och slår ihop bord till större sällskap. Personalen ser kvällen på planritningen, tar telefonbokningar och placerar drop-in-gäster.",
       "alt": "Bordsbokningar för en dag: matsalens planritning med borden som är bokade 18:30 markerade, bredvid listan med bokningar, tid, namn, bord, behov och status.",
       "phoneAlt": "Samma dag i mobilen: antal bokningar och kuvert, och bokningarna listade efter tid."
     },
     "price": {
       "label": "Pris",
-      "title": "En plan med alla funktioner",
-      "lead": "Inget säljsamtal. Registrera er, testa i {trialDays} dagar och betala sedan per månad eller per år.",
+      "title": "Ett fast pris för allt",
+      "lead": "Alla funktioner ingår. Inget säljsamtal: registrera er, testa i {trialDays} dagar och betala sedan per månad eller per år.",
+      "features": {
+        "orders": "Bokningar med lokal, mat och aktiviteter i ett steg",
+        "payments": "Betalning med Swish, kort eller faktura via Fortnox eller Spiris",
+        "runSheets": "Körscheman med versioner till köket och andra ansvariga",
+        "tables": "Bordsbokning med egen bokningssida",
+        "assistant": "Assistenten, som föreslår ändringar som ni godkänner",
+        "api": "API, GraphQL och MCP för egna integrationer"
+      },
       "amount": "{amount}",
       "unit": "i månaden, exkl. moms",
       "rows": {

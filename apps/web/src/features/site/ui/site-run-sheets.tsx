@@ -3,11 +3,11 @@ import { getTranslations } from "next-intl/server";
 import { SiteScreenshot } from "./site-screenshot";
 import { SiteSectionHeading } from "./site-section-heading";
 
-const ITEMS = ["matched", "responsibility", "versions", "export"] as const;
+const ITEMS = ["needsYou", "responsibility", "versions", "matched"] as const;
 
 export type SiteRunSheetsProps = { locale: string };
 
-/** Requirements and run sheets: the heading over the run sheet on the left and its four facts beside it. */
+/** Keeping the team in sync: the heading over the run sheet on the left and four facts beside it. */
 export async function SiteRunSheets({ locale }: SiteRunSheetsProps) {
   const t = await getTranslations("site.runSheets");
   return (

@@ -489,8 +489,8 @@
   "site": {
     "brand": "Bibi",
     "skipToContent": "Skip to content",
-    "metaTitle": "Bibi – booking system for conferences, food and drink",
-    "metaDescription": "Orders, payments, run sheets and table booking for venues without a hotel system. {amount} a month excl. VAT, {trialDays} days free.",
+    "metaTitle": "Bibi – orders, payments and run sheets for conferences, food and drink",
+    "metaDescription": "Book the room, the food and the activity in one order, take payment by Swish, card or invoice and send the run sheet to the kitchen. {amount} a month excl. VAT, {trialDays} days free.",
     "login": "Log in",
     "signUp": "Start free trial",
     "toApp": "To the app",
@@ -505,18 +505,9 @@
     "languageEn": "English",
     "themeToLight": "Switch to light theme",
     "themeToDark": "Switch to dark theme",
-    "nav": {
-      "label": "Sections",
-      "menu": "Menu",
-      "orders": "Orders",
-      "runSheets": "Run sheets",
-      "tables": "Tables",
-      "price": "Price"
-    },
     "hero": {
-      "heading": "Booking system for conferences, food and drink at venues without a hotel system",
-      "lead": "For experience centres, museums, conference estates, manor houses and restaurants with private dining rooms.",
-      "caption": "The pipeline. You name the statuses yourself, and every room is either held until a set date or booked firmly.",
+      "heading": "Conferences, food and activities in one order, from enquiry to payment",
+      "lead": "Add the room, the coffee and the activity in one step. The customer pays by Swish, card or invoice, and the kitchen works from the latest version of the run sheet.",
       "alt": "The pipeline in Bibi: orders in columns by status, each showing the customer, the amount and who owns it."
     },
     "orders": {
@@ -524,47 +515,64 @@
       "title": "Create the order and send a payment link",
       "body": "Pick the room, the lunch and the activity, and the order is done. Small meetings need no quote. The customer pays by Swish or card through a link, or by invoice.",
       "points": {
-        "accounting": "Invoices and deposits are raised and booked in Fortnox or Spiris (Visma eEkonomi).",
-        "accounts": "Card and Swish payments go to your own Stripe and Swish accounts.",
-        "refunds": "Refunds and credit notes start from the order."
+        "accounting": {
+          "term": "Booked for you",
+          "text": "Invoices and deposits are raised and booked in Fortnox or Spiris (Visma eEkonomi)."
+        },
+        "accounts": {
+          "term": "Money to your accounts",
+          "text": "Card and Swish payments go straight to your own Stripe and Swish accounts."
+        },
+        "refunds": {
+          "term": "Refund from the order",
+          "text": "Refunds and credit notes start right from the order."
+        }
       },
       "alt": "An order in Bibi: a board meeting with a room, a projector, morning coffee and a working lunch on one day, with times, quantities and amounts."
     },
     "runSheets": {
-      "label": "Kitchen and setup",
-      "title": "Count the needs and send the run sheet",
-      "body": "You set up your own lists, such as diets, accessibility needs or equipment. On the order you note how many of each, never who.",
+      "label": "Coordination",
+      "title": "Everyone knows what to do, and when",
+      "body": "Every order has one owner and followers. The run sheet gathers what the kitchen and the rest of the house deliver, with times and counts.",
       "alt": "A kitchen run sheet in Bibi: what to deliver with times and quantities, the counted needs for the whole order and a starred change since the last version.",
       "items": {
-        "matched": {
-          "term": "Matched",
-          "text": "The counts are checked against the items on the order and gathered on the run sheet."
+        "needsYou": {
+          "term": "Needs you",
+          "text": "Everyone sees what is blocked, overdue or due today, and gets straight to where it is solved."
         },
         "responsibility": {
-          "term": "Sent to a responsibility",
+          "term": "To the right owner",
           "text": "Each run sheet goes to a responsibility, such as the head of kitchen."
         },
         "versions": {
           "term": "Versioned",
-          "text": "Every change is published as a new version, so everyone works from the latest."
+          "text": "Every change is published as a new version and marked, so nobody works from an old sheet."
         },
-        "export": {
-          "term": "Exported",
-          "text": "Print it, or export it as PDF, CSV or JSON."
+        "matched": {
+          "term": "Needs as counts",
+          "text": "Diets, accessibility and equipment are noted as counts against your own lists, never who."
         }
       }
     },
     "tables": {
-      "label": "Restaurant",
-      "title": "Table booking on your own page",
-      "body": "Guests book, change and cancel on a booking page with your logo and colours. Staff see the evening on the floor plan, take phone bookings and seat walk-ins.",
+      "label": "Table booking",
+      "title": "A booking page in your brand, tables from the room's layout",
+      "body": "Guests book, change and cancel on a page with your logo, colours and texts. You draw the dining room as a layout on the floor plan, with each table's size and chairs, and combine tables for larger parties. Staff see the evening on the floor plan, take phone bookings and seat walk-ins.",
       "alt": "Reservations for one day: the dining room's floor plan with the tables booked at 18:30 marked, beside the list of bookings with time, name, tables, needs and state.",
       "phoneAlt": "The same day on a phone: the number of bookings and covers, and the bookings listed by time."
     },
     "price": {
       "label": "Price",
-      "title": "One plan with every feature",
-      "lead": "No sales call. Sign up, try it for {trialDays} days, then pay monthly or yearly.",
+      "title": "One fixed price for everything",
+      "lead": "Every feature is included. No sales call: sign up, try it for {trialDays} days, then pay monthly or yearly.",
+      "features": {
+        "orders": "Orders with rooms, food and activities in one step",
+        "payments": "Payment by Swish, card or invoice through Fortnox or Spiris",
+        "runSheets": "Versioned run sheets for the kitchen and other teams",
+        "tables": "Table booking with your own booking page",
+        "assistant": "The assistant, which proposes changes for you to approve",
+        "api": "API, GraphQL and MCP for your own integrations"
+      },
       "amount": "{amount}",
       "unit": "a month, excl. VAT",
       "rows": {
