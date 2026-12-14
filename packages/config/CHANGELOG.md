@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/simpel/bibi/compare/@bibi/config-v1.2.0...@bibi/config-v1.3.0) (2026-12-14)
+
+
+### Features
+
+* self-hosted Umami with server-side product events ([#540](https://github.com/simpel/bibi/issues/540)) ([fdf60c1](https://github.com/simpel/bibi/commit/fdf60c14ef5f785c769d8977b821c69fd076e5c6))
+
 ## [1.2.0](https://github.com/simpel/bibi/compare/@bibi/config-v1.1.2...@bibi/config-v1.2.0) (2026-11-29)
 
 

@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.5.0](https://github.com/simpel/bibi/compare/@bibi/auth-v1.4.2...@bibi/auth-v1.5.0) (2026-12-14)
+
+
+### Features
+
+* self-hosted Umami with server-side product events ([#540](https://github.com/simpel/bibi/issues/540)) ([fdf60c1](https://github.com/simpel/bibi/commit/fdf60c14ef5f785c769d8977b821c69fd076e5c6))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.3.0
+    * @bibi/core bumped to 7.3.0
+    * @bibi/db bumped to 5.1.1
+    * @bibi/i18n bumped to 5.6.1
+    * @bibi/logger bumped to 0.2.4
+    * @bibi/mail bumped to 1.2.7
+
 ## [1.4.2](https://github.com/simpel/bibi/compare/@bibi/auth-v1.4.1...@bibi/auth-v1.4.2) (2026-12-14)
 
 
