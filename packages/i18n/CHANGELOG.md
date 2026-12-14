@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.5.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.4.0...@bibi/i18n-v5.5.0) (2026-12-14)
+
+
+### Features
+
+* startpage hero links to the features and says no credit card is needed ([bc3f527](https://github.com/simpel/bibi/commit/bc3f527c7e7bfabe7c052d2f19442af17aeceba0))
+
+
+### Bug Fixes
+
+* the setup checklist card no longer covers page buttons ([#545](https://github.com/simpel/bibi/issues/545)) ([0ec523e](https://github.com/simpel/bibi/commit/0ec523edc0d771a04c13a1c696592750b9cfde4a))
+
 ## [5.4.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.3.0...@bibi/i18n-v5.4.0) (2026-11-30)
 
 
