@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/simpel/bibi/compare/@bibi/config-v1.3.0...@bibi/config-v1.4.0) (2026-12-14)
+
+
+### Features
+
+* serve the app on heybibi.se and redirect app.heybibi.se ([#550](https://github.com/simpel/bibi/issues/550)) ([5952fda](https://github.com/simpel/bibi/commit/5952fda6cfcf8e792c7067df98b0cbe4579e0b97))
+
 ## [1.3.0](https://github.com/simpel/bibi/compare/@bibi/config-v1.2.0...@bibi/config-v1.3.0) (2026-12-14)
 
 

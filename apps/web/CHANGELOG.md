@@ -1,5 +1,31 @@
 # Changelog
 
+## [6.7.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.6.1...@bibi/web-v6.7.0) (2026-12-14)
+
+
+### Features
+
+* serve the app on heybibi.se and redirect app.heybibi.se ([#550](https://github.com/simpel/bibi/issues/550)) ([5952fda](https://github.com/simpel/bibi/commit/5952fda6cfcf8e792c7067df98b0cbe4579e0b97))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.3.1
+    * @bibi/api bumped to 4.2.4
+    * @bibi/auth bumped to 1.5.1
+    * @bibi/config bumped to 1.4.0
+    * @bibi/core bumped to 7.3.1
+    * @bibi/db bumped to 5.1.2
+    * @bibi/graphql bumped to 4.2.4
+    * @bibi/i18n bumped to 5.6.2
+    * @bibi/logger bumped to 0.2.5
+    * @bibi/mail bumped to 1.2.8
+    * @bibi/mcp bumped to 6.3.1
+    * @bibi/storage bumped to 0.2.17
+    * @bibi/ui bumped to 3.3.2
+
 ## [6.6.1](https://github.com/simpel/bibi/compare/@bibi/web-v6.6.0...@bibi/web-v6.6.1) (2026-12-14)
 
 
