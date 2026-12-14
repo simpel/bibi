@@ -5,11 +5,9 @@ type SectionHeadingProps = {
 
 export function SectionHeading({ title, description }: SectionHeadingProps) {
   return (
-    <div>
-      <h2 className="font-serif text-xl font-normal tracking-tight text-black dark:text-white">
-        {title}
-      </h2>
-      <p className="text-xs text-muted-foreground">{description}</p>
+    <div className="flex flex-col gap-1">
+      <h2 className="text-heading text-foreground">{title}</h2>
+      <p className="text-body-sm text-muted-foreground">{description}</p>
     </div>
   );
 }

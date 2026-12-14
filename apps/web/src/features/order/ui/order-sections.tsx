@@ -73,10 +73,36 @@ function MoneyTab({ locale, order, statuses, allowed }: TabProps) {
   );
 }
 
-/** What happened on the order: its status moves and its versions (ADR 0116). */
-function ActivityTab({ locale, order, statuses, allowed }: TabProps) {
+/** Run sheets, and the tasks linked to the order. */
+function WorkTab({ locale, order, allowed }: TabProps) {
   return (
     <>
+      {allowed({ permission: "runSheet:read" }) ? (
+        <DeferredSection>
+          <RunSheetSection locale={locale} order={order} />
+        </DeferredSection>
+      ) : null}
+      {allowed({ permission: "task:read" }) ? (
+        <DeferredSection rows={2}>
+          <OrderTaskSection locale={locale} order={order} />
+        </DeferredSection>
+      ) : null}
+    </>
+  );
+}
+
+/** Comments, the messages from the customer, and what happened on the order (ADR 0116). */
+function ConversationTab({ locale, order, statuses, allowed }: TabProps) {
+  return (
+    <>
+      {allowed({ permission: "comment:read" }) ? (
+        <DeferredSection rows={3}>
+          <CommentSection locale={locale} order={order} />
+        </DeferredSection>
+      ) : null}
+      <DeferredSection>
+        <OrderMessages locale={locale} orderId={order.id} address={order.inboundAddress} />
+      </DeferredSection>
       <DeferredSection>
         <OrderStatusHistory locale={locale} orderId={order.id} statuses={statuses} />
       </DeferredSection>
@@ -85,6 +111,24 @@ function ActivityTab({ locale, order, statuses, allowed }: TabProps) {
           <OrderVersions locale={locale} order={order} heading />
         </DeferredSection>
       ) : null}
+    </>
+  );
+}
+
+/** The customer, the order's own fields and people; the danger area is the last section. */
+function DetailsTab({ locale, order, allowed }: TabProps) {
+  return (
+    <>
+      <DeferredSection rows={2}>
+        <OrderCustomerSection locale={locale} order={order} />
+      </DeferredSection>
+      <DeferredSection rows={3}>
+        <OrderDetailsSection locale={locale} order={order} />
+      </DeferredSection>
+      <DeferredSection rows={2}>
+        <OrderAssignmentSection locale={locale} order={order} />
+      </DeferredSection>
+      {allowed({ permission: "order:delete" }) ? <OrderDangerArea order={order} /> : null}
     </>
   );
 }
@@ -102,48 +146,10 @@ export function OrderSections({ tab, ...props }: OrderSectionsProps) {
   return (
     <div className="grid grid-cols-1 gap-12">
       {tab === "program" ? <ProgramTab {...tabProps} /> : null}
-      {tab === "run-sheets" ? (
-        <DeferredSection>
-          <RunSheetSection locale={props.locale} order={props.order} />
-        </DeferredSection>
-      ) : null}
-      {tab === "customer" ? (
-        <DeferredSection rows={2}>
-          <OrderCustomerSection locale={props.locale} order={props.order} />
-        </DeferredSection>
-      ) : null}
-      {tab === "tasks" ? (
-        <DeferredSection rows={2}>
-          <OrderTaskSection locale={props.locale} order={props.order} />
-        </DeferredSection>
-      ) : null}
       {tab === "money" ? <MoneyTab {...tabProps} /> : null}
-      {tab === "details" ? (
-        <>
-          <DeferredSection rows={3}>
-            <OrderDetailsSection locale={props.locale} order={props.order} />
-          </DeferredSection>
-          <DeferredSection rows={2}>
-            <OrderAssignmentSection locale={props.locale} order={props.order} />
-          </DeferredSection>
-        </>
-      ) : null}
-      {tab === "comments" ? (
-        <DeferredSection rows={3}>
-          <CommentSection locale={props.locale} order={props.order} />
-        </DeferredSection>
-      ) : null}
-      {tab === "messages" ? (
-        <DeferredSection>
-          <OrderMessages
-            locale={props.locale}
-            orderId={props.order.id}
-            address={props.order.inboundAddress}
-          />
-        </DeferredSection>
-      ) : null}
-      {tab === "activity" ? <ActivityTab {...tabProps} /> : null}
-      {tab === "danger" ? <OrderDangerArea order={props.order} /> : null}
+      {tab === "work" ? <WorkTab {...tabProps} /> : null}
+      {tab === "conversation" ? <ConversationTab {...tabProps} /> : null}
+      {tab === "details" ? <DetailsTab {...tabProps} /> : null}
     </div>
   );
 }

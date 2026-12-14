@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { CardSurface } from "../booking-tone/booking-tone";
 import type {
   DataTableLabels,
+  DataTableLayout,
   DataTablePaginationState,
   DataTableTextLabels,
 } from "./data-table-types";
@@ -65,5 +66,12 @@ export type DataTableProps<TData, TValue> = {
    * box in a box. The card's heading keeps its padding (ADR 0086).
    */
   flush?: boolean;
+  /**
+   * Default `responsive`: below 768px the rows stack (primary as the title, status and the first
+   * date and number on a line, relations muted, actions in ⋯) with a sort control above them.
+   * `table` opts out for a table that genuinely needs its columns side by side; `rows` always
+   * stacks. Zones come from `createTableColumns` and the column helpers.
+   */
+  layout?: DataTableLayout;
   className?: string;
 };

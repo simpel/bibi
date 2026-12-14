@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { ArrowRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Fragment } from "react";
@@ -27,9 +27,7 @@ export function PipelineDraftCardView({ draft }: PipelineDraftCardViewProps) {
           <div className="flex flex-wrap gap-1.5">
             {draft.itemTypes.length === 0 ? <span>{t("nothingYet")}</span> : null}
             {draft.itemTypes.map((type) => (
-              <Badge key={type.name} variant="secondary">
-                {type.name}
-              </Badge>
+              <StatusBadge key={type.name} label={type.name} />
             ))}
           </div>
         </section>
@@ -39,7 +37,7 @@ export function PipelineDraftCardView({ draft }: PipelineDraftCardViewProps) {
             {open.map((orderStatus, index) => (
               <Fragment key={orderStatus.name}>
                 {index > 0 ? <ArrowRightIcon className="size-3 text-muted-foreground" /> : null}
-                <Badge variant="outline">{orderStatus.name}</Badge>
+                <StatusBadge label={orderStatus.name} />
               </Fragment>
             ))}
           </div>

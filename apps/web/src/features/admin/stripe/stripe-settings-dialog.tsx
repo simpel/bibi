@@ -2,7 +2,6 @@
 
 import type { BillingConfigDto } from "@bibi/core/schemas";
 import {
-  Badge,
   Button,
   Dialog,
   DialogContent,
@@ -10,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  StatusBadge,
 } from "@bibi/ui";
 import { SettingsIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -38,9 +38,10 @@ export function StripeSettingsDialog({ config }: StripeSettingsDialogProps) {
           <div className="flex items-center gap-2">
             <DialogTitle>{t("config.title")}</DialogTitle>
             {config.secretKeyHint ? (
-              <Badge variant={config.livemode ? "success" : "warning"}>
-                {config.livemode ? t("config.live") : t("config.test")}
-              </Badge>
+              <StatusBadge
+                label={config.livemode ? t("config.live") : t("config.test")}
+                color={config.livemode ? "var(--success)" : "var(--warning)"}
+              />
             ) : null}
           </div>
           <DialogDescription>

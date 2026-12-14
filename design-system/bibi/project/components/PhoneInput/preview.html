@@ -1,0 +1,21 @@
+<!-- @dsCard group="Inputs" height=560 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" style="max-width:420px"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { PhoneInput, FormField } = window.Bibi;
+function Field({ id, label, initial, error, disabled }) {
+  const [value, setValue] = React.useState(initial);
+  return h(FormField, { id, label, error },
+    h(PhoneInput, { id, value, onValueChange: setValue, disabled, "aria-invalid": error ? true : undefined }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h(Field, { id: "p1", label: "Phone", initial: "+46 70 123 45 67" }),
+    h(Field, { id: "p2", label: "Phone (national format)", initial: "070-123 45 67" }),
+    h(Field, { id: "p3", label: "Phone (empty)", initial: "" }),
+    h(Field, { id: "p4", label: "Phone (invalid)", initial: "+46 70 12", error: "The number is too short." }),
+    h(Field, { id: "p5", label: "Phone (disabled)", initial: "+46 70 123 45 67", disabled: true }),
+    h("div", { className: "ds-note" }, "The country picker opens a searchable list of flags and dial codes."))
+);
+</script>

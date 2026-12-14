@@ -1,0 +1,33 @@
+<!-- @dsCard group="Domain" height=700 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { MappingCanvas } = window.Bibi;
+const labels = { purposes: "What Bibi books", accounts: "Accounts", required: "Required", inactive: "Inactive", addAccount: "Add account", searchAccounts: "Search accounts", noAccountFound: "No account found", chooseAccount: "Choose account", removeLine: "Remove line", unmapped: "Not mapped" };
+const accounts = [
+  { id: "3001", label: "3001 Goods sales 25 % VAT" },
+  { id: "3041", label: "3041 Services 25 % VAT" },
+  { id: "3051", label: "3051 Food sales 12 % VAT" },
+  { id: "3052", label: "3052 Drink sales 25 % VAT" },
+  { id: "3099", label: "3099 Old account", inactive: true },
+];
+const initial = [
+  { id: "room", label: "Rooms", hint: "Used when an item type has no own account", required: true, accountId: "3041", state: "ok" },
+  { id: "food", label: "Food", required: true, accountId: "3051", state: "attention", stateText: "The VAT rate does not match" },
+  { id: "drink", label: "Drinks", accountId: null, state: "unmapped" },
+  { id: "deposit", label: "Deposits", required: true, accountId: null, state: "unmapped" },
+];
+function Demo({ disabled }) {
+  const [purposes, setPurposes] = React.useState(initial);
+  const set = ({ purposeId, accountId }) => setPurposes((cur) => cur.map((p) => p.id === purposeId ? { ...p, accountId, state: accountId ? "ok" : "unmapped", stateText: undefined } : p));
+  return h(MappingCanvas, { purposes, accounts, labels, disabled, onConnect: set, onDisconnect: ({ purposeId }) => set({ purposeId, accountId: null }) });
+}
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h("div", { className: "t-label" }, "Purposes left, accounts right; drag a line or use the select"),
+    h("div", { style: { width: "100%" } }, h(Demo, null)),
+    h("div", { className: "t-label" }, "Disabled"),
+    h("div", { style: { width: "100%" } }, h(Demo, { disabled: true })))
+);
+</script>

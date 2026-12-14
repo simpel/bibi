@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Badge, Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { vocabularyRoute } from "@/lib/configuration-routes";
 import { Link } from "@/lib/navigation";
@@ -25,9 +25,7 @@ export function VocabularyCardView({ vocabulary }: VocabularyCardViewProps) {
         {vocabulary.values.length > 0 ? (
           <div className="flex flex-wrap gap-1">
             {vocabulary.values.map((value) => (
-              <Badge key={value.id} variant="outline">
-                {value.name}
-              </Badge>
+              <StatusBadge key={value.id} label={value.name} />
             ))}
           </div>
         ) : null}

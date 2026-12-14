@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { Link } from "@/lib/navigation";
 import { memberRoute } from "@/lib/routes";
@@ -16,7 +16,7 @@ export function MemberProfileCardView({ profile }: MemberProfileCardViewProps) {
     <Card data-slot="member-profile-card" className="shadow-none">
       <CardHeader className="flex-row items-start justify-between gap-2 p-4 pb-2">
         <CardTitle className="text-base">{t("singular")}</CardTitle>
-        <Badge variant="secondary">{kinds(profile.scheduleKind)}</Badge>
+        <StatusBadge label={kinds(profile.scheduleKind)} />
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm text-muted-foreground">
         <p>

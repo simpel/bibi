@@ -1,7 +1,7 @@
 "use client";
 
 import type { BillingInterval } from "@bibi/core/schemas";
-import { Badge, Button, ChoiceCard } from "@bibi/ui";
+import { Button, ChoiceCard, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useToastAction } from "@/lib/use-toast-action";
@@ -51,7 +51,7 @@ export function PlanPicker({ plans, seats, returnTo }: PlanPickerProps) {
             <span className="text-lg font-medium">{plan.price}</span>
             <span className="text-xs text-muted-foreground">{t("exclVat")}</span>
             <span className="text-muted-foreground">{plan.note}</span>
-            {plan.badge ? <Badge variant="success">{plan.badge}</Badge> : null}
+            {plan.badge ? <StatusBadge label={plan.badge} color={"var(--success)"} /> : null}
           </ChoiceCard>
         ))}
       </div>

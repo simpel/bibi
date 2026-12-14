@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle, ColorSwatch } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, ColorSwatch, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { entityTypeRoute } from "@/lib/configuration-routes";
 import { Link } from "@/lib/navigation";
@@ -22,9 +22,10 @@ export function ItemStateCardView({ state }: ItemStateCardViewProps) {
           <ColorSwatch color={state.color} size="md" />
           {state.name}
         </CardTitle>
-        <Badge variant={active ? "secondary" : "outline"}>
-          {active ? t("singular") : t("archived")}
-        </Badge>
+        <StatusBadge
+          label={active ? t("singular") : t("archived")}
+          color={active ? "var(--success)" : undefined}
+        />
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm text-muted-foreground">
         {flags ? <p className="text-foreground">{flags}</p> : null}

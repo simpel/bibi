@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { pipelineHref } from "@/features/pipeline/lib/pipeline-href";
 import { Link } from "@/lib/navigation";
@@ -31,7 +31,7 @@ export function BoardListView({ items, nextCursor }: BoardListViewProps) {
               <span className="text-muted-foreground">
                 {t("columns", { count: board.phases.length })}
               </span>
-              {index === 0 ? <Badge variant="secondary">{t("default")}</Badge> : null}
+              {index === 0 ? <StatusBadge label={t("default")} /> : null}
             </li>
           ))}
         </ul>

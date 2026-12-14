@@ -45,14 +45,14 @@ describe("frameAncestors", () => {
 
   it("adds exact https origins once and drops anything else", () => {
     const origins = [
-      "https://worldofvolvo.com",
-      "https://worldofvolvo.com",
+      "https://harbour.example.com",
+      "https://harbour.example.com",
       "http://insecure.se",
       "https://site.se/path",
       "https://a.se; script-src *",
       "nonsense",
     ];
-    expect(frameAncestors({ origins })).toBe("frame-ancestors 'self' https://worldofvolvo.com");
+    expect(frameAncestors({ origins })).toBe("frame-ancestors 'self' https://harbour.example.com");
   });
 });
 
@@ -87,7 +87,7 @@ describe("guest texts", () => {
   });
 
   it("hints at the email address without spelling it out", () => {
-    expect(emailHint({ email: "anna@volvo.se" })).toBe("a…@volvo.se");
+    expect(emailHint({ email: "anna@example.se" })).toBe("a…@example.se");
     expect(emailHint({ email: "broken" })).toBe("…");
   });
 });

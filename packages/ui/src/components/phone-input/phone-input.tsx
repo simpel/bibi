@@ -8,6 +8,7 @@ import {
   DEFAULT_COUNTRY,
   detectCountryFromPhone,
 } from "../../lib/countries";
+import { inputGroupField, inputGroupFrame } from "../input/input";
 import { PhoneCountryPicker } from "./phone-country-picker";
 import {
   calculateCaretPosition,
@@ -61,16 +62,7 @@ export function PhoneInput({
   };
 
   return (
-    <div
-      data-slot="phone-input"
-      className={cn(
-        "flex h-9 w-full items-center gap-2 rounded-md border border-input bg-background px-3 shadow-xs transition-colors",
-        "focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background",
-        "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50",
-        "has-[input[aria-invalid=true]]:border-destructive",
-        className,
-      )}
-    >
+    <div data-slot="phone-input" className={cn(inputGroupFrame, className)}>
       <PhoneCountryPicker
         country={activeCountry}
         onSelectCountry={({ country }) => {
@@ -168,7 +160,7 @@ export function PhoneInput({
           onValueChange(nextFormatted);
           setCaret({ position: nextCaret });
         }}
-        className="w-full min-w-0 bg-transparent text-sm tabular-nums outline-none placeholder:text-muted-foreground"
+        className={cn(inputGroupField, "tabular-nums")}
         {...props}
       />
     </div>

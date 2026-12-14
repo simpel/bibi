@@ -9,7 +9,7 @@
 - The municipal segment is concentrated, bound by public procurement and has long sales cycles.
 
 ## Decision
-1. The primary target group is companies that sell conferences with coffee breaks, meals and rooms, for example World of Volvo.
+1. The primary target group is companies that sell conferences with coffee breaks, meals and rooms, for example large experience centres.
 
 ## Rejected
 - Municipal facility booking and association grants: long sales cycles and procurement lock-in.

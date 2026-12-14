@@ -5,6 +5,7 @@ import { HexColorInput, HexColorPicker } from "react-colorful";
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
 import { ColorSwatch } from "../color-swatch/color-swatch";
+import { inputFrame } from "../input/input";
 import { Popover, PopoverContent, PopoverTrigger } from "../popover/popover";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -39,33 +40,30 @@ export function ColorPicker({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button
+        <button
           type="button"
-          variant="outline"
           data-slot="color-picker"
           disabled={disabled}
-          className={cn("justify-start gap-2 font-mono", className)}
+          className={cn(inputFrame(), "justify-start gap-2 font-mono", className)}
           {...props}
         >
           {color ? (
             <ColorSwatch size="md" color={color} />
           ) : (
-            <span className="size-4 rounded-full border border-dashed border-input" />
+            <span className="size-4 rounded-full border border-control" />
           )}
-          <span className={cn(!color && "font-sans text-muted-foreground")}>
-            {color ?? placeholder}
-          </span>
-        </Button>
+          <span className={cn(!color && "font-sans text-fg-subtle")}>{color ?? placeholder}</span>
+        </button>
       </PopoverTrigger>
       <PopoverContent align="start" className="grid w-64 gap-3 p-3">
         <HexColorPicker color={color ?? "#000000"} onChange={onChange} className="h-44! w-full!" />
         <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">#</span>
+          <span className="text-body-sm text-fg-muted">#</span>
           <HexColorInput
             color={color ?? ""}
             onChange={onChange}
             aria-label={hexLabel}
-            className="flex h-9 w-full min-w-0 rounded-md border border-input bg-background px-3 py-1 font-mono text-sm uppercase shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={cn(inputFrame(), "font-mono uppercase")}
           />
         </div>
         {clearLabel && color ? (

@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, DataTableRowActions } from "@bibi/ui";
+import { DataTableRowActions, StatusBadge } from "@bibi/ui";
 import { PencilIcon, ReplyIcon, Trash2Icon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -53,7 +53,7 @@ export function CommentItem({ comment, showLine = true, people, onReply }: Comme
           {comment.edited ? ` · ${t("edited")}` : null}
         </span>
         {showLine && comment.lineName ? (
-          <Badge variant="secondary">{t("onLine", { name: comment.lineName })}</Badge>
+          <StatusBadge label={t("onLine", { name: comment.lineName })} />
         ) : null}
         {actions.length > 0 && !editing ? (
           <div className="ml-auto">

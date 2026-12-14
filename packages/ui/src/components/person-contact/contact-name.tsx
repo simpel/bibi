@@ -27,7 +27,7 @@ export type ContactNameProps = {
 };
 
 const TRIGGER =
-  "max-w-full truncate rounded-sm text-left underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring";
+  "max-w-full truncate rounded-sm text-left underline-offset-2 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 /**
  * A person's name. Point at it or click it for their card: why them, phone and email. A click

@@ -15,7 +15,6 @@ import type {
   CalendarLine,
 } from "../availability-calendar/calendar-types";
 import { type PinnedBooking, usePins } from "../availability-calendar/pins-context";
-import { Badge } from "../badge/badge";
 import type { CardIssue } from "../booking-tone/booking-tone";
 import { OrderView, type OrderViewFact, type OrderViewMetaRow } from "../order-view/order-view";
 import { BookingStats, bookingFacts, openable } from "./booking-extras";
@@ -217,8 +216,13 @@ export function CalendarHoverDetails(props: CalendarHoverDetailsProps) {
           setupMinutes: 0,
           teardownMinutes: 0,
           state: state
-            ? { name: state.name, color: state.color, ink: "#ffffff", hold: "hard" }
-            : { name: "Booked", color: "#16a34a", ink: "#ffffff", hold: "hard" },
+            ? { name: state.name, color: state.color, ink: "var(--ink-on-dark)", hold: "hard" }
+            : {
+                name: "Booked",
+                color: "var(--fg-muted)",
+                ink: "var(--ink-on-dark)",
+                hold: "hard",
+              },
           quantity: 1,
           order: orderRef ?? null,
           orderId: props.orderId,
@@ -314,10 +318,10 @@ export function CalendarHoverDetails(props: CalendarHoverDetailsProps) {
       warnings={
         warnings?.length
           ? warnings.map((warning) => (
-              <Badge key={warning} variant="warning" className="text-[10px]">
-                <TriangleAlertIcon className="mr-1 size-3" />
+              <p key={warning} className="flex items-center gap-1.5 text-body-sm text-attention-fg">
+                <TriangleAlertIcon aria-hidden className="size-3.5 shrink-0" />
                 {warning}
-              </Badge>
+              </p>
             ))
           : undefined
       }

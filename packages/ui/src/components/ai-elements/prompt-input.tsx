@@ -18,8 +18,8 @@ export function PromptInput({ className, onSubmit, ...props }: PromptInputProps)
     <form
       data-slot="prompt-input"
       className={cn(
-        "flex w-full flex-col overflow-hidden rounded-xl border bg-card shadow-xs",
-        "focus-within:ring-2 focus-within:ring-ring",
+        "flex w-full flex-col overflow-hidden rounded-xl border border-control bg-card",
+        "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus",
         className,
       )}
       onSubmit={(event) => {
@@ -52,8 +52,8 @@ export function PromptInputTextarea({ className, onKeyDown, ...props }: PromptIn
       name="message"
       rows={1}
       className={cn(
-        "field-sizing-content max-h-48 min-h-14 w-full resize-none bg-transparent px-4 py-3 text-sm",
-        "outline-none placeholder:text-muted-foreground",
+        "field-sizing-content max-h-48 min-h-14 w-full resize-none bg-transparent px-4 py-3 text-body md:text-body-sm",
+        "outline-none placeholder:text-fg-subtle",
         className,
       )}
       onKeyDown={(event) => {
@@ -122,8 +122,8 @@ export function PromptInputButton({ className, ...props }: PromptInputButtonProp
       data-slot="prompt-input-button"
       type="button"
       variant="ghost"
-      size="icon"
-      className={cn("size-8 rounded-full text-muted-foreground", className)}
+      size="icon-sm"
+      className={cn("rounded-full", className)}
       {...props}
     />
   );

@@ -9,7 +9,7 @@ const meta = {
   args: {
     timeLabel: "Thu 14:00",
     title: "Site visit",
-    meta: "Volvo Cars · Sara",
+    meta: "Alder Motors · Sara",
     checkboxLabel: "Mark Site visit as done",
     onCheckedChange: fn(),
   },
@@ -41,7 +41,7 @@ export const Compact: Story = { args: { size: "compact", meta: undefined } };
 
 const LIST: readonly Omit<TaskRowProps, "checkboxLabel">[] = [
   { timeLabel: "Mon 09:00", title: "Confirm menu", overdue: true },
-  { timeLabel: "Thu 14:00", title: "Site visit", meta: "Volvo Cars · Sara" },
+  { timeLabel: "Thu 14:00", title: "Site visit", meta: "Alder Motors · Sara" },
   { timeLabel: "Fri 12:00", title: "Send final headcount", meta: "Mona" },
   { timeLabel: "Tue 10:00", title: "Kick-off call", checked: true },
 ];

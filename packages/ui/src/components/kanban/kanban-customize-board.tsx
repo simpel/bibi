@@ -56,7 +56,7 @@ export function KanbanCustomizeBoard(props: KanbanCustomizeBoardProps) {
       </div>
       <DragOverlay>
         {drag.title ? (
-          <div className="rounded-md border bg-card px-3 py-1.5 text-sm font-medium shadow-lg">
+          <div className="rounded-md border border-border bg-card px-3 py-1.5 text-body-sm font-medium shadow-popover">
             {drag.title}
           </div>
         ) : null}

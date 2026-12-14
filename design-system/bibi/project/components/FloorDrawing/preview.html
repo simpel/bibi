@@ -1,0 +1,31 @@
+<!-- @dsCard group="Domain" height=640 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root" class="ds-col" style="max-width:760px"></div></div>
+<script>
+const h = React.createElement;
+const { FloorDrawing } = window.Bibi;
+const round = (id, n, x, y, tone) => ({
+  id, shape: "ROUND", xCm: x, yCm: y, rotationDeg: 0, widthCm: 84, depthCm: 84, label: String(n), fixed: false, keepClearCm: null, tone,
+  name: "Round table " + n + ", 4 seats",
+  seats: [{ x: 0, y: -70, rotationDeg: 180 }, { x: 0, y: 70, rotationDeg: 0 }, { x: -70, y: 0, rotationDeg: 90 }, { x: 70, y: 0, rotationDeg: 270 }],
+});
+const rect = (id, n, x, y, tone) => ({
+  id, shape: "RECT", xCm: x, yCm: y, rotationDeg: 0, widthCm: 150, depthCm: 110, label: String(n), fixed: false, keepClearCm: null, tone,
+  name: "Table " + n + ", 6 seats",
+  seats: [-45, 0, 45].flatMap((dx) => [{ x: dx, y: -78, rotationDeg: 180 }, { x: dx, y: 78, rotationDeg: 0 }]),
+});
+const fixed = [
+  { id: "bar", shape: "RECT", xCm: 700, yCm: 70, rotationDeg: 0, widthCm: 120, depthCm: 60, label: "Bar", fixed: true, keepClearCm: null, seats: [], name: "Bar" },
+  { id: "exit", shape: "DOOR", xCm: 370, yCm: 600, rotationDeg: 0, widthCm: 120, depthCm: 12, swingDeg: 0, emergencyExit: true, label: null, fixed: true, keepClearCm: null, seats: [], name: "Emergency exit" },
+];
+const elements = [
+  round("t1", 1, 160, 170), round("t2", 2, 280, 170), round("t3", 3, 400, 170, "selected"),
+  rect("t5", 5, 205, 400, "warning"), rect("t6", 6, 470, 400),
+];
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(React.Fragment, null,
+    h("div", { className: "t-label" }, "Plan 8 m × 6 m: table 3 selected, table 5 warning"),
+    h(FloorDrawing, { title: "Dining room plan", widthCm: 800, depthCm: 600, widthLabel: "8 m", outline: [[0, 0], [800, 0], [800, 600], [0, 600]], fixed, elements, className: "w-full h-auto rounded-xl border border-border-subtle bg-background" }),
+  ),
+);
+</script>

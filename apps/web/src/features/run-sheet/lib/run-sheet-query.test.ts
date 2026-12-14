@@ -15,9 +15,9 @@ const texts = ({ text, lang }: { text: string; lang: typeof SV }) =>
 
 describe("run sheet search", () => {
   it("turns Swedish words into core's", () => {
-    const q = "inblandad:jag är:aktuell order:Kök ansvar:Kökschef -är:skickad kund:Volvo";
+    const q = "inblandad:jag är:aktuell order:Kök ansvar:Kökschef -är:skickad kund:Alder";
     expect(toCanonicalQuery({ q, vocabulary: SV.vocabulary })).toBe(
-      "involves:me is:current definition:Kök responsibility:Kökschef -is:sent customer:Volvo",
+      "involves:me is:current definition:Kök responsibility:Kökschef -is:sent customer:Alder",
     );
     expect(toCanonicalQuery({ q: "is:oskickad", vocabulary: SV.vocabulary })).toBe("is:unsent");
   });

@@ -1,0 +1,39 @@
+<!-- @dsCard group="Domain" height=470 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { OrderView, Badge, Button, TooltipProvider } = window.Bibi;
+const icon = (...paths) => (props) => h("svg", { ...props, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" }, ...paths);
+const ClockIcon = icon(h("circle", { cx: 12, cy: 12, r: 10 }), h("path", { d: "M12 6v6l4 2" }));
+const PinIcon = icon(h("path", { d: "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" }), h("circle", { cx: 12, cy: 10, r: 3 }));
+const status = { name: "Confirmed", color: "#3b6ea5" };
+const meta = [{ key: "time", icon: ClockIcon, text: "10:00–15:00" }, { key: "place", icon: PinIcon, text: "Conservatory" }];
+const facts = [
+  { key: "customer", label: "Customer", value: "Northwind Events" },
+  { key: "assignee", label: "Assignee", value: "Sara Nilsson" },
+  { key: "balance", label: "Balance", value: "9 400 kr due", tone: "warning" },
+];
+const col = (label, node) => h("div", { className: "ds-col" }, h("div", { className: "t-label" }, label), node);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null,
+    h("div", { className: "ds-row", style: { alignItems: "flex-start", gap: 24 } },
+      h("div", { className: "ds-col", style: { width: 380 } },
+        col("Card: status, meta rows, facts, notes and a footer",
+          h(OrderView, { title: "Board offsite", reference: "#51", subtitle: "14 guests · 9 400 kr excl. VAT", status, meta, facts, hidden: "–",
+            notes: "Customer asks for step-free access to the terrace.",
+            warnings: h(Badge, { tone: "danger" }, "2 clashes"),
+            headerActions: h(Button, { size: "sm", variant: "secondary" }, "Open"),
+            footer: h("a", { href: "#", className: "underline" }, "Open order") })),
+        col("Restricted: no access to customer, status or money",
+          h(OrderView, { title: "Board offsite", reference: "#51", status: null, hidden: "–",
+            facts: [{ key: "customer", label: "Customer", value: null }, { key: "guests", label: "Guests", value: "14" }, { key: "total", label: "Total excl. VAT", value: null }] }))),
+      h("div", { className: "ds-col", style: { width: 320 } },
+        col("Bare, in a popover",
+          h("div", { className: "popover", style: { padding: 16 } },
+            h(OrderView, { bare: true, eyebrow: "Thu 12 June", title: "Annual planning day", reference: "#52", subtitle: "16 guests · 11 200 kr excl. VAT", status, meta,
+              issues: [{ key: "run-sheet", level: "warning", label: "Kitchen order changed" }],
+              facts: [{ key: "client", label: "Customer", value: "Northwind Events" }, { key: "internal", label: "Internal", value: "Sara Nilsson" }] })))))
+  )
+);
+</script>

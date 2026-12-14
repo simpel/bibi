@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
-import { Badge } from "../badge/badge";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../card/card";
+import { StatusBadge } from "../data-table/data-table-column-helpers";
 import { PermissionChipList } from "./permission-chip-list";
 
 export type PermissionFeatureRow = {
@@ -39,18 +39,18 @@ export type PermissionProfileCardProps = {
 export function PermissionProfileCard(props: PermissionProfileCardProps) {
   const { allowed, denied, features, hidden, className } = props;
   return (
-    <Card data-slot="permission-profile-card" className={cn("shadow-none", className)}>
+    <Card data-slot="permission-profile-card" className={cn(className)}>
       <CardHeader className="gap-1 p-4 pb-2">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="flex items-center gap-2 text-subheading">
           {props.presetTitle}
-          <Badge variant="secondary">{props.preset}</Badge>
+          <StatusBadge label={props.preset} />
         </CardTitle>
       </CardHeader>
       <CardContent className="grid gap-3 p-4 pt-0">
         <PermissionChipList title={props.allowedTitle} chips={allowed} tone="allow" />
         <PermissionChipList title={props.deniedTitle} chips={denied} tone="deny" />
         {allowed.length + denied.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{props.noOverrides}</p>
+          <p className="text-body-sm text-fg-muted">{props.noOverrides}</p>
         ) : null}
         <PermissionChipList
           title={props.effectiveTitle}
@@ -58,7 +58,9 @@ export function PermissionProfileCard(props: PermissionProfileCardProps) {
         />
         <PermissionChipList title={props.hiddenTitle} chips={hidden} />
       </CardContent>
-      {props.footer ? <CardFooter className="p-4 pt-0 text-sm">{props.footer}</CardFooter> : null}
+      {props.footer ? (
+        <CardFooter className="p-4 pt-0 text-body-sm">{props.footer}</CardFooter>
+      ) : null}
     </Card>
   );
 }

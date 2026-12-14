@@ -1,5 +1,5 @@
 import type { SkillDto } from "@bibi/core";
-import { Badge } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
 import { SkillBadges } from "./skill-badges";
 
@@ -11,10 +11,8 @@ export async function SkillMeta({ skill }: SkillMetaProps) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <SkillBadges scope={skill.scope} status={skill.status} />
-      <Badge variant="outline">{t("version", { version: skill.version })}</Badge>
-      <Badge variant="outline" className="font-mono">
-        {skill.slug}
-      </Badge>
+      <StatusBadge label={t("version", { version: skill.version })} />
+      <StatusBadge label={skill.slug} />
     </div>
   );
 }

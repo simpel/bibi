@@ -1,0 +1,16 @@
+<!-- @dsCard group="Overlays" height=330 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root" style="min-height:280px"></div></div>
+<script>
+const h = React.createElement;
+const { Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription, Button, FormField, Input } = window.Bibi;
+// Opened for real (defaultOpen, non-modal): the content portals to the body and anchors to the trigger.
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(Popover, { defaultOpen: true, modal: false },
+    h(PopoverTrigger, { asChild: true }, h(Button, { variant: "secondary" }, "Fri 14 Mar")),
+    h(PopoverContent, { align: "start", className: "grid gap-3" },
+      h(PopoverHeader, null, h(PopoverTitle, null, "Change start time"), h(PopoverDescription, null, "Guests are not notified.")),
+      h(FormField, { id: "starts", label: "Starts" }, h(Input, { id: "starts", defaultValue: "08:30" })),
+      h("div", { className: "ds-row", style: { justifyContent: "flex-end" } }, h(Button, { variant: "ghost" }, "Cancel"), h(Button, null, "Save"))))
+);
+</script>

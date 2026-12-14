@@ -6,6 +6,7 @@ import catalogEn from "../messages/en/catalog.json";
 import commonEn from "../messages/en/common.json";
 import docsEn from "../messages/en/docs.json";
 import financeEn from "../messages/en/finance.json";
+import legalEn from "../messages/en/legal.json";
 import onboardingEn from "../messages/en/onboarding.json";
 import operationsEn from "../messages/en/operations.json";
 import ordersEn from "../messages/en/orders.json";
@@ -19,6 +20,7 @@ import catalogSv from "../messages/sv/catalog.json";
 import commonSv from "../messages/sv/common.json";
 import docsSv from "../messages/sv/docs.json";
 import financeSv from "../messages/sv/finance.json";
+import legalSv from "../messages/sv/legal.json";
 import onboardingSv from "../messages/sv/onboarding.json";
 import operationsSv from "../messages/sv/operations.json";
 import ordersSv from "../messages/sv/orders.json";
@@ -41,6 +43,7 @@ export const SV_BUNDLES: Record<string, MessageTree> = {
   docs: docsSv,
   support: supportSv,
   booking: bookingSv,
+  legal: legalSv,
 };
 
 export const EN_BUNDLES: Record<string, MessageTree> = {
@@ -57,6 +60,7 @@ export const EN_BUNDLES: Record<string, MessageTree> = {
   docs: docsEn,
   support: supportEn,
   booking: bookingEn,
+  legal: legalEn,
 };
 
 /** Full Swedish message catalog (`sv` is the source of truth for message types). */
@@ -74,6 +78,7 @@ export const svMessages = {
   ...docsSv,
   ...supportSv,
   ...bookingSv,
+  ...legalSv,
 };
 
 /** Full English message catalog (`en` must match `sv` key-for-key). */
@@ -91,6 +96,7 @@ export const enMessages = {
   ...docsEn,
   ...supportEn,
   ...bookingEn,
+  ...legalEn,
 };
 
 export type Messages = typeof svMessages;

@@ -15,7 +15,7 @@ export const Default: Story = {};
 export const WithEmail: Story = { args: { email: "johan.ek@example.com" } };
 export const Compact: Story = { args: { size: "compact" } };
 export const WithoutAvatar: Story = {
-  args: { avatar: false, name: "Anna Karlsson", description: "Volvo Cars" },
+  args: { avatar: false, name: "Anna Karlsson", description: "Alder Motors" },
 };
 export const Mini: Story = { args: { size: "mini", name: "Mona Berg", description: "Waiter" } };
 export const NameOnly: Story = { args: { description: undefined, phone: undefined } };

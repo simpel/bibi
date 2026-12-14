@@ -1,38 +1,44 @@
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
   }
 
-  h1,
+  /* Serif only for the page title; every other heading is Schibsted Grotesk 600. */
+  h1 {
+    @apply font-serif text-foreground;
+  }
+
   h2,
   h3,
-  h4 {
-    @apply font-serif tracking-tight text-black dark:text-white;
+  h4,
+  h5,
+  h6 {
+    @apply font-sans font-semibold text-foreground;
   }
 }
 
 /*
- * Headings are never bold. Unlayered on purpose: it must win over the `font-semibold` and
- * `font-medium` utilities that sit in a cascade layer.
+ * The serif page title is never bold. Unlayered on purpose: it must win over the
+ * `font-semibold` and `font-medium` utilities that sit in a cascade layer.
  */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1 {
   font-weight: 400;
 }
 
-/* The angle the live border's light sits at; registered so the browser can animate it. */
-@property --live-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
+/*
+ * Schibsted Grotesk's tabular figures (`tnum`) also set comma, full stop and colon as wide as a
+ * digit ("83 700 , 00 kr", "14 : 00"), and its proportional digits do not line up in columns. So
+ * sans `tabular-nums` takes its digits from Schibsted Tabular (the `tnum` digits as plain digits)
+ * and keeps Schibsted's own tight punctuation. Archivo (`font-wide`) has tabular figures by
+ * default. Unlayered on purpose, like the h1 rule: it must win over the `tabular-nums` utility.
+ */
+.tabular-nums:not(.font-wide) {
+  @apply font-tabular;
+  font-variant-numeric: normal;
 }
 
 /* A stat card's trend line draws in from the left when it mounts (ADR 0086). */
@@ -63,4 +69,40 @@ input[type="search"]::-webkit-search-cancel-button {
 
 input[type="search"]::-webkit-search-cancel-button:hover {
   background-color: var(--foreground);
+}
+
+/*
+ * Menus open as bottom sheets below 768px. Radix positions a menu through a wrapper with an inline
+ * transform, so the wrapper is pinned to the bottom edge here (inline styles need `!important`).
+ * Desktop is untouched.
+ */
+@media (max-width: 767.98px) {
+  [data-radix-popper-content-wrapper]:has(> [data-menu-sheet]) {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    transform: none !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  [data-menu-sheet] {
+    width: 100%;
+    max-height: 75dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-width: 1px 0 0;
+    border-radius: 0.75rem 0.75rem 0 0;
+    padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* Grab handle: a visual cue only. */
+  [data-menu-sheet]::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 0.25rem;
+    margin: 0 auto 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--border);
+  }
 }

@@ -1,0 +1,18 @@
+<!-- @dsCard group="Surfaces" height=360 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { DangerZone, DangerZoneRow, Button } = window.Bibi;
+const rows = (touch) => [
+  h(DangerZoneRow, { key: "a", title: "Archive customer", description: "Hides Lindqvist & Co from lists. Open orders stay. You can restore it later.", action: h(Button, { variant: "danger-outline" }, "Archive") }),
+  h(DangerZoneRow, { key: "d", title: "Delete customer", description: "Removes the customer for good. This cannot be undone.", action: h(Button, { variant: "danger-outline" }, "Delete") }),
+];
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+    h(DangerZone, { title: "Danger area" }, rows()),
+    h("div", { className: "ds-phone", style: { padding: "var(--space-4)" } },
+      h(DangerZone, { title: "Danger area" },
+        h(DangerZoneRow, { title: "Archive customer", description: "Hides it from lists. You can restore it later.", action: h(Button, { variant: "danger-outline", className: "w-full" }, "Archive") })))),
+);
+</script>

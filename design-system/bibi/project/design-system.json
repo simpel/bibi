@@ -1,0 +1,91 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-13T10:20:00Z"
+ },
+ "title": "Bibi",
+ "namespace": "Bibi",
+ "libraries": [
+  {
+   "name": "react",
+   "version": "19.3.0",
+   "global": "React",
+   "file": "components/lib/react.js"
+  },
+  {
+   "name": "react-dom",
+   "version": "19.3.0",
+   "global": "ReactDOM",
+   "file": "components/lib/react-dom.js"
+  }
+ ],
+ "sections": {},
+ "groups": [
+  "Logos"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "bibi-wordmark.svg",
+    "fortnox-symbol.svg",
+    "fortnox-wordmark-white.svg",
+    "stripe-wordmark-blurple.svg",
+    "stripe-wordmark-slate.svg",
+    "stripe-wordmark-white.svg"
+   ],
+   "files": {
+    "bibi-wordmark.svg": {
+     "name": "bibi-wordmark.svg",
+     "blob": "427b50d86f581cce7905b22a07f63069",
+     "size": 5100,
+     "type": "image/svg+xml"
+    },
+    "fortnox-symbol.svg": {
+     "name": "fortnox-symbol.svg",
+     "blob": "fbf272f71a7133159b4e7f07ed31e787",
+     "size": 1793,
+     "type": "image/svg+xml"
+    },
+    "fortnox-wordmark-white.svg": {
+     "name": "fortnox-wordmark-white.svg",
+     "blob": "4277ecffe6b9156249dc2c2fd8a7259f",
+     "size": 2155,
+     "type": "image/svg+xml"
+    },
+    "stripe-wordmark-blurple.svg": {
+     "name": "stripe-wordmark-blurple.svg",
+     "blob": "58fd18105394d447e84486b963251876",
+     "size": 2139,
+     "type": "image/svg+xml"
+    },
+    "stripe-wordmark-slate.svg": {
+     "name": "stripe-wordmark-slate.svg",
+     "blob": "1d3e0c57b15e114a0c0042d5b7074341",
+     "size": 2182,
+     "type": "image/svg+xml"
+    },
+    "stripe-wordmark-white.svg": {
+     "name": "stripe-wordmark-white.svg",
+     "blob": "569dc149eb61c039b72593974bdd6b0a",
+     "size": 2176,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-12-13T13:00:00Z",
+  "via": "Claude Code",
+  "note": "Previews mount the real @bibi/ui components from bundle.js (React 19 libraries)."
+ }
+}

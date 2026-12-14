@@ -1,0 +1,21 @@
+<!-- @dsCard group="Navigation" height=260 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { BottomNav, BottomNavItem, Badge } = window.Bibi;
+const icon = (d) => h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, h("path", { d }));
+const tabs = (active) => [
+  h(BottomNavItem, { key: "w", active: active === "w", label: "My work", icon: icon("M4 12l5 5L20 6"), badge: h(Badge, { tone: "attention" }, "3") }),
+  h(BottomNavItem, { key: "c", active: active === "c", label: "Calendar", icon: icon("M4 6h16v14H4zM4 10h16M9 3v4M15 3v4") }),
+  h(BottomNavItem, { key: "o", active: active === "o", label: "Orders", icon: icon("M6 3h12v18H6zM9 8h6M9 12h6M9 16h4") }),
+  h(BottomNavItem, { key: "a", active: active === "a", label: "Assistant", icon: icon("M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z") }),
+  h(BottomNavItem, { key: "m", active: active === "m", label: "More", "aria-expanded": false, icon: icon("M4 7h16M4 12h16M4 17h16") }),
+];
+const phone = (label, active) => h("div", { className: "ds-col" }, h("div", { className: "t-label" }, label),
+  h("div", { className: "ds-phone", style: { padding: 0 } }, h(BottomNav, { "aria-label": "Main", className: "relative md:block" }, ...tabs(active))));
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+  phone("375px: Orders open", "o"),
+  phone("375px: a page that is not a tab lights More", "m"),
+  h("div", { className: "ds-note" }, "Fixed to the bottom edge in the app; shown in place here. Hidden from 768px up, where the sidebar takes over.")));
+</script>

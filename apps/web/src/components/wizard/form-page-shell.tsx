@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/states/page-header";
 
 export type FormPageShellProps = {
   title: string;
-  description: string;
+  description?: string;
   children: ReactNode;
 };
 

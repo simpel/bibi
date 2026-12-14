@@ -1,0 +1,32 @@
+<!-- @dsCard group="Feedback" height=520 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" id="root"></div>
+<script>
+const h = React.createElement;
+const ic = (...d) => h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, d.map((p) => h("path", { d: p, key: p })));
+const I = {
+  plus: ic("M12 5v14M5 12h14"),
+  info: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 16v-4M12 8h.01"),
+  ok: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "m8.5 12.5 2.5 2.5 4.5-5"),
+  warn: ic("m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z", "M12 9v4M12 17h.01"),
+  stop: ic("M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z", "M12 8v4M12 16h.01"),
+  clock: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 7v5l3 2"),
+  down: ic("m6 9 6 6 6-6"),
+  dots: ic("M5 12h.01M12 12h.01M19 12h.01"),
+  trash: ic("M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"),
+  chat: ic("M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.3A8 8 0 1 1 21 12Z"),
+  search: ic("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z", "m21 21-4.3-4.3"),
+};
+const { Alert, AlertTitle, AlertDescription } = window.Bibi;
+const alert = (tone, icon, title, text) => h(Alert, { tone }, icon, h(AlertTitle, null, title), h(AlertDescription, null, text));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    alert("info", I.info, "Import is ready", "We found 14 allergen entries. Review them before you save."),
+    alert("success", I.ok, "Payment link sent", "The customer can pay by Swish or card until Friday."),
+    alert("attention", I.warn, "Two rooms overlap", "The Garden room and the Studio are both held from 10:00 on 14 March."),
+    alert("danger", I.stop, "The invoice could not be sent", "The accounting system did not answer. Try again in a few minutes."),
+    alert("neutral", I.info, "No run sheet yet", "Send the kitchen order once the guest counts are final."),
+    h("div", { className: "ds-phone" }, alert("attention", I.warn, "Soft hold expires Friday", "Confirm the order to keep the room.")),
+  ),
+);
+</script>

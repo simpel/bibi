@@ -1,0 +1,43 @@
+<!-- @dsCard group="Status" height=330 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" id="root"></div>
+<script>
+const h = React.createElement;
+const ic = (...d) => h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, d.map((p) => h("path", { d: p, key: p })));
+const I = {
+  plus: ic("M12 5v14M5 12h14"),
+  info: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 16v-4M12 8h.01"),
+  ok: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "m8.5 12.5 2.5 2.5 4.5-5"),
+  warn: ic("m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z", "M12 9v4M12 17h.01"),
+  stop: ic("M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z", "M12 8v4M12 16h.01"),
+  clock: ic("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 7v5l3 2"),
+  down: ic("m6 9 6 6 6-6"),
+  dots: ic("M5 12h.01M12 12h.01M19 12h.01"),
+  trash: ic("M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"),
+  chat: ic("M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.3A8 8 0 1 1 21 12Z"),
+  search: ic("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z", "m21 21-4.3-4.3"),
+};
+const { Card, Badge, IssueBadge, TooltipProvider, attentionOf, cardSurfaceProps, cn } = window.Bibi;
+const order = ({ title, meta, status, issue, surface, note }) => {
+  const s = cardSurfaceProps({ surface });
+  return h(Card, { className: cn("p-4", s.className) },
+    h("div", { className: "ds-row", style: { justifyContent: "space-between", alignItems: "flex-start" } },
+      h("div", { className: "ds-col", style: { gap: 2 } }, h("strong", null, title), h("span", { className: "t-caption" }, meta)),
+      h("div", { className: "ds-row" }, h(Badge, { dot: status.color }, status.label), issue ? h(IssueBadge, { issue }) : null)),
+    note ? h("div", { className: "ds-note", style: { marginTop: "var(--space-3)" } }, note) : null);
+};
+const blocked = { key: "b", level: "error", label: "Room blocked", detail: "The Orangery is held by another order from 17:00." };
+const tentative = { key: "t", level: "warning", label: "Soft hold, expires Fri", icon: "clock", detail: "Confirm the order to keep the room." };
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h("div", { className: "ds-col", style: { gap: "var(--space-4)" } },
+    h("div", { className: "ds-note" }, "Attention is a badge in the card header, not a dashed border. One status badge plus at most one attention badge."),
+    order({ title: "Annual dinner", meta: "Fri 14 Mar · 32 guests · 4 060 kr", status: { color: "var(--chart-1)", label: "Confirmed" }, issue: blocked, surface: { attention: attentionOf({ blocked: true }) }, note: "Blocked: the Orangery is held by another order from 17:00." }),
+    order({ title: "Board lunch", meta: "14 guests · 11:30–13:30", status: { color: "var(--chart-3)", label: "Offer sent" }, issue: tentative, surface: { attention: attentionOf({ tentative: true }) } }),
+    order({ title: "Spring kickoff (following)", meta: "You follow this order", status: { color: "var(--chart-4)", label: "In kitchen" }, surface: { following: true } }),
+    order({ title: "Workshop (done)", meta: "Over · 8 guests", status: { color: "var(--chart-1)", label: "Paid" }, surface: { done: true } }),
+    h("div", { className: "ds-phone" }, h("div", { className: "flex items-center justify-between gap-3 p-4" },
+      h("div", { className: "ds-col", style: { gap: 0 } }, h("div", { className: "t-subheading" }, "Board lunch"), h("div", { className: "t-caption" }, "11:30–13:30 · 14 guests")),
+      h(IssueBadge, { issue: tentative, iconOnly: true })))),
+  ),
+);
+</script>

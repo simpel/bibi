@@ -1,0 +1,18 @@
+<!-- @dsCard group="Forms" height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" style="max-width:420px"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { Label, FormField, Input, Checkbox } = window.Bibi;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h(FormField, { id: "company", label: "Company name" }, h(Input, { id: "company", defaultValue: "Northwind Events" })),
+    h(FormField, { id: "ref", label: "Reference", required: true, description: "Shown on the invoice." }, h(Input, { id: "ref", defaultValue: "PO 4471" })),
+    h(FormField, { id: "email", label: "Email", error: "Enter a full email address" }, h(Input, { id: "email", defaultValue: "anna@", "aria-invalid": true })),
+    h("div", { className: "ds-row" }, h(Checkbox, { id: "copy", defaultChecked: true }), h(Label, { htmlFor: "copy" }, "Send a copy to the customer")),
+    h("div", { className: "ds-col", style: { gap: 6 } },
+      h(Label, { htmlFor: "locked", className: "opacity-45" }, "Reference (locked)"),
+      h(Input, { id: "locked", disabled: true, defaultValue: "PO 4471" }))
+  )
+);
+</script>

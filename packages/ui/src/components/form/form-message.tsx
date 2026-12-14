@@ -10,7 +10,7 @@ export function FormDescription({ className, ...props }: ComponentProps<"p">) {
     <p
       data-slot="form-description"
       id={formDescriptionId}
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-body-sm text-fg-muted", className)}
       {...props}
     />
   );
@@ -30,7 +30,7 @@ export function FormMessage({ className, errorText, ...props }: FormMessageProps
     <p
       data-slot="form-message"
       id={formMessageId}
-      className={cn("text-sm text-destructive", className)}
+      className={cn("text-body-sm text-danger-fg", className)}
       {...props}
     >
       {body}

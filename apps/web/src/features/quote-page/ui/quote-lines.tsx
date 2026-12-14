@@ -1,5 +1,5 @@
 import type { PublicQuoteLine } from "@bibi/core/schemas";
-import { Badge, ChoiceCard, cn } from "@bibi/ui";
+import { ChoiceCard, cn, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import type { QuoteBlock, QuoteOption, QuotePicks } from "../lib/quote-picks";
 
@@ -40,11 +40,7 @@ function LineRow({ line, money }: LineProps) {
         <span className={cn("break-words", line.subLine ? "text-sm" : "font-medium")}>
           {line.name}
         </span>
-        {roleKey ? (
-          <Badge variant="outline" className="ml-2">
-            {t(roleKey)}
-          </Badge>
-        ) : null}
+        {roleKey ? <StatusBadge label={t(roleKey)} className="ml-2" /> : null}
         <LineDetail line={line} money={money} />
       </span>
       {line.role === "PART" ? null : (

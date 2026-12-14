@@ -22,7 +22,7 @@ export const Default: Story = {};
 export const Unread: Story = {
   args: {
     emphasis: true,
-    marker: <span className="block size-2 rounded-full bg-destructive" />,
+    marker: <span className="block size-2 rounded-full bg-fg" />,
   },
 };
 export const Read: Story = { args: { muted: true } };

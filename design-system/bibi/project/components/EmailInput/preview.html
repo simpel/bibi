@@ -1,0 +1,21 @@
+<!-- @dsCard group="Inputs" height=220 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" style="max-width:420px"><div id="root" class="ds-col" style="gap:var(--space-4)"></div></div>
+<script>
+const h = React.createElement;
+const { EmailInput } = window.Bibi;
+const none = () => {};
+function State({ initial, invalid, id }) {
+  const [value, setValue] = React.useState(initial);
+  return h(EmailInput, { id, value, onValueChange: setValue, "aria-invalid": invalid || undefined });
+}
+const field = (id, label, input, error) => h("div", { className: "field" }, h("label", { className: "field-label", htmlFor: id }, label), input, error ? h("span", { className: "field-error" }, error) : null);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(React.Fragment, null,
+    field("e1", "Email", h(State, { id: "e1", initial: "anna@lindqvist.example" })),
+    field("e2", "Email (empty)", h(State, { id: "e2", initial: "" })),
+    field("e3", "Email (invalid)", h(State, { id: "e3", initial: "anna@lindqvist", invalid: true }), "Enter a valid email address."),
+    field("e4", "Email (disabled)", h(EmailInput, { id: "e4", value: "anna@lindqvist.example", onValueChange: none, disabled: true })),
+  ),
+);
+</script>

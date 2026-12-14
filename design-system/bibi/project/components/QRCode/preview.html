@@ -1,0 +1,27 @@
+<!-- @dsCard group="Data" height=360 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { QrCode, Button } = window.Bibi;
+// Illustrative pattern (finder squares plus a deterministic fill), not a scannable code.
+const N = 29;
+let seed = 7;
+const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+const finder = (x, y, ox, oy) => { const dx = x - ox, dy = y - oy; if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return null; return dx === 0 || dy === 0 || dx === 6 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4); };
+const modules = Array.from({ length: N }, (_, y) => Array.from({ length: N }, (_, x) => {
+  for (const [ox, oy] of [[0, 0], [N - 7, 0], [0, N - 7]]) { const f = finder(x, y, ox, oy); if (f !== null) return f; }
+  if ((x === 7 || y === 7 || x === N - 8 || y === N - 8) && (x < 8 || y < 8)) return false;
+  return rnd() > 0.5;
+}));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-row", style: { alignItems: "flex-start", gap: 32 } },
+    h("div", { className: "ds-col", style: { justifyItems: "center", width: 240 } },
+      h(QrCode, { modules, label: "Scan with your phone to pay" }),
+      h("span", { className: "t-caption" }, "Scan with your phone to pay"),
+      h("span", { className: "ds-note" }, "Illustrative pattern, not a real code.")),
+    h("div", { className: "ds-phone", style: { padding: 16, display: "grid", justifyItems: "center", gap: 12 } },
+      h(QrCode, { modules, label: "Payment link", className: "size-44" }),
+      h(Button, { variant: "secondary", className: "w-full" }, "Copy link")))
+);
+</script>

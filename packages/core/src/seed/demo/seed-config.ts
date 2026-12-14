@@ -138,7 +138,7 @@ export async function seedDemoConfig({
     requirementTypes: new Map(),
     taskTypes: new Map(),
   };
-  const groups = await seedItemTypeGroups({ context, types: config.types });
+  const groups = await seedItemTypeGroups({ context, config });
   if (!groups.ok) return groups;
   for (const type of config.types) {
     const result = await seedType({ context, refs, type, skipStates, groups: groups.value });

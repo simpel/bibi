@@ -19,7 +19,7 @@ export function SuggestedPrompts({ onPick }: SuggestedPromptsProps) {
     >
       <div className="grid justify-items-center gap-3">
         <SparklesIcon className="size-8 text-primary" />
-        <h3 className="font-serif text-2xl">{t("emptyTitle")}</h3>
+        <h3 className="text-2xl">{t("emptyTitle")}</h3>
         <p className="text-sm text-muted-foreground">{t("emptyDescription")}</p>
         <Suggestions className="mt-2 max-w-2xl">
           {KEYS.map((key) => (

@@ -4,7 +4,7 @@ import { cn } from "../../lib/cn";
 import { Separator, type SeparatorProps } from "../separator/separator";
 
 export const buttonGroupVariants = cva(
-  "flex w-fit items-stretch [&>*]:focus-visible:relative [&>*]:focus-visible:z-10 [&>*]:focus-within:z-10 [&>input]:flex-1 [&_[data-slot=input]]:focus-visible:ring-offset-0",
+  "flex w-fit items-stretch [&>*]:focus-visible:relative [&>*]:focus-visible:z-10 [&>*]:focus-within:z-10 [&>input]:flex-1 ",
   {
     variants: {
       orientation: {
@@ -50,7 +50,7 @@ export function ButtonGroupSeparator({
       data-slot="button-group-separator"
       orientation={orientation}
       className={cn(
-        "relative m-0! self-stretch bg-input data-[orientation=vertical]:h-auto",
+        "relative m-0! self-stretch bg-control data-[orientation=vertical]:h-auto",
         className,
       )}
       {...props}

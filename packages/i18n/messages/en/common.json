@@ -29,6 +29,7 @@
       "selectAll": "Select all rows on the page",
       "selectRow": "Select row",
       "selected": "{count} selected",
+      "sortBy": "Sort by",
       "orderSaved": "Column order saved",
       "rowsPerPage": "Rows per page",
       "pageOf": "Page {page} of {pageCount}",
@@ -106,7 +107,7 @@
       "rename": "Rename “{name}”",
       "renameTitle": "Rename view",
       "delete": "Delete “{name}”",
-      "deleteDescription": "The view “{name}” is deleted for you. No bookings or other data change.",
+      "deleteDescription": "The view “{name}” is deleted for you.",
       "deleteConfirm": "Delete view",
       "remove": "Remove “{name}”",
       "removeDescription": "“{name}” is removed from your views. Reset views brings it back.",
@@ -219,6 +220,7 @@
     "skills": "Skills",
     "settings": "Settings",
     "openMenu": "Open menu",
+    "more": "More",
     "commandBar": "Search or ask the assistant",
     "members": "Members",
     "orderStatuses": "Statuses",
@@ -363,7 +365,7 @@
   },
   "createHub": {
     "title": "Create",
-    "description": "Everything you can create. Pick one to start.",
+    "description": "Pick what you want to create.",
     "groups": {
       "work": "Work",
       "catalog": "Catalog",
@@ -486,220 +488,108 @@
   },
   "site": {
     "brand": "Bibi",
-    "metaTitle": "Bibi – the whole visit, from guided tour to dinner",
-    "metaDescription": "One system for group visits, meetings, food and drink, and the restaurant's tables. Swish, card or invoice to your Fortnox or Visma. {amount} a month excl. VAT, {trialDays} days free.",
+    "skipToContent": "Skip to content",
+    "metaTitle": "Bibi – booking system for conferences, food and drink",
+    "metaDescription": "Orders, payments, run sheets and table booking for venues without a hotel system. {amount} a month excl. VAT, {trialDays} days free.",
     "login": "Log in",
     "signUp": "Start free trial",
     "toApp": "To the app",
     "footer": "© Bibi",
     "supportLink": "Support",
     "developersLink": "Developers",
+    "accessibilityLink": "Accessibility statement",
+    "legalLink": "Legal information",
+    "language": "Language",
+    "theme": "Theme",
+    "languageSv": "Svenska",
+    "languageEn": "English",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
     "nav": {
       "label": "Sections",
-      "visit": "Visits",
-      "restaurant": "Restaurant",
-      "assistant": "Assistant",
+      "menu": "Menu",
+      "orders": "Orders",
+      "runSheets": "Run sheets",
+      "tables": "Tables",
       "price": "Price"
     },
     "hero": {
-      "eyebrow": "For the visitor and hospitality industry, from guided tour to dinner",
-      "heading": "The whole visit. One system.",
-      "lead": "The tour, the lunch, the meeting room and tonight's tables share one calendar and the same lists. The customer pays by Swish, card or invoice, and the money goes to your Fortnox or Visma.",
-      "seePrice": "See the price",
-      "trialNote": "{trialDays} days free, then {amount} a month excl. VAT. No sales call, no demo needed.",
-      "offer": "Launch offer: {firstYear} % off your first year"
+      "heading": "Booking system for conferences, food and drink at venues without a hotel system",
+      "lead": "For experience centres, museums, conference estates, manor houses and restaurants with private dining rooms.",
+      "caption": "The pipeline. You name the statuses yourself, and every room is either held until a set date or booked firmly.",
+      "alt": "The pipeline in Bibi: orders in columns by status, each showing the customer, the amount and who owns it."
     },
-    "highlights": {
-      "overview": {
-        "title": "Everything going on, in one view",
-        "body": "Tours, lunches, meeting rooms and tables on one calendar, with the status of every order and who is responsible."
+    "orders": {
+      "label": "Orders and payment",
+      "title": "Create the order and send a payment link",
+      "body": "Pick the room, the lunch and the activity, and the order is done. Small meetings need no quote. The customer pays by Swish or card through a link, or by invoice.",
+      "points": {
+        "accounting": "Invoices and deposits are raised and booked in Fortnox or Spiris (Visma eEkonomi).",
+        "accounts": "Card and Swish payments go to your own Stripe and Swish accounts.",
+        "refunds": "Refunds and credit notes start from the order."
       },
-      "finance": {
-        "title": "From quote to paid",
-        "body": "Send a quote or a payment link, take Swish or card, and invoice through your Fortnox or Visma. Deposits, refunds and credit notes too."
-      },
-      "assistant": {
-        "title": "Ask the assistant",
-        "body": "Ask what is on tomorrow, book a visit or move a lunch in plain words. Nothing is saved until you approve it."
+      "alt": "An order in Bibi: a board meeting with a room, a projector, morning coffee and a working lunch on one day, with times, quantities and amounts."
+    },
+    "runSheets": {
+      "label": "Kitchen and setup",
+      "title": "Count the needs and send the run sheet",
+      "body": "You set up your own lists, such as diets, accessibility needs or equipment. On the order you note how many of each, never who.",
+      "alt": "A kitchen run sheet in Bibi: what to deliver with times and quantities, the counted needs for the whole order and a starred change since the last version.",
+      "items": {
+        "matched": {
+          "term": "Matched",
+          "text": "The counts are checked against the items on the order and gathered on the run sheet."
+        },
+        "responsibility": {
+          "term": "Sent to a responsibility",
+          "text": "Each run sheet goes to a responsibility, such as the head of kitchen."
+        },
+        "versions": {
+          "term": "Versioned",
+          "text": "Every change is published as a new version, so everyone works from the latest."
+        },
+        "export": {
+          "term": "Exported",
+          "text": "Print it, or export it as PDF, CSV or JSON."
+        }
       }
     },
-    "features": {
-      "visit": {
-        "eyebrow": "Group visits and meetings",
-        "title": "The whole visit in one order",
-        "body": "Book the guided tour, lunch and a room for the group in one step. Send a quote the customer accepts on a link, or a payment link for Swish or card."
-      },
-      "day": {
-        "eyebrow": "The day",
-        "title": "The whole day on one page",
-        "body": "The group's tour, their lunch and tonight's restaurant sit side by side, each with its own status, so everyone sees the same day."
-      },
-      "restaurant": {
-        "eyebrow": "The restaurant",
-        "title": "Tonight's tables, booked on your own page",
-        "body": "Guests book on your own page and land on the floor plan next to the day's visits, and they change or cancel from the link in their email."
-      },
-      "assistant": {
-        "eyebrow": "The assistant",
-        "title": "Ask how the day looks",
-        "body": "The assistant answers and proposes bookings with your permissions, and nothing changes until you approve."
-      }
+    "tables": {
+      "label": "Restaurant",
+      "title": "Table booking on your own page",
+      "body": "Guests book, change and cancel on a booking page with your logo and colours. Staff see the evening on the floor plan, take phone bookings and seat walk-ins.",
+      "alt": "Reservations for one day: the dining room's floor plan with the tables booked at 18:30 marked, beside the list of bookings with time, name, tables, needs and state.",
+      "phoneAlt": "The same day on a phone: the number of bookings and covers, and the bookings listed by time."
     },
     "price": {
-      "eyebrow": "Price",
-      "title": "One price, out in the open",
-      "lead": "No sales call, no demo and no quote. Start today and pay when you want to continue.",
+      "label": "Price",
+      "title": "One plan with every feature",
+      "lead": "No sales call. Sign up, try it for {trialDays} days, then pay monthly or yearly.",
       "amount": "{amount}",
       "unit": "a month, excl. VAT",
-      "facts": {
-        "trial": "{trialDays} days free",
-        "seats": "{seats} seats included",
-        "extraSeats": "More seats at {seatAmount} a month each",
-        "yearly": "<b>{discount} %</b> off when you pay yearly"
-      },
-      "offer": {
-        "label": "Launch offer",
-        "amount": "−{firstYear} %",
-        "text": "off your whole first year when you pay yearly"
-      }
-    },
-    "cta": {
-      "title": "Run the whole visit from one system",
-      "body": "Start a {trialDays}-day trial and invite your team."
-    },
-    "mockup": {
-      "day": {
-        "title": "Friday 4 December",
-        "floor": "Kajen, dinner 19:30",
-        "visit": {
-          "lane": "Visits",
-          "title": "Study visit, Northwind",
-          "meta": "Guided tour 10:00 · The Salon until 16:00 · 24 guests",
-          "status": "Confirmed"
+      "rows": {
+        "seats": {
+          "term": "Seats included",
+          "value": "{seats}"
         },
-        "food": {
-          "lane": "Food and drink",
-          "title": "Lunch, fish soup",
-          "meta": "12:00 · 24 portions · 3 gluten free",
-          "status": "Version 3"
+        "extraSeat": {
+          "term": "Extra seat",
+          "value": "{seatAmount} a month"
         },
-        "restaurant": {
-          "lane": "The restaurant",
-          "title": "Dinner at Kajen",
-          "meta": "17:00–22:00 · 38 guests booked",
-          "status": "Open"
-        }
-      },
-      "floor": {
-        "title": "Kajen, dinner",
-        "table": "Table {label}",
-        "legend": {
-          "booked": "Booked",
-          "held": "Kept for walk-ins",
-          "free": "Free"
-        }
-      },
-      "order": {
-        "title": "Study visit, Northwind",
-        "status": "Confirmed",
-        "room": "The Salon, 09:00–16:00",
-        "lunch": "Lunch, fish soup",
-        "activity": "Guided tour",
-        "guests": "24 guests",
-        "total": "Total",
-        "amount": "31 200 kr",
-        "payment": "Payment link, Swish or card",
-        "paid": "Paid"
-      },
-      "needs": {
-        "title": "Needs for Friday",
-        "lists": {
-          "diet": "List: Diet",
-          "allergens": "List: Allergens"
+        "yearly": {
+          "term": "Paid yearly",
+          "value": "{discount} % off"
         },
-        "vegan": "Vegan",
-        "vegetarian": "Vegetarian",
-        "gluten": "Gluten",
-        "nuts": "Nuts",
-        "matched": "Matched to the lunch and dinner menus"
-      },
-      "assistant": {
-        "title": "The assistant",
-        "question": "How many covers tonight, and any allergies?",
-        "answer": "Dinner at Kajen has 38 guests. The kitchen needs to know about 3 gluten free and 1 nut allergy.",
-        "request": "Book Anna Lind, 2 people, 19:30.",
-        "card": "Book table",
-        "detail": "Table 3 for 2, Fri 19:30, Anna Lind",
-        "approve": "Approve",
-        "decline": "Decline"
-      }
-    },
-    "more": {
-      "eyebrow": "Everything else",
-      "title": "Everything in Bibi",
-      "lead": "All of it is included, for every venue.",
-      "groups": {
-        "sales": {
-          "title": "Sales and booking",
-          "items": {
-            "packages": "Packages for the requests you get most",
-            "quotes": "Quotes accepted on a link, with reminders",
-            "holds": "Soft and hard holds with an expiry date",
-            "boards": "Pipeline boards of your own, shared with the team",
-            "tasks": "Tasks such as site visits, with the rooms held",
-            "inbox": "Booking mail straight into the inbox",
-            "versions": "Every version of an order, and a way back"
-          }
-        },
-        "money": {
-          "title": "Payments and invoicing",
-          "items": {
-            "accounting": "Fortnox or Spiris (Visma eEkonomi) raises and books every invoice",
-            "swish": "Swish and card through your own accounts",
-            "deposits": "Deposits as prepayment invoices",
-            "refunds": "Refunds, credit notes and cancelled payment links",
-            "transfers": "Bank transfers recorded by hand",
-            "reference": "Business or private, with the buyer's reference"
-          }
-        },
-        "day": {
-          "title": "The day and the rooms",
-          "items": {
-            "layouts": "Drawn room layouts with capacity and setup time",
-            "lists": "Your own lists, counted per visit",
-            "runSheets": "Versioned run sheets to the kitchen, printed or exported",
-            "comments": "Comments and mentions on orders and lines",
-            "follow": "Follow orders you are not working on",
-            "search": "Saved searches across orders and customers"
-          }
-        },
-        "restaurant": {
-          "title": "The restaurant",
-          "items": {
-            "page": "A booking page in your own logo and colours",
-            "manage": "Guests change or cancel from their email",
-            "phone": "Phone bookings and seating on arrival",
-            "walkIns": "Tables held back for walk-ins",
-            "noShows": "No-shows and late arrivals",
-            "needs": "Guests tell you what they need when they book"
-          }
-        },
-        "team": {
-          "title": "Your team and setup",
-          "items": {
-            "config": "Your own types, fields, statuses and words",
-            "roles": "Roles, with access fine-tuned per person",
-            "hours": "Working hours per person",
-            "api": "REST API, GraphQL and MCP for your own tools",
-            "languages": "Swedish and English"
-          }
+        "offer": {
+          "term": "Launch offer",
+          "value": "{firstYear} % off the first yearly invoice"
         }
       }
     }
   },
   "adminArea": {
     "overview": {
-      "description": "Everything your organization sets up in Bibi. Pick a page, or jump straight to a part of it."
+      "description": "Everything your organization sets up in Bibi, with shortcuts to each part."
     },
     "search": {
       "entries": {
@@ -851,7 +741,7 @@
   "helpHints": {
     "assistantApproval": {
       "title": "The assistant proposes, you decide",
-      "text": "Nothing changes until you approve. The proposal is only valid for a short time, and once it runs out you can ask the assistant to propose it again."
+      "text": "You approve every change. The proposal is only valid for a short time, and once it runs out you can ask the assistant to propose it again."
     },
     "dashboard": {
       "title": "How to read Workload",
@@ -942,7 +832,7 @@
       },
       "details": {
         "title": "Details and people",
-        "body": "The type, budget and your own fields, who is responsible and who follows the order. The customer has a tab of its own."
+        "body": "The type, budget and your own fields, who is responsible and who follows the order. The customer is on this tab too."
       },
       "money": {
         "title": "Quotes and payments",
@@ -994,7 +884,7 @@
     "item-type": {
       "sections": {
         "title": "What the sections do",
-        "body": "Each section you switch on adds a whole part to every item of this type: Pricing adds price and VAT, Availability makes the item bookable, Room layouts adds capacity per layout, Bundle lets it contain other items and Customisations adds option groups. You can add more later, but a section cannot be switched off while items have data in it."
+        "body": "Each section you switch on gives items of this type more fields, such as price, bookability or option groups. You can switch on more later, but a section cannot be switched off while items have data in it."
       }
     },
     "run-sheet-definition": {

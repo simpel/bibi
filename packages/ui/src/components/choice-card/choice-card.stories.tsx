@@ -13,8 +13,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: (args) => (
     <ChoiceCard {...args} className="w-64">
-      <span className="text-muted-foreground">Room · Coffee · Lunch</span>
-      <span className="text-success">✓ Available</span>
+      <span className="text-fg-muted">Room · Coffee · Lunch</span>
+      <span className="text-success-fg">✓ Available</span>
     </ChoiceCard>
   ),
 };

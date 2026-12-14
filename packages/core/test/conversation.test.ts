@@ -21,11 +21,11 @@ describe("conversation operations", () => {
     const renamed = unwrap({
       result: await execute({
         operation: renameConversation,
-        input: { id: created.id, title: "Quote Volvo" },
+        input: { id: created.id, title: "Quote Alder" },
         context,
       }),
     });
-    expect(renamed.title).toBe("Quote Volvo");
+    expect(renamed.title).toBe("Quote Alder");
     const list = unwrap({
       result: await execute({ operation: listConversations, input: {}, context }),
     });

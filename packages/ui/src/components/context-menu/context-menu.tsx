@@ -5,6 +5,8 @@ import { cn } from "../../lib/cn";
 import {
   MENU_CONTENT_CLASS,
   MENU_SEPARATOR_CLASS,
+  MENU_SUB_CONTENT_CLASS,
+  MENU_SUB_TRIGGER_CLASS,
   menuItemClass,
 } from "../dropdown-menu/menu-styles";
 
@@ -22,10 +24,7 @@ export function ContextMenuSubTrigger({
   return (
     <MenuPrimitive.SubTrigger
       data-slot="context-menu-sub-trigger"
-      className={cn(
-        "flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0",
-        className,
-      )}
+      className={cn(MENU_SUB_TRIGGER_CLASS, className)}
       {...props}
     >
       {children}
@@ -42,10 +41,7 @@ export function ContextMenuSubContent({
     <MenuPrimitive.Portal>
       <MenuPrimitive.SubContent
         data-slot="context-menu-sub-content"
-        className={cn(
-          "z-50 min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
-          className,
-        )}
+        className={cn(MENU_SUB_CONTENT_CLASS, className)}
         {...props}
       />
     </MenuPrimitive.Portal>

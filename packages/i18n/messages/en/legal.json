@@ -1,0 +1,76 @@
+{
+  "legal": {
+    "back": "Back to the start page",
+    "contactWithEmail": "Write to us at <mail>{email}</mail>.",
+    "contactWithoutEmail": "Contact us through support.",
+    "legalPage": {
+      "metaTitle": "Legal information",
+      "metaDescription": "How Bibi handles personal data, cookies and terms.",
+      "title": "Legal information",
+      "updated": "Last updated 30 November 2026",
+      "intro": "Bibi is a booking system for venues, and the venue is responsible for the data about its customers and guests.",
+      "sections": {
+        "data": {
+          "title": "What data we process",
+          "body": "The staff at your venues have accounts in Bibi. For them we process name, email address, role and sign-in events.\n\nThe venue adds its own customers, contacts and bookings. Guests' needs, such as diets or accessibility, are entered as counts against the venue's own lists and not as people. Whoever books a table gives the details the venue's booking page asks for."
+        },
+        "roles": {
+          "title": "Who is responsible for what",
+          "body": "The venue is the controller of the data about its customers, contacts and guests. Bibi processes it as a processor on the venue's behalf.\n\nFor staff accounts and for Bibi's own invoicing, Bibi is the controller."
+        },
+        "hosting": {
+          "title": "Hosting and subprocessors",
+          "linkLabel": "Hetzner's certifications",
+          "body": "Bibi runs on Hetzner Cloud in an EU region. Hetzner's data centres in Germany and Finland are certified to ISO/IEC 27001. A data processing agreement under Article 28 of the GDPR is in place with Hetzner, and the processing takes place within the EU and the EEA.\n\nEmail is sent through an external email service. Payments go through the venue's own accounts with payment providers and accounting systems."
+        },
+        "cookies": {
+          "title": "Cookies",
+          "body": "Cookies are used for signing in and for remembering your language and theme."
+        },
+        "rights": {
+          "title": "Your rights",
+          "body": "You can request access to, correction of or deletion of your data. If the data concerns a venue's customers or guests, you can turn to the venue, which is responsible for it.\n\nYou can also lodge a complaint with the Swedish Authority for Privacy Protection (IMY)."
+        },
+        "terms": {
+          "title": "Terms and data processing agreement",
+          "body": "The agreement is between Bibi and the venue. Price and trial period are on the start page. Contact us to get the terms of use and the data processing agreement."
+        },
+        "contact": {
+          "title": "Contact"
+        }
+      }
+    },
+    "accessibilityPage": {
+      "metaTitle": "Accessibility statement",
+      "metaDescription": "How accessible Bibi is and how to reach us with feedback.",
+      "title": "Accessibility statement",
+      "updated": "Last updated 30 November 2026",
+      "intro": "Bibi should work for everyone, with a keyboard, a screen reader and magnification.",
+      "sections": {
+        "scope": {
+          "title": "What this statement covers",
+          "body": "This statement covers Bibi's start page, help pages and the app that staff use. The guests' booking page and the payment page are included."
+        },
+        "standard": {
+          "title": "Requirements and standard",
+          "body": "The requirement follows the Swedish act (2023:254) on the accessibility of certain products and services and the standard EN 301 549, which corresponds to WCAG 2.1 level AA. We build towards WCAG 2.2 level AA."
+        },
+        "status": {
+          "title": "How far we have come",
+          "body": "An external audit has not been done yet. We test ourselves with a keyboard, a screen reader and automated tools, and fix what we find.\n\nKnown issues are listed here when we have them."
+        },
+        "feedback": {
+          "title": "Feedback and help",
+          "body": "If you find something hard to use, describe the page and what did not work. We reply and fix the problem."
+        },
+        "enforcement": {
+          "title": "If you are not satisfied with the reply",
+          "body": "You can report to the Swedish Post and Telecom Authority (PTS), which supervises the act."
+        },
+        "contact": {
+          "title": "Contact"
+        }
+      }
+    }
+  }
+}

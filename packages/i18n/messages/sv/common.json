@@ -29,6 +29,7 @@
       "selectAll": "Markera alla rader på sidan",
       "selectRow": "Markera raden",
       "selected": "{count} markerade",
+      "sortBy": "Sortera efter",
       "orderSaved": "Kolumnordningen sparades",
       "rowsPerPage": "Rader per sida",
       "pageOf": "Sida {page} av {pageCount}",
@@ -106,7 +107,7 @@
       "rename": "Byt namn på ”{name}”",
       "renameTitle": "Byt namn på vy",
       "delete": "Radera ”{name}”",
-      "deleteDescription": "Vyn ”{name}” raderas för dig. Inga bokningar eller andra uppgifter ändras.",
+      "deleteDescription": "Vyn ”{name}” raderas för dig.",
       "deleteConfirm": "Radera vy",
       "remove": "Ta bort ”{name}”",
       "removeDescription": "”{name}” tas bort från dina vyer. Återställ vyer tar tillbaka den.",
@@ -219,6 +220,7 @@
     "skills": "Färdigheter",
     "settings": "Inställningar",
     "openMenu": "Öppna meny",
+    "more": "Mer",
     "commandBar": "Sök eller fråga assistenten",
     "members": "Medlemmar",
     "payments": "Betalningar",
@@ -363,7 +365,7 @@
   },
   "createHub": {
     "title": "Skapa",
-    "description": "Allt du kan skapa. Välj något för att börja.",
+    "description": "Välj vad du vill skapa.",
     "groups": {
       "work": "Arbete",
       "catalog": "Katalog",
@@ -486,220 +488,108 @@
   },
   "site": {
     "brand": "Bibi",
-    "metaTitle": "Bibi – hela besöket, från guidad tur till middag",
-    "metaDescription": "Ett system för gruppbesök, möten, mat och dryck och restaurangens bord. Swish, kort eller faktura till er Fortnox eller Visma. {amount} i månaden exkl. moms, {trialDays} dagar gratis.",
+    "skipToContent": "Hoppa till innehållet",
+    "metaTitle": "Bibi – bokningssystem för konferens, mat och dryck",
+    "metaDescription": "Bokningar, betalningar, körscheman och bordsbokning för anläggningar utan hotellsystem. {amount} i månaden exkl. moms, {trialDays} dagar gratis.",
     "login": "Logga in",
     "signUp": "Testa gratis",
     "toApp": "Till appen",
     "footer": "© Bibi",
     "supportLink": "Support",
     "developersLink": "Utvecklare",
+    "accessibilityLink": "Tillgänglighetsredogörelse",
+    "legalLink": "Juridisk information",
+    "language": "Språk",
+    "theme": "Tema",
+    "languageSv": "Svenska",
+    "languageEn": "English",
+    "themeToLight": "Byt till ljust tema",
+    "themeToDark": "Byt till mörkt tema",
     "nav": {
       "label": "Avsnitt",
-      "visit": "Besök",
-      "restaurant": "Restaurang",
-      "assistant": "Assistent",
+      "menu": "Meny",
+      "orders": "Bokningar",
+      "runSheets": "Körscheman",
+      "tables": "Bord",
       "price": "Pris"
     },
     "hero": {
-      "eyebrow": "För besöksnäringen, från guidad tur till middag",
-      "heading": "Hela besöket. Ett system.",
-      "lead": "Turen, lunchen, mötesrummet och kvällens bord delar kalender och listor. Kunden betalar med Swish, kort eller faktura, och pengarna går till er Fortnox eller Visma.",
-      "seePrice": "Se priset",
-      "trialNote": "{trialDays} dagar gratis, sedan {amount} i månaden exkl. moms. Inget säljsamtal, ingen demo.",
-      "offer": "Lanseringserbjudande: {firstYear} % rabatt första året"
+      "heading": "Bokningssystem för konferens, mat och dryck på anläggningar utan hotellsystem",
+      "lead": "För upplevelsecenter, museer, konferensgårdar, herrgårdar och restauranger med sällskapsrum.",
+      "caption": "Pipelinen. Ni bestämmer själva vilka statusar som finns, och varje lokal är antingen preliminärt bokad till ett visst datum eller fast bokad.",
+      "alt": "Pipelinen i Bibi: bokningar i kolumner efter status, med kund, belopp och ansvarig på varje."
     },
-    "highlights": {
-      "overview": {
-        "title": "Allt som händer, i en vy",
-        "body": "Turer, luncher, mötesrum och bord i en kalender, med status och ansvarig för varje bokning."
+    "orders": {
+      "label": "Bokning och betalning",
+      "title": "Skapa bokningen och skicka en betallänk",
+      "body": "Välj lokal, lunch och aktivitet, så är bokningen klar. Mindre möten behöver ingen offert. Kunden betalar med Swish eller kort via en länk, eller mot faktura.",
+      "points": {
+        "accounting": "Fakturor och förskott skapas och bokförs i Fortnox eller Spiris (Visma eEkonomi).",
+        "accounts": "Kort- och Swishbetalningar går till era egna konton hos Stripe och Swish.",
+        "refunds": "Återbetalningar och kreditfakturor gör du direkt från bokningen."
       },
-      "finance": {
-        "title": "Från offert till betalt",
-        "body": "Skicka en offert eller en betallänk, ta betalt med Swish eller kort och fakturera via er Fortnox eller Visma. Även förskott, återbetalningar och kreditfakturor."
-      },
-      "assistant": {
-        "title": "Fråga assistenten",
-        "body": "Fråga vad som händer i morgon, boka ett besök eller flytta en lunch med vanliga ord. Inget sparas förrän ni har godkänt."
+      "alt": "En bokning i Bibi: ett styrelsemöte med lokal, projektor, förmiddagsfika och arbetslunch under en dag, med tider, antal och belopp."
+    },
+    "runSheets": {
+      "label": "Kök och möblering",
+      "title": "Räkna behoven och skicka körschemat",
+      "body": "Ni lägger upp egna listor, till exempel kost, tillgänglighet eller utrustning. På bokningen anger ni hur många av varje, aldrig vem.",
+      "alt": "Ett körschema för köket i Bibi: vad som ska levereras med tider och antal, behoven för hela bokningen och en stjärnmärkt ändring sedan förra versionen.",
+      "items": {
+        "matched": {
+          "term": "Matchas",
+          "text": "Antalen stäms av mot artiklarna på bokningen och samlas i körschemat."
+        },
+        "responsibility": {
+          "term": "Går till en ansvarsroll",
+          "text": "Varje körschema skickas till en ansvarsroll, till exempel köksansvarig."
+        },
+        "versions": {
+          "term": "Versioner",
+          "text": "Varje ändring publiceras som en ny version, så alla jobbar efter den senaste."
+        },
+        "export": {
+          "term": "Export",
+          "text": "Skriv ut eller exportera som PDF, CSV eller JSON."
+        }
       }
     },
-    "features": {
-      "visit": {
-        "eyebrow": "Gruppbesök och möten",
-        "title": "Hela besöket i en bokning",
-        "body": "Boka guidad tur, lunch och en lokal för gruppen i ett steg. Skicka en offert som kunden godkänner via en länk, eller en betallänk för Swish eller kort."
-      },
-      "day": {
-        "eyebrow": "Dagen",
-        "title": "Hela dagen på en sida",
-        "body": "Gruppens tur, lunchen och kvällens restaurang ligger sida vid sida, var och en med sin status, så att alla ser samma dag."
-      },
-      "restaurant": {
-        "eyebrow": "Restaurangen",
-        "title": "Kvällens bord, bokade på er egen sida",
-        "body": "Gästerna bokar på er egen sida och hamnar på planritningen bredvid dagens besök, och de ändrar eller avbokar själva via länken i mejlet."
-      },
-      "assistant": {
-        "eyebrow": "Assistenten",
-        "title": "Fråga hur dagen ser ut",
-        "body": "Assistenten svarar och föreslår bokningar med dina behörigheter, och ingenting ändras förrän du godkänner."
-      }
+    "tables": {
+      "label": "Restaurang",
+      "title": "Bordsbokning på er egen sida",
+      "body": "Gästerna bokar, ändrar och avbokar på en bokningssida med er logga och era färger. Personalen ser kvällen på planritningen, tar telefonbokningar och placerar drop-in-gäster.",
+      "alt": "Bordsbokningar för en dag: matsalens planritning med borden som är bokade 18:30 markerade, bredvid listan med bokningar, tid, namn, bord, behov och status.",
+      "phoneAlt": "Samma dag i mobilen: antal bokningar och kuvert, och bokningarna listade efter tid."
     },
     "price": {
-      "eyebrow": "Pris",
-      "title": "Ett pris, öppet för alla",
-      "lead": "Inget säljsamtal, ingen demo och ingen offert. Börja i dag och betala när ni vill fortsätta.",
+      "label": "Pris",
+      "title": "En plan med alla funktioner",
+      "lead": "Inget säljsamtal. Registrera er, testa i {trialDays} dagar och betala sedan per månad eller per år.",
       "amount": "{amount}",
       "unit": "i månaden, exkl. moms",
-      "facts": {
-        "trial": "{trialDays} dagar gratis",
-        "seats": "{seats} platser ingår",
-        "extraSeats": "Fler platser för {seatAmount} i månaden styck",
-        "yearly": "<b>{discount} %</b> rabatt vid årsbetalning"
-      },
-      "offer": {
-        "label": "Lanseringserbjudande",
-        "amount": "−{firstYear} %",
-        "text": "på hela första året när ni betalar årsvis"
-      }
-    },
-    "cta": {
-      "title": "Kör hela besöket i ett system",
-      "body": "Starta en provperiod på {trialDays} dagar och bjud in teamet."
-    },
-    "mockup": {
-      "day": {
-        "title": "Fredag 4 december",
-        "floor": "Kajen, middag 19:30",
-        "visit": {
-          "lane": "Besök",
-          "title": "Studiebesök, Northwind",
-          "meta": "Guidad tur 10:00 · Salongen till 16:00 · 24 gäster",
-          "status": "Bekräftad"
+      "rows": {
+        "seats": {
+          "term": "Platser som ingår",
+          "value": "{seats}"
         },
-        "food": {
-          "lane": "Mat och dryck",
-          "title": "Lunch, fisksoppa",
-          "meta": "12:00 · 24 portioner · 3 glutenfria",
-          "status": "Version 3"
+        "extraSeat": {
+          "term": "Extra plats",
+          "value": "{seatAmount} i månaden"
         },
-        "restaurant": {
-          "lane": "Restaurangen",
-          "title": "Middag på Kajen",
-          "meta": "17:00–22:00 · 38 gäster bokade",
-          "status": "Öppen"
-        }
-      },
-      "floor": {
-        "title": "Kajen, middag",
-        "table": "Bord {label}",
-        "legend": {
-          "booked": "Bokat",
-          "held": "Hålls för drop-in",
-          "free": "Ledigt"
-        }
-      },
-      "order": {
-        "title": "Studiebesök, Northwind",
-        "status": "Bekräftad",
-        "room": "Salongen, 09:00–16:00",
-        "lunch": "Lunch, fisksoppa",
-        "activity": "Guidad tur",
-        "guests": "24 gäster",
-        "total": "Totalt",
-        "amount": "31 200 kr",
-        "payment": "Betallänk, Swish eller kort",
-        "paid": "Betald"
-      },
-      "needs": {
-        "title": "Behov fredag",
-        "lists": {
-          "diet": "Lista: Kost",
-          "allergens": "Lista: Allergener"
+        "yearly": {
+          "term": "Årsbetalning",
+          "value": "{discount} % rabatt"
         },
-        "vegan": "Vegansk",
-        "vegetarian": "Vegetarisk",
-        "gluten": "Gluten",
-        "nuts": "Nötter",
-        "matched": "Matchat mot lunchen och middagens meny"
-      },
-      "assistant": {
-        "title": "Assistenten",
-        "question": "Hur många kuvert ikväll, och några allergier?",
-        "answer": "Middagen på Kajen har 38 gäster. Köket behöver veta om 3 glutenfria och 1 nötallergi.",
-        "request": "Boka Anna Lind, 2 personer, 19:30.",
-        "card": "Boka bord",
-        "detail": "Bord 3 för 2, fre 19:30, Anna Lind",
-        "approve": "Godkänn",
-        "decline": "Avslå"
-      }
-    },
-    "more": {
-      "eyebrow": "Allt annat",
-      "title": "Allt som finns i Bibi",
-      "lead": "Allt ingår, för alla.",
-      "groups": {
-        "sales": {
-          "title": "Bokning och försäljning",
-          "items": {
-            "packages": "Paket för de vanligaste förfrågningarna",
-            "quotes": "Offerter som godkänns via länk, med påminnelser",
-            "holds": "Preliminära och fasta bokningar med sista datum",
-            "boards": "Egna pipelinetavlor, delade med teamet",
-            "tasks": "Uppgifter som visningar, med lokalerna hållna",
-            "inbox": "Bokningsmejl direkt in i inkorgen",
-            "versions": "Varje version av en bokning, och vägen tillbaka"
-          }
-        },
-        "money": {
-          "title": "Betalning och fakturering",
-          "items": {
-            "accounting": "Fortnox eller Spiris (Visma eEkonomi) skapar och bokför varje faktura",
-            "swish": "Swish och kort via era egna konton",
-            "deposits": "Förskott som förskottsfakturor",
-            "refunds": "Återbetalningar, kreditfakturor och makulerade betallänkar",
-            "transfers": "Banköverföringar som registreras för hand",
-            "reference": "Företag eller privat, med köparens referens"
-          }
-        },
-        "day": {
-          "title": "Dagen och lokalerna",
-          "items": {
-            "layouts": "Ritade möbleringar med kapacitet och ställtid",
-            "lists": "Egna listor, räknade per besök",
-            "runSheets": "Versionerade körscheman till köket, utskrivna eller exporterade",
-            "comments": "Kommentarer och omnämnanden på bokningar och rader",
-            "follow": "Följ bokningar som du inte själv arbetar med",
-            "search": "Sparade sökningar bland bokningar och kunder"
-          }
-        },
-        "restaurant": {
-          "title": "Restaurangen",
-          "items": {
-            "page": "En bokningssida med er logga och era färger",
-            "manage": "Gästerna ändrar eller avbokar via mejlet",
-            "phone": "Telefonbokningar och placering vid ankomst",
-            "walkIns": "Bord som hålls för drop-in",
-            "noShows": "Uteblivna gäster och sena ankomster",
-            "needs": "Gästerna berättar vad de behöver när de bokar"
-          }
-        },
-        "team": {
-          "title": "Teamet och inställningarna",
-          "items": {
-            "config": "Egna typer, fält, statusar och begrepp",
-            "roles": "Roller, med behörighet finjusterad per person",
-            "hours": "Arbetstider per person",
-            "api": "REST-API, GraphQL och MCP för era egna verktyg",
-            "languages": "Svenska och engelska"
-          }
+        "offer": {
+          "term": "Lanseringserbjudande",
+          "value": "{firstYear} % rabatt på första årsfakturan"
         }
       }
     }
   },
   "adminArea": {
     "overview": {
-      "description": "Allt din organisation ställer in i Bibi. Välj en sida, eller gå direkt till en del av den."
+      "description": "Allt din organisation ställer in i Bibi, med genvägar till varje del."
     },
     "search": {
       "entries": {
@@ -851,7 +741,7 @@
   "helpHints": {
     "assistantApproval": {
       "title": "Assistenten föreslår, du bestämmer",
-      "text": "Ingenting ändras förrän du godkänner. Förslaget gäller bara en stund, och när tiden gått ut får du be assistenten att föreslå det igen."
+      "text": "Du godkänner varje ändring. Förslaget gäller bara en stund, och när tiden gått ut får du be assistenten att föreslå det igen."
     },
     "dashboard": {
       "title": "Så läser du Arbetsbelastning",
@@ -942,7 +832,7 @@
       },
       "details": {
         "title": "Detaljer och personer",
-        "body": "Typ, budget och dina egna fält, vem som är ansvarig och vem som följer beställningen. Kunden har en egen flik."
+        "body": "Typ, budget och dina egna fält, vem som är ansvarig och vem som följer beställningen. Kunden finns på samma flik."
       },
       "money": {
         "title": "Offerter och betalningar",
@@ -994,7 +884,7 @@
     "item-type": {
       "sections": {
         "title": "Vad avsnitten gör",
-        "body": "Varje avsnitt du slår på lägger till en hel del hos varje artikel av typen: Priser lägger till pris och moms, Tillgänglighet gör artikeln bokningsbar, Rumsuppställningar lägger till kapacitet per uppställning, Paket låter den innehålla andra artiklar och Tillval lägger till valgrupper. Du kan lägga till fler senare, men ett avsnitt kan inte stängas av medan artiklar har data i det."
+        "body": "Varje avsnitt du slår på ger artiklarna av typen fler fält, till exempel pris, bokningsbarhet eller valgrupper. Du kan slå på fler senare, men ett avsnitt kan inte stängas av medan artiklar har data i det."
       }
     },
     "run-sheet-definition": {

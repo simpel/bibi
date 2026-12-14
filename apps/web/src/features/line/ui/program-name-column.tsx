@@ -1,5 +1,5 @@
 import type { LineDto } from "@bibi/core";
-import { Badge, type ColumnDef } from "@bibi/ui";
+import { Badge, type ColumnDef, StatusBadge } from "@bibi/ui";
 import { CornerDownRightIcon, TriangleAlertIcon } from "lucide-react";
 import type { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -85,13 +85,15 @@ export function nameColumn({
         )}
         {original.role === "PART" ||
         (original.role === "OPTION" && original.priceEffect !== "INCLUDED") ? (
-          <Badge variant="outline">
-            {original.role === "OPTION" && original.priceEffect
-              ? effects(original.priceEffect)
-              : t("part")}
-          </Badge>
+          <StatusBadge
+            label={
+              original.role === "OPTION" && original.priceEffect
+                ? effects(original.priceEffect)
+                : t("part")
+            }
+          />
         ) : null}
-        {original.role === "ADD_ON" ? <Badge variant="outline">{t("addOn")}</Badge> : null}
+        {original.role === "ADD_ON" ? <StatusBadge label={t("addOn")} /> : null}
         {original.warnings.some(({ kind }) => kind === "UNCHOSEN_REQUIRED_GROUP") ? (
           <MissingCell
             label={pickLabel({ t, names: openGroupNames({ line: original, groupNames }) })}

@@ -1,0 +1,21 @@
+<!-- @dsCard group="Domain" height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { TASK_ICON, TASK_EDGE, taskTimeVariants, taskTitleVariants, cn } = window.Bibi;
+const col = (title, body, caption) => h("div", { className: "ds-col" }, h("span", { className: "t-label" }, title), body, caption ? h("span", { className: "t-caption" }, caption) : null);
+const row = (...c) => h("div", { className: "ds-row", style: { gap: "var(--space-4)" } }, ...c);
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "ds-col" },
+  h("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(170px,1fr))", gap: "var(--space-4)" } },
+    col("TASK_ICON", h("div", { className: "ds-row" }, h(TASK_ICON, { className: "size-4 text-fg-muted" }), h("span", { className: "t-caption" }, "ClipboardCheck"))),
+    col("TASK_EDGE", h("div", { className: cn(TASK_EDGE, "rounded-md p-3 text-fg-muted text-body-sm") }, "Solid hairline, no fill")),
+    col("taskTimeVariants", row(
+      h("span", { className: taskTimeVariants() }, "14:00"),
+      h("span", { className: taskTimeVariants({ overdue: true }) }, "Mon 09:00"),
+      h("span", { className: taskTimeVariants({ done: true }) }, "Fri 10:00")), "default, overdue, done"),
+    col("taskTitleVariants", row(
+      h("span", { className: taskTitleVariants() }, "Site visit"),
+      h("span", { className: taskTitleVariants({ done: true }) }, "Send menu")), "default, done")),
+  h("div", { className: "ds-note" }, "TaskLook has no component: these are constants and class variants imported by TaskRow, TaskChip, TaskCalendarMarker and the kanban task card.")));
+</script>

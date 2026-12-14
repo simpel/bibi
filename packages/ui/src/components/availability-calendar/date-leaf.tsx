@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 
 export const dateLeafVariants = cva(
-  "flex shrink-0 flex-col overflow-hidden rounded-lg border bg-card text-center shadow-xs",
+  "flex shrink-0 flex-col overflow-hidden rounded-lg border border-border bg-card text-center",
   {
     variants: {
       size: {
@@ -14,9 +14,9 @@ export const dateLeafVariants = cva(
   },
 );
 
-const BAND = { sm: "py-px text-[0.5625rem]", md: "py-0.5 text-[0.625rem]" } as const;
-const NUMBER = { sm: "text-xl leading-7", md: "text-3xl leading-10" } as const;
-const WEEKDAY = { sm: "pb-1 text-[0.5625rem]", md: "pb-1.5 text-[0.6875rem]" } as const;
+const BAND = { sm: "py-px", md: "py-0.5" } as const;
+const NUMBER = { sm: "text-xl leading-7", md: "text-figure" } as const;
+const WEEKDAY = { sm: "pb-1", md: "pb-1.5" } as const;
 
 export type DateLeafProps = VariantProps<typeof dateLeafVariants> & {
   /** Plain date key "YYYY-MM-DD". */
@@ -47,21 +47,14 @@ export function DateLeaf({ date, locale = "en-GB", size, withYear, className }: 
   const key = size ?? "sm";
   return (
     <time dateTime={date} title={p.full} className={cn(dateLeafVariants({ size }), className)}>
-      <span
-        className={cn(
-          "bg-foreground font-semibold tracking-wider text-background uppercase",
-          BAND[key],
-        )}
-      >
+      <span className={cn("bg-fg font-wide text-label text-background uppercase", BAND[key])}>
         {p.month}
         {withYear ? ` ${p.year}` : ""}
       </span>
-      <span
-        className={cn("font-serif font-light text-black tabular-nums dark:text-white", NUMBER[key])}
-      >
+      <span className={cn("font-wide font-semibold text-fg tabular-nums", NUMBER[key])}>
         {p.day}
       </span>
-      <span className={cn("text-muted-foreground", WEEKDAY[key])}>{p.weekday}</span>
+      <span className={cn("text-label text-fg-muted", WEEKDAY[key])}>{p.weekday}</span>
     </time>
   );
 }

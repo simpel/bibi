@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Command className="w-96 rounded-lg border shadow-md">
+    <Command className="w-96 rounded-xl border border-border shadow-popover">
       <CommandInput placeholder="Type a command or search..." />
       <CommandList>
         <CommandEmpty>No results.</CommandEmpty>

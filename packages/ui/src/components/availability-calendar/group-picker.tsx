@@ -100,7 +100,7 @@ function TriggerContent(props: GroupPickerProps) {
       <>
         <ListFilterIcon aria-hidden />
         {props.picked.length > 0 ? (
-          <span className="absolute -top-1.5 -right-1.5 grid size-4 place-items-center rounded-full bg-primary text-[0.625rem] text-primary-foreground tabular-nums">
+          <span className="absolute -top-1.5 -right-1.5 grid size-4 place-items-center rounded-full bg-fg text-label text-background tabular-nums">
             {props.picked.length}
           </span>
         ) : null}
@@ -111,7 +111,7 @@ function TriggerContent(props: GroupPickerProps) {
     <>
       <span className="truncate">{label.text}</span>
       <span className="ml-auto text-muted-foreground tabular-nums">{label.count}</span>
-      <ChevronDownIcon aria-hidden className="opacity-50" />
+      <ChevronDownIcon aria-hidden className="text-fg-muted" />
     </>
   );
 }

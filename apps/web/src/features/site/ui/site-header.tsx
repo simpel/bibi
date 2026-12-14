@@ -1,38 +1,50 @@
 import { PageContainer, Wordmark } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
 import { SiteActions } from "./site-actions";
+import { SiteMenu } from "./site-menu";
 
 export type SiteHeaderProps = { locale: string; appUrl: string };
 
-const LINKS = [
-  { id: "visit", label: "visit" },
-  { id: "restaurant", label: "restaurant" },
-  { id: "assistant", label: "assistant" },
-  { id: "price", label: "price" },
-] as const;
+const SECTIONS = ["orders", "runSheets", "tables", "price"] as const;
 
-/** Transparent top bar over the hero: wordmark, section links from `md`, and the session-aware buttons. */
+/** Top bar: wordmark, then the section links and buttons from `lg`, a menu button below it. */
 export async function SiteHeader({ locale, appUrl }: SiteHeaderProps) {
   const t = await getTranslations("site");
+  const links = SECTIONS.map((id) => ({ href: `#${id}`, label: t(`nav.${id}`) }));
   return (
-    <header className="absolute inset-x-0 top-0 z-30">
-      <PageContainer className="flex items-center justify-between gap-6 py-4">
+    <header className="border-b">
+      <PageContainer className="flex items-center justify-between gap-6 py-3">
         <Wordmark size="md" aria-label={t("brand")} />
         <nav
           aria-label={t("nav.label")}
-          className="hidden items-center gap-6 text-sm text-muted-foreground lg:flex"
+          className="hidden items-center gap-6 text-body-sm text-fg-muted lg:flex"
         >
-          {LINKS.map(({ id, label }) => (
+          {links.map(({ href, label }) => (
             <a
-              key={id}
-              href={`#${id}`}
-              className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              key={href}
+              href={href}
+              className="rounded-sm hover:text-fg focus-visible:outline-2 focus-visible:outline-focus"
             >
-              {t(`nav.${label}`)}
+              {label}
             </a>
           ))}
         </nav>
-        <SiteActions locale={locale} appUrl={appUrl} login />
+        <SiteActions
+          locale={locale}
+          appUrl={appUrl}
+          emphasis="quiet"
+          login
+          className="hidden lg:flex"
+        />
+        <div className="lg:hidden">
+          <SiteMenu
+            labels={{ menu: t("nav.menu"), sections: t("nav.label") }}
+            links={links}
+            actions={
+              <SiteActions locale={locale} appUrl={appUrl} login className="mt-auto [&>*]:flex-1" />
+            }
+          />
+        </div>
       </PageContainer>
     </header>
   );

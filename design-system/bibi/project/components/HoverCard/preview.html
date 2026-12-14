@@ -1,0 +1,17 @@
+<!-- @dsCard group="Overlays" height=270 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root" style="min-height:220px;padding-top:12px"></div></div>
+<script>
+const h = React.createElement;
+const { HoverCard, HoverCardTrigger, HoverCardContent, Separator } = window.Bibi;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(HoverCard, { defaultOpen: true },
+    h(HoverCardTrigger, { asChild: true }, h("a", { href: "#", className: "text-accent-fg underline underline-offset-4" }, "Lindqvist & Co")),
+    h(HoverCardContent, { side: "bottom", align: "start", className: "grid gap-2" },
+      h("strong", null, "Lindqvist & Co"),
+      h("div", { className: "text-caption text-fg-muted" }, "Anna Lindqvist · anna@lindqvist.example"),
+      h(Separator),
+      h("div", null, "2 open orders · last visit 12 Feb"),
+      h("a", { href: "#", className: "text-accent-fg underline underline-offset-4" }, "Open customer"))),
+);
+</script>

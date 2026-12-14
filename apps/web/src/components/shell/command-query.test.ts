@@ -18,15 +18,15 @@ describe("parseCommandQuery", () => {
       scope: "customer",
       text: "acme",
     });
-    expect(parseCommandQuery({ query: "client:Volvo Cars" })).toEqual({
+    expect(parseCommandQuery({ query: "client:Alder Motors" })).toEqual({
       kind: "scope",
       scope: "customer",
-      text: "Volvo Cars",
+      text: "Alder Motors",
     });
-    expect(parseCommandQuery({ query: 'kund:"Volvo Cars"' })).toEqual({
+    expect(parseCommandQuery({ query: 'kund:"Alder Motors"' })).toEqual({
       kind: "scope",
       scope: "customer",
-      text: "Volvo Cars",
+      text: "Alder Motors",
     });
     expect(parseCommandQuery({ query: "venue:hall" })).toEqual({
       kind: "scope",
@@ -38,10 +38,10 @@ describe("parseCommandQuery", () => {
       scope: "item",
       text: "lunch",
     });
-    expect(parseCommandQuery({ query: "order:volvo" })).toEqual({
+    expect(parseCommandQuery({ query: "order:alder" })).toEqual({
       kind: "scope",
       scope: "order",
-      text: "volvo",
+      text: "alder",
     });
   });
 
@@ -54,9 +54,9 @@ describe("parseCommandQuery", () => {
       kind: "orders",
       q: "assignee:me is:open",
     });
-    expect(parseCommandQuery({ query: "customer:volvo status:Lead" })).toEqual({
+    expect(parseCommandQuery({ query: "customer:alder status:Lead" })).toEqual({
       kind: "orders",
-      q: "customer:volvo status:Lead",
+      q: "customer:alder status:Lead",
     });
   });
 
@@ -71,7 +71,9 @@ describe("parseCommandQuery", () => {
 
 describe("commandListHref", () => {
   it("searches the list page for the text", () => {
-    expect(commandListHref({ scope: "customer", q: "Volvo Cars" })).toBe("/customers?q=Volvo+Cars");
+    expect(commandListHref({ scope: "customer", q: "Alder Motors" })).toBe(
+      "/customers?q=Alder+Motors",
+    );
     expect(commandListHref({ scope: "order", q: "#34" })).toBe("/orders?q=%2334");
   });
 });

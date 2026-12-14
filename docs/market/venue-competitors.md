@@ -1,6 +1,6 @@
 # Competitors – conference + food & beverage (Oct 2026)
 
-Segment: venues that sell conferences with coffee breaks, food and rooms (e.g. World of Volvo).
+Segment: venues that sell conferences with coffee breaks, food and rooms (e.g. a large experience centre).
 
 ## Coverage matrix
 
@@ -52,11 +52,6 @@ Segment: venues that sell conferences with coffee breaks, food and rooms (e.g. W
 
 **Others to know about:** Bookvisit (Göteborg, hotel booking engine), Venuu (marketplace SE/FI/DK, possible lead channel), Timetomeet (Göteborg, marketplace + booking engine), Event Logic (DK), Anolla, Boka.se.
 
-## World of Volvo
-- System not publicly known (contact form, Teamtailor for recruitment, Tickster for orders).
-- The food is supplied by Götaplatsgruppen (Ceno), which "cooks all the food" for the conferences.
-- Packages SEK 590–1,016 per person. Up to ≈1,100 people, 7 conference rooms.
-
 ## Gaps
 1. No Swedish SaaS connects inquiry → quote → setup → menu with allergies per participant → kitchen order → prepayment/invoice with Swish + Fortnox/Visma.
 2. Hotels are well served; venues without a hotel have Lega or generic tools.
@@ -81,4 +76,3 @@ Segment: venues that sell conferences with coffee breaks, food and rooms (e.g. W
 - Perfect Venue: https://www.perfectvenue.com/pricing
 - Agendo: https://www.fortnox.se/integrationer/integration/alf-software-ab/agendo-bokningssystem
 - BokaMera: https://www.spiris.se/bokamera
-- World of Volvo: https://www.worldofvolvo.com/sv/moten/erbjudanden/ · https://kongres-magazine.eu/2023/05/world-of-volvo-opens-for-meeting-and-event-booking-from-spring-2024/

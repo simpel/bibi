@@ -1,5 +1,5 @@
 import type { ContactDto } from "@bibi/core";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@bibi/ui";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import type { TypedFormData } from "@/components/typed-fields/typed-form-data";
 import { ContactForm } from "./contact-form";
@@ -17,12 +17,9 @@ export function ContactDialog({ open, onOpenChange, contact, ...rest }: ContactD
   const t = useTranslations("contact");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto">
+      <DialogContent aria-describedby={undefined} className="max-h-[90vh] max-w-xl overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{contact ? t("edit") : t("create")}</DialogTitle>
-          <DialogDescription>
-            {contact ? t("editDescription") : t("createDescription")}
-          </DialogDescription>
         </DialogHeader>
         <ContactForm contact={contact} onDone={() => onOpenChange(false)} {...rest} />
       </DialogContent>

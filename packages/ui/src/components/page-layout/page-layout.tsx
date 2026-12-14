@@ -11,10 +11,10 @@ export const pageContainerVariants = cva("mx-auto w-full", {
     width: {
       narrow: "max-w-2xl",
       default: "max-w-5xl",
-      wide: "max-w-7xl",
+      wide: "max-w-content",
     },
     gutter: {
-      true: "px-4 py-4 sm:px-6 sm:py-6",
+      true: "px-4 py-6 sm:px-6 sm:py-8",
       false: "",
     },
   },
@@ -44,10 +44,10 @@ export const pageSectionVariants = cva("w-full", {
     tone: {
       default: "",
       card: "bg-card",
-      muted: "bg-muted",
+      muted: "bg-subtle",
     },
     divided: {
-      true: "border-t",
+      true: "border-t border-border-subtle",
       false: "",
     },
   },
@@ -78,7 +78,7 @@ export function PageBands({ className, ...props }: PageBandsProps) {
     <div
       data-slot="page-bands"
       className={cn(
-        "[&>section:nth-of-type(even)]:bg-muted/50 [&>section+section]:border-t",
+        "[&>section:nth-of-type(even)]:bg-subtle [&>section+section]:border-t [&>section+section]:border-border-subtle",
         "[&>section:has(>[data-slot=page-container]:empty)]:hidden",
         className,
       )}

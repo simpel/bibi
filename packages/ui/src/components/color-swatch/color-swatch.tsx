@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 
 export const colorSwatchVariants = cva(
-  "inline-block shrink-0 rounded-full border border-border align-middle",
+  "inline-block shrink-0 rounded-full border border-border-subtle align-middle",
   {
     variants: {
       size: { sm: "size-2.5", md: "size-4" },

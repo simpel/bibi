@@ -31,11 +31,7 @@ export function FloorOpening({
   selected,
   emergencyExit = false,
 }: FloorOpeningProps) {
-  const stroke = selected
-    ? "stroke-primary"
-    : emergencyExit
-      ? "stroke-success"
-      : "stroke-foreground";
+  const stroke = selected ? "stroke-primary" : emergencyExit ? "stroke-success-fg" : "stroke-fg";
   const end = leafEnd({ widthCm: w, swingDeg });
   const arc =
     swingDeg > 0 ? `M ${w / 2} 0 A ${w} ${w} 0 0 1 ${end.x.toFixed(1)} ${end.y.toFixed(1)}` : null;
@@ -61,7 +57,7 @@ export function FloorOpening({
       <rect className="fill-card" x={-w / 2} y={-GAP / 2} width={w} height={GAP} />
       {arc ? (
         <>
-          <path className={cn("fill-warning/10 stroke-none")} d={`${arc} L ${-w / 2} 0 Z`} />
+          <path className={"fill-attention-subtle stroke-none"} d={`${arc} L ${-w / 2} 0 Z`} />
           <path className={cn("fill-none stroke-2 [stroke-dasharray:8_6]", stroke)} d={arc} />
           <line
             className={cn("stroke-[5] [stroke-linecap:round]", stroke)}

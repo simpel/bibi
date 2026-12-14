@@ -10,15 +10,13 @@ import {
   useState,
 } from "react";
 import { cn } from "../../lib/cn";
+import { inputGroupField, inputGroupFrame } from "../input/input";
 import { parseTimeText, stepTime } from "./time-text";
 
-export const timeInputVariants = cva(
-  "flex h-9 items-center gap-2 rounded-md border border-input bg-background px-3 shadow-xs transition-colors focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 has-[input[aria-invalid=true]]:border-destructive",
-  {
-    variants: { width: { auto: "w-28", full: "w-full" } },
-    defaultVariants: { width: "auto" },
-  },
-);
+export const timeInputVariants = cva(inputGroupFrame, {
+  variants: { width: { auto: "w-28", full: "w-full" } },
+  defaultVariants: { width: "auto" },
+});
 
 export type TimeInputProps = Omit<ComponentProps<"input">, "value" | "onChange" | "type"> &
   VariantProps<typeof timeInputVariants> & {
@@ -83,14 +81,14 @@ export function TimeInput({
   const handlers = useTimeText({ value, onValueChange, onBlur, onKeyDown, step: stepMinutes });
   return (
     <div data-slot="time-input" className={cn(timeInputVariants({ width }), className)}>
-      <ClockIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <ClockIcon className="size-4 shrink-0 text-fg-muted" aria-hidden="true" />
       <input
         type="text"
         inputMode="numeric"
         autoComplete="off"
         placeholder="hh:mm"
         maxLength={5}
-        className="w-full min-w-0 bg-transparent text-sm tabular-nums outline-none placeholder:text-muted-foreground"
+        className={cn(inputGroupField, "tabular-nums")}
         {...props}
         {...handlers}
       />

@@ -29,7 +29,7 @@ export function AdminMenu({ roomItemId }: AdminMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" className="size-12 shrink-0" aria-label={t("label")}>
+        <Button variant="outline" className="size-10 shrink-0 md:size-12" aria-label={t("label")}>
           <MoreHorizontalIcon className="size-5" />
         </Button>
       </DropdownMenuTrigger>

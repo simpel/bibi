@@ -1,0 +1,17 @@
+<!-- @dsCard group="Inputs" height=360 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" style="max-width:420px"><div id="root" class="ds-col" style="gap:var(--space-4)"></div></div>
+<script>
+const h = React.createElement;
+const { Input } = window.Bibi;
+const field = (label, input, help, error) => h("div", { className: "field" }, h("label", { className: "field-label", htmlFor: input.props.id }, label), input, help ? h("span", { className: "field-help" }, help) : null, error ? h("span", { className: "field-error" }, error) : null);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(React.Fragment, null,
+    field("Name", h(Input, { id: "i1", defaultValue: "Lindqvist & Co" })),
+    field("Reference", h(Input, { id: "i2", placeholder: "e.g. PO 4471" }), "Shown on the invoice."),
+    field("Guests", h(Input, { id: "i3", defaultValue: "14", inputMode: "numeric", className: "tabular-nums" })),
+    field("Order name", h(Input, { id: "i4", "aria-invalid": true }), null, "Enter a name for the order."),
+    field("Venue", h(Input, { id: "i5", defaultValue: "Ekeby Manor", disabled: true })),
+  ),
+);
+</script>

@@ -34,16 +34,18 @@ export function PageHeader({
         {leading ? <div className="col-span-2 @2xl/header:col-span-1">{leading}</div> : null}
         <div className={cn("grid min-w-0 gap-1", leading ? null : "@2xl/header:col-span-2")}>
           {heading ?? (
-            <h1 className="text-3xl">
+            <h1 className="text-title">
               {title}
               {suffix ? (
-                <span className="ml-3 font-sans text-xl font-normal text-muted-foreground tabular-nums">
+                <span className="ml-3 font-sans text-heading font-normal text-fg-muted tabular-nums">
                   {suffix}
                 </span>
               ) : null}
             </h1>
           )}
-          {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
+          {description ? (
+            <p className="max-w-measure text-body text-fg-muted">{description}</p>
+          ) : null}
         </div>
         {actions ? (
           <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 self-start">

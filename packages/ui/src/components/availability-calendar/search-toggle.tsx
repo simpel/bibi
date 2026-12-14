@@ -23,7 +23,7 @@ export function SearchToggle({ query, onQuery }: SearchFieldProps) {
         >
           <SearchIcon aria-hidden />
           {query !== "" ? (
-            <span className="absolute -top-1 -right-1 size-2.5 rounded-full bg-primary" />
+            <span className="absolute -top-1 -right-1 size-2.5 rounded-full bg-fg" />
           ) : null}
         </Button>
       </PopoverTrigger>

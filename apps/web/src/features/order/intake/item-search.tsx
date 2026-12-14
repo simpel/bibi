@@ -1,4 +1,4 @@
-import { Badge, Button, Input, VisualTile } from "@bibi/ui";
+import { Button, Input, StatusBadge, VisualTile } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { useNumberFormat } from "@/lib/number/use-number-format";
@@ -47,7 +47,9 @@ function ItemRow({ item, hue, tone, onItem }: ItemRowProps) {
         <span className="flex min-w-0 items-center gap-2">
           <VisualTile size="xs" icon={item.icon} src={item.imageUrl} />
           <span className="truncate">{item.name}</span>
-          {item.typeName ? <Badge hue={hue ?? 1}>{item.typeName}</Badge> : null}
+          {item.typeName ? (
+            <StatusBadge label={item.typeName} color={`var(--chart-${hue ?? 1})`} />
+          ) : null}
         </span>
         <span className="flex shrink-0 items-center gap-3">
           {price ? <span className="text-muted-foreground tabular-nums">{price}</span> : null}

@@ -16,7 +16,7 @@ export function HistoryView() {
   return (
     <section className="grid gap-4" data-slot="assistant-history">
       <div className="flex items-center justify-between gap-2">
-        <h1 className="font-serif text-2xl">{t("title")}</h1>
+        <h1 className="font-serif text-title">{t("title")}</h1>
         <Button variant="outline" size="sm" onClick={startNew}>
           <PlusIcon />
           {t("new")}

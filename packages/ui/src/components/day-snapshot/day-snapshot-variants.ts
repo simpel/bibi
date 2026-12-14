@@ -5,19 +5,19 @@ export const daySnapshotBlockVariants = cva(
   {
     variants: {
       tone: {
-        /** Another booking's hard hold: subtle gray, so this booking's lines stand out. */
-        hard: "bg-muted-foreground/20 text-muted-foreground",
-        /** Another booking's soft hold: lighter still, with a dashed edge. */
-        soft: "border border-dashed border-muted-foreground/40 bg-muted/60 text-muted-foreground",
-        /** This booking's draft line. */
-        draft: "border border-dashed border-primary bg-primary/10 text-foreground",
+        /** Another booking's hard hold: a quiet grey fill, so this booking's lines stand out. */
+        hard: "bg-emphasis text-fg-muted",
+        /** Another booking's soft hold: the one place a dashed edge stays (attention edge). */
+        soft: "border border-dashed border-attention-edge bg-attention-subtle text-attention-fg",
+        /** This booking's draft line: the current selection. */
+        draft: "border border-primary bg-accent-subtle text-fg",
         /** This booking's draft line where it clashes. */
-        clash: "border border-dashed border-destructive bg-destructive/10 text-destructive",
-        /** This order's saved line (the order page): solid, so the day's others stay dimmed. */
-        own: "border border-primary bg-primary/15 text-foreground",
-        /** A line that should have a time and has none: striped at 45° across the whole row. */
+        clash: "border border-danger bg-danger-subtle text-danger-fg",
+        /** This order's saved line (the order page): the current selection. */
+        own: "border border-primary bg-accent-subtle text-fg",
+        /** A line that should have a time and has none: an alert icon and words, never stripes. */
         missing:
-          "border border-warning bg-warning/10 text-warning-foreground bg-[repeating-linear-gradient(45deg,transparent_0_6px,var(--warning)_6px_12px)]",
+          "inline-flex items-center justify-center gap-1 border border-attention-edge bg-attention-subtle text-attention-fg [&>svg]:size-3 [&>svg]:shrink-0",
       },
     },
     defaultVariants: { tone: "draft" },

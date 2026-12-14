@@ -1,14 +1,12 @@
 import type { Locale } from "@bibi/i18n";
 import { PageBands, PageContainer, PageSection } from "@bibi/ui";
-import { getTranslations } from "next-intl/server";
 import { CrumbName } from "@/components/shell/crumb-name";
 import { ErrorState } from "@/components/states/error-state";
 import { PageHeader } from "@/components/states/page-header";
-import { Link } from "@/lib/navigation";
-import { itemRoute, ROUTES } from "@/lib/routes";
+import { itemRoute } from "@/lib/routes";
 import { can, getCallerAbilities } from "@/server/caller-abilities";
 import { handleLoadError } from "@/server/load-error";
-import { availableItemTabs, hoursKind, pickItemTab } from "../item-tabs";
+import { availableItemTabs, pickItemTab } from "../item-tabs";
 import { loadItem } from "../load-item";
 import { loadItemFormData } from "../load-item-form-data";
 import { BundleOwner } from "./bundle-owner";
@@ -32,11 +30,7 @@ export type ItemDetailProps = {
  * edited in place.
  */
 export async function ItemDetail({ locale, id, tab: tabParam }: ItemDetailProps) {
-  const [common, abilities, item] = await Promise.all([
-    getTranslations("common"),
-    getCallerAbilities(),
-    loadItem({ id }),
-  ]);
+  const [abilities, item] = await Promise.all([getCallerAbilities(), loadItem({ id })]);
   if (!item.ok) return <ErrorState errorKey={handleLoadError({ error: item.error, locale })} />;
   const data = await loadItemFormData({ customerId: item.value.customerId });
   if (!data.ok) return <ErrorState errorKey={handleLoadError({ error: data.error, locale })} />;
@@ -59,13 +53,13 @@ export async function ItemDetail({ locale, id, tab: tabParam }: ItemDetailProps)
           {item.value.customerId ? <BundleOwner customerId={item.value.customerId} /> : null}
           <ItemKeyFacts {...shared} />
           <div className="mt-2">
-            <ItemTabNav itemId={id} tabs={tabs} current={tab} hoursKind={hoursKind({ type })} />
+            <ItemTabNav itemId={id} tabs={tabs} current={tab} />
           </div>
         </PageContainer>
       </PageSection>
       <PageSection divided>
         <PageContainer width="wide" className="grid grid-cols-1 gap-12 py-6 sm:py-8">
-          <ItemTabContent locale={locale} {...shared} tab={tab} />
+          <ItemTabContent locale={locale} {...shared} tab={tab} abilities={abilities} />
         </PageContainer>
       </PageSection>
     </PageBands>

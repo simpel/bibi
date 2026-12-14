@@ -14,7 +14,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="relative h-9 max-w-xl rounded-md bg-muted font-sans">
+      <div className="relative h-9 max-w-xl rounded-md bg-subtle font-sans">
         <Story />
       </div>
     ),
@@ -35,7 +35,7 @@ export const BareOverBooking: Story = {
   args: { bare: true },
   render: (args) => (
     <>
-      <span className="absolute inset-y-1 left-[30%] w-[40%] rounded-md bg-primary" />
+      <span className="absolute inset-y-1 left-[30%] w-[40%] rounded-md border border-border bg-emphasis" />
       <TaskCalendarMarker {...args} className="absolute inset-y-0.5 z-10" />
     </>
   ),

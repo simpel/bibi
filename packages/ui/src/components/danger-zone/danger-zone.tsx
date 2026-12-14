@@ -8,13 +8,13 @@ export type DangerZoneProps = ComponentProps<"section"> & {
 
 /**
  * The one place a record is archived or deleted: last on its page (or its last tab), always
- * looking the same. A red hairline box of `DangerZoneRow`s, one per action.
+ * looking the same. A danger hairline card of `DangerZoneRow`s, one per action.
  */
 export function DangerZone({ title, className, children, ...props }: DangerZoneProps) {
   return (
     <section data-slot="danger-zone" className={cn("grid gap-3", className)} {...props}>
-      <h2 className="text-xl text-destructive">{title}</h2>
-      <div className="divide-y divide-destructive/20 rounded-lg border border-destructive/40">
+      <h2 className="font-sans text-heading text-danger-fg">{title}</h2>
+      <div className="divide-y divide-border-subtle rounded-xl border border-danger">
         {children}
       </div>
     </section>
@@ -44,8 +44,8 @@ export function DangerZoneRow({
       {...props}
     >
       <div className="grid min-w-0 flex-1 basis-64 gap-1">
-        <p className="text-sm font-medium">{title}</p>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <p className="text-body-sm font-medium">{title}</p>
+        <p className="text-body-sm text-fg-muted">{description}</p>
       </div>
       <div className="shrink-0">{action}</div>
     </div>

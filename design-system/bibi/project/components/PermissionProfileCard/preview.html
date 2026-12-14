@@ -1,0 +1,25 @@
+<!-- @dsCard group="Domain" height=720 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { PermissionProfileCard } = window.Bibi;
+const base = {
+  presetTitle: "Preset", preset: "Manager",
+  allowedTitle: "Allowed in addition", allowed: ["Items: Edit", "Reports: View"],
+  deniedTitle: "Denied", denied: ["Invoices: Edit"],
+  noOverrides: "No changes from the preset.",
+  effectiveTitle: "Can see",
+  features: [{ label: "Orders", actions: "View, Edit" }, { label: "Customers", actions: "View" }, { label: "Run sheets", actions: "View" }],
+  hiddenTitle: "Cannot see", hidden: ["Admin", "Billing"],
+  footer: h("a", { href: "#", className: "text-body-sm underline" }, "See all permissions"),
+};
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h(PermissionProfileCard, { ...base, className: "max-w-lg" }),
+    h("div", { className: "t-label" }, "Preset only (no overrides)"),
+    h(PermissionProfileCard, { ...base, allowed: [], denied: [], className: "max-w-lg" }),
+    h("div", { className: "ds-note" }, "Overrides carry their meaning in words, not only in colour. At 375px the card is full width and chips wrap.")
+  )
+);
+</script>

@@ -4,7 +4,7 @@ import { call, newOrgId } from "./helpers";
 describe("venue + item CRUD over HTTP", () => {
   it("creates, reads, updates, lists and archives venue and items", async () => {
     const org = newOrgId();
-    const created = await call({ method: "POST", path: "/venues", org, body: { name: "Volvo" } });
+    const created = await call({ method: "POST", path: "/venues", org, body: { name: "Alder" } });
     expect(created.status).toBe(201);
     const venueId = created.json.id as string;
     expect(created.json.organizationId).toBe(org);
@@ -26,7 +26,7 @@ describe("venue + item CRUD over HTTP", () => {
     expect(room.json.venueId).toBe(venueId);
 
     const fetched = await call({ path: `/venues/${venueId}`, org });
-    expect(fetched.json.name).toBe("Volvo");
+    expect(fetched.json.name).toBe("Alder");
     const patched = await call({
       method: "PATCH",
       path: `/venues/${venueId}`,
@@ -34,7 +34,7 @@ describe("venue + item CRUD over HTTP", () => {
       body: { city: "Göteborg" },
     });
     expect(patched.status).toBe(200);
-    expect(patched.json).toMatchObject({ name: "Volvo", city: "Göteborg" });
+    expect(patched.json).toMatchObject({ name: "Alder", city: "Göteborg" });
 
     const nested = await call({ path: `/venues/${venueId}/items`, org });
     expect(nested.json.items).toHaveLength(1);

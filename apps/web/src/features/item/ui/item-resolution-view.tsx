@@ -1,5 +1,5 @@
 import type { ItemResolution, ResolvedItemNode, ResolvedTag } from "@bibi/core/schemas";
-import { Badge } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 
 export type ItemResolutionViewProps = { resolution: ItemResolution };
@@ -19,14 +19,17 @@ function TagList({ title, tags, names }: TagListProps) {
       {tags.length === 0 ? <p className="text-sm text-muted-foreground">{t("none")}</p> : null}
       <div className="flex flex-wrap gap-1">
         {tags.map((tag) => (
-          <Badge key={tag.valueId} variant={names ? "outline" : "secondary"}>
-            {names
-              ? t("via", {
-                  name: tag.name,
-                  items: tag.itemIds.map((id) => names.get(id) ?? "–").join(", "),
-                })
-              : tag.name}
-          </Badge>
+          <StatusBadge
+            key={tag.valueId}
+            label={
+              names
+                ? t("via", {
+                    name: tag.name,
+                    items: tag.itemIds.map((id) => names.get(id) ?? "–").join(", "),
+                  })
+                : tag.name
+            }
+          />
         ))}
       </div>
     </div>

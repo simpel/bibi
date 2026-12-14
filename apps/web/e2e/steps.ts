@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test";
 import { TOURS } from "../src/components/tour/tour-defs";
 import { gotoApp } from "./goto-app";
 import { openMagicLink } from "./mailbox";
-import { completeProfile, nameOrganization } from "./welcome-steps";
+import { completeProfile, fillAboutStep, nameOrganization } from "./welcome-steps";
 
 export type Credentials = { name: string; email: string };
 
@@ -48,11 +48,13 @@ export async function createOrganization({ page, name }: PageInput & { name: str
   const slug = await nameOrganization({ page, name });
   await completeProfile({ page, slug });
   await expect(page).toHaveURL(new RegExp(`/sv/${slug}/welcome/setup/organization$`));
+  await fillAboutStep({ page });
   await page.getByLabel("Den här adressen är också vår första anläggning").uncheck();
   await page.getByRole("button", { name: "Fortsätt" }).click();
   await expect(page).toHaveURL(new RegExp(`/sv/${slug}/welcome/setup/kind$`));
   await page.getByRole("button", { name: "Hoppa över just nu" }).click();
   await expect(page).toHaveURL(new RegExp(`/sv/${slug}/pipeline$`));
+  await hideSetupChecklist({ page });
   await gotoApp({ page, path: "/venues" });
   await expect(page.getByText("Inga anläggningar ännu.")).toBeVisible();
 }
@@ -142,6 +144,17 @@ export async function dismissTours({ page }: PageInput) {
     });
     expect(response.ok(), `dismiss ${hint}: ${response.status()}`).toBe(true);
   }
+}
+
+/**
+ * The setup checklist floats over the bottom right of every app page and covers the buttons
+ * there (wizard footers, approval cards); hiding it is per member, so the tests hide it up front.
+ */
+export async function hideSetupChecklist({ page }: PageInput) {
+  const response = await page.request.post("/api/v1/setup-checklist/hidden", {
+    data: { hidden: true },
+  });
+  expect(response.ok(), `hide setup checklist: ${response.status()}`).toBe(true);
 }
 
 /** Opens the assistant on `/assistant` (ADR 0110). */

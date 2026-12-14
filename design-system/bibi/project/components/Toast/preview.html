@@ -1,0 +1,24 @@
+<!-- @dsCard group="Feedback" height=330 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds">
+ <div class="ds-col" style="max-width:420px"><div class="t-label">Live: Toaster mounted, buttons fire toast()</div>
+  <div class="ds-row" id="root"></div></div>
+ <div class="ds-col"><div class="t-label">Static imitation of the open state at 375px, above the tab bar</div>
+ <div class="ds-phone" style="height:200px;position:relative"><div class="toast" style="position:absolute;left:16px;right:16px;bottom:72px;min-height:44px"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span style="flex:1">Link copied</span></div><div class="tabbar" style="position:absolute;left:0;right:0;bottom:0"><div class="is-active"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Today</span></div><div><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Tasks</span></div><div><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Customers</span></div><div><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></div><div><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></div></div></div>
+ </div>
+</div>
+<script>
+const h = React.createElement;
+const { Toaster, toast, Button } = window.Bibi;
+function Demo() {
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => { setMounted(true); }, []);
+  React.useEffect(() => { toast.success("Offer sent to Lindqvist & Co"); }, []);
+  return h(React.Fragment, null,
+    h(Button, { variant: "secondary", onClick: () => toast.success("Offer sent to Lindqvist & Co") }, "Success"),
+    h(Button, { variant: "secondary", onClick: () => toast.error("Could not save the order. Try again.") }, "Error"),
+    h(Button, { variant: "secondary", onClick: () => toast.loading("Creating invoice\u2026") }, "Loading"),
+    mounted ? h(Toaster, null) : null);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>

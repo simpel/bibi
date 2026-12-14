@@ -2,7 +2,8 @@ import { getEnv } from "@bibi/config";
 import { resolveLocale } from "@bibi/i18n";
 import { routing } from "@bibi/i18n/routing";
 import type { Metadata } from "next";
-import { Cherry_Bomb_One, Fraunces, Inter } from "next/font/google";
+import { Archivo, Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -15,25 +16,35 @@ import { loadDisplayFormats } from "@/server/display-formats";
 import webPackage from "../../../package.json";
 import "../globals.css";
 
-const sans = Inter({
+// Typefaces from the design system; tokens.css reads these variables.
+const sans = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-schibsted-grotesk",
   display: "swap",
 });
 
-const serif = Fraunces({
+const serif = Source_Serif_4({
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-source-serif",
   display: "swap",
   axes: ["opsz"],
-  style: ["normal", "italic"],
 });
 
-const cherryBombOne = Cherry_Bomb_One({
-  weight: "400",
+const wide = Archivo({
   subsets: ["latin"],
-  variable: "--font-cherry-bomb",
+  variable: "--font-archivo",
   display: "swap",
+  axes: ["wdth"],
+});
+
+// Schibsted Grotesk's tabular digits as plain digits, for `tabular-nums` (see base.css in @bibi/ui).
+const tabular = localFont({
+  src: "../../../../../packages/ui/src/fonts/schibsted-tabular.woff2",
+  variable: "--font-schibsted-tabular",
+  weight: "400 900",
+  display: "swap",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0030-0039, U+2212" }],
 });
 
 type LocaleLayoutProps = { children: ReactNode; params: Promise<{ locale: string }> };
@@ -71,7 +82,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   return (
     <html
       lang={locale}
-      className={`${sans.variable} ${serif.variable} ${cherryBombOne.variable} motion-safe:scroll-smooth`}
+      className={`${sans.variable} ${serif.variable} ${wide.variable} ${tabular.variable} motion-safe:scroll-smooth`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

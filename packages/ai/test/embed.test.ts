@@ -40,8 +40,8 @@ describe("createEmbed", () => {
     const warn = vi.fn();
     const embed = createEmbed({ apiKey: null, nodeEnv: "development", warn });
     createEmbed({ apiKey: null, nodeEnv: "development", warn });
-    const first = await embed({ texts: ["Volvo hall"] });
-    const second = await embed({ texts: ["Volvo hall"] });
+    const first = await embed({ texts: ["Alder hall"] });
+    const second = await embed({ texts: ["Alder hall"] });
     expect(first.model).toBe(PLACEHOLDER_EMBEDDING_MODEL);
     expect(first.embeddings[0]).toEqual(second.embeddings[0]);
     expect(first.embeddings[0]).toHaveLength(EMBEDDING_DIMENSIONS);

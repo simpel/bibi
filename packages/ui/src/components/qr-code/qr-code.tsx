@@ -28,7 +28,10 @@ export function QrCode({ modules, label, className, ...props }: QrCodeProps) {
       role="img"
       aria-label={label}
       shapeRendering="crispEdges"
-      className={cn("size-48 rounded-md bg-white text-black", className)}
+      className={cn(
+        "size-48 rounded-md border border-border bg-ink-on-dark text-ink-on-light",
+        className,
+      )}
       {...props}
     >
       <path d={path} fill="currentColor" />

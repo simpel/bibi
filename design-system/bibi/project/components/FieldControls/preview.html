@@ -1,0 +1,24 @@
+<!-- @dsCard group="Forms" height=520 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" style="max-width:420px"><div id="root" class="ds-col" style="gap:var(--space-4)"></div></div>
+<script>
+const h = React.createElement;
+const { TextControl, NumberControl, BooleanControl, ChoiceControl, MultiChoiceControl, LinkControl, TooltipProvider } = window.Bibi;
+function State({ initial, render }) {
+  const [value, setValue] = React.useState(initial);
+  return render(value, setValue);
+}
+const field = (label, child) => h("div", { className: "field" }, h("label", { className: "field-label" }, label), child);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h(React.Fragment, null,
+    field("Dress code (text)", h(State, { initial: "Smart casual", render: (v, set) => h(TextControl, { value: v, onChange: set }) })),
+    field("Table height (number)", h(State, { initial: "74.5", render: (v, set) => h(NumberControl, { value: v, onChange: set }) })),
+    h("div", { className: "ds-row", style: { justifyContent: "space-between", minHeight: 44 } },
+      h("span", { className: "field-label" }, "Needs stage"),
+      h(State, { initial: true, render: (v, set) => h(BooleanControl, { value: v, onChange: set, "aria-label": "Needs stage" }) })),
+    field("Layout (choice)", h(State, { initial: "boardroom", render: (v, set) => h(ChoiceControl, { value: v, onChange: set, choices: [{ value: "boardroom", label: "Boardroom" }, { value: "theatre", label: "Theatre" }, { value: "u", label: "U-shape" }], placeholder: "Pick a layout" }) })),
+    field("Diets (multi choice)", h(State, { initial: ["veg", "gf"], render: (v, set) => h(MultiChoiceControl, { id: "diets", value: v, onChange: set, choices: [{ value: "veg", label: "Vegetarian" }, { value: "vegan", label: "Vegan" }, { value: "gf", label: "Gluten-free" }, { value: "lf", label: "Lactose-free" }] }) })),
+    field("Contact (link)", h(State, { initial: "", render: (v, set) => h(LinkControl, { value: v, onChange: set, choices: [{ value: "a", label: "Anna Lindqvist" }, { value: "s", label: "Sara Nilsson" }], placeholder: "Pick a contact", searchPlaceholder: "Search contacts", emptyText: "No contact found" }) })),
+  )),
+);
+</script>

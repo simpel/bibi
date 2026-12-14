@@ -1,31 +1,34 @@
+import { CircleDashedIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
-/** The program's mark for something still to fill in: amber stripes at 45°, as on the day view. */
-export const MISSING_STRIPES =
-  "border border-warning bg-warning/10 bg-[repeating-linear-gradient(45deg,transparent_0_3px,var(--warning)_3px_6px)]";
+/**
+ * @deprecated The stripe pattern is gone: the mark is a dashed-circle icon. Kept as a flat
+ * attention fill so existing imports keep compiling.
+ */
+export const MISSING_STRIPES = "bg-attention-subtle text-attention-fg";
 
-/** A small striped swatch that says "this is still missing", beside a label. */
+/** The program's mark for something still to fill in: a dashed circle in the attention colour. */
 export function MissingMark({ className }: { className?: string }) {
   return (
-    <span
+    <CircleDashedIcon
       aria-hidden
       data-slot="missing-mark"
-      className={cn("inline-block size-3 shrink-0 rounded-[3px]", MISSING_STRIPES, className)}
+      className={cn("size-3 shrink-0", className)}
     />
   );
 }
 
 export type MissingButtonProps = ComponentProps<"button"> & { children: ReactNode };
 
-/** What is missing, in words, as an amber chip that opens the place to fill it in. */
+/** What is missing, in words, as an attention pill that opens the place to fill it in. */
 export function MissingButton({ className, children, ...props }: MissingButtonProps) {
   return (
     <button
       type="button"
       data-slot="missing-button"
       className={cn(
-        "inline-flex w-fit shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border border-warning/60 bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning-foreground outline-none transition-colors hover:bg-warning/20 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "inline-flex h-6 w-fit shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-attention-subtle px-2.5 text-caption font-medium text-attention-fg outline-none transition-colors hover:bg-attention-edge/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,
       )}
       {...props}
@@ -37,22 +40,22 @@ export function MissingButton({ className, children, ...props }: MissingButtonPr
 }
 
 export type MissingFieldProps = {
-  /** Set: the fields are framed in amber with this hint above them; unset: drawn as they are. */
+  /** Set: the fields sit in an attention callout with this hint above them; unset: drawn as they are. */
   hint?: string | undefined;
   children: ReactNode;
   className?: string;
 };
 
-/** Frames form fields that still need a value, in the program's colour for "missing". */
+/** Groups form fields that still need a value, under an attention hint. */
 export function MissingField({ hint, children, className }: MissingFieldProps) {
   if (!hint) return <div className={cn("grid gap-4", className)}>{children}</div>;
   return (
     <div
       data-slot="missing-field"
-      className={cn("grid gap-3 rounded-lg border border-warning/60 bg-warning/5 p-3", className)}
+      className={cn("grid gap-3 rounded-xl bg-attention-subtle p-4", className)}
     >
-      <p className="flex items-center gap-2 text-sm font-medium text-warning-foreground">
-        <MissingMark />
+      <p className="flex items-center gap-2 text-body-sm font-medium text-attention-fg">
+        <MissingMark className="size-4" />
         {hint}
       </p>
       {children}

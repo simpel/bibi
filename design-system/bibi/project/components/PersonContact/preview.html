@@ -1,0 +1,26 @@
+<!-- @dsCard group="Domain" height=520 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { PersonContact, ContactLabelsProvider } = window.Bibi;
+const labels = { phone: "Phone", email: "Email", copy: ({ label }) => "Copy " + label.toLowerCase(), copied: ({ label }) => label + " copied", copyFailed: "Could not copy" };
+const sec = (label, node) => h("div", { className: "ds-col" }, h("div", { className: "t-label" }, label), node);
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(ContactLabelsProvider, { labels },
+    h("div", { className: "ds-col" },
+      sec("Default: who to reach and how", h(PersonContact, { name: "Anna Berg", description: "Order assignee", phone: "070-123 45 67", email: "anna.berg@example.com" })),
+      h("div", { className: "ds-row", style: { gap: 32, alignItems: "flex-start" } },
+        sec("Compact", h(PersonContact, { size: "compact", name: "Johan Ek", description: "Head of kitchen", phone: "070-765 43 21" })),
+        sec("Mini", h(PersonContact, { size: "mini", name: "Maja Nilsson", description: "Host" })),
+        sec("Without avatar", h(PersonContact, { avatar: false, name: "Erik Lund", description: "Customer contact, Northwind Events", phone: "070-555 01 12" })),
+        sec("Name only", h(PersonContact, { name: "Erik Lund" }))),
+      sec("Contact card (hover or tap on a name): static imitation of the card",
+        h("div", { className: "popover", style: { width: 288, padding: 16, display: "grid", gap: 12, justifyItems: "center", textAlign: "center" } },
+          h("span", { className: "avatar", style: { width: 48, height: 48, fontSize: 15 } }, "AB"),
+          h("div", null, h("div", { className: "t-subheading" }, "Anna Berg"), h("div", { className: "t-caption" }, "Customer contact, Northwind Events")),
+          h("div", { style: { width: "100%", textAlign: "left", borderRadius: 8, background: "var(--bg-subtle)", padding: "6px 12px" } },
+            h("div", { className: "t-caption" }, "Phone"), h("div", { className: "num" }, "070-123 45 67")))))
+  )
+);
+</script>

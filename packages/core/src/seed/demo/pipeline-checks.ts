@@ -1,5 +1,5 @@
 import type { ExecuteContext } from "../../operations/context";
-import { ITEM_STATE_TEMPLATES } from "../../templates/item-states/item-state-templates";
+import { demoStates } from "./seed-item-states";
 import type { DemoOrg } from "./types";
 
 export type CheckDemoPipelineInput = { context: ExecuteContext; org: DemoOrg };
@@ -9,11 +9,14 @@ type CountInput = { slug: string; what: string; found: number; expected: number 
 const countFailure = ({ slug, what, found, expected }: CountInput) =>
   found === expected ? [] : [`${slug}: ${found} ${what}, expected ${expected}`];
 
-/** States the data files give the item types: a template's states, else the one "Active". */
+/** States the data files give the item types: a template's or their own, else the one "Active". */
 function expectedStates({ org }: { org: DemoOrg }): number {
   return org.config.types
     .filter((type) => type.base === "ITEM")
-    .reduce((sum, type) => sum + (type.states ? ITEM_STATE_TEMPLATES[type.states].length : 1), 0);
+    .reduce(
+      (sum, type) => sum + (type.states ? demoStates({ template: type.states }).length : 1),
+      0,
+    );
 }
 
 /** Counts and the minimum configuration of the statuses and the grid. */

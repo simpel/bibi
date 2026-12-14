@@ -23,7 +23,7 @@ export function RunSheetTitle({ definitionId, name, canEdit }: RunSheetTitleProp
       editLabel={t("editName")}
       successMessage={t("nameUpdated")}
       canEdit={canEdit}
-      className="font-serif text-3xl"
+      className="font-serif text-title"
       save={({ value }) =>
         updateRunSheetDefinitionAction({ input: { id: definitionId, name: value } })
       }

@@ -48,7 +48,7 @@ This document defines the visual conventions, design tokens, and interface princ
 
 ## 1. Overview & Atmosphere
 
-Bibi is a booking and operations system for venues that sell conferences with food and beverage: experience centers (e.g. World of Volvo), museums, conference estates, and manor houses (*herrgårdar*).
+Bibi is a booking and operations system for venues that sell conferences with food and beverage: experience centers (e.g. a large experience centre), museums, conference estates, and manor houses (*herrgårdar*).
 
 - **Visual Tone**: Dignified, calm, crafted, and tactfully high-end. It balances the quiet luxury of Scandinavian hospitality with the unrelenting operational clarity needed for complex runsheets, quotes, and kitchen orders.
 - **Atmosphere**: Luminous alabaster and clean chalk daylight surfaces, deep Nordic Spruce primary accents, aged brass warmth, and rich espresso slate typography.

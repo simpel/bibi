@@ -69,7 +69,7 @@
       "config": {
         "title": "Stripe-inställningar",
         "configured": "Klart: organisationer betalar efter provperioden.",
-        "notConfigured": "Klistra in Bibis hemliga Stripe-nyckel och spara. Tills dess behöver ingen organisation betala.",
+        "notConfigured": "Klistra in Bibis hemliga Stripe-nyckel och spara, så betalar organisationerna efter provperioden.",
         "live": "Live-läge",
         "test": "Testläge (sandlåda)",
         "secretKey": "Hemlig nyckel",
@@ -272,8 +272,8 @@
           "description": "Språkmodellen som läser en förfrågan till ett bokningsutkast med citat och gissningar."
         },
         "orderTitle": {
-          "name": "Bokningenitel",
-          "description": "Den lilla språkmodellen som ger ett ny bokning en titel med några ord."
+          "name": "Bokningstitel",
+          "description": "Den lilla språkmodellen som ger en ny bokning en titel med några ord."
         }
       },
       "notInCatalog": "Den valda modellen är inte längre möjlig för funktionen. Välj en ny.",

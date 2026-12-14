@@ -13,7 +13,7 @@ export function ChartTooltipBody({ active, payload, label, series }: ChartToolti
   return (
     <div
       data-slot="chart-tooltip"
-      className="grid gap-1 rounded-md border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-md"
+      className="grid gap-1 rounded-md border bg-popover px-3 py-2 text-caption text-popover-foreground shadow-popover"
     >
       <span className="font-medium">{label ?? datum.label}</span>
       {series.map(({ label: name }, index) => (
@@ -23,7 +23,7 @@ export function ChartTooltipBody({ active, payload, label, series }: ChartToolti
             className="size-2 rounded-full"
             style={{ backgroundColor: chartSeriesColor({ index }) }}
           />
-          <span className="text-muted-foreground">{name}</span>
+          <span className="text-fg-muted">{name}</span>
           <span className="ml-auto font-medium">{datum[`t${index}`]}</span>
         </span>
       ))}

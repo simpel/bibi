@@ -72,7 +72,7 @@ export const BOOKINGS: readonly AssetBooking[] = withClients({
       state: STATES.booked,
       assetId: "branno",
       order: "Order 21",
-      customer: "Volvo Cars",
+      customer: "Alder Motors",
       contact: erik,
       headcount: 18,
     },

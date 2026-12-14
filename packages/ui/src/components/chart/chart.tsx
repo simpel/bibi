@@ -27,10 +27,10 @@ export function ChartContainer({ label, className, children, ...props }: ChartCo
       role="img"
       aria-label={label}
       className={cn(
-        "h-64 w-full text-xs",
+        "h-64 w-full text-caption",
         "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground",
-        "[&_.recharts-cartesian-grid_line]:stroke-border",
-        "[&_.recharts-tooltip-cursor]:fill-muted/50",
+        "[&_.recharts-cartesian-grid_line]:stroke-border-subtle",
+        "[&_.recharts-tooltip-cursor]:fill-muted",
         className,
       )}
       {...props}

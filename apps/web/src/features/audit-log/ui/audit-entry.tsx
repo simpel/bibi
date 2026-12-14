@@ -1,6 +1,5 @@
 import type { AuditLogDto, DateTimeFormat } from "@bibi/core/schemas";
-import { Badge } from "@bibi/ui";
-import { SparklesIcon } from "lucide-react";
+import { StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { RelativeTime } from "@/components/relative-time";
 import { auditDiff } from "../audit-diff";
@@ -36,12 +35,7 @@ export function AuditEntry({ entry }: AuditEntryProps) {
         <span>
           <span className="font-medium">{who}</span> {t("did", { verb })}
         </span>
-        {entry.actorType === "AI" ? (
-          <Badge variant="secondary" className="gap-1">
-            <SparklesIcon className="size-3" aria-hidden />
-            {t("aiProposed")}
-          </Badge>
-        ) : null}
+        {entry.actorType === "AI" ? <StatusBadge label={t("aiProposed")} /> : null}
         <span className="ml-auto text-xs text-muted-foreground">
           <RelativeTime instant={entry.createdAt} />
         </span>

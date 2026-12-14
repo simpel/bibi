@@ -1,0 +1,11 @@
+<!-- @dsCard group="Inputs" height=200 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds" style="max-width:420px"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { WebsiteInput, FormField } = window.Bibi;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+  h(FormField, { id: "w1", label: "Website" }, h(WebsiteInput, { id: "w1", value: "https://venue.example", onValueChange: () => {} })),
+  h(FormField, { id: "w2", label: "Website", description: "https:// is added when you leave the field." }, h(WebsiteInput, { id: "w2", value: "", onValueChange: () => {} })),
+  h(FormField, { id: "w3", label: "Website" }, h(WebsiteInput, { id: "w3", value: "https://venue.example", onValueChange: () => {}, disabled: true }))));
+</script>

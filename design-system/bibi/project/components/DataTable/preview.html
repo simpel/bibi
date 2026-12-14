@@ -1,0 +1,57 @@
+<!-- @dsCard group="Data" height=700 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds">
+<div id="root"></div>
+ <div class="ds-col"><div class="t-label">375px: the same DataTable stacks its rows (layout="rows" here; responsive below 768px): title, status, date and number, relations muted, actions in ⋯</div>
+ <div class="ds-phone"><div style="padding:var(--space-3) var(--space-4)"><div class="input-group"><span class="input-addon"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input class="input" placeholder="Search orders"></div></div>
+ <div id="phone-root"></div>
+ <div class="bottom-bar"><button class="btn btn-primary btn-touch btn-block"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create order</button></div></div></div>
+</div>
+<script>
+const h = React.createElement;
+const { DataTable, StatusBadge, statusColumn, dateColumn, numberColumn, createTableColumns, TooltipProvider } = window.Bibi;
+const rows = [
+  { id: "2041", customer: "Lindqvist & Co", date: "12 Mar", guests: 14, total: 4060, status: { label: "Confirmed", color: "var(--chart-1)" } },
+  { id: "2040", customer: "Nordkvist Bygg", date: "11 Mar", guests: 32, total: 11520, status: { label: "Quote sent", color: "var(--chart-2)" } },
+  { id: "2038", customer: "Ekeby Manor Events", date: "9 Mar", guests: 60, total: 24800, status: { label: "Soft hold", color: "var(--chart-3)" } },
+  { id: "2036", customer: "Sjoberg Revision", date: "8 Mar", guests: 8, total: 2240, status: { label: "Paid", color: "var(--chart-4)" } },
+];
+const money = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, " ") + " kr";
+const columns = [
+  { accessorKey: "id", header: "Order" },
+  { accessorKey: "customer", header: "Customer" },
+  dateColumn({ id: "date", header: "Date", cell: (r) => r.date }),
+  numberColumn({ id: "guests", header: "Guests", getValue: (r) => r.guests, align: "right" }),
+  numberColumn({ id: "total", header: "Total", getValue: (r) => r.total, cell: (r) => money(r.total), align: "right" }),
+  statusColumn({ header: "Status", getStatus: (r) => r.status }),
+];
+const zoned = createTableColumns({
+  primary: [{ accessorKey: "customer", header: "Customer" }],
+  relations: [{ accessorKey: "id", header: "Order" }],
+  status: [statusColumn({ header: "Status", getStatus: (r) => r.status })],
+  dates: [dateColumn({ id: "date", header: "Date", cell: (r) => r.date })],
+  numbers: [numberColumn({ id: "guests", header: "Guests", getValue: (r) => r.guests, align: "right" })],
+});
+const textLabels = {
+  sortAscending: "Sort ascending", sortDescending: "Sort descending", clearSort: "Clear sorting",
+  columnHelp: (c) => "About " + c, dragColumn: (c) => "Move column " + c,
+  dragInstructions: "Press space to pick up the column, arrow keys to move it, space to drop.",
+  columnPickedUp: (c) => "Picked up column " + c,
+  columnMoved: (c, p, t) => "Column " + c + " is at " + p + " of " + t,
+  columnDropped: (c, p, t) => "Dropped column " + c + " at " + p + " of " + t,
+  selectAll: "Select all rows on the page", selectRow: "Select row", selected: (n) => n + " selected", sortBy: "Sort by",
+};
+const pagination = {
+  pageIndex: 0, pageSize: 25, pageCount: 2, totalCount: 38, onPaginationChange() {}, pageSizeOptions: [25, 50, 100],
+  labels: { rowsPerPage: "Rows per page", pageOf: (p, c) => "Page " + p + " of " + c, first: "First page", previous: "Previous page", next: "Next page", last: "Last page", total: (n) => n + " rows" },
+};
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h("div", { className: "ds-col" },
+    h("div", { className: "t-label" }, "768 and up: table with sortable, draggable columns, selection and pagination"),
+    h(DataTable, { columns, data: rows, getRowId: (r) => r.id, selectable: true, pagination, textLabels, emptyText: "No orders yet", bulkActions: (sel) => null }))),
+);
+ReactDOM.createRoot(document.getElementById("phone-root")).render(
+  h(TooltipProvider, null,
+    h(DataTable, { layout: "rows", columns: zoned, data: rows, getRowId: (r) => r.id, onRowClick() {}, textLabels, emptyText: "No orders yet", flush: true })),
+);
+</script>

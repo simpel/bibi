@@ -53,7 +53,7 @@ export function FullscreenButton() {
   return (
     <Button
       variant="outline"
-      className="size-12 shrink-0"
+      className="size-12 shrink-0 max-md:hidden"
       aria-label={on ? t("exitFullscreen") : t("enterFullscreen")}
       aria-pressed={on}
       onClick={toggle}

@@ -1,7 +1,9 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import { MapIcon } from "lucide-react";
 import { DropdownMenuItem } from "../dropdown-menu/dropdown-menu";
-import { actionsColumn, DataTableRowActions } from "./data-table-actions";
+import { actionsColumn } from "./data-table-actions";
+import { createTableColumns, numberColumn, statusColumn } from "./data-table-column-helpers";
+import { DataTableRowActions } from "./data-table-row-actions";
 import type { DataTableLabels, DataTableTextLabels } from "./data-table-types";
 
 export type Room = { id: string; name: string; floor: string; status: string; seats: number };
@@ -39,6 +41,7 @@ export const textLabels: DataTableTextLabels = {
   selectAll: "Select all rows on the page",
   selectRow: "Select row",
   selected: (count) => `${count} selected`,
+  sortBy: "Sort by",
 };
 
 export const baseColumns: ColumnDef<Room>[] = [
@@ -69,3 +72,30 @@ export const columnsWithActions: ColumnDef<Room>[] = [
     ),
   }),
 ];
+
+const STATUS_COLORS: Record<string, string> = {
+  Available: "var(--chart-1)",
+  Booked: "var(--chart-2)",
+  Maintenance: "var(--chart-3)",
+};
+
+/** Rooms by zone (`createTableColumns`), as the app builds its lists: drives the phone rows. */
+export const zonedColumns: ColumnDef<Room>[] = createTableColumns<Room>({
+  primary: [{ accessorKey: "name", header: "Name" }],
+  relations: [{ accessorKey: "floor", header: "Floor" }],
+  status: [
+    statusColumn<Room>({
+      header: "Status",
+      getStatus: (room) => ({ label: room.status, color: STATUS_COLORS[room.status] }),
+    }),
+  ],
+  numbers: [
+    numberColumn<Room>({
+      id: "seats",
+      header: "Seats",
+      getValue: (room) => room.seats,
+      align: "right",
+    }),
+  ],
+  actions: columnsWithActions.slice(-1),
+});

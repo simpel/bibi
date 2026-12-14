@@ -3,6 +3,7 @@
 import { CalendarHoverDetails } from "../cursor-hover/cursor-hover-details";
 import { AddSlot } from "./add-slot";
 import { useCalendarLabels } from "./calendar-labels";
+import { dotStyle } from "./calendar-marks";
 import { CalendarSpan } from "./calendar-span";
 import { percentIn, toMinutes } from "./calendar-time";
 import type { AssetBooking, CalendarAsset, CalendarWindow } from "./calendar-types";
@@ -27,14 +28,22 @@ export type DayTrackProps = {
   onOpen?: (booking: AssetBooking) => void;
 };
 
-/** Who it is for, then the time once the block is wide enough (measured, not guessed). */
+/**
+ * The state's dot (the organization's colour), who it is for, then the time once the block is
+ * wide enough (measured, not guessed).
+ */
 function BlockLabel({ booking }: { booking: AssetBooking }) {
   const { clock } = useCalendarLabels();
   return (
     <span className="@container block size-full">
       <span className="flex h-full items-center gap-1.5 px-2 whitespace-nowrap @max-[4rem]:px-1 @max-[2.5rem]:invisible">
+        <span
+          aria-hidden
+          className="size-2 shrink-0 rounded-full @max-[3rem]:hidden"
+          style={dotStyle({ state: booking.state, audience: "internal" })}
+        />
         <span className="truncate font-medium">{booking.customer ?? booking.name}</span>
-        <span className="hidden tabular-nums opacity-80 @min-[11rem]:inline">
+        <span className="hidden tabular-nums @min-[11rem]:inline">
           {clock({ minutes: toMinutes({ time: booking.start }) })}–
           {clock({ minutes: toMinutes({ time: booking.end }) })}
         </span>
@@ -44,7 +53,7 @@ function BlockLabel({ booking }: { booking: AssetBooking }) {
 }
 
 /**
- * The stretch two lines on this asset share: a red ground behind the bookings, notched on top.
+ * The stretch two lines on this asset share: a pale red ground behind the bookings.
  * It lets the pointer through. Red means clash and only that.
  */
 function Clashes({ bookings, window }: Pick<DayTrackProps, "bookings" | "window">) {
@@ -61,11 +70,9 @@ function Clashes({ bookings, window }: Pick<DayTrackProps, "bookings" | "window"
         role="img"
         aria-label={label}
         title={label}
-        className="pointer-events-none absolute inset-y-0 z-[5] overflow-hidden rounded-md bg-destructive/20"
+        className="pointer-events-none absolute inset-y-0 z-[5] overflow-hidden rounded-md bg-danger-subtle"
         style={{ left: `${offset}%`, width: `${size}%` }}
-      >
-        <span className="absolute inset-x-0 top-0 h-1 bg-destructive" />
-      </span>
+      />
     );
   });
 }

@@ -27,7 +27,7 @@ Which accounting systems Bibi's target venues run, and whether the two ledger ad
 ## Open questions (ask in the first sales calls)
 1. Which accounting system does the venue run, and who owns it (the venue, a parent group, a municipality)?
 2. Does the venue raise its own invoices, or does a parent or an accounting firm do it?
-3. World of Volvo: Volvo group ERP or its own system?
+3. A large experience centre: a parent group's ERP or its own system?
 4. Would a venue on an unsupported system accept a CSV/SIE handover instead (Bibi dropped the SIE export in ADR 0106)?
 
 ## Done after this note

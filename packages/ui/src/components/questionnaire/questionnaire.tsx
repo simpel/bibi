@@ -26,7 +26,7 @@ export function QuestionnaireProgress({
     <QuestionnairePrimitive.Progress
       data-slot="questionnaire-progress"
       className={cn(
-        "min-h-[1lh] w-fit min-w-[14ch] text-xs font-medium text-muted-foreground tabular-nums",
+        "min-h-[1lh] w-fit min-w-[14ch] font-wide text-label text-fg-muted uppercase tabular-nums",
         className,
       )}
       {...props}
@@ -55,7 +55,7 @@ export function QuestionnaireTitle({
     <QuestionnairePrimitive.Title
       data-slot="questionnaire-title"
       className={cn(
-        "text-base leading-snug font-medium text-pretty [&:not(:has(~[data-slot=questionnaire-description]))]:mb-4",
+        "text-subheading text-pretty [&:not(:has(~[data-slot=questionnaire-description]))]:mb-4",
         className,
       )}
       {...props}
@@ -70,7 +70,7 @@ export function QuestionnaireDescription({
   return (
     <QuestionnairePrimitive.Description
       data-slot="questionnaire-description"
-      className={cn("text-sm text-pretty text-muted-foreground", className)}
+      className={cn("text-body-sm text-pretty text-fg-muted", className)}
       {...props}
     />
   );
@@ -83,7 +83,7 @@ export function QuestionnaireError({
   return (
     <QuestionnairePrimitive.Error
       data-slot="questionnaire-error"
-      className={cn("mt-2 text-sm text-destructive", className)}
+      className={cn("mt-2 text-body-sm text-danger-fg", className)}
       {...props}
     />
   );

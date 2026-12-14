@@ -94,7 +94,7 @@ export function SwishLogo({ className, ...props }: ProviderLogoProps) {
       stroke="currentColor"
       strokeWidth={3}
       strokeLinecap="round"
-      className={cn("size-5 shrink-0 text-foreground", className)}
+      className={cn("size-5 shrink-0 text-fg", className)}
       {...props}
     >
       <path d="M5.5 15.5A7 7 0 0 1 15 5.2" />
@@ -110,8 +110,8 @@ export function VismaLogo({ className, ...props }: ProviderLogoProps) {
       data-slot="visma-logo"
       viewBox="0 0 24 24"
       role="img"
-      aria-label="Visma"
-      className={cn("size-5 shrink-0 fill-current text-foreground", className)}
+      aria-label="Spiris"
+      className={cn("size-5 shrink-0 fill-current text-fg", className)}
       {...props}
     >
       <path d="M2 4h4.6L12 15.2 17.4 4H22l-8 16h-4z" />

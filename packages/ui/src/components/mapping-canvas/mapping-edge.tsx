@@ -9,27 +9,31 @@ export function MappingEdgeView(props: EdgeProps<MappingEdge>) {
   const { id, data, selected } = props;
   const { labels, disabled, onDisconnect } = useMappingContext();
   const [path, labelX, labelY] = getBezierPath(props);
-  const stroke = data?.state === "attention" ? "var(--warning)" : "var(--success)";
+  // Selection is primary, attention the amber text colour; a normal line is a neutral hairline.
+  const stroke = selected
+    ? "var(--primary)"
+    : data?.state === "attention"
+      ? "var(--attention-fg)"
+      : "var(--border-control)";
   return (
     <>
       <BaseEdge
         id={id}
         path={path}
         interactionWidth={20}
-        style={{ stroke, strokeWidth: selected ? 3.5 : 2 }}
+        style={{ stroke, strokeWidth: selected ? 2 : 1.5 }}
       />
       {disabled || !data ? null : (
         <EdgeLabelRenderer>
           <button
             type="button"
             aria-label={labels.removeLine}
-            title={labels.removeLine}
             onClick={() => onDisconnect({ purposeId: data.purposeId })}
             style={{
               transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`,
               pointerEvents: "all",
             }}
-            className="nodrag nopan absolute flex size-5 items-center justify-center rounded-full border bg-background text-muted-foreground shadow-xs hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="nodrag nopan absolute flex size-7 items-center justify-center rounded-full border border-border bg-background text-fg-muted outline-none hover:text-fg max-md:size-touch focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <XIcon aria-hidden className="size-3" />
           </button>

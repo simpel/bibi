@@ -3,7 +3,7 @@ import { fromEmailSteps } from "./from-email";
 import { type IntakeState, initialIntake } from "./intake-state";
 import type { MessageDraft } from "./message-draft";
 
-const who = { customerId: "c1", customerName: "Volvo", contactId: "p1", contactName: "Anna" };
+const who = { customerId: "c1", customerName: "Alder", contactId: "p1", contactName: "Anna" };
 const draft: MessageDraft = {
   ...{ read: [], guesses: [], who, templateId: "t1", search: null, note: "" },
   when: { date: "2026-11-20", from: "09:00", to: "12:00", guests: "12" },

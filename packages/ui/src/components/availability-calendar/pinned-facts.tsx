@@ -33,7 +33,7 @@ export function PinnedValue({
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <>
-      <dt className="text-muted-foreground">{label}</dt>
+      <dt className="font-wide text-label text-fg-muted uppercase">{label}</dt>
       <dd className="min-w-0 truncate">{children}</dd>
     </>
   );

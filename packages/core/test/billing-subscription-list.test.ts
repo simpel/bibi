@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { listAllSubscriptions } from "../src/features/billing/stripe-subscription-list";
 import { unwrap } from "./helpers";
+import { useStripeEnv } from "./stripe-gateway-helpers";
 
 const keys = {
   secretKey: "sk_test_x",
@@ -20,6 +21,8 @@ const raw = ({ id }: { id: string }) => ({
     ],
   },
 });
+
+useStripeEnv();
 
 describe("listAllSubscriptions (Stripe HTTP)", () => {
   afterEach(() => vi.unstubAllGlobals());

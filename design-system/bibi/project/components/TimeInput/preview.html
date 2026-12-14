@@ -1,0 +1,21 @@
+<!-- @dsCard group="Inputs" height=240 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { TimeInput, FormField } = window.Bibi;
+const field = (id, label, value, props, error) => h(FormField, { id, label, error }, h(TimeInput, { id, value, onValueChange: () => {}, ...props }));
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+  h("div", { className: "ds-col" }, h("span", { className: "t-label" }, "Start and end"),
+    h("div", { className: "ds-row", style: { flexWrap: "nowrap", maxWidth: 320 } },
+      h(TimeInput, { value: "09:30", onValueChange: () => {}, "aria-label": "Start" }),
+      h("span", { className: "muted" }, "\u2013"),
+      h(TimeInput, { value: "16:00", onValueChange: () => {}, "aria-label": "End" }))),
+  h("div", { className: "ds-col" }, h("span", { className: "t-label" }, "Invalid"),
+    field("ti-bad", "Start", "25:70", { "aria-invalid": true, "aria-describedby": "ti-bad-error" }, "Enter a time, e.g. 09:30.")),
+  h("div", { className: "ds-col" }, h("span", { className: "t-label" }, "375px, two fields"),
+    h("div", { className: "ds-phone", style: { padding: "var(--space-4)" } },
+      h("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 } },
+        h(FormField, { id: "ti-from", label: "From" }, h(TimeInput, { id: "ti-from", width: "full", value: "16:00", onValueChange: () => {} })),
+        h(FormField, { id: "ti-to", label: "To" }, h(TimeInput, { id: "ti-to", width: "full", value: "18:00", onValueChange: () => {} })))))));
+</script>

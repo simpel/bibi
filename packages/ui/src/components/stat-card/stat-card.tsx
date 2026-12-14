@@ -55,7 +55,7 @@ function StatCardFooter({ hint, trend }: StatCardFooterProps) {
   const TrendIcon = trend ? trendIcons[trend.direction] : null;
   return (
     <div className="relative z-10 flex min-h-4 items-end gap-2">
-      {hint ? <span className="text-xs text-muted-foreground">{hint}</span> : null}
+      {hint ? <span className="text-caption text-fg-muted">{hint}</span> : null}
       {trend && TrendIcon ? (
         <span className={statCardTrendVariants({ tone: trend.tone })} title={trend.description}>
           <TrendIcon aria-hidden className="size-3.5" />
@@ -100,18 +100,16 @@ export function StatCard({
       {...handlers}
       {...props}
     >
-      {hasLine ? <StatCardLine series={series} tone={trend?.tone ?? "primary"} /> : null}
+      {hasLine ? <StatCardLine series={series} /> : null}
       <div className={statCardLabelVariants()}>
         <span aria-hidden className={statCardDotVariants({ tone })} />
         <span className="truncate">{label}</span>
       </div>
-      <div className="relative z-10 whitespace-nowrap font-serif text-2xl font-light tracking-tight tabular-nums">
+      <div className="relative z-10 whitespace-nowrap font-wide text-figure tabular-nums">
         {value}
       </div>
       <StatCardFooter hint={hint} trend={trend} />
-      {hasLine ? (
-        <StatCardHoverLayer series={series} tone={trend?.tone ?? "primary"} activeIndex={index} />
-      ) : null}
+      {hasLine ? <StatCardHoverLayer series={series} tone="primary" activeIndex={index} /> : null}
       {hasLine ? <StatCardSummary series={series} /> : null}
     </Card>
   );

@@ -26,7 +26,7 @@ export const VenueSchema = z.object({
 
 /** Venue fields without the cross-field rules; refined objects refuse `.partial`. */
 const VenueFieldsSchema = z.object({
-  name: z.string().trim().min(1).max(200).describe("Venue name, e.g. World of Volvo"),
+  name: z.string().trim().min(1).max(200).describe("Venue name, e.g. Harbour Experience Centre"),
   description: z.string().trim().max(5000).nullish(),
   streetAddress: z.string().trim().max(200).nullish(),
   postalCode: z

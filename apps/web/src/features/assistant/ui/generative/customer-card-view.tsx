@@ -1,7 +1,7 @@
 "use client";
 
 import type { CustomerWire } from "@bibi/ai";
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { Link } from "@/lib/navigation";
 import { customerRoute } from "@/lib/routes";
@@ -33,7 +33,7 @@ export function CustomerCardView({ customer }: CustomerCardViewProps) {
             {customer.name}
           </Link>
         </CardTitle>
-        <Badge variant="secondary">{t("singular")}</Badge>
+        <StatusBadge label={t("singular")} />
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm text-muted-foreground">
         {contact ? <p>{contact}</p> : null}

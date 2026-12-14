@@ -1,0 +1,44 @@
+<!-- @dsCard group="AI" height=640 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const Q = window.Bibi;
+const { Questionnaire, QuestionnaireItem, QuestionnaireTitle, QuestionnaireDescription, QuestionnaireChoices, QuestionnaireChoice, QuestionnaireChoiceDescription, QuestionnaireInput, QuestionnaireActions, QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext, QuestionnaireSubmit, QuestionnaireProgress } = Q;
+const items = [
+  { name: "room", required: true, choices: [{ value: "orangery" }, { value: "conservatory" }, { value: "terrace" }] },
+  { name: "needs", required: true, choices: [{ value: "gluten" }, { value: "stepfree" }] },
+];
+const noSubmit = (e) => e.preventDefault();
+const single = h(Questionnaire, { className: "max-w-md", defaultItem: "room", items, shortcuts: "numbers", onSubmit: noSubmit },
+  h(QuestionnaireProgress, null),
+  h(QuestionnaireItem, { name: "room", required: true },
+    h(QuestionnaireTitle, null, "Which room should the lunch be in?"),
+    h(QuestionnaireDescription, null, "The assistant needs this to propose the order."),
+    h(QuestionnaireChoices, null,
+      h(QuestionnaireChoice, { value: "orangery" }, h("span", { className: "font-medium" }, "Orangery"), h(QuestionnaireChoiceDescription, null, "40 seats, free 10:00–15:00")),
+      h(QuestionnaireChoice, { value: "conservatory" }, h("span", { className: "font-medium" }, "Conservatory"), h(QuestionnaireChoiceDescription, null, "24 seats, free 09:00–16:00")),
+      h(QuestionnaireChoice, { value: "terrace" }, "Terrace"),
+      h(QuestionnaireInput, { "aria-label": "Another answer", placeholder: "Or describe it…" }))),
+  h(QuestionnaireItem, { name: "needs", required: true, multiple: true },
+    h(QuestionnaireTitle, null, "Which needs apply?"),
+    h(QuestionnaireDescription, null, "Tick all that apply."),
+    h(QuestionnaireChoices, null,
+      h(QuestionnaireChoice, { value: "gluten" }, "Gluten-free"),
+      h(QuestionnaireChoice, { value: "stepfree" }, "Step-free access"))),
+  h(QuestionnaireActions, null, h(QuestionnairePrevious, null, "Previous"), h(QuestionnaireSkip, null, "Skip"), h(QuestionnaireNext, null, "Next"), h(QuestionnaireSubmit, null, "Submit")));
+const multi = h(Questionnaire, { className: "max-w-md", defaultItem: "needs", items: [items[1]], shortcuts: "numbers", onSubmit: noSubmit },
+  h(QuestionnaireItem, { name: "needs", required: true, multiple: true },
+    h(QuestionnaireTitle, null, "Which needs apply?"),
+    h(QuestionnaireDescription, null, "Tick all that apply."),
+    h(QuestionnaireChoices, null,
+      h(QuestionnaireChoice, { value: "gluten" }, "Gluten-free"),
+      h(QuestionnaireChoice, { value: "stepfree" }, "Step-free access"),
+      h(QuestionnaireInput, { "aria-label": "Another answer", placeholder: "Or write your own…" }))),
+  h(QuestionnaireActions, null, h(QuestionnaireSubmit, null, "Answer")));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-row", style: { alignItems: "flex-start", gap: 32 } },
+    h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "Single choice, with progress and navigation"), single),
+    h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "Multiple choice"), multi))
+);
+</script>

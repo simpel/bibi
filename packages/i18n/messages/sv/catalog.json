@@ -26,13 +26,12 @@
       "defaultVatRatePercent": "Moms (%)"
     },
     "listDescription": "Byggnader och platser med artiklar att boka.",
-    "emptyDescription": "Skapa din första anläggning för att komma igång.",
+    "emptyDescription": "Skapa din första anläggning.",
     "archive": "Arkivera anläggning",
     "archiveConfirm": "Vill du arkivera {name}?",
     "archived": "Anläggningen har arkiverats.",
     "notFound": "Anläggningen finns inte eller är arkiverad.",
-    "createDescription": "Fyll i uppgifter om anläggningen. Du kan lägga till artiklar efteråt.",
-    "editDescription": "Ändra uppgifterna för anläggningen.",
+    "createDescription": "Du kan lägga till artiklar efteråt.",
     "columns": {
       "name": "Namn",
       "city": "Ort",
@@ -55,8 +54,8 @@
     },
     "hours": {
       "title": "Öppettider",
-      "description": "Används för att varna när en bokning ligger utanför öppettiderna. Blockerar aldrig en bokning.",
-      "empty": "Inga öppettider angivna. Bokningar kontrolleras inte mot öppettider.",
+      "description": "Används för att varna när en bokning ligger utanför öppettiderna.",
+      "empty": "Inga öppettider angivna. Ange dem för att få en varning vid bokningar utanför tiderna.",
       "edit": "Ändra öppettider"
     },
     "items": {
@@ -73,8 +72,6 @@
     "listDescription": "Det ni säljer och bokar, t.ex. rum, rätter och utrustning. Typen bestämmer vilka fält en artikel har.",
     "create": "Skapa artikel",
     "edit": "Redigera artikel",
-    "createDescription": "Välj typ och fyll i uppgifterna.",
-    "editDescription": "Ändra uppgifterna för artikeln.",
     "archive": "Arkivera artikel",
     "archiveConfirm": "Vill du arkivera artikeln {name}?",
     "archived": "Artikeln har arkiverats.",
@@ -94,7 +91,7 @@
     "search": "Sök…",
     "noOptions": "Inga alternativ.",
     "saveBundle": "Spara som paket",
-    "saveBundleDescription": "Välj pakettyp och delar. Paketet visas bara för den här kunden; katalogen påverkas inte.",
+    "saveBundleDescription": "Välj pakettyp och delar. Paketet visas bara för den här kunden.",
     "bundleSaved": "Paketet har sparats.",
     "bundles": "Paket",
     "bundlesEmpty": "Kunden har inga paket ännu.",
@@ -242,11 +239,8 @@
     "tabs": {
       "label": "Artikelns avsnitt",
       "details": "Uppgifter",
-      "layouts": "Möbleringar",
-      "occupancy": "Beläggning",
-      "contents": "Innehåll",
-      "resources": "Resurser och bemanning",
-      "hours": "{kind, select, PERSON {Arbetstider} other {Öppettider}}",
+      "structure": "Uppbyggnad",
+      "availability": "Tillgänglighet",
       "history": "Historik"
     }
   },
@@ -264,7 +258,7 @@
     },
     "singular": "Status",
     "plural": "Artikelstatusar",
-    "listDescription": "De statusar en rad kan ha, per artikeltyp. Flaggorna styr vad systemet gör; inget annat om en status är fast. Varje typ behöver en startstatus.",
+    "listDescription": "Statusarna en rad kan ha, per artikeltyp. Flaggorna styr vad systemet gör med en rad i statusen. Varje typ behöver en startstatus.",
     "create": "Skapa status",
     "edit": "Redigera status",
     "createDescription": "Lägg till en status för {type}: namnge den, välj färg och bestäm vad den gör.",
@@ -367,8 +361,6 @@
     "listDescription": "Rubrikerna som dina artikeltyper sorteras under, t.ex. Lokaler och Mat. Artiklar visar en flik per grupp.",
     "create": "Skapa grupp",
     "edit": "Redigera grupp",
-    "createDescription": "Ge gruppen ett namn.",
-    "editDescription": "Ändra gruppens namn.",
     "archive": "Arkivera grupp",
     "archiveConfirm": "Vill du arkivera gruppen {name}? Dess typer blir utan grupp.",
     "archived": "Gruppen har arkiverats.",
@@ -545,7 +537,6 @@
     "create": "Skapa lista",
     "edit": "Byt namn",
     "createDescription": "Namnge listan och lägg gärna till de första värdena.",
-    "editDescription": "Ändra namnet på listan.",
     "archive": "Arkivera lista",
     "archiveConfirm": "Vill du arkivera listan {name}? Det går inte så länge ett fält använder den.",
     "archived": "Listan har arkiverats.",
@@ -614,7 +605,7 @@
   "alternativeGroup": {
     "plural": "Alternativ",
     "description": "Rader som kunden väljer en av, t.ex. Rum A eller Rum B. Offerten räknar det billigaste som ett från-pris tills ett är valt.",
-    "empty": "Inga alternativ på det här bokningen.",
+    "empty": "Inga alternativ på den här bokningen.",
     "create": "Gruppera som alternativ",
     "createDescription": "Välj två eller fler rader som kunden väljer mellan. Varje rad behåller sitt eget läge och sin reservation.",
     "rename": "Byt namn",
@@ -642,7 +633,7 @@
     "plural": "Behov",
     "create": "Lägg till behov",
     "edit": "Redigera behov",
-    "createDescription": "Räkna hur många som behöver ett värde från en av era listor, t.ex. Gluten × 3. På en programpunkt ersätter antalet bokningens för det värdet. Bara antal, aldrig namn.",
+    "createDescription": "Räkna hur många som behöver ett värde från en av era listor, t.ex. Gluten × 3. På en programpunkt ersätter antalet bokningens för det värdet. Bara antal.",
     "editDescription": "Ändra antalet eller typens fält.",
     "archive": "Ta bort behov",
     "archiveConfirm": "Vill du ta bort antalet för \"{name}\"?",
@@ -693,7 +684,7 @@
     "empty": "Inga prislistor ännu.",
     "emptyDescription": "Skapa en prislista för ett ramavtal, t.ex. 15 % rabatt för en kund.",
     "noCustomer": "Alla kunder (generell)",
-    "discountHint": "En prislista har antingen en generell rabatt eller artikelpriser, aldrig båda. Lämna rabatten tom för att ange artikelpriser.",
+    "discountHint": "En prislista har antingen en generell rabatt eller artikelpriser. Lämna rabatten tom för att ange artikelpriser.",
     "fields": {
       "name": "Namn",
       "customer": "Kund",
@@ -722,7 +713,7 @@
     "items": {
       "edit": "Artikelpriser",
       "title": "Artikelpriser – {name}",
-      "description": "Avtalade priser per artikel. När du sparar ersätts hela uppsättningen.",
+      "description": "När du sparar ersätts alla artikelpriser i listan.",
       "none": "Inga artikelpriser ännu.",
       "item": "Artikel",
       "price": "Pris (kr)",
@@ -910,7 +901,7 @@
       "6": "sön"
     },
     "page": {
-      "description": "Sidan där gästerna bokar. Ställ in adress, utseende och texter och publicera den sedan.",
+      "description": "Ställ in adress, utseende och texter och publicera sedan sidan.",
       "slug": "Adress",
       "slugHint": "Gästerna hittar den på {address}.",
       "brandHint": "Logotyp, omslagsbild, accentfärg och kontaktuppgifter kommer från Varumärke och delas av alla publika sidor.",
@@ -922,7 +913,7 @@
       "embedOrigins": "Webbplatser som får bädda in sidan",
       "embedOriginsHint": "En adress per rad, börja med https:// och ange ingen sökväg.",
       "guestLists": "Listor gästerna kan ange",
-      "guestListsHint": "Gästen anger hur många i sällskapet som behöver varje värde, aldrig vilka. Passar kost och tillgänglighet.",
+      "guestListsHint": "Gästen anger hur många i sällskapet som behöver varje värde. Passar kost och tillgänglighet.",
       "guestListsNone": "Skapa först en lista under Listor.",
       "published": "Publicerad",
       "publishedOn": "Bokningssidan är publicerad",
@@ -930,7 +921,7 @@
       "saved": "Bokningssidan sparades"
     },
     "rooms": {
-      "description": "Rummen som tar bordsbokningar. Öppna ett för att ställa in sittningar, bord och hur långt fram gästerna kan boka.",
+      "description": "Öppna ett rum för att ställa in sittningar, bord och hur långt fram gästerna kan boka.",
       "empty": "Inget rum tar bordsbokningar än",
       "emptyDescription": "Skapa ett matsalsrum för att välja ett rum och ge det en adress på bokningssidan.",
       "create": "Skapa matsalsrum",
@@ -948,7 +939,7 @@
     },
     "itemSection": {
       "title": "Bordsbokning",
-      "explanation": "Låt gäster boka bord i det här rummet. Därefter väljer du sittningar, bord och hur långt fram gäster kan boka.",
+      "explanation": "När det är på väljer du sittningar, bord och hur långt fram gäster kan boka.",
       "enable": "Ta emot bordsbokningar i det här rummet",
       "dialogDescription": "Välj ordet som avslutar rummets adress på din bokningssida.",
       "slug": "Adressord",
@@ -961,7 +952,7 @@
       "reservations": "Reservationer"
     },
     "room": {
-      "description": "Inställningar för bordsbokning. Gästerna bokar på /{address} på bokningssidan."
+      "description": "Gästerna bokar på /{address} på bokningssidan."
     },
     "preview": {
       "title": "Förhandsgranska bokningssidan",

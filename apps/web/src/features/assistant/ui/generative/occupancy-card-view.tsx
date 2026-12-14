@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { itemRoute } from "@/lib/configuration-routes";
 import { Link } from "@/lib/navigation";
@@ -19,9 +19,10 @@ export function OccupancyCardView({ occupancy }: OccupancyCardViewProps) {
     <Card data-slot="occupancy-card" className="shadow-none">
       <CardHeader className="flex-row items-start justify-between gap-2 p-4 pb-2">
         <CardTitle className="text-base">{types(occupancy.type)}</CardTitle>
-        <Badge variant={occupancy.status === "ACTIVE" ? "secondary" : "outline"}>
-          {occupancy.status === "ACTIVE" ? t("singular") : t("released")}
-        </Badge>
+        <StatusBadge
+          label={occupancy.status === "ACTIVE" ? t("singular") : t("released")}
+          color={occupancy.status === "ACTIVE" ? "var(--success)" : undefined}
+        />
       </CardHeader>
       <CardContent className="grid gap-1 p-4 pt-0 text-sm text-muted-foreground">
         <p className="text-foreground">{occupancyPeriod({ format, ...occupancy })}</p>

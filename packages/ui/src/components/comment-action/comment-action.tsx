@@ -11,7 +11,7 @@ export type CommentActionProps = {
   label: string;
   /** How many comments there are; shown beside the icon when more than none. */
   count: number;
-  /** The viewer has unread comments here: a red dot on the icon. */
+  /** The viewer has unread comments here: an ink dot on the icon (never red: red means danger). */
   unread?: boolean;
   /** Opens the comments elsewhere; else `onClick` opens them in place. */
   href?: string | undefined;
@@ -34,18 +34,18 @@ function Content({ count, unread, icon }: ContentProps): ReactNode {
         {unread ? (
           <span
             data-slot="comment-unread"
-            className="absolute -top-1 -right-1 size-2 rounded-full bg-destructive ring-2 ring-background"
+            className="absolute -top-1 -right-1 size-2 rounded-full bg-fg ring-2 ring-background"
           />
         ) : null}
       </span>
-      {count > 0 && !icon ? <span className="text-xs tabular-nums">{count}</span> : null}
+      {count > 0 && !icon ? <span className="text-caption tabular-nums">{count}</span> : null}
     </>
   );
 }
 
 /**
  * The comments of an order or a line (ADR 0115): an icon with the count (or, on a title row, an
- * outline icon button) and a red dot for the viewer's unread ones. Inside a card that is a link it stops the click from opening the card.
+ * outline icon button) and an ink dot for the viewer's unread ones. Inside a card that is a link it stops the click from opening the card.
  */
 export function CommentAction({
   label,
@@ -60,8 +60,8 @@ export function CommentAction({
   const look = icon
     ? cn("shrink-0", className)
     : cn(
-        "h-7 shrink-0 gap-1 px-1.5 text-muted-foreground hover:text-foreground",
-        unread && "text-foreground",
+        "h-touch shrink-0 gap-1 px-1.5 text-fg-muted hover:bg-muted hover:text-fg md:h-7",
+        unread && "text-fg",
         className,
       );
   const variant = icon ? "outline" : "ghost";

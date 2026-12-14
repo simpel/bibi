@@ -1,42 +1,34 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
-import { Badge } from "../badge/badge";
 import { ColorSwatch } from "../color-swatch/color-swatch";
+import { tagZone } from "./data-table-zones";
 
 export type StatusBadgeProps = {
   label: ReactNode;
   color?: string | null;
-  /** Filled with a tint of its colour and no dot: the cards (My work, calendar, pipeline). */
+  /** @deprecated States are never badges; ignored. */
   tinted?: boolean;
   className?: string;
 };
 
 /**
- * Canonical status & state badge used across all tables, cards, and hover popovers:
- * `<Badge variant="secondary" className="gap-1.5"><ColorSwatch color={...} />{label}</Badge>`.
- * `tinted` fills it with its colour instead (an organization colour, so a style), in sans like
- * every badge even among serif stats.
+ * A status or state, shown standalone: its colour dot and its name in sans, no badge frame.
+ * Badges are for counts and attention, never for a state (design-system decision). Used across
+ * tables, cards, facts and hover popovers.
  */
-export function StatusBadge({ label, color, tinted = false, className }: StatusBadgeProps) {
-  const hue = color ?? "var(--muted-foreground)";
-  if (tinted) {
-    return (
-      <Badge
-        data-slot="status-badge"
-        variant="outline"
-        className={cn("border-transparent font-sans tracking-normal", className)}
-        style={{ backgroundColor: `color-mix(in oklch, ${hue} 22%, transparent)` }}
-      >
-        {label}
-      </Badge>
-    );
-  }
+export function StatusBadge({ label, color, className }: StatusBadgeProps) {
   return (
-    <Badge data-slot="status-badge" variant="secondary" className={cn("gap-1.5", className)}>
-      <ColorSwatch color={hue} />
-      {label}
-    </Badge>
+    <span
+      data-slot="status-badge"
+      className={cn(
+        "inline-flex min-w-0 items-center gap-1.5 font-medium font-sans text-body-sm text-fg tracking-normal",
+        className,
+      )}
+    >
+      <ColorSwatch color={color ?? "var(--muted-foreground)"} />
+      <span className="truncate">{label}</span>
+    </span>
   );
 }
 
@@ -64,6 +56,7 @@ export function statusColumn<TData>({
   return {
     id,
     header,
+    meta: { zone: "status" },
     ...(enableSorting !== undefined ? { enableSorting } : {}),
     accessorFn: (row) => getStatus(row)?.label ?? "",
     cell: ({ row }) => {
@@ -94,6 +87,7 @@ export function dateColumn<TData>({
   return {
     id,
     header,
+    meta: { zone: "dates" },
     ...(enableSorting !== undefined ? { enableSorting } : {}),
     ...(getSortValue ? { accessorFn: getSortValue } : {}),
     cell: ({ row }) => <span className="whitespace-nowrap tabular-nums">{cell(row.original)}</span>,
@@ -126,7 +120,7 @@ export function numberColumn<TData>({
   return {
     id,
     header: align === "right" ? () => <div className="text-right">{header}</div> : header,
-    meta: { align, ...(help ? { help } : {}) },
+    meta: { align, zone: "numbers", title: header, ...(help ? { help } : {}) },
     ...(enableSorting !== undefined ? { enableSorting } : {}),
     accessorFn: getValue,
     cell: ({ row }) => (
@@ -157,6 +151,7 @@ export type TableColumnZones<TData> = {
 /**
  * Assembles a table's `ColumnDef<TData>[]` in the mandatory 7-zone canonical order
  * (ADR 0040): `[select] → [primary] → [relations] → [status] → [dates] → [numbers] → [actions]`.
+ * Each column carries its zone, which lays out the stacked phone row.
  */
 export function createTableColumns<TData>({
   select = [],
@@ -167,5 +162,13 @@ export function createTableColumns<TData>({
   numbers = [],
   actions = [],
 }: TableColumnZones<TData>): ColumnDef<TData>[] {
-  return [...select, ...primary, ...relations, ...status, ...dates, ...numbers, ...actions];
+  return [
+    ...tagZone({ columns: select, zone: "select" }),
+    ...tagZone({ columns: primary, zone: "primary" }),
+    ...tagZone({ columns: relations, zone: "relations" }),
+    ...tagZone({ columns: status, zone: "status" }),
+    ...tagZone({ columns: dates, zone: "dates" }),
+    ...tagZone({ columns: numbers, zone: "numbers" }),
+    ...tagZone({ columns: actions, zone: "actions" }),
+  ];
 }

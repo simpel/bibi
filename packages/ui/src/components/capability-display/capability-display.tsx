@@ -11,10 +11,10 @@ export const CAPABILITY_ICONS: Record<string, ComponentType<LucideProps>> = {
   CUSTOMISATIONS: SlidersHorizontal,
 };
 
-export const capabilityDisplayVariants = cva("text-sm", {
+export const capabilityDisplayVariants = cva("text-body-sm", {
   variants: {
     variant: {
-      card: "flex flex-col gap-2 rounded-xl border border-border/70 bg-card p-4 shadow-2xs transition-colors hover:border-border",
+      card: "flex flex-col gap-2 rounded-xl border border-border bg-card p-4",
       plain: "grid gap-1",
     },
     density: {
@@ -48,7 +48,7 @@ function CapabilityIcon({ capability, icon }: CapabilityIconProps) {
   if (typeof icon === "function") return createElement(icon);
   if (icon) return icon;
   const IconComponent = CAPABILITY_ICONS[capability];
-  return IconComponent ? <IconComponent className="size-3.5 shrink-0 opacity-70" /> : null;
+  return IconComponent ? <IconComponent className="size-3.5 shrink-0" /> : null;
 }
 
 function CapabilityRows({ rows }: Pick<CapabilityDisplayProps, "rows">) {
@@ -58,7 +58,7 @@ function CapabilityRows({ rows }: Pick<CapabilityDisplayProps, "rows">) {
         <li
           key={`${label ?? ""}-${value}`}
           className={cn(
-            "text-sm",
+            "text-body-sm",
             label
               ? "flex items-center justify-between gap-2"
               : "flex items-center gap-2 text-foreground",
@@ -66,12 +66,12 @@ function CapabilityRows({ rows }: Pick<CapabilityDisplayProps, "rows">) {
         >
           {label ? (
             <>
-              <span className="text-muted-foreground">{label}</span>
+              <span className="text-fg-muted">{label}</span>
               <span className="font-medium text-foreground tabular-nums">{value}</span>
             </>
           ) : (
             <>
-              <span className="size-1.5 shrink-0 rounded-full bg-primary/60" />
+              <span className="size-1.5 shrink-0 rounded-full bg-fg-subtle" />
               <span className="text-foreground">{value}</span>
             </>
           )}
@@ -101,11 +101,9 @@ export function CapabilityDisplay({
       data-capability={capability}
       className={cn(capabilityDisplayVariants({ variant, density }), className)}
     >
-      <header className="flex items-center gap-1.5 text-muted-foreground">
+      <header className="flex items-center gap-1.5 text-fg-muted">
         <CapabilityIcon capability={capability} icon={customIcon} />
-        <h4 className="font-sans text-[11px] font-semibold tracking-wider uppercase text-muted-foreground">
-          {title}
-        </h4>
+        <h4 className="font-wide text-label text-fg-muted uppercase">{title}</h4>
       </header>
 
       {children ?? <CapabilityRows rows={rows} />}

@@ -63,7 +63,7 @@ export type CalendarSpanProps = {
   cardSurface?: CardSurface | undefined;
   /** A task's room hold (ADR 0120): drawn in the task colour, not the state's. */
   task?: boolean;
-  /** The line open beside the calendar: an ink ring. Nothing else is ever faded. */
+  /** The line open beside the calendar: a primary outline. Nothing else is ever faded. */
   selected?: boolean;
   /** Opens the line's order. Mouse click or Enter; a touch tap shows the hover card first. */
   onSelect?: () => void;
@@ -100,13 +100,11 @@ export function CalendarSpan({ line, audience, window, axis, ...props }: Calenda
             <div
               tabIndex={booking ? 0 : -1}
               className={cn(
-                "absolute border outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "absolute border outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                 booking ? "z-10 overflow-hidden rounded-md text-xs" : props.bufferClassName,
                 booking && props.bookingClassName,
                 booking && props.onSelect && "cursor-pointer",
-                booking &&
-                  props.selected &&
-                  "z-20 ring-2 ring-foreground ring-offset-2 ring-offset-card",
+                booking && props.selected && "z-20 outline-2 outline-offset-2 outline-primary",
               )}
               style={{
                 ...style,

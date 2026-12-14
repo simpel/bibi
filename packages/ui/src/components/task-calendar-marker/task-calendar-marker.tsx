@@ -5,18 +5,18 @@ import { AppLink } from "../app-link/app-link";
 import { TASK_ICON, taskTimeVariants, taskTitleVariants } from "../task-look/task-look";
 
 /**
- * A task is a point at its due time (ADR 0120): a hairline tick in the task colour at its left
- * edge with the icon beside it. Never filled, unlike a booking beside it.
+ * A task is a point at its due time (ADR 0120): a 1px control-coloured tick at its left edge
+ * with a muted icon beside it. Never filled, unlike a booking beside it.
  */
 export const taskCalendarMarkerVariants = cva(
-  "@container flex min-w-0 items-center gap-1 overflow-hidden border-0 border-l border-solid border-task pr-1 pl-1 text-xs outline-none",
+  "@container flex min-w-0 items-center gap-1 overflow-hidden border-0 border-l border-solid border-control pr-1 pl-1 text-caption outline-none",
   {
     variants: {
       /** Only the outline, no words: a task's echo on an asset's row, behind nothing. */
       bare: { true: "pointer-events-none", false: "" },
       done: { true: "opacity-60", false: "" },
       linked: {
-        true: "cursor-pointer hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring",
+        true: "cursor-pointer hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         false: "",
       },
     },
@@ -61,7 +61,7 @@ export function TaskCalendarMarker({
   const classes = cn(taskCalendarMarkerVariants({ bare, done, linked }), className);
   const body = bare ? null : (
     <>
-      <Icon aria-hidden className="size-3 shrink-0 text-task @max-[1.25rem]:hidden" />
+      <Icon aria-hidden className="size-3 shrink-0 text-fg-muted @max-[1.25rem]:hidden" />
       <span className={cn(taskTimeVariants({ overdue, done }), "@max-[4.5rem]:hidden")}>
         {timeLabel}
       </span>

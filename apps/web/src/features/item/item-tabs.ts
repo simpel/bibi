@@ -4,43 +4,40 @@ import type { CallerAbilities } from "@/server/caller-abilities";
 import { hasCapability } from "./ui/has-capability";
 
 /** The item page's tabs, in order; each is its own URL (`?tab=`), like the order page's. */
-export const ITEM_TABS = [
-  "details",
-  "layouts",
-  "occupancy",
-  "contents",
-  "resources",
-  "hours",
-  "history",
-  "danger",
-] as const;
+export const ITEM_TABS = ["details", "structure", "availability", "history"] as const;
 
 export type ItemTab = (typeof ITEM_TABS)[number];
+
+/**
+ * The tabs the page had before they were grouped (at most five, design principles), and the tab
+ * each now lives in: an old `?tab=` link still lands right.
+ */
+export const LEGACY_ITEM_TABS: Record<string, ItemTab> = {
+  layouts: "structure",
+  contents: "structure",
+  resources: "structure",
+  occupancy: "availability",
+  hours: "availability",
+  danger: "details",
+};
 
 type AvailableInput = { type: EntityTypeDto | undefined; abilities: CallerAbilities };
 
 /**
- * The tabs this item has: by its type's capabilities (Layouts for SETUPS, Occupancy for
- * BOOKABLE, Contents for BUNDLE or CUSTOMISATIONS) and the caller's access (Occupancy needs
- * `order:read`). Hours are for BOOKABLE
- * items only (bookings outside them warn). Details (opened first) and resources are every item's;
- * History needs `audit:read`; the danger area, last, needs `item:delete` (spec: danger-area).
+ * The tabs this item has. Details (opened first) holds the item's fields and, last, its danger
+ * area (needs `item:delete`, spec: danger-area). Structure holds the layouts (SETUPS), contents (BUNDLE
+ * or CUSTOMISATIONS) and the resources every item has. Availability is for BOOKABLE items: opening
+ * hours (bookings outside them warn) and the occupancy, which needs `order:read`. History needs
+ * `audit:read`.
  */
 export function availableItemTabs({ type, abilities }: AvailableInput): ItemTab[] {
   const allowed = ({ permission }: { permission: Permission }) =>
     canPermission({ permissions: abilities.permissions, permission });
   const shown: Record<ItemTab, boolean> = {
     details: true,
-    layouts: hasCapability({ type, capability: "SETUPS" }),
-    occupancy:
-      hasCapability({ type, capability: "BOOKABLE" }) && allowed({ permission: "order:read" }),
-    contents:
-      hasCapability({ type, capability: "BUNDLE" }) ||
-      hasCapability({ type, capability: "CUSTOMISATIONS" }),
-    resources: true,
-    hours: hasCapability({ type, capability: "BOOKABLE" }),
+    structure: true,
+    availability: hasCapability({ type, capability: "BOOKABLE" }),
     history: allowed({ permission: "audit:read" }),
-    danger: allowed({ permission: "item:delete" }),
   };
   return ITEM_TABS.filter((tab) => shown[tab]);
 }
@@ -54,7 +51,13 @@ export function hoursKind({ type }: { type: EntityTypeDto | undefined }): HoursK
 
 export type PickItemTabInput = { value: string | undefined; available: readonly ItemTab[] };
 
-/** The tab the URL names when the item has it, else its first. */
+/** The tab the URL names (or the one an old tab name moved into) when the item has it, else its first. */
 export function pickItemTab({ value, available }: PickItemTabInput): ItemTab {
-  return available.find((tab) => tab === value) ?? available[0] ?? "details";
+  const legacy = value === undefined ? undefined : LEGACY_ITEM_TABS[value];
+  return (
+    available.find((tab) => tab === value) ??
+    available.find((tab) => tab === legacy) ??
+    available[0] ??
+    "details"
+  );
 }

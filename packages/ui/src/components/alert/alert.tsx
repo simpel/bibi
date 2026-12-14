@@ -2,31 +2,42 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 
-/** shadcn's Alert, with a `warning` tone for advisory issues. */
+/** A tinted inline notice: `-subtle` fill, `-fg` text, an icon; no border stripe. */
 export const alertVariants = cva(
-  "relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-lg border px-4 py-3 text-sm has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:size-4 [&>svg]:translate-y-0.5 [&>svg]:text-current",
+  "relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-xl px-4 py-3 text-body-sm has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:text-current",
   {
     variants: {
-      variant: {
-        default: "bg-card text-card-foreground",
-        destructive:
-          "border-destructive/40 bg-destructive/5 text-destructive [&>[data-slot=alert-description]]:text-destructive/90",
-        warning:
-          "border-warning/60 bg-warning/10 text-warning-foreground [&>[data-slot=alert-description]]:text-warning-foreground/90",
+      tone: {
+        neutral:
+          "bg-subtle text-fg [&>[data-slot=alert-description]]:text-fg-muted [&>svg]:text-fg-muted",
+        info: "bg-accent-subtle text-accent-fg [&>[data-slot=alert-description]]:text-current",
+        success: "bg-success-subtle text-success-fg [&>[data-slot=alert-description]]:text-current",
+        attention:
+          "bg-attention-subtle text-attention-fg [&>[data-slot=alert-description]]:text-current",
+        danger: "bg-danger-subtle text-danger-fg [&>[data-slot=alert-description]]:text-current",
       },
     },
-    defaultVariants: { variant: "default" },
+    defaultVariants: { tone: "neutral" },
   },
 );
 
-export type AlertProps = ComponentProps<"div"> & VariantProps<typeof alertVariants>;
+type AlertTone = NonNullable<VariantProps<typeof alertVariants>["tone"]>;
 
-export function Alert({ className, variant, ...props }: AlertProps) {
+const LEGACY_TONE = { default: "neutral", destructive: "danger", warning: "attention" } as const;
+
+export type AlertProps = ComponentProps<"div"> &
+  VariantProps<typeof alertVariants> & {
+    /** @deprecated Use `tone`: default is neutral, destructive is danger, warning is attention. */
+    variant?: keyof typeof LEGACY_TONE | null;
+  };
+
+export function Alert({ className, tone, variant, ...props }: AlertProps) {
+  const resolved: AlertTone | undefined = tone ?? (variant ? LEGACY_TONE[variant] : undefined);
   return (
     <div
       data-slot="alert"
       role="alert"
-      className={cn(alertVariants({ variant }), className)}
+      className={cn(alertVariants({ tone: resolved }), className)}
       {...props}
     />
   );
@@ -36,7 +47,7 @@ export function AlertTitle({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-title"
-      className={cn("col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight", className)}
+      className={cn("col-start-2 line-clamp-1 min-h-4 font-medium", className)}
       {...props}
     />
   );
@@ -47,7 +58,7 @@ export function AlertDescription({ className, ...props }: ComponentProps<"div">)
     <div
       data-slot="alert-description"
       className={cn(
-        "col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground [&_p]:leading-relaxed",
+        "col-start-2 grid justify-items-start gap-1 text-body-sm text-muted-foreground [&_p]:leading-relaxed",
         className,
       )}
       {...props}

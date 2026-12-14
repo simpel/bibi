@@ -5,7 +5,7 @@ import { openableStep, previousStep, restoredStep, restoresDraft } from "./opena
 import { newReview } from "./review-state";
 
 const empty = initialIntake({ intakeKey: "k" });
-const who = { customerId: "c1", customerName: "Volvo", contactId: "p1", contactName: "Anna" };
+const who = { customerId: "c1", customerName: "Alder", contactId: "p1", contactName: "Anna" };
 const when = { date: "2026-11-20", from: "09:00", to: "12:00", guests: 12 };
 const withWho: IntakeState = { ...empty, who, open: "when" };
 const picked: IntakeState = { ...withWho, when, pick: { kind: "ONE_OFF" }, open: "package" };

@@ -5,7 +5,7 @@ import { type BusyRow, C, toBookings } from "./busy-row";
 const SPACE_ROWS: readonly BusyRow[] = [
   { a: "aspero", n: "Maintenance", s: "07:00", e: "09:00", st: "maintenance" },
   { a: "aspero", t: 41, c: C.sca, n: "Asperö", s: "09:30", e: "16:00", st: "booked", su: 15 },
-  { a: "branno", t: 21, c: C.volvo, n: "Brännö", s: "08:00", e: "12:00", st: "booked", td: 30 },
+  { a: "branno", t: 21, c: C.alder, n: "Brännö", s: "08:00", e: "12:00", st: "booked", td: 30 },
   { a: "branno", t: 22, c: C.stad, n: "Brännö", s: "13:00", e: "16:00", st: "prebooked", su: 30 },
   { a: "donso", t: 43, c: C.ericsson, n: "Donsö", s: "08:30", e: "10:00", st: "booked" },
   { a: "donso", t: 44, c: C.ericsson, n: "Donsö", s: "10:15", e: "11:45", st: "booked" },
@@ -62,7 +62,7 @@ const SPACE_ROWS: readonly BusyRow[] = [
   {
     a: "ockero",
     t: 47,
-    c: C.volvo,
+    c: C.alder,
     n: "Öckerö",
     s: "08:00",
     e: "17:00",
@@ -82,7 +82,7 @@ const SPACE_ROWS: readonly BusyRow[] = [
     su: 30,
     td: 30,
   },
-  { a: "restaurant", t: 47, c: C.volvo, n: "Lunch", s: "11:30", e: "12:30", st: "booked" },
+  { a: "restaurant", t: 47, c: C.alder, n: "Lunch", s: "11:30", e: "12:30", st: "booked" },
   {
     a: "restaurant",
     t: 49,

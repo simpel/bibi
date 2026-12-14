@@ -45,8 +45,8 @@ function MovableHead<TData>({ header, title, labels }: DataTableHeadCellProps<TD
         transition: sortable.transition,
       }}
       className={cn(
-        "cursor-grab touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing",
-        sortable.isDragging && "relative z-10 bg-muted shadow-sm",
+        "cursor-grab touch-pan-y outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:cursor-grabbing",
+        sortable.isDragging && "relative z-10 bg-muted shadow-popover",
       )}
     >
       <div className={cn("flex items-center gap-1", meta?.align === "right" && "justify-end")}>

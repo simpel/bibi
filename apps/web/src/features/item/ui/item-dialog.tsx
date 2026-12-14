@@ -20,10 +20,15 @@ export function ItemDialog({ open, onOpenChange, item, ...rest }: ItemDialogProp
   const mode = item ? "edit" : rest.customerId ? "saveBundle" : "create";
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+      <DialogContent
+        className="max-h-[90vh] max-w-2xl overflow-y-auto"
+        {...(mode === "saveBundle" ? {} : { "aria-describedby": undefined })}
+      >
         <DialogHeader>
           <DialogTitle>{t(mode)}</DialogTitle>
-          <DialogDescription>{t(`${mode}Description`)}</DialogDescription>
+          {mode === "saveBundle" ? (
+            <DialogDescription>{t("saveBundleDescription")}</DialogDescription>
+          ) : null}
         </DialogHeader>
         <ItemForm item={item} onDone={() => onOpenChange(false)} {...rest} />
       </DialogContent>

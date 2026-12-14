@@ -14,12 +14,13 @@ export function VocabularyDialog({ vocabulary, open, onOpenChange }: VocabularyD
   const t = useTranslations("vocabulary");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto">
+      <DialogContent
+        className="max-h-[90vh] overflow-y-auto"
+        {...(vocabulary ? { "aria-describedby": undefined } : {})}
+      >
         <DialogHeader>
           <DialogTitle>{vocabulary ? t("edit") : t("create")}</DialogTitle>
-          <DialogDescription>
-            {vocabulary ? t("editDescription") : t("createDescription")}
-          </DialogDescription>
+          {vocabulary ? null : <DialogDescription>{t("createDescription")}</DialogDescription>}
         </DialogHeader>
         <VocabularyForm vocabulary={vocabulary} onDone={() => onOpenChange(false)} />
       </DialogContent>

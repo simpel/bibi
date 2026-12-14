@@ -27,8 +27,8 @@ export function BookableDisplay({
         <span
           className={
             isPlain
-              ? "font-sans text-base font-medium tracking-tight text-foreground tabular-nums"
-              : "font-sans text-2xl font-medium tracking-tight text-foreground tabular-nums sm:text-3xl"
+              ? "font-wide text-body font-semibold text-fg tabular-nums"
+              : "font-wide text-figure text-fg tabular-nums"
           }
         >
           {duration}

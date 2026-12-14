@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@bibi/ui";
+import { Card, CardContent, CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { RoleBadge } from "@/features/member/ui/role-badge";
 import { Link } from "@/lib/navigation";
@@ -23,9 +23,10 @@ export function InvitationCardView({ invitation }: InvitationCardViewProps) {
             {invitation.email}
           </Link>
         </CardTitle>
-        <Badge variant={invitation.status === "pending" ? "secondary" : "outline"}>
-          {t(`invitationStatus.${invitation.status}`)}
-        </Badge>
+        <StatusBadge
+          label={t(`invitationStatus.${invitation.status}`)}
+          color={invitation.status === "pending" ? "var(--warning)" : undefined}
+        />
       </CardHeader>
       <CardContent className="grid gap-2 p-4 pt-0 text-sm">
         <RoleBadge role={invitation.role} />

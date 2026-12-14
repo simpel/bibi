@@ -1,5 +1,5 @@
 import type { ItemTypeGroupDto } from "@bibi/core";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@bibi/ui";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { ItemTypeGroupForm } from "./item-type-group-form";
 
@@ -14,12 +14,9 @@ export function ItemTypeGroupDialog({ group, open, onOpenChange }: ItemTypeGroup
   const t = useTranslations("itemTypeGroup");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle>{group ? t("edit") : t("create")}</DialogTitle>
-          <DialogDescription>
-            {group ? t("editDescription") : t("createDescription")}
-          </DialogDescription>
         </DialogHeader>
         <ItemTypeGroupForm key={group?.id} group={group} onDone={() => onOpenChange(false)} />
       </DialogContent>

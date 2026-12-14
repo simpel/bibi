@@ -3,7 +3,7 @@
     "name": "Task",
     "plural": "Tasks",
     "create": "Create task",
-    "createDescription": "A site visit, a tasting, a deadline or a note to yourself. Only the type is required. A task can name rooms and set them aside, but it is never an order.",
+    "createDescription": "A site visit, a tasting, a deadline or a note to yourself. Only the type is required. A task can name rooms and set them aside.",
     "listDescription": "Site visits, tastings, deadlines and notes, with or without a customer and a time, before or beside an order.",
     "created": "Task created",
     "updated": "Task saved",
@@ -89,7 +89,7 @@
     "calendar": {
       "lane": "Tasks",
       "legend": "Task",
-      "legendText": "Outlined: a task or a room it holds, never a booking"
+      "legendText": "Outlined: a task or a room it holds"
     },
     "slot": {
       "createTask": "Create task"

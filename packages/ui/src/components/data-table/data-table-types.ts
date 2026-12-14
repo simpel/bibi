@@ -7,8 +7,29 @@ declare module "@tanstack/react-table" {
     help?: ReactNode;
     /** Where the header sits: right for amounts (`numberColumn`). */
     align?: "left" | "right";
+    /** The column's zone (`createTableColumns`): where it goes in a phone row. */
+    zone?: DataTableZone;
+    /** The column's plain title when its `header` is a render function. */
+    title?: string;
   }
 }
+
+/** The canonical column zones (ADR 0040); a phone row is laid out from them. */
+export type DataTableZone =
+  | "select"
+  | "primary"
+  | "relations"
+  | "status"
+  | "dates"
+  | "numbers"
+  | "actions";
+
+/**
+ * `responsive` (default): stacked rows below 768px, a table from there. `table`: always a table,
+ * scrolled sideways on phones (only for a table that genuinely needs its columns side by side,
+ * such as a grid of values to compare). `rows`: always stacked rows (narrow panels, previews).
+ */
+export type DataTableLayout = "responsive" | "table" | "rows";
 
 export type DataTablePaginationState = { pageIndex: number; pageSize: number };
 
@@ -40,4 +61,6 @@ export type DataTableTextLabels = {
   selectAll: string;
   selectRow: string;
   selected: (count: number) => string;
+  /** The sort control above stacked phone rows, which have no header to click. */
+  sortBy: string;
 };

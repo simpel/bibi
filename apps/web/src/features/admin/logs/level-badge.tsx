@@ -1,13 +1,13 @@
-import { Badge, type BadgeProps } from "@bibi/ui";
+import { StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 
-const VARIANT: Record<string, BadgeProps["variant"]> = {
-  trace: "outline",
-  debug: "outline",
-  info: "secondary",
-  warn: "warning",
-  error: "destructive",
-  fatal: "destructive",
+const LEVEL_COLOR: Record<string, string> = {
+  trace: "var(--muted-foreground)",
+  debug: "var(--muted-foreground)",
+  info: "var(--primary)",
+  warn: "var(--warning)",
+  error: "var(--destructive)",
+  fatal: "var(--destructive)",
 };
 
 const KNOWN = ["trace", "debug", "info", "warn", "error", "fatal"] as const;
@@ -22,8 +22,9 @@ export type LevelBadgeProps = { level: string };
 export function LevelBadge({ level }: LevelBadgeProps) {
   const t = useTranslations("admin.levels");
   return (
-    <Badge variant={VARIANT[level] ?? "outline"}>
-      {isKnown({ level }) ? t(level as Known) : level}
-    </Badge>
+    <StatusBadge
+      label={isKnown({ level }) ? t(level as Known) : level}
+      color={LEVEL_COLOR[level] ?? "var(--muted-foreground)"}
+    />
   );
 }

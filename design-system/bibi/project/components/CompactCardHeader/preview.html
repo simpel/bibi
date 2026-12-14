@@ -1,0 +1,25 @@
+<!-- @dsCard group="Surfaces" height=260 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div class="ds-row" style="align-items:flex-start"><div id="root" class="ds-row" style="align-items:flex-start"></div></div><div class="ds-note">Title one line, subtitle one line, both truncate; icon actions top right.</div></div>
+<script>
+const h = React.createElement;
+const { Card, CompactCardHeader, Button } = window.Bibi;
+const card = (props) => h(Card, { className: "w-[260px] p-3" }, h(CompactCardHeader, props));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(React.Fragment, null,
+    card({
+      title: "Lindqvist & Co",
+      subtitle: "14 guests · 4 060 kr",
+      actions: h(React.Fragment, null,
+        h(Button, { size: "icon-sm", variant: "ghost", "aria-label": "Expand", tooltip: false }, "↗"),
+        h(Button, { size: "icon-sm", variant: "ghost", "aria-label": "Close", tooltip: false }, "×")),
+    }),
+    card({
+      title: "Ekeby Manor autumn kick-off with a long name",
+      subtitle: "Anna Lindqvist",
+      actionsInset: "pr-10",
+      actions: h(Button, { size: "icon-sm", variant: "ghost", "aria-label": "Open", tooltip: false }, "›"),
+    }),
+  ),
+);
+</script>

@@ -1,0 +1,14 @@
+<!-- @dsCard group="Feedback" height=250 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root" class="ds-col"></div></div>
+<script>
+const h = React.createElement;
+const { HelpPanel, TooltipProvider } = window.Bibi;
+const body = h("p", { className: "text-body-sm" }, "Soft holds are dashed and expire on the order's expiry date. Hard holds block the room for everyone else.");
+const none = () => {};
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h(React.Fragment, null,
+    h(HelpPanel, { onDismiss: none, dismissLabel: "Hide this help" }, body),
+    h("div", { className: "ds-phone" }, h(HelpPanel, { onDismiss: none, dismissLabel: "Hide this help", className: "rounded-none border-x-0" }, h("p", { className: "text-body-sm" }, "Soft holds are dashed and expire on the order's expiry date.")))),
+));
+</script>

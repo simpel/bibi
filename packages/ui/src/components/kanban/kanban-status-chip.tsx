@@ -15,7 +15,7 @@ export type KanbanStatusChipProps = {
 };
 
 const HANDLE =
-  "flex min-w-0 flex-1 cursor-grab items-center gap-2 rounded-md px-2 py-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "flex min-w-0 flex-1 cursor-grab items-center gap-2 rounded-md px-2 py-1.5 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 /** A status as a draggable chip. The name is the handle: focus it and press space to lift it. */
 export function KanbanStatusChip({ status, containerId, countLabel, menu }: KanbanStatusChipProps) {
@@ -30,12 +30,12 @@ export function KanbanStatusChip({ status, containerId, countLabel, menu }: Kanb
       data-dragging={isDragging || undefined}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn(
-        "flex items-center gap-1 rounded-md border bg-card text-sm shadow-xs",
+        "flex items-center gap-1 rounded-md border border-border-subtle bg-card text-body-sm",
         isDragging && "opacity-40",
       )}
     >
       <button type="button" className={HANDLE} {...attributes} {...listeners}>
-        <GripVertical aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+        <GripVertical aria-hidden className="size-3.5 shrink-0 text-fg-muted" />
         {status.color ? (
           <span
             aria-hidden
@@ -45,7 +45,7 @@ export function KanbanStatusChip({ status, containerId, countLabel, menu }: Kanb
         ) : null}
         <span className="truncate">{status.title}</span>
         {status.count === undefined ? null : (
-          <span className="ml-auto font-sans text-xs tabular-nums text-muted-foreground">
+          <span className="ml-auto text-caption tabular-nums text-fg-muted">
             <span aria-hidden>{status.count}</span>
             <span className="sr-only">{countLabel(status.count)}</span>
           </span>

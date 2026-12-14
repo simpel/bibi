@@ -1,0 +1,17 @@
+<!-- @dsCard group="Data" height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root" class="ds-col" style="gap:var(--space-6)"></div></div>
+<script>
+const h = React.createElement;
+const { HeroNumber } = window.Bibi;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(React.Fragment, null,
+    h("div", { style: { maxWidth: 340 } }, h(HeroNumber, { label: "Booked this month", value: 248600, unit: "kr", size: "lg", statusBadge: "On track" })),
+    h("div", { className: "ds-row", style: { gap: "var(--space-8)" } },
+      h(HeroNumber, { label: "md", value: 12400, unit: "kr", size: "md" }),
+      h(HeroNumber, { label: "sm", value: 12400, unit: "kr", size: "sm" }),
+      h(HeroNumber, { label: "Guests", value: 14, size: "md" })),
+    h("div", { className: "ds-note" }, "Sizes sm, md, lg and xl; the amount animates when it changes."),
+  ),
+);
+</script>

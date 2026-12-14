@@ -39,7 +39,7 @@ describe("field values in search text", () => {
   it("keeps a linked record's name out of the text (ADR 0050, feature scope)", async () => {
     const context = testContext();
     const room = await createRoomType({ context });
-    const customer = await createTestCustomer({ context, name: "Volvo AB" });
+    const customer = await createTestCustomer({ context, name: "Alder AB" });
     unwrap({
       result: await execute({
         operation: createFieldDefinition,
@@ -62,6 +62,6 @@ describe("field values in search text", () => {
     });
     const text = await textOf({ context, id: item.id });
     expect(text).toContain("Vinga");
-    expect(text).not.toContain("Volvo AB");
+    expect(text).not.toContain("Alder AB");
   });
 });

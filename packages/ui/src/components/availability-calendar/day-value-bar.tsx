@@ -2,19 +2,14 @@ import type { CSSProperties } from "react";
 import { cn } from "../../lib/cn";
 import { type DayTotal, sharesOf } from "./day-value";
 
-const tint = ({ token, percent }: { token: string; percent: number }) =>
-  `color-mix(in oklch, var(${token}) ${percent}%, transparent)`;
-
 /**
- * As the legend reads them: booked green, prebooked hatched amber, and what is still open red,
- * money left on the table.
+ * As the legend reads them: booked green, prebooked amber, and what is still open red, money
+ * left on the table. Flat fills, no hatch.
  */
 export const VALUE_FILLS: Record<"booked" | "prebooked" | "open", CSSProperties> = {
   booked: { backgroundColor: "var(--success)" },
-  prebooked: {
-    backgroundImage: `repeating-linear-gradient(135deg, ${tint({ token: "--warning", percent: 70 })} 0 3px, ${tint({ token: "--warning", percent: 25 })} 3px 6px)`,
-  },
-  open: { backgroundColor: tint({ token: "--destructive", percent: 45 }) },
+  prebooked: { backgroundColor: "var(--attention)" },
+  open: { backgroundColor: "var(--danger-subtle)", boxShadow: "inset 0 0 0 1px var(--danger)" },
 };
 
 /** A day's value as one bar: booked, then prebooked, then what is still open. */

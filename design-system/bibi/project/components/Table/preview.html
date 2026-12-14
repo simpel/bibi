@@ -1,0 +1,20 @@
+<!-- @dsCard group="Data" height=360 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption, Card } = window.Bibi;
+const r = { className: "text-right tabular-nums" };
+const lines = (minWidth, withFooter) => h(Table, { style: minWidth ? { minWidth } : undefined },
+  h(TableHeader, null, h(TableRow, null, h(TableHead, null, "Line"), h(TableHead, r, "Qty"), h(TableHead, r, "Price"), h(TableHead, r, "Total"))),
+  h(TableBody, null,
+    h(TableRow, null, h(TableCell, null, "Meeting room, full day"), h(TableCell, r, "1"), h(TableCell, r, "2 400 kr"), h(TableCell, r, "2 400 kr")),
+    withFooter ? h(TableRow, null, h(TableCell, null, "Lunch buffet"), h(TableCell, r, "14"), h(TableCell, r, "118 kr"), h(TableCell, r, "1 652 kr")) : null),
+  withFooter ? h(TableFooter, null, h(TableRow, null, h(TableCell, { colSpan: 3 }, "Total excl. VAT"), h(TableCell, r, "4 052 kr"))) : null);
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "ds-col" },
+  h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "Plain table in a card or document"),
+    h("div", { style: { maxWidth: 560, border: "1px solid var(--border)", borderRadius: "var(--radius-surface)", overflow: "hidden" } },
+      lines(null, true))),
+  h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "375px: wide tables scroll sideways inside their container; lists of records use DataTable rows"),
+    h("div", { className: "ds-phone" }, lines(480, false)))));
+</script>

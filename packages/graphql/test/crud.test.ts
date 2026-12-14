@@ -30,10 +30,10 @@ describe("venue and item CRUD through GraphQL", () => {
     const update = `mutation($input: VenueUpdateInput!) { venueUpdate(input: $input) { name city description } }`;
     const updated = await gql({
       query: update,
-      variables: { input: { id: venue.id, name: "World of Volvo", city: null } },
+      variables: { input: { id: venue.id, name: "Harbour Experience Centre", city: null } },
     });
     expect(updated.body.data.venueUpdate).toEqual({
-      name: "World of Volvo",
+      name: "Harbour Experience Centre",
       city: null,
       description: null,
     });

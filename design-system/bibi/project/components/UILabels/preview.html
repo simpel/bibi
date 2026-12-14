@@ -1,0 +1,18 @@
+<!-- @dsCard group="Layout" height=230 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div class="ds-col" style="max-width:520px">
+ <div class="t-label">Provider (no visual output)</div>
+ <div class="card" style="font:400 13px/20px ui-monospace,monospace;background:var(--bg-subtle)">&lt;UiLabelsProvider labels={{ close: t("close") }}&gt;<br>&nbsp;&nbsp;…the app…<br>&lt;/UiLabelsProvider&gt;</div>
+ <div class="t-label">Live: a built-in text read through the provider</div>
+ <div id="root"></div>
+</div></div>
+<script>
+const h = React.createElement;
+const { UiLabelsProvider, UiLabel } = window.Bibi;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { className: "ds-col" },
+    h("div", { className: "ds-row" }, h("span", { className: "t-caption" }, "Default (English):"), h("strong", { className: "t-body-sm" }, h(UiLabel, { name: "close" }))),
+    h(UiLabelsProvider, { labels: { close: "Stäng" } },
+      h("div", { className: "ds-row" }, h("span", { className: "t-caption" }, "With provider (sv):"), h("strong", { className: "t-body-sm" }, h(UiLabel, { name: "close" })))),
+    h("span", { className: "t-caption" }, "Dialogs and sheets announce this text on their close button.")));
+</script>

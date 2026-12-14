@@ -3,6 +3,7 @@
 import { GlobeIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
+import { inputGroupField, inputGroupFrame } from "../input/input";
 import { normalizeWebsiteUrl } from "./website-format";
 
 export type WebsiteInputProps = Omit<ComponentProps<"input">, "value" | "onChange" | "type"> & {
@@ -25,17 +26,8 @@ export function WebsiteInput({
   ...props
 }: WebsiteInputProps) {
   return (
-    <div
-      data-slot="website-input"
-      className={cn(
-        "flex h-9 w-full items-center gap-2 rounded-md border border-input bg-background px-3 shadow-xs transition-colors",
-        "focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background",
-        "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50",
-        "has-[input[aria-invalid=true]]:border-destructive",
-        className,
-      )}
-    >
-      <GlobeIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+    <div data-slot="website-input" className={cn(inputGroupFrame, className)}>
+      <GlobeIcon className="size-4 shrink-0 text-fg-muted" aria-hidden="true" />
       <input
         type="url"
         inputMode="url"
@@ -57,7 +49,7 @@ export function WebsiteInput({
           }
           onBlur?.(event);
         }}
-        className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+        className={inputGroupField}
         {...props}
       />
     </div>

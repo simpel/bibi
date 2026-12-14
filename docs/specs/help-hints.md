@@ -20,7 +20,7 @@ A help hint is a small legend or tip a user closes once with its X. Once closed,
 ## Hints
 | Id | Kind | Where | Explains |
 |---|---|---|---|
-| `card-legend` | legend | My work, Pipeline, Orders | The card cues (spec: home, Tone): preliminary, following, past, blocked, needs fixing, live (My work only). |
+| `card-legend` | legend | none (retired) | Kept as an id so earlier dismissals still parse; cards say their cues in badges and need no legend (spec: home, Tone). |
 | `calendar-legend` | legend | Calendar, read-only order calendar | The states on screen, buffers, solid (booked) vs striped (preliminary), and the red clash badge. |
 | `setup-preview-legend` | legend | Pipeline setup preview | Solid, striped and outline slots in the mini calendar. |
 | `status-flow` | tip | Status flow editor | "May move to" (where an order may go next) vs gates (what moving into a status needs). |

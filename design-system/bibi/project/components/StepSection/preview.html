@@ -1,0 +1,20 @@
+<!-- @dsCard group="Forms" height=640 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { StepSection, Button, Input, FormField } = window.Bibi;
+const fields = () => [
+  h(FormField, { key: "d", id: "ss-date", label: "Date" }, h(Input, { id: "ss-date", defaultValue: "12 March 2027" })),
+  h(FormField, { key: "g", id: "ss-guests", label: "Guests" }, h(Input, { id: "ss-guests", className: "tabular-nums", defaultValue: "14" })),
+];
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "ds-col", style: { gap: "var(--space-6)" } },
+  h("div", { className: "ds-col", style: { maxWidth: 640 } },
+    h(StepSection, { number: 1, state: "done", title: "Customer", summary: "Lindqvist & Co \u00b7 Anna Lindqvist", changeLabel: "Change", onChangeStep: () => {} }),
+    h(StepSection, { number: 2, state: "open", title: "Date and time", footerStart: h(Button, { variant: "ghost" }, "Back"), footerEnd: h(Button, null, "Next") }, ...fields()),
+    h(StepSection, { number: 3, state: "locked", title: "Package" })),
+  h("div", { className: "ds-col" }, h("div", { className: "t-label" }, "At 375px the same steps stack; the open step keeps Back and Next in its footer"),
+    h("div", { className: "ds-phone", style: { padding: "var(--space-3)", display: "grid", gap: 8 } },
+      h(StepSection, { number: 1, state: "done", title: "Customer", summary: "Lindqvist & Co", changeLabel: "Change", onChangeStep: () => {} }),
+      h(StepSection, { number: 2, state: "open", title: "Date and time", footerStart: h(Button, { variant: "ghost" }, "Back"), footerEnd: h(Button, null, "Next") }, ...fields())))));
+</script>

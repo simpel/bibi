@@ -13,11 +13,11 @@ describe("readOrderListParams", () => {
   });
 
   it("reads page, size, search, sort and direction", () => {
-    const params = { page: "3", pageSize: "100", q: " volvo ", sort: "when", dir: "asc" };
+    const params = { page: "3", pageSize: "100", q: " alder ", sort: "when", dir: "asc" };
     expect(readOrderListParams({ params })).toMatchObject({
       page: 3,
       pageSize: 100,
-      q: "volvo",
+      q: "alder",
       sort: "when",
       direction: "asc",
     });

@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, CardHeader, CardTitle } from "@bibi/ui";
+import { CardHeader, CardTitle, StatusBadge } from "@bibi/ui";
 import { ShieldCheckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -20,7 +20,7 @@ export function ApprovalHeader({ summary, needsAdmin = false }: ApprovalHeaderPr
           <ShieldCheckIcon className="size-4 text-primary" />
           {t("title")}
         </CardTitle>
-        {needsAdmin ? <Badge variant="outline">{t("needsAdmin")}</Badge> : null}
+        {needsAdmin ? <StatusBadge label={t("needsAdmin")} color="var(--warning)" /> : null}
       </div>
       <p className="text-sm font-medium">{summary}</p>
     </CardHeader>

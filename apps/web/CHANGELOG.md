@@ -1,5 +1,115 @@
 # Changelog
 
+## [6.5.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.4.0...@bibi/web-v6.5.0) (2026-12-14)
+
+
+### Features
+
+* startpage hero links to the features and says no credit card is needed ([bc3f527](https://github.com/simpel/bibi/commit/bc3f527c7e7bfabe7c052d2f19442af17aeceba0))
+
+
+### Bug Fixes
+
+* main is green again: seed date drift, welcome messages and stale e2e ([#543](https://github.com/simpel/bibi/issues/543)) ([b5de6a8](https://github.com/simpel/bibi/commit/b5de6a8395d01d3e929d6f61745958132b378330))
+* the setup checklist card no longer covers page buttons ([#545](https://github.com/simpel/bibi/issues/545)) ([0ec523e](https://github.com/simpel/bibi/commit/0ec523edc0d771a04c13a1c696592750b9cfde4a))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.2.2
+    * @bibi/api bumped to 4.2.2
+    * @bibi/auth bumped to 1.4.1
+    * @bibi/core bumped to 7.2.2
+    * @bibi/graphql bumped to 4.2.2
+    * @bibi/i18n bumped to 5.5.0
+    * @bibi/mail bumped to 1.2.5
+    * @bibi/mcp bumped to 6.2.2
+    * @bibi/storage bumped to 0.2.15
+
+## [6.4.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.3.0...@bibi/web-v6.4.0) (2026-11-30)
+
+
+### Features
+
+* footer settings and legal pages, filler and wording pass on all copy, Spiris naming, skip link and localized close label ([4856dc2](https://github.com/simpel/bibi/commit/4856dc2246566b3c629dadc97572c6f64db0c456))
+* language and theme switchers in the startpage footer ([7ea7168](https://github.com/simpel/bibi/commit/7ea7168a0bbb31395b95521fe1e3c58b27bbcedc))
+
+
+### Bug Fixes
+
+* copy pass on the translation files and the startpage, no reassurance by negation, no enumeration chains, benefit before procedure ([e6d78b6](https://github.com/simpel/bibi/commit/e6d78b6d57cd280d4e94e628aee245b312d6437d))
+* the Stripe tests set STRIPE_API_BASE_URL and the e2e org helper fills the required About step ([099f8d2](https://github.com/simpel/bibi/commit/099f8d2d2a5b4fb2e58b05ecefc9683254c03512))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.2.1
+    * @bibi/api bumped to 4.2.1
+    * @bibi/auth bumped to 1.4.0
+    * @bibi/core bumped to 7.2.1
+    * @bibi/graphql bumped to 4.2.1
+    * @bibi/i18n bumped to 5.4.0
+    * @bibi/mail bumped to 1.2.4
+    * @bibi/mcp bumped to 6.2.1
+    * @bibi/storage bumped to 0.2.14
+    * @bibi/ui bumped to 3.3.0
+
+## [6.3.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.2.0...@bibi/web-v6.3.0) (2026-11-29)
+
+
+### Features
+
+* a setup checklist behind a progress ring in the top bar ([8cd4a97](https://github.com/simpel/bibi/commit/8cd4a971db6742745bd8e6b2982cfa5211bc4681))
+* a Stripe page in the mothership lists every subscription beside its organization, with sync ([c985885](https://github.com/simpel/bibi/commit/c985885ec21f791d17a769452a6fec3bbc3f11d0))
+* lists come with seventeen ready-made templates for diets, access, equipment, visits and dining, picked from a grouped import dialog ([fcc0846](https://github.com/simpel/bibi/commit/fcc0846a79d5ba0af309ffcd68543a8de40fd949))
+* pnpm dev runs stripe listen beside Next when the Stripe CLI and a key are there, forwarding both webhooks ([c8bf23c](https://github.com/simpel/bibi/commit/c8bf23cd724fc964af2f9fff417ed30e3d0372e2))
+* Stripe is the source of truth for Bibi's prices; the Stripe page syncs products from it ([1e6f992](https://github.com/simpel/bibi/commit/1e6f9921015e2acfa35b6353f3f6c1cac4145711))
+* syncing subscriptions from Stripe also takes their extra seats, so Stripe stays the source of truth ([91ac780](https://github.com/simpel/bibi/commit/91ac780f297741bf58b9fc41bee5cd82ac5999dd))
+* the About step requires every field and the logo, also asks for cover and accent colour, and the phone follows the chosen country ([9f93162](https://github.com/simpel/bibi/commit/9f93162eb19f7dbc7983656490f40f718e17d1f3))
+* the all-features list is the landing page's last block, after the start call ([74183d8](https://github.com/simpel/bibi/commit/74183d867e1aab3a876acae2910ca9ee7ab0a3bd))
+* the assistant card shows the coordinator getting an answer on her phone ([7e8a962](https://github.com/simpel/bibi/commit/7e8a962bb4f9fc72132a3e2cb79dee3af6efd629))
+* the brand's accent colour is a real colour picker, and its contact phone and email use the onboarding fields ([a9731f0](https://github.com/simpel/bibi/commit/a9731f0817cbd79ff281fa4805a77375252ad9c0))
+* the finance card shows a business client signing off an event at the venue ([163ad50](https://github.com/simpel/bibi/commit/163ad5006831f8cb076c51326237652456e36776))
+* the finance card shows the client signing the quote across the table ([6cef5cd](https://github.com/simpel/bibi/commit/6cef5cdc3cc5a5afee52aacefdcd3c497a17c782))
+* the hero's second card sells the money, from quote to paid, instead of the lists ([089ca96](https://github.com/simpel/bibi/commit/089ca967690eb1f729674ed66d28260f0a5db765))
+* the landing hero speaks to the visitor industry and leads with the overview, your own lists and the assistant ([1e37b27](https://github.com/simpel/bibi/commit/1e37b27dbd0a146bd1748ba3bec0a089ec604981))
+* the landing page drops the lists section and its Kitchen link; lists are a detail, not a headline ([100ce4f](https://github.com/simpel/bibi/commit/100ce4f7eff945f6197505141b03fbcd4493e378))
+* the landing page lists everything else Bibi does, grouped, before the price ([15b0eb2](https://github.com/simpel/bibi/commit/15b0eb2a9e27e664df17b658b0f3f0fc8034152e))
+* the landing page splits the restaurant section into the day and tonight's floor plan, so neither picture runs tall ([290a80f](https://github.com/simpel/bibi/commit/290a80f3b92f0e386ec4c6bbb6fcdd7dc66a5f12))
+* the launch offer pops at the top of the start page and of the price card; the yearly 10 % is bold ([fcb7b89](https://github.com/simpel/bibi/commit/fcb7b891e3ee8d8bc5ea0285ee684218ea56c222))
+* the overview card shows a whole venue at work, from reception to the set meeting room ([29fd4cc](https://github.com/simpel/bibi/commit/29fd4cc7f8e9f1185f0f49a0273c1c5091bb4432))
+* the setup checklist is a card at the bottom right showing the next step, expanding to all ([e1c24c3](https://github.com/simpel/bibi/commit/e1c24c3e6ccd88bc7e17df3f144988a76a2bcce4))
+* the Stripe page is finance only, with paid subscriptions, extra seats and a monthly chart ([1214660](https://github.com/simpel/bibi/commit/12146605647d367858e0cb38e8e72b0d02e7e7f2))
+
+
+### Bug Fixes
+
+* long Stripe transaction descriptions and invoice customers truncate instead of widening the table ([ed06bfe](https://github.com/simpel/bibi/commit/ed06bfee4e54d9255b39bf812fdae3b9e310e2ff))
+* the all-features block names each item's full message key, so the typed translations accept it ([58f2c4d](https://github.com/simpel/bibi/commit/58f2c4d494d720973ac82065862f4b61281a244b))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.2.0
+    * @bibi/api bumped to 4.2.0
+    * @bibi/auth bumped to 1.3.0
+    * @bibi/config bumped to 1.2.0
+    * @bibi/core bumped to 7.2.0
+    * @bibi/db bumped to 5.1.0
+    * @bibi/graphql bumped to 4.2.0
+    * @bibi/i18n bumped to 5.3.0
+    * @bibi/logger bumped to 0.2.3
+    * @bibi/mail bumped to 1.2.3
+    * @bibi/mcp bumped to 6.2.0
+    * @bibi/storage bumped to 0.2.13
+    * @bibi/ui bumped to 3.2.0
+
 ## [6.2.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.1.1...@bibi/web-v6.2.0) (2026-11-29)
 
 

@@ -3,6 +3,7 @@
 import { MailIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
+import { inputGroupField, inputGroupFrame } from "../input/input";
 import { cleanEmail, isAllowedEmailKey } from "./email-format";
 
 export type EmailInputProps = Omit<ComponentProps<"input">, "value" | "onChange" | "type"> & {
@@ -27,17 +28,8 @@ export function EmailInput({
   ...props
 }: EmailInputProps) {
   return (
-    <div
-      data-slot="email-input"
-      className={cn(
-        "flex h-9 w-full items-center gap-2 rounded-md border border-input bg-background px-3 shadow-xs transition-colors",
-        "focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background",
-        "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50",
-        "has-[input[aria-invalid=true]]:border-destructive",
-        className,
-      )}
-    >
-      <MailIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+    <div data-slot="email-input" className={cn(inputGroupFrame, className)}>
+      <MailIcon className="size-4 shrink-0 text-fg-muted" aria-hidden="true" />
       <input
         type="email"
         inputMode="email"
@@ -81,7 +73,7 @@ export function EmailInput({
           onValueChange(cleanEmail({ value: event.target.value }));
           onBlur?.(event);
         }}
-        className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+        className={inputGroupField}
         {...props}
       />
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, ColorSwatch } from "@bibi/ui";
+import { ColorSwatch, StatusBadge } from "@bibi/ui";
 import { useTranslations } from "next-intl";
 import { useDateTimeFormat } from "@/lib/time/use-date-time-format";
 import type { CalendarBlockWire } from "./calendar-range-model";
@@ -23,7 +23,7 @@ export function CalendarRangeBlock({ block, timeZone }: CalendarRangeBlockProps)
         <span className="text-muted-foreground">{block.orderTitle ?? `#${block.reference}`}</span>
       )}
       {block.stateName ? <span className="text-muted-foreground">{block.stateName}</span> : null}
-      {block.soft ? <Badge variant="outline">{t("softHold")}</Badge> : null}
+      {block.soft ? <StatusBadge label={t("softHold")} color={"var(--warning)"} /> : null}
     </li>
   );
 }

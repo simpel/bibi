@@ -9,7 +9,7 @@ import { KanbanStatusChip } from "./kanban-status-chip";
 export const kanbanChipListVariants = cva(
   "flex min-h-12 flex-col gap-1.5 rounded-lg p-1 transition-colors",
   {
-    variants: { over: { true: "bg-accent ring-2 ring-ring", false: "" } },
+    variants: { over: { true: "bg-accent-subtle ring-1 ring-primary ring-inset", false: "" } },
     defaultVariants: { over: false },
   },
 );

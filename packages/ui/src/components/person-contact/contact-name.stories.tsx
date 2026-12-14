@@ -26,7 +26,7 @@ export const Client: Story = {
   args: {
     contact: {
       name: "Anna Karlsson",
-      description: "Volvo Cars",
+      description: "Alder Motors",
       email: "anna.karlsson@example.com",
       avatar: false,
     },

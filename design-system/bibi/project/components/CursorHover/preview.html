@@ -1,0 +1,36 @@
+<!-- @dsCard group="Overlays" height=560 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root" class="ds-col"></div></div>
+<script>
+const h = React.createElement;
+const { CalendarHoverDetails, CursorHoverCard, Badge, TooltipProvider } = window.Bibi;
+const panel = { width: 376, maxWidth: "100%", border: "1px solid var(--border)", borderRadius: "var(--radius-surface)", background: "var(--bg)", boxShadow: "var(--shadow-popover)", padding: 14 };
+const details = (extra) => h(CalendarHoverDetails, Object.assign({
+  title: "Lindqvist & Co",
+  order: "51",
+  date: "Thu 12 June",
+  time: "09:00–13:00",
+  resource: "Orangeriet",
+  state: { name: "Booked", color: "var(--chart-1)" },
+  customer: "Lindqvist & Co",
+  href: "#",
+  warnings: ["Soft hold"],
+  extraFacts: [
+    { key: "guests", label: "Guests", value: "14" },
+    { key: "contact", label: "Contact", value: "Sara Nilsson" },
+    { key: "value", label: "Value", value: "4 060 kr" },
+  ],
+}, extra));
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null, h(React.Fragment, null,
+    h("div", { className: "t-label" }, "Hover card content (CalendarHoverDetails)"),
+    h("div", { style: panel }, details({})),
+    h("div", { className: "t-label" }, "Hover or focus the bar to open the real CursorHoverCard"),
+    h(CursorHoverCard, { content: details({}), side: "bottom", align: "start" },
+      h("div", { tabIndex: 0, className: "ds-row", style: { gap: 6, width: 240, height: 36, padding: "0 10px", borderRadius: 6, background: "var(--bg-emphasis)", fontSize: 12.5, fontWeight: 500, cursor: "pointer" } },
+        h("span", { style: { width: 8, height: 8, borderRadius: "50%", background: "var(--chart-1)" } }), "Lindqvist & Co · 14 guests")),
+    h("div", { className: "t-label" }, "375px: tap opens the same content"),
+    h("div", { className: "ds-phone", style: { padding: "var(--space-4)" } }, details({ time: "09:00–13:00", warnings: undefined })),
+  )),
+);
+</script>

@@ -1,0 +1,16 @@
+<!-- @dsCard group="Overlays" height=230 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<div class="ds"><div id="root"></div></div>
+<script>
+const h = React.createElement;
+const { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent, Button } = window.Bibi;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(TooltipProvider, null,
+    h("div", { className: "ds-row", style: { gap: "var(--space-12)", alignItems: "flex-end", paddingTop: 48 } },
+      h(Tooltip, { open: true },
+        h(TooltipTrigger, { asChild: true }, h(Button, { variant: "secondary" }, "Archive")),
+        h(TooltipContent, null, "Archive order")),
+      h(Tooltip, { open: true },
+        h(TooltipTrigger, { asChild: true }, h("span", { style: { textDecoration: "underline dotted var(--fg-subtle)", textUnderlineOffset: 2 } }, "in 2 days")),
+        h(TooltipContent, { side: "bottom" }, "Fri 14 Mar 2026, 08:30")))));
+</script>
