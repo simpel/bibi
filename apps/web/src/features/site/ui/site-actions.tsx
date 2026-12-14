@@ -10,7 +10,7 @@ export type SiteActionsProps = {
   className?: string;
 };
 
-/** Signed in: one "To the app" button. Otherwise the trial button, with "Log in" where asked. Both leave for the app host. */
+/** Signed in: one "To the app" button. Otherwise the trial button, with "Log in" where asked. */
 export async function SiteActions({ locale, appUrl, login = false, className }: SiteActionsProps) {
   const t = await getTranslations("site");
   const state = await getSessionState();
