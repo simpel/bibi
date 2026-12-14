@@ -27,6 +27,7 @@
     "cleanup:test-orgs": "tsx --env-file-if-exists=../../.env src/seed/demo/cleanup-cli.ts"
   },
   "dependencies": {
+    "@bibi/analytics": "workspace:*",
     "@bibi/config": "workspace:*",
     "@bibi/db": "workspace:*",
     "@bibi/logger": "workspace:*",

@@ -1,5 +1,6 @@
 import { elapsedMs } from "@bibi/logger";
 import type { z } from "zod";
+import { emitOperationAnalytics } from "../analytics/emit-operation-analytics";
 import { fromUnknown } from "../errors/from-unknown";
 import { err, type Result } from "../errors/result";
 import { authorize } from "./authorize";
@@ -72,5 +73,6 @@ export async function execute<I extends z.ZodType, O extends z.ZodType>({
   const since = performance.now();
   const result = await attempt({ operation: op, ...rest });
   logOperation({ operation: op, context: rest.context, result, durationMs: elapsedMs({ since }) });
+  emitOperationAnalytics({ operation: op, input: rest.input, context: rest.context, result });
   return result as Result<z.infer<O>>;
 }

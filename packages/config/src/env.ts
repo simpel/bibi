@@ -108,6 +108,12 @@ const envSchema = z
     TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
     /** Turnstile's host (`https://challenges.cloudflare.com`); script and siteverify paths are built from it. */
     TURNSTILE_ORIGIN: origin.optional(),
+    /**
+     * Self-hosted Umami for product analytics: its origin (`https://stats.<domain>`; `/api/send` is
+     * built from it) and the website id, set together. Unset: analytics are off.
+     */
+    UMAMI_ORIGIN: origin.optional(),
+    UMAMI_WEBSITE_ID: z.string().min(1).optional(),
     /** Base64 32-byte key sealing integration tokens at rest (ADR 0087). Unset: no integration can connect. */
     INTEGRATION_SECRET_KEY: z
       .string()
@@ -175,6 +181,10 @@ const envSchema = z
   .refine((env) => Boolean(env.TURNSTILE_SITE_KEY) === Boolean(env.TURNSTILE_SECRET_KEY), {
     message: "TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY must be set together",
     path: ["TURNSTILE_SECRET_KEY"],
+  })
+  .refine((env) => Boolean(env.UMAMI_ORIGIN) === Boolean(env.UMAMI_WEBSITE_ID), {
+    message: "UMAMI_ORIGIN and UMAMI_WEBSITE_ID must be set together",
+    path: ["UMAMI_WEBSITE_ID"],
   })
   .superRefine((env, ctx) => {
     for (const [credential, hosts] of Object.entries(PROVIDER_HOSTS)) {

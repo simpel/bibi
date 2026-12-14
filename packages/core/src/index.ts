@@ -1,3 +1,4 @@
+export { type TrackEventInput, trackEvent } from "./analytics/track-event";
 export { lifecycleOperations } from "./archive/lifecycle-operations";
 export { listExpiredArchives } from "./archive/list-expired-operation";
 export {
