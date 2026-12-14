@@ -489,8 +489,8 @@
   "site": {
     "brand": "Bibi",
     "skipToContent": "Hoppa till innehållet",
-    "metaTitle": "Bibi – bokningssystem för konferens, mat och dryck",
-    "metaDescription": "Bokningar, betalningar, körscheman och bordsbokning för anläggningar utan hotellsystem. {amount} i månaden exkl. moms, {trialDays} dagar gratis.",
+    "metaTitle": "Bibi – bokning, betalning och körscheman för konferens, mat och dryck",
+    "metaDescription": "Boka lokal, mat och aktivitet i en bokning, ta betalt med Swish, kort eller faktura och skicka körschemat till köket. {amount} i månaden exkl. moms, {trialDays} dagar gratis.",
     "login": "Logga in",
     "signUp": "Testa gratis",
     "toApp": "Till appen",
@@ -514,8 +514,8 @@
       "price": "Pris"
     },
     "hero": {
-      "heading": "Bokningssystem för konferens, mat och dryck på anläggningar utan hotellsystem",
-      "lead": "För upplevelsecenter, museer, konferensgårdar, herrgårdar och restauranger med sällskapsrum.",
+      "heading": "Konferens, mat och aktiviteter i en bokning, från förfrågan till betalning",
+      "lead": "Ni bokar lokal, fika och aktivitet i ett steg, kunden betalar med Swish, kort eller faktura och köket får ett körschema med antalen. För upplevelsecenter, museer, konferensgårdar, herrgårdar och restauranger med sällskapsrum.",
       "caption": "Pipelinen. Ni bestämmer själva vilka statusar som finns, och varje lokal är antingen preliminärt bokad till ett visst datum eller fast bokad.",
       "alt": "Pipelinen i Bibi: bokningar i kolumner efter status, med kund, belopp och ansvarig på varje."
     },

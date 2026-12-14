@@ -489,8 +489,8 @@
   "site": {
     "brand": "Bibi",
     "skipToContent": "Skip to content",
-    "metaTitle": "Bibi – booking system for conferences, food and drink",
-    "metaDescription": "Orders, payments, run sheets and table booking for venues without a hotel system. {amount} a month excl. VAT, {trialDays} days free.",
+    "metaTitle": "Bibi – orders, payments and run sheets for conferences, food and drink",
+    "metaDescription": "Book the room, the food and the activity in one order, take payment by Swish, card or invoice and send the run sheet to the kitchen. {amount} a month excl. VAT, {trialDays} days free.",
     "login": "Log in",
     "signUp": "Start free trial",
     "toApp": "To the app",
@@ -514,8 +514,8 @@
       "price": "Price"
     },
     "hero": {
-      "heading": "Booking system for conferences, food and drink at venues without a hotel system",
-      "lead": "For experience centres, museums, conference estates, manor houses and restaurants with private dining rooms.",
+      "heading": "Conferences, food and activities in one order, from enquiry to payment",
+      "lead": "You book the room, the coffee and the activity in one step, the customer pays by Swish, card or invoice, and the kitchen gets a run sheet with the counts. For experience centres, museums, conference estates, manor houses and restaurants with private dining rooms.",
       "caption": "The pipeline. You name the statuses yourself, and every room is either held until a set date or booked firmly.",
       "alt": "The pipeline in Bibi: orders in columns by status, each showing the customer, the amount and who owns it."
     },
