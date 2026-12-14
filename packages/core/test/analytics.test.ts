@@ -10,6 +10,11 @@ import { runWithLogContext } from "@bibi/logger";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 import { ANALYTICS_RULES } from "../src/analytics/events";
+import { MONEY_RULES } from "../src/analytics/rules-money";
+import { PRODUCT_RULES } from "../src/analytics/rules-product";
+import { RESERVATION_RULES } from "../src/analytics/rules-reservation";
+import { SETUP_RULES, WORK_RULES } from "../src/analytics/rules-setup";
+import { trackEvent } from "../src/analytics/track-event";
 import { appError, defineOperation, err, execute, ok } from "../src/index";
 import { testContext } from "./helpers";
 
@@ -120,6 +125,45 @@ describe("operation analytics", () => {
   });
 });
 
+/** A command whose handler tracks an event, then commits or fails its output check. */
+const tracking = ({ rollback }: { rollback: boolean }) =>
+  defineOperation({
+    name: "test.tracking",
+    kind: "command",
+    description: "Test operation",
+    input: Empty,
+    output: z.object({ done: z.literal(true) }),
+    permission: "venue:write",
+    approval: false,
+    handler: async () => {
+      trackEvent({ event: "test.tracked" });
+      // An output that fails validation rolls the transaction back.
+      return ok({ value: rollback ? { done: false } : { done: true } }) as never;
+    },
+  });
+
+describe("analytics tracked inside a command", () => {
+  it("are sent once the transaction commits", async () => {
+    const result = await execute({
+      operation: tracking({ rollback: false }),
+      input: {},
+      context: testContext(),
+    });
+    expect(result.ok).toBe(true);
+    expect(memory.events.map((event) => event.event)).toEqual(["test.tracked"]);
+  });
+
+  it("are dropped when the transaction rolls back", async () => {
+    const result = await execute({
+      operation: tracking({ rollback: true }),
+      input: {},
+      context: testContext(),
+    });
+    expect(result.ok).toBe(false);
+    expect(memory.events).toEqual([]);
+  });
+});
+
 const ALLOWED_PROPS = new Set([
   "channel",
   "source",
@@ -127,6 +171,9 @@ const ALLOWED_PROPS = new Set([
   "partySize",
   "provider",
   "operation",
+  "kind",
+  "template",
+  "step",
 ]);
 
 function sourceText({ dir }: { dir: string }): string {
@@ -168,6 +215,12 @@ describe("analytics rules", () => {
       }
       expect(JSON.stringify(props)).not.toMatch(/anna|example\.com|\+46/i);
     }
+  });
+
+  it("lists each operation in one rule table only", () => {
+    const tables = [PRODUCT_RULES, SETUP_RULES, WORK_RULES, MONEY_RULES, RESERVATION_RULES];
+    const total = tables.reduce((sum, table) => sum + Object.keys(table).length, 0);
+    expect(ANALYTICS_RULES.size).toBe(total);
   });
 
   it("keeps event names within Umami's 50-character limit", () => {

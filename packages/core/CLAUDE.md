@@ -84,7 +84,7 @@ The parity core: every capability is defined **once** as an operation and then e
 
 ## Analytics (`src/analytics/`, spec: `docs/specs/analytics.md`)
 - `execute` emits an event for an operation only if it is in `rules-*.ts` (`operation name → { event, when?, props? }`). Props are coarse primitives, never a DTO, name, email or phone; a test enforces the allowed keys.
-- Anything that is not an operation (auth hooks, billing transitions, the assistant's proposals) calls `trackEvent`. It is fire and forget, never throws, and sends nothing from CLI scripts.
+- Anything that is not an operation (auth hooks, billing transitions, the assistant's proposals) calls `trackEvent`. It is fire and forget, never throws, sends nothing from CLI scripts, and inside a command's transaction waits for the commit.
 - Never await analytics, never let it change a `Result`, never add noisy operations (reorders, toggles).
 
 ## Platform operations (ADR 0015)

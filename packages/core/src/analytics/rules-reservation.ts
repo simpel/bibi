@@ -19,6 +19,7 @@ export const RESERVATION_RULES: Record<string, EventRule> = {
   "reservation.cancel": { event: "reservation.cancelled", props: staff },
   "reservation.seat": { event: "reservation.seated" },
   "reservation.markNoShow": { event: "reservation.noshow" },
+  "reservation.complete": { event: "reservation.completed" },
   "diningService.create": { event: "sitting.created" },
   // Guest pages: server-rendered reads, no cookie and no browser script.
   "payment.getPublic": { event: "guest.pay.viewed" },

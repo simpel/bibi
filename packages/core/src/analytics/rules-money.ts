@@ -32,6 +32,14 @@ export const MONEY_RULES: Record<string, EventRule> = {
       fieldOf({ value: output, key: "status" }) === "SUCCEEDED",
   },
   "integration.completeConnect": { event: "provider.connected", props: providerOf },
+  "payment.recordManual": { event: "payment.manual.recorded" },
+  "invoice.create": { event: "invoice.created" },
+  "invoice.credit": { event: "invoice.credited" },
+  "invoice.void": { event: "invoice.voided" },
+  "integration.disconnect": {
+    event: "provider.disconnected",
+    props: ({ input }) => providerOf({ output: input }),
+  },
   "integration.connect": {
     event: "provider.connected",
     when: ({ output }) => fieldOf({ value: output, key: "status" }) === "CONNECTED",

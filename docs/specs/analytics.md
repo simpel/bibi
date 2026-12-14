@@ -4,6 +4,7 @@ Bibi measures how venues use it with a self-hosted Umami. Events are sent **serv
 
 ## How it works
 - `execute` in core runs every operation on every surface (web, GraphQL, REST, MCP, assistant, worker, webhooks, guest pages). Right after it logs the operation, `emitOperationAnalytics` (`packages/core/src/analytics/`) looks the operation up in an allowlist and, for a successful one, sends its event. Operations that are not listed never emit; the CLI scripts (demo seed, cleanup) never emit.
+- `trackEvent` called inside a command's transaction waits for the commit (`withCommitBoundAnalytics` in `runCommand`): a rolled-back write never emits.
 - A few measurables are not operations (sign-up, organization created, member joined, subscription transitions, assistant proposals and rejections). They call `trackEvent` from core where they happen.
 - `@bibi/analytics` is the port: `UMAMI_ORIGIN` and `UMAMI_WEBSITE_ID` select Umami, unset selects a no-op. Sending is fire-and-forget: 2 second timeout, no retry, no queue. A lost event is logged as `analytics.failed` with the event name; analytics never change an operation's result.
 - Every event carries `orgId` (the organization), `surface` and `actor` (`user`, `ai`, `apiKey`, `system`) plus the event's own props. The distinct id is the user, else `org:<id>`.
@@ -28,25 +29,38 @@ Bibi measures how venues use it with a self-hosted Umami. Events are sent **serv
 | | `quote.sent`, `quote.accepted`, `quote.declined` (`channel`) | `quote.*` and `quote.public*` |
 | | `runsheet.generated`, `runsheet.sent`, `order.exported` | `runSheet.generate`, `runSheet.publish`, `order.export` |
 | | `requirement.added`, `list.imported`, `apikey.created` | `requirement.create`, `vocabulary.importTemplate`, `apiKey.create` |
+| | `quote.created`, `quote.revised`, `quote.changes.requested` (`channel`: guest) | `quote.create`, `quote.revise`, `quote.publicRequestChanges` |
+| | `runsheet.fulfilled`, `task.created`, `comment.added` | `runSheet.fulfill`, `task.create`, `comment.create` |
+| | `inbox.connected`, `inbox.message.received`, `inbox.message.attached` | `inboundEndpoint.provision`, `inboundMessage.receive`, `inboundMessage.attachToOrder` |
+| Activation | `setup.step.marked` (`step`, `outcome`: done or skipped) | `setupChecklist.markStep` |
+| | `venue.created`, `item.created`, `customer.created`, `template.created`, `board.created` | `venue.create`, `item.create`, `customer.create`, `orderTemplate.create`, `board.create` |
+| | `config.imported` (`kind`: configuration, statuses, grid or floor; `template`) | `configuration.importTemplate`, `orderStatus.importTemplate`, `statusGrid.importTemplate`, `floorElementKind.importTemplate` |
+| | `pipeline.activated`, `skill.created`, `skill.published` | `pipelineSetup.activate`, `skill.create`, `skill.publish` |
+| | `member.removed` | `member.remove` |
 | Assistant | `assistant.chat.started` | `conversation.create` |
 | | `assistant.mutation.proposed`, `.approved`, `.rejected` (`operation`) | MCP `proposeApproval`, any command run with `actor.approvedBy`, `rejectApproval` |
 | Money | `payment.link.sent`, `payment.started`, `payment.completed`, `payment.refunded` | `deposit.request`, `payment.create`, `payment.startAttempt`, `payment.applySignal` (a new success only), `payment.refund` |
 | | `invoice.sent`, `invoice.paid` | `invoice.send`, `invoice.applySignal` (a new success only) |
-| | `provider.connected` (`provider`) | `integration.completeConnect`, `integration.connect` (credential providers) |
-| Reservations | `reservation.booked` (`channel`, `partySize` bucket), `.changed`, `.cancelled`, `.seated`, `.noshow` | `reservation.*` and `reservation.public*` |
+| | `payment.manual.recorded` | `payment.recordManual` |
+| | `invoice.created`, `invoice.credited`, `invoice.voided` | `invoice.create`, `invoice.credit`, `invoice.void` |
+| | `provider.connected`, `provider.disconnected` (`provider`) | `integration.completeConnect`, `integration.connect` (credential providers), `integration.disconnect` |
+| | `payout.onboarding.started` | `paymentAccount.startOnboarding` |
+| Reservations | `reservation.booked` (`channel`, `partySize` bucket), `.changed`, `.cancelled`, `.seated`, `.noshow`, `.completed` | `reservation.*` and `reservation.public*` |
 | | `sitting.created` | `diningService.create` |
 | Guest pages | `guest.pay.viewed`, `guest.quote.viewed`, `guest.booking.viewed` | `payment.getPublic`, `quote.publicView`, `bookingPage.publicGet` |
 
-Not measured yet: trial expired (derived from time, no event; needs a worker job), the amount of a payment (not in the signal's result), Stripe Connect onboarding.
+Not measured yet: trial expired (derived from time, no event; needs a worker job and a stored marker so it fires once), the amount of a payment (not in the signal's result), payout onboarding finished (Stripe reports it only through `paymentAccount.sync`, which does not say what changed).
 
 ## Adding an event
-Add the operation to `rules-product.ts`, `rules-money.ts` or `rules-reservation.ts` (`operation name → { event, when?, props? }`) and to the table above. The tests check that the operation exists and that props stay coarse. Never add noisy operations (reorders, visibility toggles).
+Add the operation to one of `rules-product.ts`, `rules-setup.ts`, `rules-money.ts` or `rules-reservation.ts` (`operation name → { event, when?, props? }`) and to the table above. The tests check that the operation exists and that props stay coarse. Never add noisy operations (reorders, visibility toggles).
 
 ## Funnels to build in Umami (Reports > Funnels)
 1. `signup.completed` → `org.created` → `setup.finished` → `subscription.started`
 2. `order.created` → `line.added` → `quote.sent` → `quote.accepted`
 3. `payment.link.sent` → `payment.started` → `payment.completed`
 4. `guest.booking.viewed` → `reservation.booked`
+5. `org.created` → `venue.created` → `item.created` → `order.created` (activation)
+6. `inbox.message.received` → `inbox.message.attached` → `order.created`
 
 Filter any report by the `orgId` property to see one venue.
 
