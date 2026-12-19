@@ -33,7 +33,10 @@ async function openAdmin(): Promise<Admin> {
   loadTestEnv();
   // Plain Node runs this file, and `getEnv()` (extensionless imports) does not load there; `loadTestEnv()` has
   // just put the test database in DATABASE_URL, the same value `migrate-test-cli.ts` hands Prisma.
-  const testUrl = new URL(process.env.DATABASE_URL ?? "postgresql://missing");
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl)
+    throw new Error("push-test-db: DATABASE_URL is not set; does this checkout have a .env?");
+  const testUrl = new URL(databaseUrl);
   const factory = new PrismaPg({ connectionString: urlFor({ testUrl, name: "postgres" }), max: 1 });
   const adapter = await factory.connect();
   const db: Sql = {
