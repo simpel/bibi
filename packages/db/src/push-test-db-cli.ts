@@ -63,7 +63,9 @@ function isAlive({ pid }: { pid: number }): boolean {
 
 async function dropStale({ db, prefix }: { db: Sql; prefix: string }): Promise<void> {
   const literal = `'${prefix.replaceAll("'", "''")}'`;
-  const rows = await db.names(`SELECT datname FROM pg_database WHERE starts_with(datname, ${literal})`);
+  const rows = await db.names(
+    `SELECT datname FROM pg_database WHERE starts_with(datname, ${literal})`,
+  );
   for (const datname of rows) {
     const pid = Number(datname.slice(prefix.length));
     if (Number.isInteger(pid) && pid > 0 && isAlive({ pid })) continue;
@@ -113,7 +115,11 @@ async function drop({ admin, run }: { admin: Admin; run: string }): Promise<void
 
 async function main(): Promise<void> {
   const [command, flag, run] = process.argv.slice(2);
-  if (!(command === "create" || command === "drop") || flag !== "--run" || !/^\d+$/.test(run ?? "")) {
+  if (
+    !(command === "create" || command === "drop") ||
+    flag !== "--run" ||
+    !/^\d+$/.test(run ?? "")
+  ) {
     process.stderr.write("Usage: push-test-db-cli.ts create|drop --run <pid>\n");
     process.exitCode = 2;
     return;
