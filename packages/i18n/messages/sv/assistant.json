@@ -897,7 +897,6 @@
           "ONLINE_ONLY": "Sparat för drop-in"
         },
         "state": {
-          "PENDING_PAYMENT": "Väntar på betalning",
           "BOOKED": "Bokad",
           "SEATED": "Placerad",
           "COMPLETED": "Genomförd",

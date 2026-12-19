@@ -23,7 +23,6 @@ export const NEXT_ACTIONS: Record<
   ReservationState,
   readonly ("seat" | "unseat" | "complete" | "markNoShow" | "revertNoShow" | "cancel")[]
 > = {
-  PENDING_PAYMENT: ["cancel"],
   BOOKED: ["seat", "markNoShow", "cancel"],
   SEATED: ["unseat", "complete"],
   COMPLETED: [],

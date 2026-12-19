@@ -12,6 +12,7 @@ import {
   voidInvoice,
 } from "../src/index";
 import { errorCode, unwrap } from "./helpers";
+import { runCreditRetry } from "./ledger-helpers";
 import { sendSignal } from "./lifecycle-helpers";
 import { makeInvoiceable, moneySetup } from "./receivable-helpers";
 
@@ -131,20 +132,22 @@ describe("invoices raised in the accounting system (ADR 0100, 0106)", () => {
     });
     expect(pending.status).toBe("PENDING");
     // Too early: nothing is read yet.
-    expect(unwrap({ result: await retryCredits({ context }) })).toEqual({
+    expect(unwrap({ result: await runCreditRetry({ context }) })).toEqual({
+      due: 0,
       issued: 0,
       failed: 0,
       waiting: 0,
     });
-    const later = { ...context, now: () => new Date(Date.now() + 20 * 60_000) };
     // The provider never got it: it is sent again, once.
-    expect(unwrap({ result: await retryCredits({ context: later }) })).toMatchObject({
+    expect(unwrap({ result: await runCreditRetry({ context, minutes: 20 }) })).toMatchObject({
+      due: 1,
       issued: 1,
     });
     const note = await context.db.creditNote.findFirstOrThrow({ where: { id: pending.id } });
     expect(note).toMatchObject({ status: "ISSUED" });
     expect(fake.portCalls).toEqual([`credit:1:1000`]);
-    expect(unwrap({ result: await retryCredits({ context: later }) })).toMatchObject({
+    expect(unwrap({ result: await runCreditRetry({ context, minutes: 20 }) })).toMatchObject({
+      due: 0,
       issued: 0,
     });
   });
@@ -154,10 +157,15 @@ describe("invoices raised in the accounting system (ADR 0100, 0106)", () => {
     fake.failing.add("credit");
     await credit({ context, invoiceId: invoice.id, amountMinor: 1_000 });
     fake.credited.set("1", "credit-made-there");
-    const later = { ...context, now: () => new Date(Date.now() + 20 * 60_000) };
-    unwrap({ result: await retryCredits({ context: later }) });
+    unwrap({ result: await runCreditRetry({ context, minutes: 20 }) });
     const note = await context.db.creditNote.findFirstOrThrow({ where: { invoiceId: invoice.id } });
     expect(note).toMatchObject({ status: "ISSUED", providerReference: "credit-made-there" });
     expect(fake.portCalls).toEqual([]);
+  });
+
+  it("runs the retry as SYSTEM only", async () => {
+    const { context } = await raisedInvoice();
+    const asUser = await execute({ operation: retryCredits, input: {}, context });
+    expect(errorCode({ result: asUser })).toBe("FORBIDDEN");
   });
 });

@@ -1,9 +1,7 @@
 import type { DateTimeFormat } from "@bibi/core/schemas";
 import { ApiView } from "./api-view";
 import { EmailView } from "./email-view";
-import { FormView } from "./form-view";
 import type { InboundMessageValue } from "./message-value";
-import { SmsView } from "./sms-view";
 
 export type MessageViewProps = {
   message: InboundMessageValue;
@@ -11,7 +9,7 @@ export type MessageViewProps = {
   received: string;
 };
 
-const VIEWS = { EMAIL: EmailView, WEB_FORM: FormView, API: ApiView, SMS: SmsView } as const;
+const VIEWS = { EMAIL: EmailView, API: ApiView } as const;
 
 export type MessageViewInput = { message: InboundMessageValue; dates: DateTimeFormat };
 
@@ -20,8 +18,8 @@ export const receivedText = ({ message, dates }: MessageViewInput) =>
   dates.dateTime({ instant: new Date(message.receivedAt) });
 
 /**
- * One inbound message drawn the way its channel looks (ADR 0085): a mail as a mail, a web form
- * as the filled-in form, an API request as a request, a text as a chat bubble. Who sent it and
+ * One inbound message drawn the way its channel looks (ADR 0085): a mail as a mail, an API
+ * request as a request. Who sent it and
  * when show here once, so the sheet and the page around it do not repeat them.
  */
 export function MessageView({ message, received }: MessageViewProps) {

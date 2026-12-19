@@ -62,7 +62,7 @@ export const cancelReservation = defineOperation({
     ),
   handler: ({ input, context }) =>
     moveReservation({
-      ...{ context, id: input.id, from: ["PENDING_PAYMENT", "BOOKED"], to: "CANCELLED" },
+      ...{ context, id: input.id, from: ["BOOKED"], to: "CANCELLED" },
       data: {
         cancelledAt: nowOf({ context }),
         cancelledBy: "STAFF",

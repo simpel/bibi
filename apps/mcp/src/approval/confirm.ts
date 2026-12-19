@@ -2,13 +2,13 @@ import {
   type AfterCommitHook,
   type AnyOperation,
   appError,
+  consumeApprovalToken,
   type ExecuteContext,
   err,
   execute,
   type Result,
 } from "@bibi/core";
 import { type ApprovalEdits, applyEdits } from "./apply-edits";
-import { consumeApproval } from "./consumed";
 import { verifyApprovalToken } from "./verify";
 
 export type ConfirmApprovalInput = {
@@ -21,7 +21,7 @@ export type ConfirmApprovalInput = {
   secret: string;
 };
 
-type FailInput = { code: "FORBIDDEN" | "NOT_FOUND" | "CONFLICT"; message: string };
+type FailInput = { code: "FORBIDDEN" | "NOT_FOUND"; message: string };
 
 const fail = ({ code, message }: FailInput) => err({ error: appError({ code, message }) });
 
@@ -59,8 +59,14 @@ export async function confirmApproval({
   // Validated before the token is spent, so a bad edit can be fixed and confirmed again.
   const edited = applyEdits({ operation, input, edits });
   if (!edited.ok) return edited;
-  if (!consumeApproval({ jti, exp }))
-    return fail({ code: "CONFLICT", message: "Approval already used" });
+  // Spent in its own committed insert before the run, shared by every web process: a second
+  // confirm gets CONFLICT, and a failed operation does not give the token back.
+  const consumed = await consumeApprovalToken({
+    context,
+    tokenId: jti,
+    expiresAt: new Date(exp * 1000),
+  });
+  if (!consumed.ok) return consumed;
   const aiActor = {
     type: "ai" as const,
     userId: actor.userId,

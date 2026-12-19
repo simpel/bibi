@@ -1,4 +1,10 @@
 export { type TrackEventInput, trackEvent } from "./analytics/track-event";
+export {
+  type ConsumeApprovalTokenInput,
+  consumeApprovalToken,
+} from "./approval/consume-approval-token";
+export { purgeConsumedApprovals } from "./approval/purge-consumed-operation";
+export type { ApprovalPurgeConsumedOutput } from "./approval/schema";
 export { lifecycleOperations } from "./archive/lifecycle-operations";
 export { listExpiredArchives } from "./archive/list-expired-operation";
 export {

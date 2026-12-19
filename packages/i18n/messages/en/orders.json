@@ -1021,7 +1021,6 @@
       "API": "API"
     },
     "state": {
-      "PENDING_PAYMENT": "Awaiting payment",
       "BOOKED": "Booked",
       "SEATED": "Seated",
       "COMPLETED": "Completed",

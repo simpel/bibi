@@ -1,5 +1,4 @@
 import { getLogger } from "@bibi/logger";
-import { ok, type Result } from "../../errors/result";
 import type { InvoicingPort, ProviderAuth } from "../../providers/types";
 import { nowOf } from "../../time/now";
 import { invoiceProviderCall, type ProviderCallContext } from "./invoice-provider";
@@ -54,11 +53,36 @@ async function resolveCredit({ call, documentReference, known, ...credit }: Reso
 type RetryInput = { context: ProviderCallContext };
 type StepInput = RetryInput & { outcome: CreditRetryOutcome };
 
+const retryBefore = ({ context }: RetryInput) =>
+  new Date(nowOf({ context }).getTime() - CREDIT_RETRY_AFTER_MS);
+
+const dueNotesWhere = ({ context }: RetryInput) =>
+  ({
+    status: "PENDING",
+    createdAt: { lt: retryBefore({ context }) },
+    provider: { not: null },
+  }) as const;
+
+const dueDepositsWhere = ({ context }: RetryInput) =>
+  ({
+    status: "VOID",
+    creditPendingAt: { lt: retryBefore({ context }) },
+    providerReference: { not: null },
+  }) as const;
+
+/** How many credit notes and deposit credits are unconfirmed past the retry window. */
+export async function countDueCredits({ context }: RetryInput): Promise<number> {
+  const [notes, deposits] = await Promise.all([
+    context.db.creditNote.count({ where: dueNotesWhere({ context }) }),
+    context.db.deposit.count({ where: dueDepositsWhere({ context }) }),
+  ]);
+  return notes + deposits;
+}
+
 /** Invoice credit notes left PENDING by an unanswered call (ADR 0100). */
 async function retryCreditNotes({ context, outcome }: StepInput) {
-  const before = new Date(nowOf({ context }).getTime() - CREDIT_RETRY_AFTER_MS);
   const notes = await context.db.creditNote.findMany({
-    where: { status: "PENDING", createdAt: { lt: before }, provider: { not: null } },
+    where: dueNotesWhere({ context }),
     include: {
       invoice: {
         include: {
@@ -99,9 +123,8 @@ async function retryCreditNotes({ context, outcome }: StepInput) {
 
 /** Deposits whose prepayment invoice's credit on void was left unconfirmed (ADR 0106). */
 async function retryDepositCredits({ context, outcome }: StepInput) {
-  const before = new Date(nowOf({ context }).getTime() - CREDIT_RETRY_AFTER_MS);
   const deposits = await context.db.deposit.findMany({
-    where: { status: "VOID", creditPendingAt: { lt: before }, providerReference: { not: null } },
+    where: dueDepositsWhere({ context }),
     orderBy: [{ creditPendingAt: "asc" }, { id: "asc" }],
     take: BATCH,
   });
@@ -132,13 +155,12 @@ async function retryDepositCredits({ context, outcome }: StepInput) {
 }
 
 /**
- * The credit retry (ADR 0100, 0106), run by the worker's `payment.refundRetry` job per organization
- * as SYSTEM after the refunds: every credit note and deposit credit left unconfirmed for 15 minutes
- * is read at its provider and settled, or sent again when the provider never got it.
+ * Every credit note and deposit credit left unconfirmed for 15 minutes, read at its provider and
+ * settled, or sent again when the provider never got it. Run by `invoice.retryCredits`.
  */
-export async function retryCredits({ context }: RetryInput): Promise<Result<CreditRetryOutcome>> {
+export async function resolveDueCredits({ context }: RetryInput): Promise<CreditRetryOutcome> {
   const outcome: CreditRetryOutcome = { issued: 0, failed: 0, waiting: 0 };
   await retryCreditNotes({ context, outcome });
   await retryDepositCredits({ context, outcome });
-  return ok({ value: outcome });
+  return outcome;
 }

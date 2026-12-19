@@ -5,8 +5,8 @@ import type { JobDefinition } from "../job-definition";
 
 /**
  * Every 15 minutes, per organization as SYSTEM (ADR 0027, 0100, 0106): `payment.retryRefunds`
- * resolves refunds stuck PENDING at their provider, then `retryCredits` settles credits whose
- * answer was lost. One failing does not stop the other.
+ * resolves refunds stuck PENDING at their provider, then `invoice.retryCredits` settles credits
+ * whose answer was lost. One failing does not stop the other.
  */
 export const paymentRefundRetryJob: JobDefinition = {
   name: "payment.refundRetry",
@@ -17,7 +17,7 @@ export const paymentRefundRetryJob: JobDefinition = {
       organizationIds,
       run: async ({ context }): Promise<Result<unknown>> => {
         const refunds = await execute({ operation: retryRefunds, input: {}, context });
-        const credits = await retryCredits({ context });
+        const credits = await execute({ operation: retryCredits, input: {}, context });
         if (refunds.ok && credits.ok) {
           const fields = { organizationId: context.organizationId };
           getLogger().debug({

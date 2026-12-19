@@ -35,7 +35,8 @@ const config: NextConfig = {
     "@bibi/mcp",
     "@bibi/ui",
   ],
-  serverExternalPackages: ["pg", "nodemailer", "pino", "pino-pretty"],
+  // pdfkit reads its built-in fonts from its own package folder at run time.
+  serverExternalPackages: ["pg", "nodemailer", "pino", "pino-pretty", "pdfkit"],
   // Agent-driven upgrades stay on security releases.
   experimental: { agentUpgrade: "security" },
   // `/docs` was split into `/support` (staff) and `/developers`; old links keep working.

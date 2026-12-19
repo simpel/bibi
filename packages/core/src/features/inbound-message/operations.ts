@@ -51,7 +51,7 @@ export const listInboundMessages = defineOperation({
   name: "inboundMessage.list",
   kind: "query",
   description:
-    "Messages that came in on any channel (email, web form, SMS, API), newest first. With " +
+    "Messages that came in on any channel (email, API), newest first. With " +
     "`orderId` (needs order:read): that order's messages. Without: the inbox, messages with " +
     "no order yet. `read: false` lists the unread ones, `read: true` the read ones (the read " +
     `state is shared by the team). Filter by \`channel\`, search with \`q\`. ${UNTRUSTED}`,

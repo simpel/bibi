@@ -61,8 +61,6 @@
       "booked": "Ditt bord är bokat",
       "bookedThanks": "Tack, {name}! Ditt bord är bokat.",
       "sent": "Vi har skickat en bekräftelse till {email}. Spara den: via länken kan du ändra eller avboka.",
-      "pending": "Väntar på betalning",
-      "pendingDescription": "Bordet hålls medan handpenningen betalas. Använd betallänken vi mejlade dig.",
       "cancelled": "Din bokning är avbokad",
       "cancelledDescription": "Bordet är släppt.",
       "past": "Din bokning",

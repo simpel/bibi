@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   createInvoice,
   createPayment,
+  disconnectIntegration,
   type ExecuteContext,
   execute,
   getInvoice,
@@ -10,6 +11,7 @@ import {
   resetProviderAdapters,
   sendInvoice,
   updateLine,
+  updatePaymentSettings,
   voidInvoice,
 } from "../src/index";
 import { errorCode, testContext, unwrap } from "./helpers";
@@ -99,6 +101,21 @@ describe("an invoice is a frozen receivable of the order's lines (ADR 0052, 0057
     expect(sent.sentAt).toBeInstanceOf(Date);
     expect(voided.sentAt).toEqual(sent.sentAt);
     expect(voided.voidedAt).toEqual(voided.statusChangedAt);
+  });
+
+  it("is not sent without a connected accounting system (ADR 0106)", async () => {
+    const { context, order } = await invoiceable();
+    const invoice = unwrap({ result: await create({ context, orderId: order.id }) });
+    const input = { provider: "VISMA" as const };
+    unwrap({ result: await execute({ operation: disconnectIntegration, input, context }) });
+    // No INVOICE route left either: nothing would take the invoice.
+    const routes = { routes: [{ method: "INVOICE" as const, provider: null }] };
+    unwrap({ result: await execute({ operation: updatePaymentSettings, input: routes, context }) });
+    const sent = await execute({ operation: sendInvoice, input: { id: invoice.id }, context });
+    expect(errorCode({ result: sent })).toBe("CONFLICT");
+    expect(sent.ok ? "" : sent.error.message).toContain("accounting system");
+    const kept = await context.db.invoice.findUniqueOrThrow({ where: { id: invoice.id } });
+    expect(kept).toMatchObject({ status: "DRAFT", provider: null, sentAt: null });
   });
 
   it("needs program:read to copy the lines and stays in its organization", async () => {
