@@ -93,8 +93,9 @@ export const sendDeposit = defineOperation({
   kind: "command",
   description:
     "Mark a DRAFT deposit request as SENT to the customer; payments can then be requested " +
-    "against it. When the INVOICE route goes to an accounting system (Fortnox, Visma) it is " +
-    "raised there as a prepayment invoice (providerReference) after the commit; a customer that " +
+    "against it. It is raised as a prepayment invoice (providerReference) after the commit in " +
+    "the accounting system on the INVOICE route (Fortnox, Visma), CONFLICT without one (ADR " +
+    "0106); a customer that " +
     "requires the buyer's reference is a VALIDATION error without one (ADR 0105, 0106). Any " +
     "other starting status is a CONFLICT.",
   input: DepositIdInputSchema,
@@ -106,7 +107,7 @@ export const sendDeposit = defineOperation({
     const route = await ledgerRouteOf({ context, orderId: before.orderId });
     if (!route.ok) return route;
     const sent = await moveDeposit({ context, id, to: "SENT" });
-    if (!sent.ok || route.value === null) return sent;
+    if (!sent.ok) return sent;
     await context.db.deposit.update({ where: { id }, data: route.value });
     return ok({ value: { ...sent.value, provider: route.value.provider } });
   },

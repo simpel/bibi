@@ -1,6 +1,7 @@
 import { ok } from "../../errors/result";
 import { defineOperation } from "../../operations/define-operation";
 import { notFound } from "../../shared/errors";
+import { toExportFile } from "../../shared/export-file";
 import { OrderExportInputSchema, OrderExportOutputSchema } from "./export-schema";
 import { loadOrder } from "./to-order-dto";
 
@@ -30,14 +31,8 @@ export const exportOrder = defineOperation({
       order: exported,
       orderStatus,
     };
-    const content = JSON.stringify(document, null, 2);
-    return ok({
-      value: {
-        filename: `order-${order.reference}.json`,
-        mime: "application/json",
-        size: Buffer.byteLength(content),
-        content,
-      },
-    });
+    const body = JSON.stringify(document, null, 2);
+    const filename = `order-${order.reference}.json`;
+    return ok({ value: toExportFile({ filename, mime: "application/json", body }) });
   },
 });

@@ -43,7 +43,7 @@ export const listReservations = defineOperation({
   output: ReservationListOutputSchema,
   permission: "reservation:read",
   handler: async ({ input, context }) => {
-    const states = input.states ?? ["PENDING_PAYMENT", "BOOKED", "SEATED", "COMPLETED", "NO_SHOW"];
+    const states = input.states ?? ["BOOKED", "SEATED", "COMPLETED", "NO_SHOW"];
     const rows = await context.db.reservation.findMany({
       where: {
         ...(input.roomItemId ? { roomItemId: input.roomItemId } : {}),

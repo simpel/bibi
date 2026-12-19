@@ -35,6 +35,8 @@ export const COLUMN_EXCEPTIONS: ReadonlyMap<string, readonly ConventionColumn[]>
   ["Invitation", ["updatedAt", "createdBy"]],
   // Better Auth's API key table; the owning member is `metadata.userId` (core `apiKey.create`).
   ["Apikey", ["createdBy"]],
+  // A redeemed approval token never changes; `createdAt` is when it was redeemed.
+  ["ConsumedApprovalToken", ["updatedAt"]],
 ]);
 
 /** Org-scoped models with a `createdBy` column: `scopedDb` sets it on every create. */
@@ -142,6 +144,7 @@ export const CREATED_BY_MODELS = new Set<string>([
   "NeedsYouDismissal",
   "SetupChecklistMark",
   "OauthGrantRevocation",
+  "ConsumedApprovalToken",
 ]);
 
 /**

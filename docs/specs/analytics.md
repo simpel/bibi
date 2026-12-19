@@ -34,7 +34,7 @@ Bibi measures how venues use it with a self-hosted Umami. Product events are sen
 | | `seat.approved`, `seat.rejected` | `billing.approveSeat`, `billing.rejectSeat` |
 | Usage | `order.created` (`source`: direct or template), `order.draft.created`, `line.added`, `order.status.changed` | `order.create`, `order.createFromTemplate`, `orderDraft.fromMessage`, `line.create`, `order.changeStatus`, `boardPhase.moveStatus` |
 | | `quote.sent`, `quote.accepted`, `quote.declined` (`channel`) | `quote.*` and `quote.public*` |
-| | `runsheet.generated`, `runsheet.sent`, `order.exported` | `runSheet.generate`, `runSheet.publish`, `order.export` |
+| | `runsheet.generated`, `runsheet.sent`, `order.exported`, `runsheet.exported` (`kind`: json, csv or pdf) | `runSheet.generate`, `runSheet.publish`, `order.export`, `runSheet.export` |
 | | `requirement.added`, `list.imported`, `apikey.created` | `requirement.create`, `vocabulary.importTemplate`, `apiKey.create` |
 | | `quote.created`, `quote.revised`, `quote.changes.requested` (`channel`: guest) | `quote.create`, `quote.revise`, `quote.publicRequestChanges` |
 | | `runsheet.fulfilled`, `task.created`, `comment.added` | `runSheet.fulfill`, `task.create`, `comment.create` |

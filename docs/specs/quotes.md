@@ -1,6 +1,6 @@
 # Quotes
 
-Target behaviour of sending a quote and the customer's answer. Why: ADR 0022, 0116, 0124. Entities: `docs/domain-model.md` (Quotes).
+Behaviour of sending a quote and the customer's answer. Why: ADR 0022, 0116, 0124. Entities: `docs/domain-model.md` (Quotes).
 
 ## Words
 - **Quote** (sv "Offert"): a versioned proposal on an order. Lines are frozen when it is sent.

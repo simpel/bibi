@@ -1021,7 +1021,6 @@
       "API": "API"
     },
     "state": {
-      "PENDING_PAYMENT": "Väntar på betalning",
       "BOOKED": "Bokad",
       "SEATED": "Vid bordet",
       "COMPLETED": "Avslutad",

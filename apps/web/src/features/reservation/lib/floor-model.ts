@@ -36,7 +36,7 @@ export type TableStatusInput = {
   blocks: readonly FloorBlock[];
 };
 
-const HOLDING = new Set(["PENDING_PAYMENT", "BOOKED", "SEATED"]);
+const HOLDING = new Set(["BOOKED", "SEATED"]);
 
 const within = ({
   atMs,

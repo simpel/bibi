@@ -897,7 +897,6 @@
           "ONLINE_ONLY": "Kept for walk-ins"
         },
         "state": {
-          "PENDING_PAYMENT": "Awaiting payment",
           "BOOKED": "Booked",
           "SEATED": "Seated",
           "COMPLETED": "Completed",

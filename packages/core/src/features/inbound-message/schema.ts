@@ -3,7 +3,7 @@ import { PageInputShape } from "../../shared/page-input";
 import { InboundAttachmentSchema } from "../inbound-email/schema";
 
 /** The channels a message comes in on (ADR 0085): a closed list, a new one is a code change. */
-export const INBOUND_CHANNELS = ["EMAIL", "WEB_FORM", "SMS", "API"] as const;
+export const INBOUND_CHANNELS = ["EMAIL", "API"] as const;
 export const InboundChannelSchema = z.enum(INBOUND_CHANNELS);
 
 /** Named values a channel delivers as structure (a web form's fields, an API caller's request). */

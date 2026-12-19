@@ -48,7 +48,7 @@
 - Auth: Better Auth with the organization plugin (multi-tenancy), API key plugin (REST, keys belong to the organization, ADR 0050) and OAuth plugin (MCP).
 - APIs: GraphQL via Pothos (Zod-derived types, no Prisma plugin), REST `/api/v1` with OpenAPI generated from operations, MCP (`apps/mcp`, served by the web app at `/mcp`, ADR 0104).
 - AI: Vercel AI SDK via AI Gateway, provider-agnostic, Claude by default.
-- UI: Tailwind v4 (CSS-first tokens), cva, shadcn primitives and shadcn AI Elements (chat, message, prompt input, suggestion, confirmation, questionnaire), React Flow for the onboarding path (ADR 0045), Storybook for `packages/ui`.
+- UI: Tailwind v4 (CSS-first tokens), cva, shadcn primitives and shadcn AI Elements (chat, message, prompt input, suggestion, confirmation, questionnaire), React Flow for the integration account-mapping canvas, Storybook for `packages/ui`.
 - i18n: next-intl, Swedish and English.
 - Tooling: Biome (lint + format), Vitest (unit/service layer against real Postgres), Playwright (e2e).
 - Product analytics: self-hosted Umami behind `packages/analytics`, events sent server-side from core `execute`, page views from the browser only after consent (`docs/specs/analytics.md`).
@@ -58,7 +58,7 @@
 
 ## Architecture principles
 - **Harmonisation and patterns first.** Look for existing patterns and reuse them before introducing anything new. Propose harmonisation rather than a new pattern. Extract shared code at the second duplicate, not the third.
-- **1:1 parity.** Every command exists in web, GraphQL, REST and MCP. Every entity can be read via graph, REST and MCP. A parity test in CI verifies this. See `docs/decisions/0003-parity-architecture.md`. The only exception is platform operations (`packages/core/src/platform/`, ADR 0015): they exist only in the web app's `/admin`, for superadmins.
+- **1:1 parity.** Every command exists in web, GraphQL, REST and MCP. Every entity can be read via graph, REST and MCP. A parity test in CI verifies this. See `docs/decisions/0003-parity-architecture.md`. The only exception is platform operations (`packages/core/src/platform/`, ADR 0015): they exist only in the web app's `/mothership`, for superadmins.
 - **New capability = new core operation first.** The operation is defined once in `packages/core` (Zod in/out, permission, handler). The adapters then expose it in the same change.
 - **AI-first.**
   - The assistant uses the app's own MCP server as the signed-in user. It gets no special path into the service layer.
@@ -95,6 +95,7 @@
 - `apps/web`: the Next.js app (UI, server actions, `/api/chat`).
 - `apps/mcp`: MCP server. Its streamable HTTP handler is mounted by the web app (`/mcp`, ADR 0104); alone it runs only over stdio.
 - `apps/worker`: pg-boss job scheduler and queue worker (ADR 0027). Jobs run core operations as SYSTEM.
+- `apps/docs`: architecture docs (Starlight + Mermaid): structure and one page per major flow. A change to a documented flow updates its page.
 - `packages/core`: operations, Zod schemas, permissions and `AppError`/`Result`. The single source of truth for logic.
 - `packages/db`: Prisma schema, migrations and org-scoped client.
 - `packages/auth`: Better Auth configuration and shared session and permission resolution.
@@ -131,12 +132,13 @@
 - `pnpm --filter @bibi/core seed:skills`: seeds system skills.
 - `pnpm --filter @bibi/core seed:demo`: creates two demo organizations via core operations (spec: `docs/demo-seed.md`, built in slices per ADR 0025).
 - `pnpm --filter @bibi/web provision:oauth`: creates the assistant's OAuth client and prints `WEB_OAUTH_CLIENT_ID=...` (put it in `.env`, read by web and MCP).
-- `pnpm dev`: starts the web app with MCP at `/mcp` (:3330) and Storybook (:3332) via Turborepo. With the Stripe CLI installed and `STRIPE_SECRET_KEY` set it also runs `stripe listen`, forwarding both Stripe webhooks; paste the printed `whsec_` once into Mothership → Stripe settings for Bibi's own billing.
+- `pnpm dev`: starts the web app with MCP at `/mcp` (:3330), Storybook (:3332) and the architecture docs (:3336) via Turborepo. With the Stripe CLI installed and `STRIPE_SECRET_KEY` set it also runs `stripe listen`, forwarding both Stripe webhooks; paste the printed `whsec_` once into Mothership → Stripe settings for Bibi's own billing.
 - Local https: set `WEB_ORIGIN`, `BETTER_AUTH_URL` (and `MCP_ORIGIN` if set) to `https://localhost:3330` in `.env`; `pnpm dev` then serves https (Next's mkcert certificate, `apps/web/scripts/dev.mjs`) and the worker re-provisions the assistant's OAuth client for it. Never override an origin on the command line: the worker and scripts would not see it. CI, e2e and cloud sessions stay on http.
 - `pnpm wt:new <name> [--base <ref>] [--branch <branch>]`: a git worktree in `../bibi-worktrees/<name>` with its own database (`bibi_<name>`), ports (a block of ten from 3340 up) and `.env`. `pnpm wt:rm <name> [--force] [--delete-branch]` drops it, `pnpm wt:list` lists them. Scripts in `tools/worktree/` (Superset's `.superset/*.sh` just call them).
 - Tests load the root `.env` via `loadTestEnv()` (`@bibi/config/load-test-env`) in every `vitest.config.ts`, with `AI_GATEWAY_API_KEY` blanked: tests never call paid AI. `DATABASE_URL` is replaced by the test database: `TEST_DATABASE_URL` if set, else `<db>_test` (`bibi_test` in the main checkout, `bibi_<name>_test` in a worktree), so tests never write into the dev database.
 - `pnpm test:db`: creates the test database if missing and applies migrations (pgvector included). `pnpm test` runs it first (Turbo `@bibi/db#migrate:test`); run it yourself before `vitest` in a single package after a new migration.
 - `pnpm --filter @bibi/core cleanup:test-orgs`: opt-in dry run listing organizations left by old test runs in the dev database; `-- --yes` deletes them. Organizations with a real member are kept.
+- `pnpm --filter @bibi/docs dev`: architecture docs on :3336 alone (local only, never deployed).
 - `pnpm lint`: Biome check.
 - `pnpm check`: lint and structure, then typecheck, test, build and Storybook for the packages changed against `main` (Turborepo `--affected`). CI runs the same Turborepo tasks for everything, with build in the e2e job.
 - `pnpm check:structure`: checks exports, barrel files, parameter objects, time/number rules, server render boundaries and feature files.

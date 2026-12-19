@@ -1,10 +1,13 @@
 import {
+  exportRunSheet,
   fulfillRunSheet,
   generateRunSheet,
   getRunSheet,
   listRunSheets,
   publishRunSheet,
   type RunSheetDto,
+  type RunSheetExport,
+  RunSheetExportOutputSchema,
   RunSheetSchema,
   unfulfillRunSheet,
 } from "@bibi/core";
@@ -27,6 +30,14 @@ const RunSheetPageRef = pageType({ name: "RunSheetPage", item: RunSheetRef });
 
 fieldFromOperation({ operation: listRunSheets, type: RunSheetPageRef, name: "runSheets" });
 fieldFromOperation({ operation: getRunSheet, type: RunSheetRef, name: "runSheet" });
+const RunSheetExportRef = objectFromSchema<RunSheetExport>({
+  name: "RunSheetExport",
+  schema: RunSheetExportOutputSchema,
+  description:
+    "A run sheet version exported for handover outside the system (json, csv or pdf); pdf " +
+    "content is base64.",
+});
+fieldFromOperation({ operation: exportRunSheet, type: RunSheetExportRef, name: "runSheetExport" });
 mutationFromOperation({ operation: generateRunSheet, type: RunSheetRef });
 mutationFromOperation({ operation: publishRunSheet, type: RunSheetRef });
 mutationFromOperation({ operation: fulfillRunSheet, type: RunSheetRef });

@@ -1,9 +1,11 @@
 import {
   BAS_ACCOUNTS,
   createMemoryProvider,
+  createSystemContext,
   type ExecuteContext,
   execute,
   type MemoryProvider,
+  retryCredits,
   setProviderAdapter,
   updatePaymentSettings,
 } from "../src/index";
@@ -62,4 +64,13 @@ export async function connectLedger({ context }: ConnectLedgerInput): Promise<Me
     result: await execute({ operation: updatePaymentSettings, input: { routes }, context }),
   });
   return fake;
+}
+
+export type CreditRetryInput = { context: ExecuteContext; minutes?: number };
+
+/** The worker's credit retry (`invoice.retryCredits`) as SYSTEM, `minutes` after now. */
+export function runCreditRetry({ context, minutes = 0 }: CreditRetryInput) {
+  const system = createSystemContext({ organizationId: context.organizationId });
+  const now = () => new Date(Date.now() + minutes * 60_000);
+  return execute({ operation: retryCredits, input: {}, context: { ...system, now } });
 }

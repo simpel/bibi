@@ -33,7 +33,7 @@ import {
   syncInvoice,
   voidInvoice,
 } from "./features/invoice/operations";
-import { retryCredits } from "./features/invoice/retry-credits";
+import { retryCredits } from "./features/invoice/retry-credits-operation";
 import { paymentOperations } from "./features/payment/operations";
 import { retryRefunds } from "./features/payment/retry-refunds-operation";
 import {

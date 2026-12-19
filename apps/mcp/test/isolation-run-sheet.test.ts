@@ -48,6 +48,8 @@ describe("cross-organization isolation: run sheets and run sheet definitions", (
     const mine = await seedRunSheet({ client: b, context: contextB });
     const cases = [
       ["runSheet_get", { id: runSheet.id }],
+      ["runSheet_export", { id: runSheet.id }],
+      ["runSheet_export", { id: runSheet.id, format: "pdf" }],
       ["runSheet_publish", { id: runSheet.id }],
       ["runSheet_fulfill", { id: runSheet.id }],
       ["runSheet_unfulfill", { id: runSheet.id }],

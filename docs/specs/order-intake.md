@@ -1,6 +1,6 @@
 # Order intake
 
-Behaviour spec for ADR 0081 (with 0082, 0084, 0085, 0088, 0089), all Accepted, not built yet. Orders, statuses and line states: `docs/specs/orders-statuses-and-states.md`. Entities: `docs/domain-model.md`. The click prototype shows every state below: https://claude.ai/artifact/Hmdk44ucTDo135fGNbeqqH
+Behaviour spec for ADR 0081 (with 0082, 0084, 0085, 0088, 0089), all Accepted and built (`apps/web/.../new/order/[[...step]]`, core `order.create` and `orderDraft.fromMessage`). Orders, statuses and line states: `docs/specs/orders-statuses-and-states.md`. Entities: `docs/domain-model.md`. The click prototype shows every state below: https://claude.ai/artifact/Hmdk44ucTDo135fGNbeqqH
 
 ## The page
 - `/new/order`, permission `order:write`, opened from the create hub, the order list, an inbox message (`?fromMessage=<id>`) and a free slot on the calendar (`?slot=<item>&date=&from=&to=`, see "Starting from the calendar").
@@ -171,6 +171,6 @@ Behaviour spec for ADR 0081 (with 0082, 0084, 0085, 0088, 0089), all Accepted, n
 - `customer.findSimilar`, `customer.create` with `contact`, `customer.list` with `recent`, `calendar.range` with `itemIds`: ADR 0081.
 - `line.chooseOptions` with `options[{ itemId, quantity? }]`, split groups, `OPTION_SPLIT_MISMATCH`: ADR 0082.
 - A group with no pick is open in `line.chooseOptions` and `order.create`, even a required one, and gives the line warning `UNCHOSEN_REQUIRED_GROUP`; `orderTemplate.create|update` take `lines[].options` (default choices, reads add `stale`), `order.previewLines` returns each package line's `options`, `order.createFromTemplate` applies them: ADR 0089.
-- `InboundMessage` and `InboundEndpoint`; `inboundMessage.list|get|attachToOrder|markRead|markUnread|delete|submit`, feature `inbox` (read, write, delete, submit); EMAIL channel built, WEB_FORM and SMS designed: ADR 0085.
+- `InboundMessage` and `InboundEndpoint`; `inboundMessage.list|get|attachToOrder|markRead|markUnread|delete|submit`, feature `inbox` (read, write, delete, submit); channels EMAIL and API: ADR 0085.
 - `orderDraft.fromMessage`, AI feature `order.intakeDraft`: ADR 0084.
 - All on web, GraphQL, REST and MCP (ADR 0003).

@@ -3,7 +3,6 @@ import { AppError } from "../../errors/app-error";
 import { err, ok, type Result } from "../../errors/result";
 import type { OperationContext } from "../../operations/types";
 import type { ProviderKey } from "../../providers/provider-keys";
-import { resolveRoute } from "../../providers/resolve-route";
 import { notFound } from "../../shared/errors";
 import { nowOf } from "../../time/now";
 import { invoiceBuyerReference } from "../invoice/buyer-reference";
@@ -13,6 +12,7 @@ import {
   raisedInProvider,
 } from "../invoice/invoice-provider";
 import { isAmbiguous } from "../payment/refund-at-provider";
+import { requireLedger } from "../payment/require-ledger";
 import { loadDepositForProvider, toDepositSnapshot } from "./deposit-snapshot";
 
 export type LedgerRoute = { provider: ProviderKey; connectionId: string };
@@ -20,18 +20,17 @@ export type LedgerRoute = { provider: ProviderKey; connectionId: string };
 type RouteInput = { context: Pick<OperationContext, "db">; orderId: string };
 
 /**
- * Where a deposit is raised when it is sent (ADR 0106): the INVOICE route's provider when it keeps
- * the books and raises invoices, else null (kept in Bibi). A customer that requires the buyer's
- * reference without one is VALIDATION, before anything is sent.
+ * Where a deposit is raised when it is sent (ADR 0106): the accounting system on the INVOICE
+ * route, CONFLICT without one (`requireLedger`). A customer that requires the buyer's reference
+ * without one is VALIDATION, before anything is sent.
  */
 export async function ledgerRouteOf({
   context,
   orderId,
-}: RouteInput): Promise<Result<LedgerRoute | null>> {
-  const route = await resolveRoute({ context, method: "INVOICE" });
+}: RouteInput): Promise<Result<LedgerRoute>> {
+  const route = await requireLedger({ context });
   if (!route.ok) return route;
   const { value } = route;
-  if (!value?.adapter.invoicing || !value.adapter.ledger) return ok({ value: null });
   const reference = await invoiceBuyerReference({ context, orderId });
   if (!reference.ok) return reference;
   return ok({ value: { provider: value.provider, connectionId: value.connection.id } });

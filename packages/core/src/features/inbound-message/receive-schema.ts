@@ -35,7 +35,7 @@ const ReceiveShape = {
 
 /**
  * What a channel adapter hands to `inboundMessage.receive` (SYSTEM only), one variant per built
- * channel with its own `details` schema. WEB_FORM and SMS are added with their adapters.
+ * channel with its own `details` schema. Further channels are added with their adapters.
  */
 export const InboundMessageReceiveInputSchema = z.discriminatedUnion("channel", [
   z.object({ ...ReceiveShape, channel: z.literal("EMAIL"), details: EmailDetailsSchema }),
