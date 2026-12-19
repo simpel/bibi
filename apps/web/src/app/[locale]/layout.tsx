@@ -4,11 +4,14 @@ import { routing } from "@bibi/i18n/routing";
 import type { Metadata } from "next";
 import { Archivo, Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
 import localFont from "next/font/local";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Providers } from "@/components/providers";
+import { CONSENT_COOKIE, parseConsent } from "@/features/consent/lib/consent-cookie";
+import { ConsentProvider } from "@/features/consent/ui/consent-provider";
 import { DevUserSwitcherSlot } from "@/features/dev/ui/dev-user-switcher-slot";
 import { pickSurfaceMessages, ROOT_NAMESPACES } from "@/i18n/surface-messages";
 import { DisplayFormatsProvider } from "@/lib/time/display-formats-provider";
@@ -79,6 +82,14 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const [formats, cookieStore] = await Promise.all([loadDisplayFormats(), cookies()]);
+  const consent = parseConsent({ value: cookieStore.get(CONSENT_COOKIE)?.value });
+  // Read env only after cookies(): the image build prerenders without runtime env.
+  const { UMAMI_ORIGIN, UMAMI_WEBSITE_ID } = getEnv();
+  const umami =
+    UMAMI_ORIGIN && UMAMI_WEBSITE_ID
+      ? { origin: UMAMI_ORIGIN, websiteId: UMAMI_WEBSITE_ID }
+      : undefined;
   return (
     <html
       lang={locale}
@@ -90,8 +101,12 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <NextIntlClientProvider
           messages={pickSurfaceMessages({ locale, namespaces: ROOT_NAMESPACES })}
         >
-          <DisplayFormatsProvider formats={await loadDisplayFormats()}>
-            <Providers>{children}</Providers>
+          <DisplayFormatsProvider formats={formats}>
+            <Providers>
+              <ConsentProvider initialConsent={consent} umami={umami}>
+                {children}
+              </ConsentProvider>
+            </Providers>
             <DevUserSwitcherSlot />
           </DisplayFormatsProvider>
         </NextIntlClientProvider>

@@ -25,7 +25,7 @@
         },
         "cookies": {
           "title": "Cookies",
-          "body": "Cookies are used for signing in and for remembering your language and theme."
+          "body": "Cookies are used for signing in and for remembering your language and theme. They are needed for the service to work.\n\nIf you allow it, we also measure how Bibi is used with Umami, an analytics tool we run ourselves on our servers in the EU. We count page views, and some visits are recorded: clicks, scrolling and what is on screen, so we can see where something gets in the way and build heatmaps. Form fields are always hidden in recordings, and links to payments, quotes, bookings and invitations are never recorded. Umami sets no cookies and stores no IP address, and recordings never leave our servers.\n\nYour answer is kept in the bibi_consent cookie for twelve months. You can change it at any time under Cookie settings, at the bottom of the page or below. If you decline later, the page reloads and recording stops at once."
         },
         "rights": {
           "title": "Your rights",

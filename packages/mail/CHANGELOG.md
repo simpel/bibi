@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.9](https://github.com/simpel/bibi/compare/@bibi/mail-v1.2.8...@bibi/mail-v1.2.9) (2026-12-19)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/core bumped to 7.3.2
+    * @bibi/i18n bumped to 5.7.0
+
 ## [1.2.8](https://github.com/simpel/bibi/compare/@bibi/mail-v1.2.7...@bibi/mail-v1.2.8) (2026-12-14)
 
 

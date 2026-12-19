@@ -25,7 +25,7 @@
         },
         "cookies": {
           "title": "Kakor",
-          "body": "Kakorna används för inloggning och för att komma ihåg ditt språk och ditt tema."
+          "body": "Kakorna används för inloggning och för att komma ihåg ditt språk och ditt tema. De behövs för att tjänsten ska fungera.\n\nOm du tillåter det mäter vi också hur Bibi används med Umami, ett statistikverktyg som vi själva driver på våra servrar i EU. Vi räknar sidvisningar, och en del besök spelas in: klick, skrollning och det som syns på skärmen, så att vi kan se var något krånglar och göra värmekartor. Formulärfält döljs alltid i inspelningarna, och länkar till betalningar, offerter, bokningar och inbjudningar spelas aldrig in. Umami sätter inga kakor och sparar ingen IP-adress, och inspelningarna lämnar aldrig våra servrar.\n\nDitt svar sparas i kakan bibi_consent i tolv månader. Du kan ändra det när som helst under Kakinställningar, längst ned på sidan eller här nedanför. Nekar du efteråt laddas sidan om och inspelningen slutar direkt."
         },
         "rights": {
           "title": "Dina rättigheter",

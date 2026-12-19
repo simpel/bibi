@@ -51,7 +51,7 @@
 - UI: Tailwind v4 (CSS-first tokens), cva, shadcn primitives and shadcn AI Elements (chat, message, prompt input, suggestion, confirmation, questionnaire), React Flow for the integration account-mapping canvas, Storybook for `packages/ui`.
 - i18n: next-intl, Swedish and English.
 - Tooling: Biome (lint + format), Vitest (unit/service layer against real Postgres), Playwright (e2e).
-- Product analytics: self-hosted Umami behind `packages/analytics`, events sent server-side from core `execute` (`docs/specs/analytics.md`).
+- Product analytics: self-hosted Umami behind `packages/analytics`, events sent server-side from core `execute`, page views from the browser only after consent (`docs/specs/analytics.md`).
 - Email (`packages/mail`), file storage (`packages/storage`), Stripe webhook (`apps/web`), jobs (`apps/worker`, pg-boss), logging (`packages/logger`, pino): see each folder's `CLAUDE.md`.
 - Ops: Docker (compose with Postgres and Mailpit, `--profile app` for web + mcp), GitHub Actions for CI.
 - Decisions: `docs/decisions/0002-tech-stack-and-monorepo.md` and others.
