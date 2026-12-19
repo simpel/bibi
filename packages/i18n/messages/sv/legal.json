@@ -5,27 +5,31 @@
     "contactWithoutEmail": "Kontakta oss via supporten.",
     "legalPage": {
       "metaTitle": "Juridisk information",
-      "metaDescription": "Så hanterar Bibi personuppgifter, kakor och villkor.",
+      "metaDescription": "Så hanterar Bibi personuppgifter, underbiträden, statistik, kakor och villkor.",
       "title": "Juridisk information",
-      "updated": "Senast uppdaterad 30 november 2026",
+      "updated": "Senast uppdaterad 19 december 2026",
       "intro": "Bibi är ett bokningssystem för anläggningar, och anläggningen ansvarar för uppgifterna om sina kunder och gäster.",
       "sections": {
         "data": {
           "title": "Vilka uppgifter vi behandlar",
-          "body": "Personalen hos era anläggningar har konton i Bibi. För dem behandlar vi namn, e-postadress, roll och inloggningshändelser.\n\nAnläggningen lägger själv in kunder, kontaktpersoner och bokningar. Behov hos gäster, som kost eller tillgänglighet, anges som antal mot anläggningens egna listor och inte som personer. Den som bokar bord lämnar de uppgifter som anläggningens bokningssida frågar efter."
+          "body": "Personalen hos era anläggningar har konton i Bibi. För dem behandlar vi namn, e-postadress, roll, inloggningshändelser och vad de gör i Bibi.\n\nAnläggningen lägger själv in kunder, kontaktpersoner, ordrar, bokningar och filer. Behov hos gäster, som kost eller tillgänglighet, anges som antal mot anläggningens egna listor och inte som personer. Den som bokar bord lämnar de uppgifter som anläggningens bokningssida frågar efter, och den som betalar eller svarar på en offert gör det på en sida som anläggningen skickar en länk till.\n\nE-post som skickas till en orders egen adress sparas med ordern. Frågor till assistenten och dess svar sparas med konversationen.\n\nTekniska loggar sparas i 30 dagar. Historiken över vem som ändrat vad sparas i sju år, och personuppgifterna i den tas bort efter ett år."
         },
         "roles": {
           "title": "Vem som ansvarar för vad",
-          "body": "Anläggningen är personuppgiftsansvarig för uppgifterna om sina kunder, kontaktpersoner och gäster. Bibi behandlar dem som personuppgiftsbiträde på anläggningens uppdrag.\n\nFör personalens konton och för Bibis egen fakturering är Bibi personuppgiftsansvarig."
+          "body": "Anläggningen är personuppgiftsansvarig för uppgifterna om sina kunder, kontaktpersoner och gäster. Bibi behandlar dem som personuppgiftsbiträde på anläggningens uppdrag.\n\nFör personalens konton, för Bibis egen fakturering och för användningsstatistiken som beskrivs nedan är Bibi personuppgiftsansvarig."
         },
         "hosting": {
-          "title": "Drift och underleverantörer",
+          "title": "Drift och underbiträden",
           "linkLabel": "Hetzners certifieringar",
-          "body": "Bibi körs på Hetzner Cloud i en EU-region. Hetzners datacenter i Tyskland och Finland är certifierade enligt ISO/IEC 27001. Med Hetzner finns ett personuppgiftsbiträdesavtal enligt artikel 28 i GDPR, och behandlingen sker inom EU och EES.\n\nUtskick av e-post sker via en extern e-posttjänst. Betalningar går via anläggningens egna konton hos betalleverantörer och bokföringssystem."
+          "body": "Bibi körs på heybibi.se hos Hetzner Cloud i EU. Hetzners datacenter i Tyskland och Finland är certifierade enligt ISO/IEC 27001. Databasen, uppladdade filer, säkerhetskopior och användningsstatistik ligger alla på Hetzners servrar och lagring.\n\nDe här leverantörerna behandlar uppgifter på vårt uppdrag:\n\nHetzner: servrar, databas, fillagring och säkerhetskopior, i Tyskland och Finland.\n\nResend: utskick och mottagning av e-post, i sin EU-region.\n\nBetter Stack: tekniska loggar och övervakning av driften, i sin EU-region, sparas i 30 dagar.\n\nStripe: kortbetalningar för anläggningens ordrar, via anläggningens eget Stripe-konto, och Bibis egen fakturering av abonnemanget.\n\nCloudflare Turnstile: skyddar den publika bokningssidan mot botar.\n\nVercel AI Gateway: skickar frågor till assistenten, och texten som sökningen byggs av, vidare till den språkmodell som används, i dag från Anthropic och OpenAI.\n\nResend, Stripe, Cloudflare, Vercel, Anthropic och OpenAI är amerikanska företag, så uppgifter kan föras över till länder utanför EU och EES.\n\nNär en anläggning kopplar Fortnox eller Spiris skickar Bibi fakturor och kunduppgifter till anläggningens eget konto där, på anläggningens uppdrag."
+        },
+        "analytics": {
+          "title": "Användningsstatistik",
+          "body": "För att förbättra Bibi räknar vi vad som görs i appen med Umami, ett statistikverktyg som vi själva driver på våra servrar i EU. En händelse säger till exempel att en order skapades, att en offert skickades eller att ett bord bokades. Den bär organisationen, personalkontot som gjorde det och grova uppgifter som en kanal eller ett intervall för sällskapets storlek, aldrig namn, e-postadress, telefonnummer eller fritext. När någon öppnar en länk till en betalning, offert eller bokning räknas bara visningen och organisationen.\n\nHändelserna skickas från våra servrar, inte från din webbläsare, och beror därför inte på ditt val om kakor. Vi gör det med stöd av vårt berättigade intresse av att se vilka delar av Bibi som används och var anläggningar fastnar."
         },
         "cookies": {
           "title": "Kakor",
-          "body": "Kakorna används för inloggning och för att komma ihåg ditt språk och ditt tema. De behövs för att tjänsten ska fungera.\n\nOm du tillåter det mäter vi också hur Bibi används med Umami, ett statistikverktyg som vi själva driver på våra servrar i EU. Vi räknar sidvisningar, och en del besök spelas in: klick, skrollning och det som syns på skärmen, så att vi kan se var något krånglar och göra värmekartor. Formulärfält döljs alltid i inspelningarna, och länkar till betalningar, offerter, bokningar och inbjudningar spelas aldrig in. Umami sätter inga kakor och sparar ingen IP-adress, och inspelningarna lämnar aldrig våra servrar.\n\nDitt svar sparas i kakan bibi_consent i tolv månader. Du kan ändra det när som helst under Kakinställningar, längst ned på sidan eller här nedanför. Nekar du efteråt laddas sidan om och inspelningen slutar direkt."
+          "body": "Kakorna används för inloggning och för att komma ihåg ditt språk. Ditt tema och osparade utkast sparas i webbläsarens egen lagring. Båda behövs för att tjänsten ska fungera.\n\nOm du tillåter det mäter vi också hur Bibi används i din webbläsare med Umami. Vi räknar sidvisningar, och en del besök spelas in: klick, skrollning och det som syns på skärmen, så att vi kan se var något krånglar och göra värmekartor. Formulärfält döljs alltid i inspelningarna, och länkar till betalningar, offerter, bokningar och inbjudningar spelas aldrig in. Adresser skickas utan sökord, och den hemliga delen av en länk byts ut. Umami sätter inga kakor och sparar ingen IP-adress, och inspelningarna lämnar aldrig våra servrar.\n\nDitt svar sparas i kakan bibi_consent i tolv månader. Du kan ändra det när som helst under Kakinställningar, längst ned på sidan eller här nedanför. Nekar du efteråt laddas sidan om och inspelningen slutar direkt."
         },
         "rights": {
           "title": "Dina rättigheter",
