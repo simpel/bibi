@@ -20,7 +20,16 @@ export type PlatformContext = {
 /** Least privilege: platform handlers only see the platform tables. */
 export type PlatformDb = Pick<
   Db,
-  "systemLog" | "aiSetting" | "billingConfig" | "billingAccount" | "organization" | "user"
+  | "systemLog"
+  | "aiSetting"
+  | "billingConfig"
+  | "billingAccount"
+  | "organization"
+  | "user"
+  | "member"
+  | "session"
+  | "order"
+  | "auditLog"
 >;
 
 export type PlatformHandlerContext = {

@@ -34,6 +34,15 @@ describe("platform tools on MCP (ADR 0126)", () => {
     expect(await toolNames({ client })).not.toContain(TOOL);
   });
 
+  it("lists every read-only platform tool for a superadmin", async () => {
+    const client = await connect({ context: testContext(), platform });
+    const names = await toolNames({ client });
+    for (const name of [TOOL, "platform_organizationActivity_list", "platform_systemLog_list"]) {
+      expect(names).toContain(name);
+    }
+    expect(names.filter((name) => name.startsWith("platform_"))).toHaveLength(8);
+  });
+
   it("list signups for a superadmin, read-only", async () => {
     const email = `signup-${createId()}@example.com`;
     await getDb().user.create({ data: { id: userId, name: "New Venue", email, createdAt } });

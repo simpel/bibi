@@ -1,3 +1,4 @@
+import { listOrganizationActivity } from "./activity/operations";
 import { createAiSettingOperations, listAiFeatures } from "./ai-settings/operations";
 import type { ListCompatibleModels } from "./ai-settings/schema";
 import { getBillingConfig, updateBillingConfig } from "./billing/config-operations";
@@ -42,10 +43,20 @@ export function createPlatformOperations({ listCompatibleModels }: CreatePlatfor
     listBillingProducts,
     syncBillingProducts,
     listSignups,
+    listOrganizationActivity,
   } as const;
 }
 
 export type PlatformOperations = ReturnType<typeof createPlatformOperations>;
 
 /** Platform operations served on MCP to a superadmin's OAuth token (ADR 0126). Queries only. */
-export const PLATFORM_MCP_OPERATIONS: readonly AnyPlatformOperation[] = [listSignups];
+export const PLATFORM_MCP_OPERATIONS: readonly AnyPlatformOperation[] = [
+  listSignups,
+  listOrganizationActivity,
+  listBillingOrganizations,
+  listBillingSubscriptions,
+  getBillingSubscriptionStats,
+  getBillingFinancials,
+  listSystemLogs,
+  getSystemLog,
+];

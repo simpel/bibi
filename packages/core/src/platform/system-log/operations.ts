@@ -27,6 +27,7 @@ const ORDERS: Record<SystemLogListSort, (direction: "asc" | "desc") => Order> = 
 export const listSystemLogs = definePlatformOperation({
   name: "systemLog.list",
   kind: "query",
+  mcp: true,
   description: "Page through the persisted system log, newest first, with filters and sorting.",
   input: SystemLogListInputSchema,
   output: SystemLogListOutputSchema,
@@ -54,6 +55,7 @@ export const listSystemLogs = definePlatformOperation({
 export const getSystemLog = definePlatformOperation({
   name: "systemLog.get",
   kind: "query",
+  mcp: true,
   description: "Get one system log entry with its full data.",
   input: SystemLogIdInputSchema,
   output: SystemLogSchema,

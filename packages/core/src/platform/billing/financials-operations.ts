@@ -122,6 +122,7 @@ function parseInvoices({ items }: { items: unknown }): StripeInvoice[] {
 export const getBillingFinancials = definePlatformOperation({
   name: "billingFinancials.get",
   kind: "query",
+  mcp: true,
   description: "Live Stripe financial data: balances, transactions, invoices and MRR.",
   input: z.object({}),
   output: BillingFinancialsSchema,

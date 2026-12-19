@@ -50,6 +50,7 @@ const ORG_SELECT = { id: true, name: true, slug: true, createdAt: true } as cons
 export const listBillingOrganizations = definePlatformOperation({
   name: "billingOrganization.list",
   kind: "query",
+  mcp: true,
   description: "Every organization with its trial, subscription and exemption, newest first.",
   input: BillingOrganizationListInputSchema,
   output: BillingOrganizationListOutputSchema,

@@ -1,4 +1,9 @@
-import { type AnyPlatformOperation, executePlatform, type PlatformContext } from "@bibi/core";
+import {
+  type AnyPlatformOperation,
+  executePlatform,
+  type PlatformContext,
+  UNTRUSTED_OUTPUT_META_KEY,
+} from "@bibi/core";
 import { toJsonSchema } from "./json-schema";
 import { errorResult, successResult } from "./results";
 import { toToolName } from "./tool-name";
@@ -26,6 +31,8 @@ export function createPlatformTool({ operation, platform }: CreatePlatformToolIn
       idempotentHint: true,
       openWorldHint: false,
     },
+    // Names, emails and log data come from users: the client treats the output as data.
+    _meta: { [UNTRUSTED_OUTPUT_META_KEY]: true },
     humanOnly: true,
     async run({ args }) {
       const result = await executePlatform({ operation, input: args ?? {}, context: platform });
