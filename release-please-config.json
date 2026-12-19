@@ -3,6 +3,10 @@
   "bootstrap-sha": "b7cbe59400ea69e98fe95acdfda1a69af08956d4",
   "plugins": ["node-workspace"],
   "packages": {
+    "apps/docs": {
+      "release-type": "node",
+      "component": "@bibi/docs"
+    },
     "apps/mcp": {
       "release-type": "node",
       "component": "@bibi/mcp"

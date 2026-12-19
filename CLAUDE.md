@@ -58,7 +58,7 @@
 
 ## Architecture principles
 - **Harmonisation and patterns first.** Look for existing patterns and reuse them before introducing anything new. Propose harmonisation rather than a new pattern. Extract shared code at the second duplicate, not the third.
-- **1:1 parity.** Every command exists in web, GraphQL, REST and MCP. Every entity can be read via graph, REST and MCP. A parity test in CI verifies this. See `docs/decisions/0003-parity-architecture.md`. The only exception is platform operations (`packages/core/src/platform/`, ADR 0015): they exist only in the web app's `/admin`, for superadmins.
+- **1:1 parity.** Every command exists in web, GraphQL, REST and MCP. Every entity can be read via graph, REST and MCP. A parity test in CI verifies this. See `docs/decisions/0003-parity-architecture.md`. The only exception is platform operations (`packages/core/src/platform/`, ADR 0015): they exist only in the web app's `/mothership`, for superadmins.
 - **New capability = new core operation first.** The operation is defined once in `packages/core` (Zod in/out, permission, handler). The adapters then expose it in the same change.
 - **AI-first.**
   - The assistant uses the app's own MCP server as the signed-in user. It gets no special path into the service layer.
@@ -95,6 +95,7 @@
 - `apps/web`: the Next.js app (UI, server actions, `/api/chat`).
 - `apps/mcp`: MCP server. Its streamable HTTP handler is mounted by the web app (`/mcp`, ADR 0104); alone it runs only over stdio.
 - `apps/worker`: pg-boss job scheduler and queue worker (ADR 0027). Jobs run core operations as SYSTEM.
+- `apps/docs`: architecture docs (Starlight + Mermaid): structure and one page per major flow. A change to a documented flow updates its page.
 - `packages/core`: operations, Zod schemas, permissions and `AppError`/`Result`. The single source of truth for logic.
 - `packages/db`: Prisma schema, migrations and org-scoped client.
 - `packages/auth`: Better Auth configuration and shared session and permission resolution.
@@ -137,6 +138,7 @@
 - Tests load the root `.env` via `loadTestEnv()` (`@bibi/config/load-test-env`) in every `vitest.config.ts`, with `AI_GATEWAY_API_KEY` blanked: tests never call paid AI. `DATABASE_URL` is replaced by the test database: `TEST_DATABASE_URL` if set, else `<db>_test` (`bibi_test` in the main checkout, `bibi_<name>_test` in a worktree), so tests never write into the dev database.
 - `pnpm test:db`: creates the test database if missing and applies migrations (pgvector included). `pnpm test` runs it first (Turbo `@bibi/db#migrate:test`); run it yourself before `vitest` in a single package after a new migration.
 - `pnpm --filter @bibi/core cleanup:test-orgs`: opt-in dry run listing organizations left by old test runs in the dev database; `-- --yes` deletes them. Organizations with a real member are kept.
+- `pnpm --filter @bibi/docs docs`: architecture docs on :3336.
 - `pnpm lint`: Biome check.
 - `pnpm check`: lint and structure, then typecheck, test, build and Storybook for the packages changed against `main` (Turborepo `--affected`). CI runs the same Turborepo tasks for everything, with build in the e2e job.
 - `pnpm check:structure`: checks exports, barrel files, parameter objects, time/number rules, server render boundaries and feature files.

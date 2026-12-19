@@ -7,6 +7,7 @@
       "!**/.next",
       "!**/dist",
       "!**/.turbo",
+      "!**/.astro",
       "!**/playwright-report",
       "!**/test-results",
       "!**/storybook-static",
