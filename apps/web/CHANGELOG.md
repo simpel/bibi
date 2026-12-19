@@ -1,5 +1,23 @@
 # Changelog
 
+## [6.8.1](https://github.com/simpel/bibi/compare/@bibi/web-v6.8.0...@bibi/web-v6.8.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* read Umami env after cookies() so the web image build can prerender ([#555](https://github.com/simpel/bibi/issues/555)) ([8a9b497](https://github.com/simpel/bibi/commit/8a9b497907db0757f16368c00e0f5d431148b9da))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.3.3
+    * @bibi/auth bumped to 1.5.3
+    * @bibi/i18n bumped to 5.7.1
+    * @bibi/mail bumped to 1.2.10
+    * @bibi/mcp bumped to 6.3.3
+
 ## [6.8.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.7.0...@bibi/web-v6.8.0) (2026-12-19)
 
 

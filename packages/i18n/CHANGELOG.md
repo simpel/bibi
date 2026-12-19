@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.7.1](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.7.0...@bibi/i18n-v5.7.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* read Umami env after cookies() so the web image build can prerender ([#555](https://github.com/simpel/bibi/issues/555)) ([8a9b497](https://github.com/simpel/bibi/commit/8a9b497907db0757f16368c00e0f5d431148b9da))
+
 ## [5.7.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.6.2...@bibi/i18n-v5.7.0) (2026-12-19)
 
 
