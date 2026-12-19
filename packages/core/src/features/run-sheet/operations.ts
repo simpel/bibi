@@ -3,6 +3,7 @@ import { defineOperation } from "../../operations/define-operation";
 import { notFound } from "../../shared/errors";
 import { buildRunSheetContent } from "./build-content";
 import { checkSourcesReadable } from "./check-sources-readable";
+import { exportRunSheet } from "./export-operation";
 import { fulfillRunSheet, unfulfillRunSheet } from "./fulfill-operation";
 import { loadRunSheetPage } from "./list-page";
 import { RunSheetListInputSchema, RunSheetListOutputSchema } from "./list-schema";
@@ -84,11 +85,12 @@ export const generateRunSheet = defineOperation({
   },
 });
 
-export { fulfillRunSheet, publishRunSheet, sendRunSheet, unfulfillRunSheet };
+export { exportRunSheet, fulfillRunSheet, publishRunSheet, sendRunSheet, unfulfillRunSheet };
 
 export const runSheetOperations = [
   listRunSheets,
   getRunSheet,
+  exportRunSheet,
   generateRunSheet,
   publishRunSheet,
   sendRunSheet,

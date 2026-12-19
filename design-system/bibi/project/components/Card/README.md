@@ -18,7 +18,7 @@ The container surface: flat by default, with optional padding, elevation, select
 - Title is sans 600 (`.t-subheading`), not serif; `CardHeader size="compact"` absorbs CompactCardHeader.
 
 ## Unification
-- Merge variants per audit 2.2: ChoiceCard, CompactCardHeader, StatCard, StepSection, CapabilityDisplay `card`, PermissionProfileCard, SetupTargetCard and OrderDayCard build on this Card. A codemod drops the 96 `shadow-none` overrides (of 116 web uses, 115 files).
+- Merge variants per audit 2.2: ChoiceCard, CompactCardHeader, StatCard, StepSection, CapabilityDisplay `card`, PermissionProfileCard and OrderDayCard build on this Card. A codemod drops the 96 `shadow-none` overrides (of 116 web uses, 115 files).
 
 ## Today in code
 - card.tsx:10 `shadow-sm` default (96 of 116 call sites pass `shadow-none`); `rounded-xl`, `bg-card` legacy tokens.

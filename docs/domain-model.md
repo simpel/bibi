@@ -850,7 +850,7 @@ Tables of one dining layout booked together for one party; also how a splittable
 ### Reservation (`Reservation`)
 One party at one or more tables for a time range. Not an order (ADR 0119); a deposit creates a private order behind it (`orderId`).
 - room item, sitting (`serviceId`, nullable when staff book outside one), `startsAt`, `endsAt`, `partySize`
-- state (`PENDING_PAYMENT`, `BOOKED`, `SEATED`, `COMPLETED`, `CANCELLED`, `NO_SHOW`; fixed, not the organization's statuses); `status` archives, `source` (`STAFF`, `WEB`, `API`), `cancelledBy`, `cancelledAt`, `seatedAt`
+- state (`BOOKED`, `SEATED`, `COMPLETED`, `CANCELLED`, `NO_SHOW`; fixed, not the organization's statuses); `status` archives, `source` (`STAFF`, `WEB`, `API`), `cancelledBy`, `cancelledAt`, `seatedAt`
 - booker: `bookerName`, `bookerPhone`, `bookerEmail`, `note` (personal data; erased 90 days after `endsAt`, `erasedAt` set)
 - optional `customerId`, `contactId` (staff link a regular or a company), optional `orderId` (deposit)
 - `publicToken` (32 random bytes, the manage link; never in the DTO)
@@ -1604,10 +1604,10 @@ Replaced as a set by `priceList.setItems`; refused while the list has a general 
 
 ### InboundMessage (`InboundMessage`)
 
-*MVP* · A message that arrived through a channel ([ADR 0085](decisions/0085-inbound-messages-from-any-channel.md), replaces ADR 0083): a mail to the organization's address or an order's address, or an API submission. WEB_FORM and SMS are designed, not built. Content columns are append-only by rule; only `orderId`, the team's shared read state and the archive status change. Stored only through the SYSTEM-only `inboundMessage.receive` (idempotent per channel and `externalId`) or `inboundMessage.submit`.
+*MVP* · A message that arrived through a channel ([ADR 0085](decisions/0085-inbound-messages-from-any-channel.md), replaces ADR 0083): a mail to the organization's address or an order's address, or an API submission. Content columns are append-only by rule; only `orderId`, the team's shared read state and the archive status change. Stored only through the SYSTEM-only `inboundMessage.receive` (idempotent per channel and `externalId`) or `inboundMessage.submit`.
 
 **Attributes**
-- channel (`InboundChannel`: EMAIL, WEB_FORM, SMS, API)
+- channel (`InboundChannel`: EMAIL, API)
 - endpoint (null for a reply on an order's own address and for backfilled mail)
 - sender name, email and phone (all optional)
 - subject, text (required, empty when a mail had only HTML)

@@ -27,7 +27,7 @@ export const InboundMessageRef = objectFromSchema<InboundMessageDto>({
   schema: InboundMessageSchema,
   omit: ["organizationId"],
   description:
-    "A message that came in on any channel (email, web form, SMS, API; ADR 0085): sender, " +
+    "A message that came in on any channel (email, API; ADR 0085): sender, " +
     "subject, text, form fields and attachment metadata. Written by outside senders.",
 });
 const InboundMessagePageRef = pageType({ name: "InboundMessagePage", item: InboundMessageRef });

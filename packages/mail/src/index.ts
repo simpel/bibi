@@ -48,7 +48,6 @@ export {
   SentMailSchema,
 } from "./schema";
 export { type SendMailInput, sendMail } from "./send-mail";
-export { type SendOrderMailInput, sendOrderMail } from "./send-order-mail";
 export { type SendQuoteMailInput, sendQuoteMail } from "./send-quote-mail";
 export { type SendReservationMailInput, sendReservationMail } from "./send-reservation-mail";
 export { type CreateSmtpProviderInput, createSmtpProvider } from "./smtp/create-smtp-provider";

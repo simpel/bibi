@@ -21,3 +21,15 @@ export const InvoiceCreditInputSchema = z.object({
 });
 
 export type InvoiceCreditInput = z.infer<typeof InvoiceCreditInputSchema>;
+
+export const InvoiceRetryCreditsInputSchema = z.object({});
+
+/** What one run of the credit retry did (ADR 0100, 0106). */
+export const InvoiceRetryCreditsOutputSchema = z.object({
+  due: z.number().int().describe("Credit notes and deposit credits unconfirmed for 15 minutes"),
+  issued: z.number().int().describe("Found at the provider, or sent again and issued there"),
+  failed: z.number().int().describe("Refused by the provider; nothing was credited"),
+  waiting: z.number().int().describe("Not settled yet, or the provider could not be read"),
+});
+
+export type InvoiceRetryCreditsOutput = z.infer<typeof InvoiceRetryCreditsOutputSchema>;

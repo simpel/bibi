@@ -14,5 +14,6 @@
   "packages/mail": "1.2.9",
   "packages/storage": "0.2.18",
   "packages/ui": "3.3.2",
-  "packages/analytics": "1.1.0"
+  "packages/analytics": "1.1.0",
+  "apps/docs": "0.1.0"
 }

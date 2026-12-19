@@ -9,7 +9,7 @@
  * `status`; core audits both), rows with their
  * own `status` lifecycle that are never removed (ProviderConnection, Payment, PaymentAttempt, PaymentRefund,
  * Deposit, Invoice, CreditNote, ADR 0057, 0100), routes replaced by settings (PaymentMethodRoute), run sheet versions (`sentAt` is their lifecycle), followers (AssignmentFollower, removed on
- * unfollow), notifications (`readAt` is their lifecycle; preferences are upserted, ADR 0094) and credentials (Apikey: `enabled`; OauthGrantRevocation: one row per user and client).
+ * unfollow), notifications (`readAt` is their lifecycle; preferences are upserted, ADR 0094) and credentials (Apikey: `enabled`; OauthGrantRevocation: one row per user and client; ConsumedApprovalToken: deleted once the token has expired).
  */
 export const HARD_DELETE_MODELS = new Set<string>([
   "ItemSetup",
@@ -55,6 +55,7 @@ export const HARD_DELETE_MODELS = new Set<string>([
   "SetupChecklistMark",
   "Apikey",
   "OauthGrantRevocation",
+  "ConsumedApprovalToken",
   "RevenueAccount",
   "AccountMapping",
   "ResponsibilityEntityType",

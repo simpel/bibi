@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { purgeConsumedApprovals } from "../src/approval/purge-consumed-operation";
 import { applyBillingSignal } from "../src/features/billing/apply-signal-operation";
 import { provisionInboundEndpoints } from "../src/features/inbound-message/provision-endpoints";
 import { receiveInboundMessage } from "../src/features/inbound-message/receive-operation";
 import { applyIntegrationSignal } from "../src/features/integration/apply-signal-operation";
 import { applyInvoiceSignal } from "../src/features/invoice/apply-signal-operation";
+import { retryCredits } from "../src/features/invoice/retry-credits-operation";
 import { applyPaymentSignal } from "../src/features/payment/apply-signal-operation";
 import { retryRefunds } from "../src/features/payment/retry-refunds-operation";
 import {
@@ -25,10 +27,12 @@ const SYSTEM_ONLY: readonly AnyOperation[] = [
   applyIntegrationSignal,
   refreshExpiringIntegrations,
   retryRefunds,
+  retryCredits,
   startPaymentAttempt,
   applyPaymentSignal,
   applyBillingSignal,
   applyInvoiceSignal,
+  purgeConsumedApprovals,
 ];
 
 const admin = grantAll({});

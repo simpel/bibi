@@ -61,8 +61,6 @@
       "booked": "Your table is booked",
       "bookedThanks": "Thanks, {name}! Your table is booked.",
       "sent": "We sent a confirmation to {email}. Keep it: its link lets you change or cancel.",
-      "pending": "Waiting for payment",
-      "pendingDescription": "Your table is held while the deposit is paid. Follow the payment link we emailed you.",
       "cancelled": "Your booking is cancelled",
       "cancelledDescription": "Your table has been released.",
       "past": "Your booking",

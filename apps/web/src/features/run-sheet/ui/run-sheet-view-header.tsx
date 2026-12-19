@@ -5,6 +5,7 @@ import { desiredWhen } from "@/features/order/ui/desired-period";
 import { Link } from "@/lib/navigation";
 import { listItemRoute, ROUTES } from "@/lib/routes";
 import { CurrentVersionBadge } from "./current-version-badge";
+import { ExportRunSheetMenu } from "./export-run-sheet-menu";
 import { FulfillRunSheetButton } from "./fulfill-run-sheet-button";
 import { PublishRunSheetButton } from "./publish-run-sheet-button";
 import { RunSheetMatches } from "./run-sheet-matches";
@@ -137,6 +138,7 @@ export function RunSheetViewHeader(props: RunSheetViewHeaderProps) {
       {runSheet.publishedAt && !runSheet.blocked && runSheet.current ? (
         <FulfillRunSheetButton id={runSheet.id} fulfilled={Boolean(runSheet.fulfilledAt)} />
       ) : null}
+      <ExportRunSheetMenu id={runSheet.id} />
     </div>
   ) : null;
 

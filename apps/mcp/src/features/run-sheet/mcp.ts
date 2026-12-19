@@ -3,6 +3,7 @@ import { mcpTool, text } from "../../tools/meta";
 export const runSheetMcpTools = [
   mcpTool({ operation: "runSheet.list" }),
   mcpTool({ operation: "runSheet.get" }),
+  mcpTool({ operation: "runSheet.export" }),
   mcpTool({
     operation: "runSheet.generate",
     idempotent: true,

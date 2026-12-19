@@ -22,7 +22,6 @@ export type ManageReservationProps = {
 
 const TITLE = {
   BOOKED: "booked",
-  PENDING_PAYMENT: "pending",
   CANCELLED: "cancelled",
   SEATED: "past",
   COMPLETED: "past",
@@ -125,7 +124,6 @@ async function Lead({ reservation, booked, state }: LeadProps) {
     );
   }
   const description = {
-    pending: "pendingDescription",
     cancelled: "cancelledDescription",
     past: "pastDescription",
   } as const;
@@ -147,7 +145,7 @@ type BookAgainProps = { reservation: PublicReservationDto; label: string };
 /** After a cancellation or a visit: straight back to the same dining room. */
 function BookAgain({ reservation, label }: BookAgainProps) {
   const { pageSlug, roomSlug, state } = reservation;
-  if (state === "BOOKED" || state === "PENDING_PAYMENT" || !pageSlug || !roomSlug) return null;
+  if (state === "BOOKED" || !pageSlug || !roomSlug) return null;
   return (
     <Button asChild className="h-11 w-full">
       <Link href={`/book/${pageSlug}/${roomSlug}`}>{label}</Link>

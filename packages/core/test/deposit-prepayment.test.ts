@@ -2,12 +2,12 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   createDeposit,
   createMemoryProvider,
+  disconnectIntegration,
   execute,
   getDeposit,
   type MemoryProvider,
   recordManualPayment,
   resetProviderAdapters,
-  retryCredits,
   sendDeposit,
   setProviderAdapter,
   updateCustomer,
@@ -18,6 +18,7 @@ import { sweepProviderInvoices } from "../src/providers/sweep-invoices";
 import { connectFortnox } from "./fortnox-invoicing-helpers";
 import { errorCode, unwrap } from "./helpers";
 import { useFortnoxEnv } from "./integration-helpers";
+import { runCreditRetry } from "./ledger-helpers";
 import { moneySetup } from "./receivable-helpers";
 
 useFortnoxEnv();
@@ -54,6 +55,19 @@ async function ledgerSetup() {
 }
 
 describe("a deposit is a prepayment invoice in the ledger (ADR 0106)", () => {
+  it("is not sent once no accounting system is connected", async () => {
+    const { context, draft } = await ledgerSetup();
+    const input = { provider: "FORTNOX" as const };
+    unwrap({ result: await execute({ operation: disconnectIntegration, input, context }) });
+    const routes = { routes: [{ method: "INVOICE" as const, provider: null }] };
+    unwrap({ result: await execute({ operation: updatePaymentSettings, input: routes, context }) });
+    const sent = await execute({ operation: sendDeposit, input: { id: draft.id }, context });
+    expect(errorCode({ result: sent })).toBe("CONFLICT");
+    expect(sent.ok ? "" : sent.error.message).toContain("accounting system");
+    const kept = await context.db.deposit.findUniqueOrThrow({ where: { id: draft.id } });
+    expect(kept).toMatchObject({ status: "DRAFT", provider: null });
+  });
+
   it("is raised on the advances account when sent and takes payments booked there", async () => {
     const { context, fake, draft } = await ledgerSetup();
     const sent = unwrap({
@@ -158,8 +172,8 @@ describe("a deposit is a prepayment invoice in the ledger (ADR 0106)", () => {
     const pending = await context.db.deposit.findFirstOrThrow({ where: { id: draft.id } });
     expect(pending.status).toBe("VOID");
     expect(pending.creditPendingAt).toBeInstanceOf(Date);
-    const later = { ...context, now: () => new Date(Date.now() + 20 * 60_000) };
-    expect(unwrap({ result: await retryCredits({ context: later }) })).toMatchObject({
+    expect(unwrap({ result: await runCreditRetry({ context, minutes: 20 }) })).toMatchObject({
+      due: 1,
       issued: 1,
     });
     expect(fake.portCalls).toEqual(["credit:1:150000"]);

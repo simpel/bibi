@@ -35,6 +35,13 @@ export const PRODUCT_RULES: Record<string, EventRule> = {
   "runSheet.generate": { event: "runsheet.generated" },
   "runSheet.publish": { event: "runsheet.sent" },
   "order.export": { event: "order.exported" },
+  "runSheet.export": {
+    event: "runsheet.exported",
+    props: ({ input }) => {
+      const format = fieldOf({ value: input, key: "format" });
+      return { kind: format === "csv" || format === "pdf" ? format : "json" };
+    },
+  },
   "requirement.create": { event: "requirement.added" },
   "vocabulary.importTemplate": { event: "list.imported" },
   "apiKey.create": { event: "apikey.created" },

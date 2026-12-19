@@ -1,7 +1,6 @@
 /// Where a reservation stands (ADR 0119): a fixed lifecycle, not the organization's order
 /// statuses, so the public API and guest emails keep one meaning.
 enum ReservationState {
-  PENDING_PAYMENT
   BOOKED
   SEATED
   COMPLETED
@@ -16,7 +15,7 @@ enum ReservationSource {
   API
 }
 
-/// Who cancelled: the guest from the manage link, staff, or the system (a deposit not paid).
+/// Who cancelled: the guest from the manage link, staff, or the system.
 enum ReservationCanceller {
   GUEST
   STAFF
@@ -203,8 +202,6 @@ model Reservation {
   orderId          String?
   /// Unguessable token in the manage link `/book/manage/<token>`. Never in the DTO.
   publicToken      String                   @unique
-  /// Until when a PENDING_PAYMENT reservation holds its tables.
-  paymentExpiresAt DateTime?
   seatedAt         DateTime?
   completedAt      DateTime?
   cancelledAt      DateTime?
