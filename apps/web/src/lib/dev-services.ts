@@ -12,7 +12,13 @@ export function devServices({ webUrl, mcpUrl, storybookUrl }: DevServicesInput):
       url: "http://localhost:8025",
       note: "Inbox for all outgoing mail (SMTP :1025)",
     },
+    { name: "Docs", url: `${webUrl}/developers`, note: "Developer docs (user help at /support)" },
     { name: "Storybook", url: storybookUrl, note: "Component library (@bibi/ui)" },
+    {
+      name: "Umami",
+      url: "http://localhost:3334",
+      note: "Analytics (admin / umami), needs `docker compose --profile analytics up -d`",
+    },
     { name: "Postgres", url: "localhost:5432", note: "Database (pgvector), started by docker:up" },
   ];
 }

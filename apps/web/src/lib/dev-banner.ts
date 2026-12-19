@@ -7,7 +7,7 @@ const rule = "─".repeat(64);
 /** Console message listing the local dev services and where to find them. */
 export function formatDevBanner({ services }: FormatDevBannerInput): string {
   const lines = services.map(
-    ({ name, url, note }) => `  ${name.padEnd(10)} ${url.padEnd(26)} ${note}`,
+    ({ name, url, note }) => `  ${name.padEnd(10)} ${url.padEnd(34)} ${note}`,
   );
   return [
     "",
