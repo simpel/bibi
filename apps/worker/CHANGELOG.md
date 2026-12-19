@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.2.9](https://github.com/simpel/bibi/compare/@bibi/worker-v2.2.8...@bibi/worker-v2.2.9) (2026-12-19)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/auth bumped to 1.5.2
+    * @bibi/core bumped to 7.3.2
+    * @bibi/mail bumped to 1.2.9
+
 ## [2.2.8](https://github.com/simpel/bibi/compare/@bibi/worker-v2.2.7...@bibi/worker-v2.2.8) (2026-12-14)
 
 
