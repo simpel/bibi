@@ -5,7 +5,7 @@ sidebar:
   order: 43
 ---
 
-- Onboarding is the non-AI welcome flow under `/welcome` and `/:org/welcome` (ADR 0061). It replaced the AI chat with a live picture of ADR 0045, which is superseded. The React Flow status path component of that design (`packages/ui/src/components/setup-panel/status-path.tsx`) exists in `@bibi/ui` but no page in `apps/web` uses it.
+- Onboarding is the non-AI welcome flow under `/welcome` and `/:org/welcome` (ADR 0061). It replaced the AI chat with a live picture of ADR 0045, which is superseded. The React Flow status path component of that design was deleted; it is re-added if the picture is built.
 - Creating an organization runs Better Auth's organization hooks, which give it defaults through core as SYSTEM. Setup status (`PENDING`, `COMPLETED`, `SKIPPED`) is stored on `OrganizationProfile`.
 - Setup picks a venue kind (a preset of item types) and saves it through `pipelineSetup.activate`, then creates example orders. Skipping is always allowed.
 - After the flow, a non-blocking setup checklist (`setupChecklist.*`) guides the rest. Ready-made lists are imported with `vocabulary.importTemplate`.

@@ -9,7 +9,7 @@ sidebar:
 - A run sheet definition says which item types, fields and lists a run sheet covers and which responsibility receives it. Generating a run sheet snapshots the order's items and counts, and matches counts against the tags of each line's item.
 - A changed order gives the next version, with changed rows marked ★ against the last published version. An unchanged order keeps its latest version.
 - A match with an item that contains the counted value blocks the run sheet from being published. A match with an item that may contain it is only flagged.
-- Built export is `order.export` as json. Run sheet export as pdf or csv is not built (`ORDER_EXPORT_FORMATS` is `["json"]`).
+- `runSheet.export` exports any run sheet version as json, csv or pdf for handover outside the system. `order.export` exports the order itself as json.
 
 ## Regeneration and publishing
 
@@ -76,7 +76,15 @@ flowchart TD
 
 ## Export
 
-`order.export` (`packages/core/src/features/order/export-operation.ts`, `order:write`) returns a versioned json document (`schemaVersion` 1) with the order, its own field values and its status, for handover outside the system (ADR 0024). I found no built pdf or csv export for orders or run sheets.
+`runSheet.export` (`packages/core/src/features/run-sheet/export-operation.ts`, `runSheet:read`) returns one run sheet version as a file: `{ filename, mime, encoding, size, content }` (`ExportFile`, `packages/core/src/shared/export-file-schema.ts`, shared with `order.export`).
+
+- `id` names the version; `version` picks another version of the same order and definition (`loadExportVersion`, `export-load.ts`).
+- `toExportDocument` (`export-document.ts`) builds the document from the snapshot with `runSheetSections` (`sections.ts`), the same grouping the run sheet page uses: the order row, what to deliver (ITEM rows), the counted needs (REQUIREMENT rows), removed rows last, each with its ★ change. The definition's name, the responsibility's name and the field names are added only with `template:read`, `responsibility:read` and `configuration:read` (ADR 0071).
+- `json` is that document (`schemaVersion` 1). `csv` (`export-csv.ts`) writes one line per row, RFC 4180 quoting, UTF-8 with a BOM, times as `YYYY-MM-DD HH:mm` in the organization's zone (`formatWallClock`). `pdf` (`export-pdf.ts`, `export-pdf-table.ts`) is an A4 document in pdfkit's built-in Helvetica, base64 encoded; text outside its encoding becomes `?`.
+- Headings come from the `runSheet` messages in `@bibi/i18n` in the asked `locale`, else the caller's language.
+- The web app's run sheet page has an Export menu (PDF, CSV, JSON) that downloads the file (`exportRunSheetAction`, `downloadExportFile`).
+
+`order.export` (`packages/core/src/features/order/export-operation.ts`, `order:write`) returns a versioned json document (`schemaVersion` 1) with the order, its own field values and its status, for handover outside the system (ADR 0024). No pdf or csv export of the order itself is built.
 
 ## Related
 

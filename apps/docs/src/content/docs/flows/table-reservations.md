@@ -73,14 +73,12 @@ stateDiagram-v2
   BOOKED --> NO_SHOW: markNoShow
   NO_SHOW --> BOOKED: revertNoShow
   BOOKED --> CANCELLED: cancel (guest or staff)
-  PENDING_PAYMENT --> BOOKED: deposit paid
-  PENDING_PAYMENT --> CANCELLED: cancel or timeout
   COMPLETED --> [*]
   CANCELLED --> [*]
 ```
 
 - `state` is the lifecycle, `status` archives the row as elsewhere. New reservations start in `BOOKED` (`state @default(BOOKED)` in `packages/db/prisma/schema/reservation.prisma`).
-- `PENDING_PAYMENT` exists in the enum but deposits are deferred (ADR 0119 decision 10), so nothing creates it yet.
+- Deposits are deferred (ADR 0119 decision 10): there is no payment-pending state yet; it is added with them.
 - Cancel, no-show and erasure release the holds, completing keeps them (spec). Moves are guarded in `moveReservation` (`state-operations.ts`): a wrong source state is `CONFLICT`.
 
 ## Related

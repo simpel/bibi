@@ -83,7 +83,7 @@ export const requestDeposit = defineOperation({
         }),
         dueDate: input.dueDate ?? null,
         ...{ status: "SENT", statusChangedAt: at, sentAt: at },
-        ...(route.value ?? {}),
+        ...route.value,
         createdBy: context.actor.userId,
       },
     });

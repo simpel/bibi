@@ -3,8 +3,9 @@
 # after the push. Tests need Postgres up (docker compose up -d).
 set -e
 pnpm exec turbo run lint check:structure --continue --output-logs=errors-only
-pnpm exec turbo run typecheck --affected --continue --output-logs=errors-only
-# Each test package runs TEST_MAX_WORKERS (4) files at once against the one Postgres; more packages than cores / 4
-# at a time oversubscribe the CPU and time tests out, so the test run is sized to the machine.
+# Each test package runs TEST_MAX_WORKERS (4) files at once against the one Postgres, and each tsc takes about a
+# gigabyte: more packages than cores / 4 at a time oversubscribe the CPU or memory (tests time out, tsc is killed),
+# so typecheck and test are sized to the machine.
 jobs=$(node -e "console.log(Math.max(1, Math.floor(require('node:os').availableParallelism() / 4)))")
+pnpm exec turbo run typecheck --affected --continue --output-logs=errors-only --concurrency="$jobs"
 pnpm exec turbo run test --affected --continue --output-logs=errors-only --concurrency="$jobs"

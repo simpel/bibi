@@ -6,7 +6,7 @@ sidebar:
 ---
 
 - Everything that comes in is one `InboundMessage`, append-only, with a channel, an endpoint, an optional order, and a provider id that makes redelivery idempotent.
-- Built channels: `EMAIL` (Resend webhook) and `API` (`inboundMessage.submit`). `WEB_FORM` and `SMS` are in the schema enum but have no adapter.
+- Built channels: `EMAIL` (Resend webhook) and `API` (`inboundMessage.submit`). Other channels are added with their adapters.
 - A message never creates an order by itself. Staff, or the assistant with approval, create the order from it.
 - Mail to an order's own address is stored on that order. Mail to the organization's inbox address lands in the inbox with no order.
 

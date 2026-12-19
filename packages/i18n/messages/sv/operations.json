@@ -466,7 +466,44 @@
         "notSent": "Utkast"
       }
     },
-    "orderComments": "Kommentarer om bokningen"
+    "orderComments": "Kommentarer om bokningen",
+    "export": {
+      "button": "Exportera",
+      "pending": "Exporterar…",
+      "done": "Körschemat har exporterats.",
+      "formats": {
+        "pdf": "PDF",
+        "csv": "CSV",
+        "json": "JSON"
+      },
+      "document": {
+        "untitled": "Körschema",
+        "version": "Version",
+        "published": "Publicerad",
+        "notPublished": "Inte publicerad",
+        "fulfilled": "Klar",
+        "responsibility": "Ansvar",
+        "order": "Bokning",
+        "when": "När",
+        "guests": "Gäster",
+        "current": "Aktuell version",
+        "notCurrent": "Inte aktuell version",
+        "page": "Sida",
+        "of": "av"
+      },
+      "columns": {
+        "section": "Del",
+        "change": "Ändring",
+        "startsAt": "Börjar",
+        "endsAt": "Slutar",
+        "addOnTo": "Tillägg till"
+      },
+      "changes": {
+        "ADDED": "Tillagd",
+        "CHANGED": "Ändrad",
+        "REMOVED": "Borttagen"
+      }
+    }
   },
   "runSheetDefinition": {
     "singular": "Körschema",
@@ -572,8 +609,6 @@
     },
     "channels": {
       "EMAIL": "E-post",
-      "WEB_FORM": "Webbformulär",
-      "SMS": "Sms",
       "API": "API"
     },
     "noSubject": "(inget ämne)",
@@ -613,9 +648,6 @@
     "filter": {
       "channel": "Kanal",
       "allChannels": "Alla kanaler"
-    },
-    "form": {
-      "message": "Meddelande"
     },
     "api": {
       "via": "Skickat via API:t"

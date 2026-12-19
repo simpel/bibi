@@ -76,7 +76,7 @@ export async function loadRoomHolds({
 }
 
 /** Reservations that hold covers: pending, booked, seated or completed. */
-export const HOLDING_STATES = ["PENDING_PAYMENT", "BOOKED", "SEATED", "COMPLETED"] as const;
+export const HOLDING_STATES = ["BOOKED", "SEATED", "COMPLETED"] as const;
 
 /** Starts and party sizes of the room's holding reservations in the span, for the pace limit. */
 export async function loadCovers({

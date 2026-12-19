@@ -76,7 +76,7 @@ sequenceDiagram
 3. The token (`apps/mcp/src/approval/sign.ts`) is HMAC-SHA256 signed with `BETTER_AUTH_SECRET`, valid 10 minutes and bound to operation, input hash, organization and user.
 4. `resolveToolUi` (`packages/ai/src/ui-contract/resolve-tool-ui.ts`) turns an approval proposal into the `approval-card` component. The card is under `apps/web/src/features/assistant/ui/generative/approval/`.
 5. The card posts to `createApprovalHandler` (`packages/ai/src/approval/create-approval-handler.ts`), mounted at `apps/web/src/app/api/assistant/approval/route.ts`. Approve calls `confirmApproval`, which calls MCP `approval_confirm` with the user's token and no AI headers.
-6. `confirmApproval` in `apps/mcp/src/approval/confirm.ts` rejects an AI caller, verifies the token, validates user `edits` (references and unknown fields are refused) and consumes the token once per process. It then runs `execute` as actor `ai`.
+6. `confirmApproval` in `apps/mcp/src/approval/confirm.ts` rejects an AI caller, verifies the token, validates user `edits` (references and unknown fields are refused) and consumes the token once through core's `consumeApprovalToken`: a committed insert into `ConsumedApprovalToken`, unique per token across every web process, so a second confirm gets `CONFLICT` and a failed operation does not give the token back. It then runs `execute` as actor `ai`. The worker's `approval.purgeConsumed` job deletes rows an hour after the token expired.
 7. `recordApprovalDecision` appends a TOOL message (`Approval update: ...`) as the user, so the next turn knows the outcome. Reject records the note and runs nothing.
 
 ### Proposal states

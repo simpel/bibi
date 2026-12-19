@@ -1,6 +1,12 @@
-import type { DateTimeFormat, RunSheetChange, RunSheetDto, RunSheetRow } from "@bibi/core/schemas";
+import {
+  type DateTimeFormat,
+  type RunSheetChangeMark,
+  type RunSheetDto,
+  type RunSheetRow,
+  runSheetSections,
+} from "@bibi/core/schemas";
 
-export type ChangeMark = RunSheetChange["change"] | null;
+export type ChangeMark = RunSheetChangeMark;
 
 /** One thing to deliver: a line of the order, with the fields the run sheet includes. */
 export type RunSheetTaskRow = {
@@ -45,54 +51,32 @@ const text = ({ value }: { value: unknown }) =>
 const when = ({ row, dates }: { row: RunSheetRow; dates: DateTimeFormat }) =>
   row.startsAt && row.endsAt ? dates.dateTimeRange({ start: row.startsAt, end: row.endsAt }) : "";
 
-/** A REMOVED change has no row left in the content; it is listed with what the change kept. */
-const removedRow = ({ change }: { change: RunSheetChange }): RunSheetRow => ({
-  kind: change.kind,
-  key: change.key,
-  parentKey: null,
-  label: change.label,
-  itemName: null,
-  quantity: null,
-  startsAt: null,
-  endsAt: null,
-  values: {},
-  comments: [],
-});
-
 /**
  * The rows of a run sheet version as two tables, what to deliver and the counted needs, plus the
  * comments on the whole order.
  */
 export function documentRows({ runSheet, dates, wholeOrder }: DocumentRowsInput) {
-  const marks = new Map(runSheet.changes.map((change) => [change.key, change.change]));
-  const removed = runSheet.changes.filter((change) => change.change === "REMOVED");
-  const rows = [...runSheet.content.rows, ...removed.map((change) => removedRow({ change }))];
-  const names = new Map(rows.map((row) => [row.key, row.label]));
-  const tasks: RunSheetTaskRow[] = rows
-    .filter((row) => row.kind === "ITEM")
-    .map((row) => ({
-      key: row.key,
-      change: marks.get(row.key) ?? null,
-      startsAt: row.startsAt,
-      when: when({ row, dates }),
-      name: row.label,
-      item: row.itemName ?? "",
-      quantity: row.quantity,
-      addOnTo: row.addOnTo ?? null,
-      fields: Object.fromEntries(
-        Object.entries(row.values).map(([key, value]) => [key, text({ value })]),
-      ),
-      comments: row.comments,
-    }));
-  const needs: RunSheetNeedRow[] = rows
-    .filter((row) => row.kind === "REQUIREMENT")
-    .map((row) => ({
-      key: row.key,
-      change: marks.get(row.key) ?? null,
-      need: row.label,
-      quantity: row.quantity,
-      appliesTo: row.parentKey ? (names.get(row.parentKey) ?? "") : wholeOrder,
-    }));
-  const orderComments = rows.find((row) => row.kind === "ORDER")?.comments ?? [];
-  return { tasks, needs, orderComments };
+  const sections = runSheetSections({ runSheet });
+  const tasks: RunSheetTaskRow[] = sections.tasks.map((row) => ({
+    key: row.key,
+    change: row.change,
+    startsAt: row.startsAt,
+    when: when({ row, dates }),
+    name: row.label,
+    item: row.itemName ?? "",
+    quantity: row.quantity,
+    addOnTo: row.addOnTo ?? null,
+    fields: Object.fromEntries(
+      Object.entries(row.values).map(([key, value]) => [key, text({ value })]),
+    ),
+    comments: row.comments,
+  }));
+  const needs: RunSheetNeedRow[] = sections.needs.map((row) => ({
+    key: row.key,
+    change: row.change,
+    need: row.label,
+    quantity: row.quantity,
+    appliesTo: row.appliesTo ?? wholeOrder,
+  }));
+  return { tasks, needs, orderComments: sections.order?.comments ?? [] };
 }

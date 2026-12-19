@@ -1,0 +1,17 @@
+/// An assistant approval token that has been redeemed (ADR 0007; apps/mcp approval flow). Owned:
+/// written only by core's `consumeApprovalToken`, which inserts the row before the approved
+/// operation runs. `tokenId` is unique across every organization, so a second redemption fails
+/// on any web process. Every column is owned: `tokenId` is the token's signed `jti`,
+/// `expiresAt` its signed expiry, `createdAt` when it was redeemed and `createdBy` the user who
+/// approved it. A row never changes; once `expiresAt` has passed the token fails its own expiry
+/// check, so `approval.purgeConsumed` (worker) deletes the row an hour later.
+model ConsumedApprovalToken {
+  id             String   @id @default(cuid(2))
+  organizationId String
+  tokenId        String   @unique
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+  createdBy      String?
+
+  @@index([organizationId, expiresAt])
+}

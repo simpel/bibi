@@ -98,7 +98,7 @@ export const createReservation = defineOperation({
   },
 });
 
-const OPEN_STATES = new Set(["PENDING_PAYMENT", "BOOKED"]);
+const OPEN_STATES = new Set(["BOOKED"]);
 
 export const updateReservation = defineOperation({
   name: "reservation.update",
@@ -106,7 +106,7 @@ export const updateReservation = defineOperation({
   description:
     "Change a booked reservation: time, party size, length, tables, booker, note, customer or " +
     "needs. A new time or party size keeps the current tables when they still fit and are free, " +
-    "else finds new ones (CONFLICT when none). Only PENDING_PAYMENT or BOOKED can change.",
+    "else finds new ones (CONFLICT when none). Only a BOOKED reservation can change.",
   input: ReservationUpdateInputSchema,
   output: ReservationWithWarningsSchema,
   permission: "reservation:write",

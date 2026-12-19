@@ -55,8 +55,7 @@ Target behaviour. Why: ADR 0119. Entities: `docs/domain-model.md` (Reservations)
 
 ### Reservation lifecycle
 - The lifecycle is `state`; `status` archives the row as everywhere.
-- `PENDING_PAYMENT` → `BOOKED` (deposit paid) or released after 15 minutes (`CANCELLED`, reason `PAYMENT_TIMEOUT`).
-- `BOOKED` → `SEATED` → `COMPLETED`; `BOOKED` → `NO_SHOW`; `BOOKED`/`PENDING_PAYMENT` → `CANCELLED`. `SEATED` may go back to `BOOKED` (undo) the same day.
+- `BOOKED` → `SEATED` → `COMPLETED`; `BOOKED` → `NO_SHOW`; `BOOKED` → `CANCELLED`. `SEATED` may go back to `BOOKED` (undo) the same day.
 - `source`: `STAFF`, `WEB` or `API`. `cancelledBy`: `GUEST` or `STAFF`.
 - Guests change or cancel until `changeCutoffMinutes` before the start; afterwards the manage page shows the restaurant's phone.
 - A guest change re-runs availability for the new time and party, keeping current tables when they still fit.
@@ -93,4 +92,4 @@ Target behaviour. Why: ADR 0119. Entities: `docs/domain-model.md` (Reservations)
 - Email: confirmation, change, cancellation and a reminder 24 hours before, all with the manage link and the booking page's logo and accent.
 
 ## Not in this version
-Deposits (ADR 0119 decision 10 deferred: large parties call; `PENDING_PAYMENT` and the sitting's deposit columns stay unused) waitlist, SMS, custom domains or CSS, OAuth for partners, per-table pricing, recurring blocks.
+Deposits (ADR 0119 decision 10 deferred: large parties call; the state `PENDING_PAYMENT` is added with them; the sitting's deposit columns are stored but unused) waitlist, SMS, custom domains or CSS, OAuth for partners, per-table pricing, recurring blocks.

@@ -147,10 +147,6 @@ export * from "./components/reservation-view/reservation-day-list";
 export * from "./components/reservation-view/table-block-list";
 export * from "./components/select/select";
 export { Separator, type SeparatorProps } from "./components/separator/separator";
-export * from "./components/setup-panel/setup-panel";
-export * from "./components/setup-panel/setup-selection";
-export * from "./components/setup-panel/setup-target";
-export * from "./components/setup-panel/status-path";
 export {
   Sheet,
   SheetClose,

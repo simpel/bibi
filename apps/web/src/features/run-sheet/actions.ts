@@ -1,12 +1,26 @@
 "use server";
 
-import { fulfillRunSheet, publishRunSheet, type RunSheetDto, unfulfillRunSheet } from "@bibi/core";
+import {
+  type ExportFile,
+  exportRunSheet,
+  fulfillRunSheet,
+  publishRunSheet,
+  type RunSheetDto,
+  type RunSheetExportFormat,
+  type RunSheetExportLocale,
+  unfulfillRunSheet,
+} from "@bibi/core";
 import type { ActionResult } from "@/lib/action-result";
 import { runOperation } from "@/server/run-operation";
 import { toActionResult } from "@/server/to-action-result";
 
 export type RunSheetIdActionInput = { id: string };
 export type SendRunSheetActionInput = RunSheetIdActionInput;
+export type ExportRunSheetActionInput = RunSheetIdActionInput & {
+  format: RunSheetExportFormat;
+  /** The page's language: headings and dates in csv and pdf. */
+  locale: RunSheetExportLocale;
+};
 
 export async function publishRunSheetAction({
   id,
@@ -33,4 +47,14 @@ export async function unfulfillRunSheetAction({
   return toActionResult({
     result: await runOperation({ operation: unfulfillRunSheet, input: { id } }),
   });
+}
+
+/** The run sheet version as a file in the page's language (`runSheet.export`). */
+export async function exportRunSheetAction({
+  id,
+  format,
+  locale,
+}: ExportRunSheetActionInput): Promise<ActionResult<ExportFile>> {
+  const input = { id, format, locale };
+  return toActionResult({ result: await runOperation({ operation: exportRunSheet, input }) });
 }

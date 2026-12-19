@@ -132,6 +132,7 @@ export const WEB_SURFACES: readonly WebSurface[] = [
   { operation: "line.checkHours", route: "/orders/[id]" },
   { operation: "runSheet.list", route: "/run-sheets" },
   { operation: "runSheet.get", route: "/run-sheets/[id]" },
+  { operation: "runSheet.export", route: "/run-sheets/[id]" },
   { operation: "runSheet.publish", route: "/orders/[id]" },
   { operation: "runSheet.fulfill", route: "/run-sheets/[id]" },
   { operation: "runSheet.unfulfill", route: "/run-sheets/[id]" },

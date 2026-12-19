@@ -466,7 +466,44 @@
         "notSent": "Draft"
       }
     },
-    "orderComments": "Comments on the booking"
+    "orderComments": "Comments on the booking",
+    "export": {
+      "button": "Export",
+      "pending": "Exporting…",
+      "done": "The run sheet has been exported.",
+      "formats": {
+        "pdf": "PDF",
+        "csv": "CSV",
+        "json": "JSON"
+      },
+      "document": {
+        "untitled": "Run sheet",
+        "version": "Version",
+        "published": "Published",
+        "notPublished": "Not published",
+        "fulfilled": "Done",
+        "responsibility": "Responsibility",
+        "order": "Order",
+        "when": "When",
+        "guests": "Guests",
+        "current": "Current version",
+        "notCurrent": "Not the current version",
+        "page": "Page",
+        "of": "of"
+      },
+      "columns": {
+        "section": "Section",
+        "change": "Change",
+        "startsAt": "Starts",
+        "endsAt": "Ends",
+        "addOnTo": "Add-on to"
+      },
+      "changes": {
+        "ADDED": "Added",
+        "CHANGED": "Changed",
+        "REMOVED": "Removed"
+      }
+    }
   },
   "runSheetDefinition": {
     "singular": "Run sheet",
@@ -572,8 +609,6 @@
     },
     "channels": {
       "EMAIL": "Email",
-      "WEB_FORM": "Web form",
-      "SMS": "SMS",
       "API": "API"
     },
     "noSubject": "(no subject)",
@@ -613,9 +648,6 @@
     "filter": {
       "channel": "Channel",
       "allChannels": "All channels"
-    },
-    "form": {
-      "message": "Message"
     },
     "api": {
       "via": "Sent through the API"

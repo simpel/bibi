@@ -19,6 +19,9 @@ export const READ_GENERIC_UI_TOOLS: Readonly<Record<string, string>> = {
     "the customer's quote page link of a sent version; the quote page shows it as a copy button; JSON in chat",
   skill_export: "SKILL.md text; shown as code/JSON",
   order_export: "versioned JSON document for handover; shown as code/JSON",
+  runSheet_export:
+    "a run sheet file for handover (json, csv, or base64 pdf); the run sheet page's Export menu " +
+    "downloads it; JSON in chat",
   customer_findSimilar:
     "possible duplicates with their match reasons; the /new/order intake shows them (ADR 0081); JSON in chat",
   inboundEndpoint_list:

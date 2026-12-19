@@ -1,7 +1,7 @@
 import { ok, type Result } from "../../errors/result";
 import { defineOperation } from "../../operations/define-operation";
-import { resolveRoute } from "../../providers/resolve-route";
 import { conflict, notFound } from "../../shared/errors";
+import { requireLedger } from "../payment/require-ledger";
 import { fillBuyerReference } from "./buyer-reference";
 import { raisedInProvider } from "./invoice-provider";
 import { moveInvoice } from "./move-invoice";
@@ -16,23 +16,26 @@ export const sendInvoice = defineOperation({
   kind: "command",
   description:
     "Mark a DRAFT invoice as SENT to the customer; it becomes what the order owes. It is " +
-    "raised where the INVOICE route says (ADR 0090, 0100), through that provider's invoicing: " +
-    "in an accounting system (created, booked and emailed there; payments are " +
-    "mirrored back) or the payment operator's invoicing (emailed with a pay link, providerUrl). " +
-    "With no INVOICE route it is kept in Bibi for payments requested with payment.create. Any " +
-    "other starting status is a CONFLICT. An invoice without a buyer's reference takes the " +
-    "order's current one; a customer that requires one is a VALIDATION error without it.",
+    "raised in the connected accounting system the INVOICE route names (ADR 0090, 0106): " +
+    "created, booked and sent there, and its payments are mirrored back. Without a connected " +
+    "accounting system it is a CONFLICT telling staff to connect one, and the invoice stays " +
+    "DRAFT. Any other starting status is a CONFLICT. An invoice without a buyer's reference " +
+    "takes the order's current one; a customer that requires one is a VALIDATION error " +
+    "without it.",
   input: InvoiceIdInputSchema,
   output: InvoiceSchema,
   permission: "payment:write",
   handler: async ({ input: { id }, context }) => {
-    const route = await resolveRoute({ context, method: "INVOICE" });
-    if (!route.ok) return route;
+    const found = await context.db.invoice.findFirst({ where: { id }, select: { id: true } });
+    if (!found) return notFound({ entity: "Invoice" });
+    // Money needs the accounting system that issues it; none is a CONFLICT (ADR 0106).
+    const ledger = await requireLedger({ context });
+    if (!ledger.ok) return ledger;
     const referenced = await fillBuyerReference({ context, invoiceId: id });
     if (!referenced.ok) return referenced;
     const sent = await moveInvoice({ context, id, to: "SENT" });
-    if (!sent.ok || route.value === null || !route.value.adapter.invoicing) return sent;
-    const { provider, connection } = route.value;
+    if (!sent.ok) return sent;
+    const { provider, connection } = ledger.value;
     await context.db.invoice.update({
       where: { id },
       data: { provider, connectionId: connection.id },

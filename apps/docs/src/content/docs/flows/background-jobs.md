@@ -7,7 +7,7 @@ sidebar:
 
 - `apps/worker` is a separate process. pg-boss keeps queues and cron schedules in Postgres.
 - A job is a `JobDefinition` (name, cron, optional `retryLimit`, handler). Schedules live in code, never in Coolify's UI.
-- Jobs call core operations as SYSTEM, one organization at a time, and never write tables directly (two exceptions below call db/core helpers directly).
+- Jobs call core operations as SYSTEM, one organization at a time, and never write tables directly (one exception: `system.pseudonymiseAuditLog` redacts across organizations through `@bibi/db`, a documented exemption in `tools/lib/import-rules.mjs`, ADR 0014).
 - Provider streams are not jobs: they are long-lived connections started once at boot. Providers without push are polled by the `provider.poll` job.
 
 ## Startup and run flow
@@ -47,12 +47,13 @@ Defined in `apps/worker/src/jobs/`, listed in `apps/worker/src/jobs.ts`. Cron is
 | `system.pseudonymiseAuditLog` | `30 3 * * *` | Calls `pseudonymiseAuditLog` from `@bibi/db`: redacts personal values in `AuditLog.before/after` older than `AUDIT_LOG_PSEUDONYMISE_AFTER_DAYS`. Rows are kept. Not per organization. |
 | `integration.refreshExpiring` | `17 3 * * *` | Core `refreshExpiringIntegrations`: refreshes OAuth connections whose refresh token expires within the provider's window. |
 | `provider.poll` | `*/15 * * * *` | For each configured provider with a `signals.poll` port, runs `poll.run({ db })` (re-reads what Bibi raised there). One failure does not stop the others. |
-| `payment.refundRetry` | `*/15 * * * *` | Per organization: `retryRefunds` (refunds stuck PENDING at the provider), then `retryCredits` (credits whose answer was lost). |
+| `payment.refundRetry` | `*/15 * * * *` | Per organization: `payment.retryRefunds` (refunds stuck PENDING at the provider), then `invoice.retryCredits` (credits whose answer was lost). |
 | `archive.purgeExpired` | `0 3 * * *` | Core `purgeExpiredArchives`: deletes archived records older than the organization's `archiveRetentionDays`. Records in use and money records are skipped and retried next night. |
 | `reservation.eraseBookers` | `30 3 * * *` | Core `eraseReservationBookers`: erases booker data 90 days after the visit. |
 | `reservation.sendReminders` | `5 * * * *` | Core `remindReservations`: mails tomorrow's guests a reminder with their manage link. |
 | `quote.sendReminders` | `15 * * * *` | Core `remindQuotes`: mails the contact two days before a sent quote runs out. |
 | `quote.expireOverdue` | `20 * * * *` | Core `expireOverdueQuotes`: expires sent quotes past their valid-until date. |
+| `approval.purgeConsumed` | `45 3 * * *` | Core `purgeConsumedApprovals` per organization: deletes redeemed assistant approval tokens expired over an hour ago (clock skew grace). |
 
 ## Provider streams vs `provider.poll`
 

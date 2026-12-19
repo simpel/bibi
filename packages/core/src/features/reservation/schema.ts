@@ -2,7 +2,6 @@ import { z } from "zod";
 import { PlainDateStringSchema } from "../../time/plain-date-schema";
 
 export const RESERVATION_STATES = [
-  "PENDING_PAYMENT",
   "BOOKED",
   "SEATED",
   "COMPLETED",
