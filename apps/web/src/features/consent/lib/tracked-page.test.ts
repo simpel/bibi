@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keepsTitle, maskPath, maskUrl } from "./tracked-page";
+import { hasSecret, keepsTitle, maskPath, maskUrl } from "./tracked-page";
 
 describe("maskPath", () => {
   it.each([
@@ -50,5 +50,17 @@ describe("maskUrl", () => {
 
   it("passes an empty referrer through", () => {
     expect(maskUrl({ url: "", origin })).toBe("");
+  });
+});
+
+describe("hasSecret", () => {
+  it("is true on links that carry a token", () => {
+    expect(hasSecret({ path: "/sv/pay/tok" })).toBe(true);
+    expect(hasSecret({ path: "/sv/book/manage/tok" })).toBe(true);
+  });
+
+  it("is false elsewhere", () => {
+    expect(hasSecret({ path: "/sv/book/venue" })).toBe(false);
+    expect(hasSecret({ path: "/sv/acme/orders/ord1" })).toBe(false);
   });
 });

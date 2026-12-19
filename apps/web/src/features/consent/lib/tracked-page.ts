@@ -42,6 +42,11 @@ export function maskPath({ path }: PathInput): string {
   return `/${segments.join("/")}`;
 }
 
+/** Whether the path carries a secret (a payment, quote, booking or invitation link). */
+export function hasSecret({ path }: PathInput): boolean {
+  return maskPath({ path }).endsWith(`/${MASK}`);
+}
+
 /** Whether the page's title may be sent (public pages only). */
 export function keepsTitle({ path }: PathInput): boolean {
   const { segments, offset } = splitPath({ path });
