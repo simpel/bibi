@@ -82,13 +82,14 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const [formats, cookieStore] = await Promise.all([loadDisplayFormats(), cookies()]);
+  const consent = parseConsent({ value: cookieStore.get(CONSENT_COOKIE)?.value });
+  // Read env only after cookies(): the image build prerenders without runtime env.
   const { UMAMI_ORIGIN, UMAMI_WEBSITE_ID } = getEnv();
   const umami =
     UMAMI_ORIGIN && UMAMI_WEBSITE_ID
       ? { origin: UMAMI_ORIGIN, websiteId: UMAMI_WEBSITE_ID }
       : undefined;
-  const [formats, cookieStore] = await Promise.all([loadDisplayFormats(), cookies()]);
-  const consent = parseConsent({ value: cookieStore.get(CONSENT_COOKIE)?.value });
   return (
     <html
       lang={locale}
