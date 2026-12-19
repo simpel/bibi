@@ -99,6 +99,10 @@
           "itemPicture": {
             "question": "Hur ger jag en artikel en ikon eller en bild?",
             "answer": "Öppna artikeln och klicka på pennan på bilden bredvid namnet, eller välj när du skapar artikeln. Under **Bild** väljer du **Ikon** och en ikon i rutnätet (sök på engelska, till exempel wine eller coffee), eller **Bild** och laddar upp en PNG, JPEG eller WebP på högst 2 MB.\nBilden visas när båda finns. Tar du bort den visas ikonen igen."
+          },
+          "cookies": {
+            "question": "Varför frågar Bibi om kakor, och hur ändrar jag mitt svar?",
+            "answer": "Om du tillåter det räknar vi sidvisningar med vårt eget statistikverktyg i EU, så att vi ser vilka delar av Bibi som används. Inga personuppgifter skickas, och sidor inne i appen skickas utan rubrik.\nVill du ändra ditt svar klickar du på ditt namn längst ned till vänster och väljer **Kakinställningar**. Du hittar det också längst ned på startsidan och på sidan Juridisk information."
           }
         }
       },

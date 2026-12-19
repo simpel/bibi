@@ -11,6 +11,7 @@ import {
 import { BookOpenIcon, LogOutIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { TourReplayMenuItem } from "@/components/tour/tour-replay-menu-item";
+import { CookieSettingsMenuItem } from "@/features/consent/ui/cookie-settings-menu-item";
 import { SetupChecklistMenuItem } from "@/features/setup-checklist/ui/setup-checklist-menu-item";
 import { authClient } from "@/lib/auth-client";
 import { Link, useRouter } from "@/lib/navigation";
@@ -49,6 +50,7 @@ export function UserMenu({ user, organizationId }: UserMenuProps) {
         <OrgMenu organizationId={organizationId} />
         <ThemeMenu />
         <LocaleMenu />
+        <CookieSettingsMenuItem />
         <DropdownMenuItem asChild>
           <Link href={ROUTES.skills}>
             <BookOpenIcon />

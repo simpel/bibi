@@ -25,7 +25,7 @@
         },
         "cookies": {
           "title": "Kakor",
-          "body": "Kakorna används för inloggning och för att komma ihåg ditt språk och ditt tema."
+          "body": "Kakorna används för inloggning och för att komma ihåg ditt språk och ditt tema. De behövs för att tjänsten ska fungera.\n\nOm du tillåter det räknar vi också sidvisningar med Umami, ett statistikverktyg som vi själva driver på våra servrar i EU. Det sätter inga kakor och sparar ingen IP-adress. Länkar till betalningar, offerter och bokningar skickas utan sin hemliga del, och sidor inne i appen skickas utan rubrik. Ditt svar sparas i kakan bibi_consent i tolv månader. Du kan ändra det när som helst under Kakinställningar, längst ned på sidan eller här nedanför."
         },
         "rights": {
           "title": "Dina rättigheter",

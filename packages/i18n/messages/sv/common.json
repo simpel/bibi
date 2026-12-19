@@ -143,6 +143,16 @@
       "typeName": "Skriv {name} för att bekräfta",
       "deleting": "Raderar…",
       "deleted": "Raderad."
+    },
+    "consent": {
+      "label": "Samtycke till statistik",
+      "title": "Får vi mäta hur sidan används?",
+      "body": "Vi räknar sidvisningar med vårt eget statistikverktyg, som körs på våra servrar i EU. Inga kakor från tredje part och inga personuppgifter skickas. <link>Läs mer</link>",
+      "accept": "Tillåt",
+      "decline": "Neka",
+      "settings": "Kakinställningar",
+      "currentlyGranted": "Du har tillåtit statistik.",
+      "currentlyDenied": "Du har nekat statistik."
     }
   },
   "errors": {
