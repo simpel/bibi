@@ -4,6 +4,9 @@ name: bibi
 services:
   postgres:
     image: pgvector/pgvector:pg17
+    # Every worktree's tests and dev server share this one Postgres, and a push tests with up to 3 connections
+    # per Vitest worker; the default 100 runs out when two pushes test at once.
+    command: ["postgres", "-c", "max_connections=300"]
     environment:
       POSTGRES_USER: bibi
       POSTGRES_PASSWORD: bibi
