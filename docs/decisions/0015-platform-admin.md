@@ -2,6 +2,7 @@
 
 - **Date:** 2026-10-14
 - **Status:** Accepted
+- **Amended by:** 0126 (read-only platform reports reach MCP for a superadmin's OAuth token)
 
 ## Context
 - Those who run Bibi need a view of the system log and a way to choose the AI model per feature.

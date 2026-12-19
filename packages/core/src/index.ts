@@ -217,6 +217,7 @@ export { type CreatePlatformContextInput, createPlatformContext } from "./platfo
 export { definePlatformOperation } from "./platform/define-platform-operation";
 export { type ExecutePlatformInput, executePlatform } from "./platform/execute-platform";
 export * from "./platform/platform-operations";
+export * from "./platform/signups/schema";
 export type * from "./platform/types";
 export * from "./providers/apply-delivery";
 export * from "./providers/connect-credentials";

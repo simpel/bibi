@@ -4,6 +4,7 @@ import {
   createExecuteContext,
   type ExecuteContext,
   type PermissionSet,
+  type PlatformContext,
   PRESET_PERMISSIONS,
 } from "@bibi/core";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -41,12 +42,12 @@ export function testContext({
   });
 }
 
-export type ConnectInput = { context: ExecuteContext };
+export type ConnectInput = { context: ExecuteContext; platform?: PlatformContext | null };
 
 /** In-memory MCP client wired to a server bound to `context`. */
-export async function connect({ context }: ConnectInput): Promise<Client> {
+export async function connect({ context, platform = null }: ConnectInput): Promise<Client> {
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
-  await createMcpServer({ context, embed: fakeEmbed }).connect(serverTransport);
+  await createMcpServer({ context, embed: fakeEmbed, platform }).connect(serverTransport);
   const client = new Client({ name: "test", version: "0.0.0" });
   await client.connect(clientTransport);
   return client;

@@ -1,13 +1,25 @@
-import { type EmbedFn, type ExecuteContext, type Result, toHttpStatus } from "@bibi/core";
+import {
+  type EmbedFn,
+  type ExecuteContext,
+  type PlatformContext,
+  type Result,
+  toHttpStatus,
+} from "@bibi/core";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { createMcpServer } from "../server/create-mcp-server";
 import { wwwAuthenticate } from "./protected-resource";
 
 export type ResolveContext = (input: { headers: Headers }) => Promise<Result<ExecuteContext>>;
 
+/** A superadmin's platform context for the read-only platform tools (ADR 0126). */
+export type ResolvePlatformContext = (input: {
+  headers: Headers;
+}) => Promise<Result<PlatformContext>>;
+
 export type HandleMcpInput = {
   request: Request;
   resolveContext: ResolveContext;
+  resolvePlatformContext?: ResolvePlatformContext | undefined;
   embed: EmbedFn;
   metadataUrl: string;
 };
@@ -16,6 +28,7 @@ export type HandleMcpInput = {
 export async function handleMcpRequest({
   request,
   resolveContext,
+  resolvePlatformContext,
   embed,
   metadataUrl,
 }: HandleMcpInput): Promise<Response> {
@@ -30,7 +43,12 @@ export async function handleMcpRequest({
       headers,
     });
   }
-  const server = createMcpServer({ context: resolved.value, embed });
+  const platform = await resolvePlatformContext?.({ headers: request.headers });
+  const server = createMcpServer({
+    context: resolved.value,
+    embed,
+    platform: platform?.ok ? platform.value : null,
+  });
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true,
