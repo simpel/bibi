@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.3.2](https://github.com/simpel/bibi/compare/@bibi/core-v7.3.1...@bibi/core-v7.3.2) (2026-12-19)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/analytics bumped to 1.1.0
+
 ## [7.3.1](https://github.com/simpel/bibi/compare/@bibi/core-v7.3.0...@bibi/core-v7.3.1) (2026-12-14)
 
 

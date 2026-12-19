@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.7.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.6.2...@bibi/i18n-v5.7.0) (2026-12-19)
+
+
+### Features
+
+* Umami page views in the browser behind an opt-in cookie consent banner ([#553](https://github.com/simpel/bibi/issues/553)) ([37cb4c7](https://github.com/simpel/bibi/commit/37cb4c78b927708c1619728e5e8a539314dbdfac))
+
 ## [5.6.2](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.6.1...@bibi/i18n-v5.6.2) (2026-12-14)
 
 

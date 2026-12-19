@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/simpel/bibi/compare/@bibi/analytics-v1.0.1...@bibi/analytics-v1.1.0) (2026-12-19)
+
+
+### Features
+
+* Umami page views in the browser behind an opt-in cookie consent banner ([#553](https://github.com/simpel/bibi/issues/553)) ([37cb4c7](https://github.com/simpel/bibi/commit/37cb4c78b927708c1619728e5e8a539314dbdfac))
+
 ## [1.0.1](https://github.com/simpel/bibi/compare/@bibi/analytics-v1.0.0...@bibi/analytics-v1.0.1) (2026-12-14)
 
 

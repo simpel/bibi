@@ -1,5 +1,27 @@
 # Changelog
 
+## [6.8.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.7.0...@bibi/web-v6.8.0) (2026-12-19)
+
+
+### Features
+
+* Umami page views in the browser behind an opt-in cookie consent banner ([#553](https://github.com/simpel/bibi/issues/553)) ([37cb4c7](https://github.com/simpel/bibi/commit/37cb4c78b927708c1619728e5e8a539314dbdfac))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 6.3.2
+    * @bibi/api bumped to 4.2.5
+    * @bibi/auth bumped to 1.5.2
+    * @bibi/core bumped to 7.3.2
+    * @bibi/graphql bumped to 4.2.5
+    * @bibi/i18n bumped to 5.7.0
+    * @bibi/mail bumped to 1.2.9
+    * @bibi/mcp bumped to 6.3.2
+    * @bibi/storage bumped to 0.2.18
+
 ## [6.7.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.6.1...@bibi/web-v6.7.0) (2026-12-14)
 
 
