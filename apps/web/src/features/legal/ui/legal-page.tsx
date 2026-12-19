@@ -3,6 +3,7 @@ import { resolveLocale } from "@bibi/i18n";
 import { PageContainer } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { CookieSettingsButton } from "@/features/consent/ui/cookie-settings-button";
 import { Link } from "@/lib/navigation";
 
 export type LegalPageKey = "legalPage" | "accessibilityPage";
@@ -44,7 +45,7 @@ export async function LegalPage({ locale, page }: LegalPageProps) {
         <p className="text-pretty text-lg text-muted-foreground">{t(`${page}.intro`)}</p>
       </header>
       {SECTIONS[page].map((id) => (
-        <section key={id} className="grid gap-3">
+        <section key={id} id={id} className="grid scroll-mt-8 gap-3">
           <h2 className="text-xl">{t(`${page}.sections.${id}.title`)}</h2>
           {t(`${page}.sections.${id}.body`)
             .split("\n\n")
@@ -62,6 +63,9 @@ export async function LegalPage({ locale, page }: LegalPageProps) {
             >
               {t(`${page}.sections.${id}.linkLabel`)}
             </a>
+          ) : null}
+          {id === "cookies" ? (
+            <CookieSettingsButton className="w-fit text-foreground underline" />
           ) : null}
         </section>
       ))}

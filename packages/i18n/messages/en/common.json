@@ -143,6 +143,16 @@
       "typeName": "Type {name} to confirm",
       "deleting": "Deleting…",
       "deleted": "Deleted."
+    },
+    "consent": {
+      "label": "Consent to analytics",
+      "title": "May we measure how this site is used?",
+      "body": "We count page views with our own analytics tool, which runs on our servers in the EU. No third-party cookies and no personal data are sent. <link>Read more</link>",
+      "accept": "Allow",
+      "decline": "Decline",
+      "settings": "Cookie settings",
+      "currentlyGranted": "You have allowed analytics.",
+      "currentlyDenied": "You have declined analytics."
     }
   },
   "errors": {

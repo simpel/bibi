@@ -12,7 +12,7 @@ Product analytics behind one interface (spec: `docs/specs/analytics.md`). Self-h
 - Umami drops events whose User-Agent its bot check flags and still answers 200 `{"beep":"boop"}`. The adapter sends a Chrome string and logs `analytics.failed` (`dropped as bot`) if that ever happens; recheck against a real instance when changing it or upgrading Umami.
 - Event names are `<area>.<verb>`, at most 50 characters. The catalogue and the mapping from operations live in `packages/core/src/analytics/`, not here.
 - This package must not import `@bibi/core` (core imports it).
-- Read env only through `@bibi/config`. Do not call Umami from anywhere else.
+- Read env only through `@bibi/config`. Do not call Umami from anywhere else on the server; the browser page tracker lives in `apps/web/src/features/consent/` and loads only after consent.
 
 ## Tests
 - The Umami adapter with an injected `fetcher`. No network.

@@ -99,6 +99,10 @@
           "itemPicture": {
             "question": "How do I give an item an icon or a picture?",
             "answer": "Open the item and click the pencil on the picture next to its name, or set it when you create the item. Under **Picture**, choose **Icon** and pick one from the grid (search in English, for example wine or coffee), or choose **Image** and upload a PNG, JPEG or WebP of at most 2 MB.\nThe image is shown where both are set. Remove it and the icon shows again."
+          },
+          "cookies": {
+            "question": "Why does Bibi ask about cookies, and how do I change my answer?",
+            "answer": "If you allow it, we count page views with our own analytics tool in the EU, so we can see which parts of Bibi are used. No personal data is sent, and pages inside the app are sent without a title.\nTo change your answer, click your name at the bottom left and choose **Cookie settings**. You also find it at the bottom of the front page and on the Legal information page."
           }
         }
       },

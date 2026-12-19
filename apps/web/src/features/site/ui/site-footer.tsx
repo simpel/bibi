@@ -1,5 +1,6 @@
 import { PageContainer } from "@bibi/ui";
 import { getTranslations } from "next-intl/server";
+import { CookieSettingsButton } from "@/features/consent/ui/cookie-settings-button";
 import { Link } from "@/lib/navigation";
 import { SiteFooterSettings } from "./site-footer-settings";
 
@@ -34,6 +35,7 @@ export async function SiteFooter() {
               {t(key)}
             </Link>
           ))}
+          <CookieSettingsButton className="hover:text-foreground" />
         </nav>
       </PageContainer>
     </footer>

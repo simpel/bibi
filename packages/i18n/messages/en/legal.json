@@ -25,7 +25,7 @@
         },
         "cookies": {
           "title": "Cookies",
-          "body": "Cookies are used for signing in and for remembering your language and theme."
+          "body": "Cookies are used for signing in and for remembering your language and theme. They are needed for the service to work.\n\nIf you allow it, we also count page views with Umami, an analytics tool we run ourselves on our servers in the EU. It sets no cookies and stores no IP address. Links to payments, quotes and bookings are sent without their secret part, and pages inside the app are sent without a title. Your answer is kept in the bibi_consent cookie for twelve months. You can change it at any time under Cookie settings, at the bottom of the page or below."
         },
         "rights": {
           "title": "Your rights",
