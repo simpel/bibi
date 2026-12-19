@@ -12,7 +12,11 @@ export function devServices({ webUrl, mcpUrl, storybookUrl }: DevServicesInput):
       url: "http://localhost:8025",
       note: "Inbox for all outgoing mail (SMTP :1025)",
     },
-    { name: "Docs", url: `${webUrl}/developers`, note: "Developer docs (user help at /support)" },
+    {
+      name: "Docs",
+      url: "http://localhost:3336",
+      note: "Architecture docs (apps/docs), developer API docs at /developers",
+    },
     { name: "Storybook", url: storybookUrl, note: "Component library (@bibi/ui)" },
     {
       name: "Umami",
