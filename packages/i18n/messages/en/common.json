@@ -147,7 +147,7 @@
     "consent": {
       "label": "Consent to analytics",
       "title": "May we measure how this site is used?",
-      "body": "We count page views with our own analytics tool, which runs on our servers in the EU. No third-party cookies and no personal data are sent. <link>Read more</link>",
+      "body": "We count page views and record some visits (clicks, scrolling and what is on screen, with form fields hidden) with our own analytics tool on our servers in the EU. It helps us improve Bibi. No third-party cookies. <link>Read more</link>",
       "accept": "Allow",
       "decline": "Decline",
       "settings": "Cookie settings",

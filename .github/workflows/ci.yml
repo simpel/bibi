@@ -112,6 +112,21 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec turbo run build-storybook --filter=@bibi/ui
 
+  image-build:
+    # Builds web the way the release image does: no env, no database. A page that reads getEnv() or
+    # the database while Next prerenders it fails here, not in the release run.
+    if: ${{ !startsWith(github.head_ref, 'release-please--') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: env -i PATH="$PATH" HOME="$HOME" pnpm exec turbo run build --filter=@bibi/web --force
+
   e2e:
     # Playwright against a production build with the scripted model (ADR 0002, 0007).
     if: ${{ !startsWith(github.head_ref, 'release-please--') }}

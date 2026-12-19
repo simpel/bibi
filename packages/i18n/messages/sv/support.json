@@ -102,7 +102,7 @@
           },
           "cookies": {
             "question": "Varför frågar Bibi om kakor, och hur ändrar jag mitt svar?",
-            "answer": "Om du tillåter det räknar vi sidvisningar med vårt eget statistikverktyg i EU, så att vi ser vilka delar av Bibi som används. Inga personuppgifter skickas, och sidor inne i appen skickas utan rubrik.\nVill du ändra ditt svar klickar du på ditt namn längst ned till vänster och väljer **Kakinställningar**. Du hittar det också längst ned på startsidan och på sidan Juridisk information."
+            "answer": "Om du tillåter det räknar vi sidvisningar och spelar in en del besök med vårt eget statistikverktyg i EU, så att vi ser vilka delar av Bibi som används och var något krånglar. Formulärfält döljs alltid i inspelningarna.\nVill du ändra ditt svar klickar du på ditt namn längst ned till vänster och väljer **Kakinställningar**. Du hittar det också längst ned på startsidan och på sidan Juridisk information."
           }
         }
       },

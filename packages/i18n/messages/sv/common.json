@@ -147,7 +147,7 @@
     "consent": {
       "label": "Samtycke till statistik",
       "title": "Får vi mäta hur sidan används?",
-      "body": "Vi räknar sidvisningar med vårt eget statistikverktyg, som körs på våra servrar i EU. Inga kakor från tredje part och inga personuppgifter skickas. <link>Läs mer</link>",
+      "body": "Vi räknar sidvisningar och spelar in en del besök (klick, skrollning och det som syns på skärmen, med formulärfält dolda) med vårt eget statistikverktyg på våra servrar i EU. Det hjälper oss att förbättra Bibi. Inga kakor från tredje part. <link>Läs mer</link>",
       "accept": "Tillåt",
       "decline": "Neka",
       "settings": "Kakinställningar",

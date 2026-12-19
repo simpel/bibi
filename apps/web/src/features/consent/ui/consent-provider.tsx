@@ -9,9 +9,11 @@ import {
   useMemo,
   useState,
 } from "react";
+import { usePathname } from "@/lib/navigation";
 import { type Consent, consentCookie } from "../lib/consent-cookie";
+import { hasSecret } from "../lib/tracked-page";
 import { ConsentBanner } from "./consent-banner";
-import { loadUmami, type UmamiConfig } from "./umami-script";
+import { isRecorderLoaded, loadRecorder, loadUmami, type UmamiConfig } from "./umami-script";
 
 type ConsentContextValue = {
   /** Whether analytics are configured at all; without them there is nothing to ask. */
@@ -30,15 +32,20 @@ export type ConsentProviderProps = {
   children: ReactNode;
 };
 
-/** Asks once for analytics consent and loads the page tracker only after a yes (spec: analytics.md). */
+/** Asks once for analytics consent and loads the page tracker and recorder only after a yes (spec: analytics.md). */
 export function ConsentProvider({ initialConsent, umami, children }: ConsentProviderProps) {
   const [consent, setConsent] = useState(initialConsent);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  // The third-party tracker script lives outside React; it is added once consent is given.
+  const pathname = usePathname();
+  // Umami's scripts live outside React: added once consent is given, the recorder never on a secret link.
   useEffect(() => {
-    if (umami && consent === "granted") loadUmami({ config: umami });
-  }, [umami, consent]);
+    if (!umami || consent !== "granted" || !pathname) return;
+    loadUmami({ config: umami });
+    const secret = hasSecret({ path: window.location.pathname });
+    if (!secret) loadRecorder({ config: umami });
+    else if (isRecorderLoaded()) window.location.reload();
+  }, [umami, consent, pathname]);
 
   const choose = useCallback((next: Consent) => {
     // biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is missing in older Safari and Firefox.
@@ -46,6 +53,8 @@ export function ConsentProvider({ initialConsent, umami, children }: ConsentProv
       consent: next,
       secure: window.location.protocol === "https:",
     });
+    // The recorder cannot be stopped in place: a withdrawn answer reloads the page without it.
+    if (next === "denied" && isRecorderLoaded()) window.location.reload();
     setConsent(next);
     setSettingsOpen(false);
   }, []);
