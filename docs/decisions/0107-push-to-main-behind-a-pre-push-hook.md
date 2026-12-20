@@ -31,7 +31,7 @@
   pass it. Sessions tell the user instead of skipping the hook.
 - e2e and the build never gate a push; their failures show up on `main`.
 - Pushing needs Postgres up for the tests.
-- Amended 2026-12-20: a test run over every dependent took 12 minutes, and two pushes at once failed on one shared
-  test database. The hook now checks only the pushed commits (from the remote's commit to the pushed one), runs
-  tests for the changed packages only (dependents still typecheck; CI runs their tests), and tests each push on
-  its own clone of a migrated template database (`packages/db/src/push-test-db-cli.ts`).
+- Amended 2026-12-20: tests left the hook. A run over every dependent took 12 minutes and failed when two pushes
+  shared one test database. The hook now runs lint, structure and typecheck for the pushed commits only (from the
+  remote's commit to the pushed one); every test runs in CI after the push, and a red test on `main` is fixed first
+  like any other red `main`.

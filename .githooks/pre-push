@@ -1,16 +1,11 @@
 #!/bin/sh
-# Pushes go straight to main, and this hook is the gate before them (ADR 0107). CI runs every test, build, e2e
-# and Storybook after the push. Tests need Postgres up (docker compose up -d).
+# Pushes go straight to main, and this hook is the quick gate before them (ADR 0107): lint, structure and typecheck.
+# Tests, build, e2e and Storybook run in CI after the push. No database needed.
 #
 # Scoped to what this push adds: from the commit the remote already has to the commit being pushed, so another
 # session's uncommitted files and unpushed commits do not widen it. Typecheck covers the changed packages and
-# their dependents (Turbo caches it); tests cover only the changed packages, and CI runs the dependents' tests.
+# their dependents, and Turbo caches it.
 set -e
-
-# Without this push's own TEST_DATABASE_URL, so `drop` derives the same names `create` did.
-test_db() {
-  (cd packages/db && env -u TEST_DATABASE_URL PATH="$PWD/node_modules/.bin:$PATH" node src/push-test-db-cli.ts "$@")
-}
 
 zero=0000000000000000000000000000000000000000
 base=""
@@ -34,9 +29,7 @@ fi
 # Two pushes from one checkout check the same files and race on its generated Prisma client, so they take turns.
 # Pushes from different worktrees still run at once. A lock whose hook is gone is taken over.
 lock="$(git rev-parse --git-dir)/pre-push.lock"
-test_run=""
 cleanup() {
-  [ -n "$test_run" ] && test_db drop --run "$test_run" >/dev/null 2>&1
   [ "$(cat "$lock/pid" 2>/dev/null)" = "$$" ] && rm -rf "$lock"
   return 0
 }
@@ -55,22 +48,7 @@ echo $$ >"$lock/pid"
 
 pnpm exec turbo run lint check:structure --continue --output-logs=errors-only
 
-if [ -n "$base" ]; then
-  export TURBO_SCM_BASE="$base" TURBO_SCM_HEAD="$head"
-  changed="--filter=[$base...$head]"
-else
-  changed="--affected" # no common commit with the remote: check against main
-fi
-# Each test package runs TEST_MAX_WORKERS (4) files at once against the one Postgres, and each tsc takes about a
-# gigabyte: more packages than cores / 4 at a time oversubscribe the CPU or memory (tests time out, tsc is killed),
-# so typecheck and test are sized to the machine.
+[ -n "$base" ] && export TURBO_SCM_BASE="$base" TURBO_SCM_HEAD="$head"
+# Each tsc takes about a gigabyte: more than cores / 4 at a time runs out of memory and tsc is killed.
 jobs=$(node -e "console.log(Math.max(1, Math.floor(require('node:os').availableParallelism() / 4)))")
 pnpm exec turbo run typecheck --affected --continue --output-logs=errors-only --concurrency="$jobs"
-
-# Each push tests against its own copy of the migrated test database, so two pushes at once (two worktrees,
-# two sessions) never write into one database. The copy is dropped when the hook ends, however it ends.
-test_run=$$
-TEST_DATABASE_URL="$(test_db create --run "$test_run")"
-export TEST_DATABASE_URL
-
-pnpm exec turbo run test "$changed" --continue --output-logs=errors-only --concurrency="$jobs"
