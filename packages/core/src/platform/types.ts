@@ -20,7 +20,16 @@ export type PlatformContext = {
 /** Least privilege: platform handlers only see the platform tables. */
 export type PlatformDb = Pick<
   Db,
-  "systemLog" | "aiSetting" | "billingConfig" | "billingAccount" | "organization"
+  | "systemLog"
+  | "aiSetting"
+  | "billingConfig"
+  | "billingAccount"
+  | "organization"
+  | "user"
+  | "member"
+  | "session"
+  | "order"
+  | "auditLog"
 >;
 
 export type PlatformHandlerContext = {
@@ -41,6 +50,8 @@ export type PlatformOperationDefinition<I extends z.ZodType, O extends z.ZodType
   handler(args: PlatformHandlerInput<z.infer<I>>): Promise<Result<z.input<O>>>;
   /** Entity type for audit rows; defaults to the name prefix. */
   entityType?: string;
+  /** Also an MCP tool for a superadmin's OAuth token (ADR 0126). Queries only. */
+  mcp?: boolean;
   /** A command's transaction timeout when it waits on outside services (Prisma's default: 5 s). */
   transactionTimeoutMs?: number;
 };

@@ -15,6 +15,10 @@ export function definePlatformOperation<I extends z.ZodType, O extends z.ZodType
     const message = `Invalid operation name "${definition.name}"`;
     throw new AppError({ code: "INTERNAL", message });
   }
+  if (definition.mcp && definition.kind !== "query") {
+    const message = `Only queries may be MCP tools: "${definition.name}" (ADR 0126)`;
+    throw new AppError({ code: "INTERNAL", message });
+  }
   return Object.freeze({
     ...definition,
     scope: "platform" as const,

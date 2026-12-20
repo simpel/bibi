@@ -13,12 +13,22 @@ import {
   BillingOrganizationUpdateInputSchema,
 } from "./schema";
 
-type Org = { id: string; name: string; slug: string; createdAt: Date };
-type Account = Awaited<ReturnType<PlatformDb["billingAccount"]["findFirst"]>>;
+export type BillingOrg = { id: string; name: string; slug: string; createdAt: Date };
+export type BillingAccountRow = Awaited<ReturnType<PlatformDb["billingAccount"]["findFirst"]>>;
 
-type ToDtoInput = { organization: Org; account: Account; configured: boolean; now: Date };
+export type ToBillingOrganizationInput = {
+  organization: BillingOrg;
+  account: BillingAccountRow;
+  configured: boolean;
+  now: Date;
+};
 
-function toDto({ organization, account, configured, now }: ToDtoInput): BillingOrganizationDto {
+export function toBillingOrganization({
+  organization,
+  account,
+  configured,
+  now,
+}: ToBillingOrganizationInput): BillingOrganizationDto {
   const trialEndsAt = effectiveTrialEnd({
     organizationCreatedAt: organization.createdAt,
     trialEndsAt: account?.trialEndsAt ?? null,
@@ -40,6 +50,7 @@ const ORG_SELECT = { id: true, name: true, slug: true, createdAt: true } as cons
 export const listBillingOrganizations = definePlatformOperation({
   name: "billingOrganization.list",
   kind: "query",
+  mcp: true,
   description: "Every organization with its trial, subscription and exemption, newest first.",
   input: BillingOrganizationListInputSchema,
   output: BillingOrganizationListOutputSchema,
@@ -68,7 +79,7 @@ export const listBillingOrganizations = definePlatformOperation({
     const now = new Date();
     const items = page.map((organization) => {
       const account = accounts.find((row) => row.organizationId === organization.id) ?? null;
-      return toDto({ organization, account, configured, now });
+      return toBillingOrganization({ organization, account, configured, now });
     });
     const nextCursor = organizations.length > input.limit ? (page.at(-1)?.id ?? null) : null;
     return ok({ value: { items, nextCursor } });
@@ -97,6 +108,8 @@ export const updateBillingOrganization = definePlatformOperation({
     });
     context.recordChange({ entityId: account.id, before, after: account });
     const configured = toBillingConfigDto({ row: await loadConfigRow(context) }).configured;
-    return ok({ value: toDto({ organization, account, configured, now: new Date() }) });
+    return ok({
+      value: toBillingOrganization({ organization, account, configured, now: new Date() }),
+    });
   },
 });

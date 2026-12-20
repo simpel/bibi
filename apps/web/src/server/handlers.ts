@@ -1,6 +1,11 @@
 import "server-only";
 import { createRestHandler } from "@bibi/api";
-import { billingMailHook, invitationMailHook, resolveExecuteContext } from "@bibi/auth";
+import {
+  billingMailHook,
+  invitationMailHook,
+  resolveExecuteContext,
+  resolvePlatformMcpContext,
+} from "@bibi/auth";
 import { getEnv } from "@bibi/config";
 import { createGraphqlHandler } from "@bibi/graphql";
 import { createMcpHandler } from "@bibi/mcp";
@@ -47,6 +52,8 @@ export function mcpHandler(): Handler {
     const { MCP_ORIGIN, WEB_ORIGIN } = getEnv();
     holder.__bibiMcp = createMcpHandler({
       resolveContext: resolveExecuteContext,
+      // ADR 0126: a superadmin's OAuth token also gets the read-only platform tools.
+      resolvePlatformContext: resolvePlatformMcpContext,
       embed,
       baseUrl: MCP_ORIGIN,
       allowedOrigins: [new URL(WEB_ORIGIN).origin],

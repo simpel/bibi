@@ -20,6 +20,7 @@ import { subscriptionStats } from "./subscription-stats";
 export const listBillingSubscriptions = definePlatformOperation({
   name: "billingSubscription.list",
   kind: "query",
+  mcp: true,
   description:
     "Every subscription in Bibi's Stripe account beside the organization it belongs to, " +
     "with the fields where Stripe and Bibi disagree.",
@@ -39,6 +40,7 @@ export const listBillingSubscriptions = definePlatformOperation({
 export const getBillingSubscriptionStats = definePlatformOperation({
   name: "billingSubscription.stats",
   kind: "query",
+  mcp: true,
   description:
     "Paying subscriptions and their extra seats now, and paid subscriptions per month for the " +
     "last year, read from Stripe.",

@@ -53,6 +53,10 @@ export {
   type ResolvePlatformContextInput,
   resolvePlatformContext,
 } from "./platform/resolve-platform-context";
+export {
+  type ResolvePlatformMcpContextInput,
+  resolvePlatformMcpContext,
+} from "./platform/resolve-platform-mcp-context";
 export { type SetPlatformAdminInput, setPlatformAdmin } from "./platform/set-platform-admin";
 export { DISABLED_ADMIN_PATHS } from "./plugins/admin";
 export { OAUTH_SCOPES, ORG_CLAIM } from "./plugins/mcp";

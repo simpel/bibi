@@ -1,10 +1,16 @@
 import type { EmbedFn } from "@bibi/core";
-import { handleMcpRequest, type ResolveContext } from "./handle-mcp-request";
+import {
+  handleMcpRequest,
+  type ResolveContext,
+  type ResolvePlatformContext,
+} from "./handle-mcp-request";
 import { MCP_ENDPOINT_PATH, PROTECTED_RESOURCE_PATH } from "./protected-resource";
 
 export type RouteRequestInput = {
   request: Request;
   resolveContext: ResolveContext;
+  /** Optional: read-only platform tools for a superadmin's OAuth token (ADR 0126). */
+  resolvePlatformContext?: ResolvePlatformContext | undefined;
   embed: EmbedFn;
   /** Public MCP base URL (`MCP_ORIGIN`), e.g. `https://mcp.heybibi.se`. */
   baseUrl: string;
@@ -23,6 +29,7 @@ export function jsonResponse({ status, body }: JsonResponseInput): Response {
 export async function routeRequest({
   request,
   resolveContext,
+  resolvePlatformContext,
   embed,
   baseUrl,
 }: RouteRequestInput): Promise<Response> {
@@ -35,5 +42,5 @@ export async function routeRequest({
     return new Response(null, { status: 405, headers: { allow: "POST, OPTIONS" } });
   }
   const metadataUrl = new URL(PROTECTED_RESOURCE_PATH, baseUrl).toString();
-  return handleMcpRequest({ request, resolveContext, embed, metadataUrl });
+  return handleMcpRequest({ request, resolveContext, resolvePlatformContext, embed, metadataUrl });
 }
