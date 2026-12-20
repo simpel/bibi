@@ -5,27 +5,31 @@
     "contactWithoutEmail": "Contact us through support.",
     "legalPage": {
       "metaTitle": "Legal information",
-      "metaDescription": "How Bibi handles personal data, cookies and terms.",
+      "metaDescription": "How Bibi handles personal data, subprocessors, statistics, cookies and terms.",
       "title": "Legal information",
-      "updated": "Last updated 30 November 2026",
+      "updated": "Last updated 19 December 2026",
       "intro": "Bibi is a booking system for venues, and the venue is responsible for the data about its customers and guests.",
       "sections": {
         "data": {
           "title": "What data we process",
-          "body": "The staff at your venues have accounts in Bibi. For them we process name, email address, role and sign-in events.\n\nThe venue adds its own customers, contacts and bookings. Guests' needs, such as diets or accessibility, are entered as counts against the venue's own lists and not as people. Whoever books a table gives the details the venue's booking page asks for."
+          "body": "The staff at your venues have accounts in Bibi. For them we process name, email address, role, sign-in events and what they do in Bibi.\n\nThe venue adds its own customers, contacts, orders, bookings and files. Guests' needs, such as diets or accessibility, are entered as counts against the venue's own lists and not as people. Whoever books a table gives the details the venue's booking page asks for, and whoever pays or answers a quote does so on a page the venue sends them a link to.\n\nEmail sent to an order's own address is stored with the order. Questions to the assistant and its answers are stored with the conversation.\n\nTechnical logs are kept for 30 days. The history of who changed what is kept for seven years, and the personal details in it are removed after one year."
         },
         "roles": {
           "title": "Who is responsible for what",
-          "body": "The venue is the controller of the data about its customers, contacts and guests. Bibi processes it as a processor on the venue's behalf.\n\nFor staff accounts and for Bibi's own invoicing, Bibi is the controller."
+          "body": "The venue is the controller of the data about its customers, contacts and guests. Bibi processes it as a processor on the venue's behalf.\n\nFor staff accounts, for Bibi's own invoicing and for the usage statistics described below, Bibi is the controller."
         },
         "hosting": {
           "title": "Hosting and subprocessors",
           "linkLabel": "Hetzner's certifications",
-          "body": "Bibi runs on Hetzner Cloud in an EU region. Hetzner's data centres in Germany and Finland are certified to ISO/IEC 27001. A data processing agreement under Article 28 of the GDPR is in place with Hetzner, and the processing takes place within the EU and the EEA.\n\nEmail is sent through an external email service. Payments go through the venue's own accounts with payment providers and accounting systems."
+          "body": "Bibi runs at heybibi.se on Hetzner Cloud in the EU. Hetzner's data centres in Germany and Finland are certified to ISO/IEC 27001. The database, uploaded files, backups and usage statistics are all kept on Hetzner's servers and storage.\n\nThese providers process data on our behalf:\n\nHetzner: servers, database, file storage and backups, in Germany and Finland.\n\nResend: sending and receiving email, in its EU region.\n\nBetter Stack: technical logs and uptime monitoring, in its EU region, kept for 30 days.\n\nStripe: card payments for the venue's orders, through the venue's own Stripe account, and Bibi's own subscription billing.\n\nCloudflare Turnstile: protects the public booking page against bots.\n\nVercel AI Gateway: passes questions to the assistant, and the text that search is built from, on to the language model in use, currently from Anthropic and OpenAI.\n\nResend, Stripe, Cloudflare, Vercel, Anthropic and OpenAI are US companies, so data may be transferred outside the EU and the EEA.\n\nWhen a venue connects Fortnox or Spiris, Bibi sends invoices and customer details to the venue's own account there, on the venue's behalf."
+        },
+        "analytics": {
+          "title": "Usage statistics",
+          "body": "To improve Bibi, we count what is done in the app with Umami, an analytics tool we run ourselves on our servers in the EU. An event says, for example, that an order was created, a quote was sent or a table was booked. It carries the organization, the staff account that did it and coarse facts such as a channel or a party size range, never a name, email address, phone number or free text. When someone opens a payment, quote or booking link, only the view and the organization are counted.\n\nThese events are sent from our servers, not from your browser, so they do not depend on your cookie choice. We do this on the basis of our legitimate interest in seeing which parts of Bibi are used and where venues get stuck."
         },
         "cookies": {
           "title": "Cookies",
-          "body": "Cookies are used for signing in and for remembering your language and theme. They are needed for the service to work.\n\nIf you allow it, we also measure how Bibi is used with Umami, an analytics tool we run ourselves on our servers in the EU. We count page views, and some visits are recorded: clicks, scrolling and what is on screen, so we can see where something gets in the way and build heatmaps. Form fields are always hidden in recordings, and links to payments, quotes, bookings and invitations are never recorded. Umami sets no cookies and stores no IP address, and recordings never leave our servers.\n\nYour answer is kept in the bibi_consent cookie for twelve months. You can change it at any time under Cookie settings, at the bottom of the page or below. If you decline later, the page reloads and recording stops at once."
+          "body": "Cookies are used for signing in and for remembering your language. Your theme and unsaved drafts are kept in your browser's own storage. Both are needed for the service to work.\n\nIf you allow it, we also measure how Bibi is used in your browser with Umami. We count page views, and some visits are recorded: clicks, scrolling and what is on screen, so we can see where something gets in the way and build heatmaps. Form fields are always hidden in recordings, and links to payments, quotes, bookings and invitations are never recorded. Addresses are sent without search terms, and the secret part of a link is replaced. Umami sets no cookies and stores no IP address, and recordings never leave our servers.\n\nYour answer is kept in the bibi_consent cookie for twelve months. You can change it at any time under Cookie settings, at the bottom of the page or below. If you decline later, the page reloads and recording stops at once."
         },
         "rights": {
           "title": "Your rights",

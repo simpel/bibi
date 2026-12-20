@@ -25,7 +25,7 @@ const SECTION_LINKS: Partial<Record<string, string>> = {
 };
 
 const SECTIONS = {
-  legalPage: ["data", "roles", "hosting", "cookies", "rights", "terms"],
+  legalPage: ["data", "roles", "hosting", "analytics", "cookies", "rights", "terms"],
   accessibilityPage: ["scope", "standard", "status", "feedback", "enforcement"],
 } as const;
 

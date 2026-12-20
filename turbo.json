@@ -20,8 +20,12 @@
       "cache": false
     },
     "dev": {
+      "dependsOn": ["//#docker:analytics"],
       "cache": false,
       "persistent": true
+    },
+    "//#docker:analytics": {
+      "cache": false
     },
     "typecheck": {
       "dependsOn": ["transit", "^build", "@bibi/db#generate"]
