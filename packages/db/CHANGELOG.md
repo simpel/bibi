@@ -1,5 +1,27 @@
 # Changelog
 
+## [6.0.0](https://github.com/simpel/bibi/compare/@bibi/db-v5.1.2...@bibi/db-v6.0.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* InboundChannel no longer has WEB_FORM or SMS, and ReservationState no longer has PENDING_PAYMENT (GraphQL, REST, MCP enums).
+
+### Features
+
+* architecture docs, run-sheet export, ledger-only money, shared approval tokens ([#552](https://github.com/simpel/bibi/issues/552)) ([e137747](https://github.com/simpel/bibi/commit/e137747349d3f8ea0c8370ccaaab90dd5592b2a2))
+
+
+### Bug Fixes
+
+* say so when the pre-push test database has no DATABASE_URL ([0c5806e](https://github.com/simpel/bibi/commit/0c5806e277f0b10d879627e5587a892b2009feae))
+
+
+### Performance Improvements
+
+* run tests in CI only, not in the pre-push hook ([#559](https://github.com/simpel/bibi/issues/559)) ([7c031a4](https://github.com/simpel/bibi/commit/7c031a406bcac1c7c2c3d495e18e6a06c04948da))
+* scope the pre-push hook to the pushed commits and give each push its own test database ([43c8b85](https://github.com/simpel/bibi/commit/43c8b85d154b5a99d80da829400dff77accef724))
+
 ## [5.1.2](https://github.com/simpel/bibi/compare/@bibi/db-v5.1.1...@bibi/db-v5.1.2) (2026-12-14)
 
 

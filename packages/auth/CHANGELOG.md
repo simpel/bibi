@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.6.0](https://github.com/simpel/bibi/compare/@bibi/auth-v1.5.2...@bibi/auth-v1.6.0) (2026-12-20)
+
+
+### Features
+
+* platform reports for superadmins on MCP (ADR 0126) ([#558](https://github.com/simpel/bibi/issues/558)) ([92f12e4](https://github.com/simpel/bibi/commit/92f12e4e39bd2022f235daf14a098ff5f5e9b006))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/core bumped to 8.0.0
+    * @bibi/db bumped to 6.0.0
+    * @bibi/i18n bumped to 6.0.0
+    * @bibi/mail bumped to 2.0.0
+
 ## [1.5.2](https://github.com/simpel/bibi/compare/@bibi/auth-v1.5.1...@bibi/auth-v1.5.2) (2026-12-19)
 
 

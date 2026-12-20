@@ -1,5 +1,24 @@
 # Changelog
 
+## [5.0.0](https://github.com/simpel/bibi/compare/@bibi/graphql-v4.2.5...@bibi/graphql-v5.0.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* InboundChannel no longer has WEB_FORM or SMS, and ReservationState no longer has PENDING_PAYMENT (GraphQL, REST, MCP enums).
+
+### Features
+
+* architecture docs, run-sheet export, ledger-only money, shared approval tokens ([#552](https://github.com/simpel/bibi/issues/552)) ([e137747](https://github.com/simpel/bibi/commit/e137747349d3f8ea0c8370ccaaab90dd5592b2a2))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/core bumped to 8.0.0
+    * @bibi/db bumped to 6.0.0
+
 ## [4.2.5](https://github.com/simpel/bibi/compare/@bibi/graphql-v4.2.4...@bibi/graphql-v4.2.5) (2026-12-19)
 
 

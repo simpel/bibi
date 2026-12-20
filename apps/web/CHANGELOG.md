@@ -1,5 +1,40 @@
 # Changelog
 
+## [7.0.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.8.0...@bibi/web-v7.0.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* InboundChannel no longer has WEB_FORM or SMS, and ReservationState no longer has PENDING_PAYMENT (GraphQL, REST, MCP enums).
+
+### Features
+
+* architecture docs, run-sheet export, ledger-only money, shared approval tokens ([#552](https://github.com/simpel/bibi/issues/552)) ([e137747](https://github.com/simpel/bibi/commit/e137747349d3f8ea0c8370ccaaab90dd5592b2a2))
+* dev banner Docs and Umami rows, Umami with pnpm dev, updated legal page ([#560](https://github.com/simpel/bibi/issues/560)) ([a4505b9](https://github.com/simpel/bibi/commit/a4505b937c47b1bad42260c81d1436c8c2b34c26))
+* platform reports for superadmins on MCP (ADR 0126) ([#558](https://github.com/simpel/bibi/issues/558)) ([92f12e4](https://github.com/simpel/bibi/commit/92f12e4e39bd2022f235daf14a098ff5f5e9b006))
+
+
+### Bug Fixes
+
+* read Umami env after cookies() so the web image build can prerender ([#555](https://github.com/simpel/bibi/issues/555)) ([8a9b497](https://github.com/simpel/bibi/commit/8a9b497907db0757f16368c00e0f5d431148b9da))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 7.0.0
+    * @bibi/api bumped to 5.0.0
+    * @bibi/auth bumped to 1.6.0
+    * @bibi/core bumped to 8.0.0
+    * @bibi/db bumped to 6.0.0
+    * @bibi/graphql bumped to 5.0.0
+    * @bibi/i18n bumped to 6.0.0
+    * @bibi/mail bumped to 2.0.0
+    * @bibi/mcp bumped to 7.0.0
+    * @bibi/storage bumped to 0.2.19
+    * @bibi/ui bumped to 4.0.0
+
 ## [6.8.0](https://github.com/simpel/bibi/compare/@bibi/web-v6.7.0...@bibi/web-v6.8.0) (2026-12-19)
 
 
