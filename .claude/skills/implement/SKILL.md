@@ -59,7 +59,7 @@ Decide before you build. The test is how many independent pieces there are, not 
 
 ## 7. Commit and push
 - One commit: `<type>: <summary>`. The type comes from the kind of work: Feature `feat`, Bugfix `fix`, Tech debt and Codemod `refactor`, Docs `docs`, Test `test` (ADR 0060). Body: what changed and why in a few lines, then the Co-Authored-By line.
-- Push: `git pull --rebase --autostash origin main && git push origin HEAD:main`. The pre-push hook runs lint, structure, typecheck for the affected packages and the tests of the packages the push changed; never skip it with `--no-verify`. The commit-msg hook rejects a title that is not a Conventional Commit.
+- Push: `git pull --rebase --autostash origin main && git push origin HEAD:main`. The pre-push hook runs lint, structure and typecheck for the affected packages (tests run in CI after the push, so run the tests you touched yourself first); never skip it with `--no-verify`. The commit-msg hook rejects a title that is not a Conventional Commit.
 - The hook checks the shared working tree, so another session's uncommitted file can fail it. Fix what is yours; for theirs, tell the user rather than skipping the hook.
 - Don't wait for CI. Check `main` once at the start of your next piece of work: `gh run list -R simpel/bibi -w CI -b main -L 1`. A red `main` is fixed before anything else, whoever broke it.
 - Remove the worktree from the main checkout: `pnpm wt:rm <name> --delete-branch`. It drops both databases and frees the port block. When you stop without pushing, keep the worktree and tell the user its path.

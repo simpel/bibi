@@ -118,7 +118,7 @@
 - The main agent owns integration and the parity test. Subagents must not change each other's packages until the main agent has integrated.
 
 ## Work flow
-- Not all work needs an issue. Build it with the `implement` skill. Commit and push straight to `main`; the pre-push hook runs lint and structure, typecheck for the affected packages and the tests of the packages the push changed (on its own copy of the test database), and CI runs every test, build and e2e after. Never skip the hook. A red `main` is fixed before anything else. Why: ADR 0107.
+- Not all work needs an issue. Build it with the `implement` skill. Commit and push straight to `main`; the pre-push hook runs lint, structure and typecheck for the affected packages, and CI runs every test, build and e2e after. Never skip the hook. A red `main` is fixed before anything else. Why: ADR 0107.
 - **Build from the spec; ADRs only gate costly-to-reverse moves.** A feature needs no ADR. A decision that meets the ADR bar gets a one-page ADR first (Proposed, accepted by the user before building).
 - Work that adds or changes data or behaviour updates the demo seed and is not done until `seed:demo` runs from an empty database with green checks. Run `seed:demo` once at the end of a batch, not after each small change, and skip it when nothing touches data or behaviour.
 - **No browser checks.** Do not open the browser, take screenshots or start a preview to verify UI changes; the user checks visually. Verify with `pnpm check` (scoped to changed packages). Use the browser only when asked, or to debug a runtime error you cannot find from code (console and network reads, not screenshots).
