@@ -1,6 +1,6 @@
 {
   "name": "@bibi/api",
-  "version": "4.2.5",
+  "version": "5.0.0",
   "private": true,
   "type": "module",
   "exports": {

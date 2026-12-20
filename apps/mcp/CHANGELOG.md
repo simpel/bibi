@@ -1,5 +1,32 @@
 # Changelog
 
+## [7.0.0](https://github.com/simpel/bibi/compare/@bibi/mcp-v6.3.2...@bibi/mcp-v7.0.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* InboundChannel no longer has WEB_FORM or SMS, and ReservationState no longer has PENDING_PAYMENT (GraphQL, REST, MCP enums).
+
+### Features
+
+* architecture docs, run-sheet export, ledger-only money, shared approval tokens ([#552](https://github.com/simpel/bibi/issues/552)) ([e137747](https://github.com/simpel/bibi/commit/e137747349d3f8ea0c8370ccaaab90dd5592b2a2))
+* platform reports for superadmins on MCP (ADR 0126) ([#558](https://github.com/simpel/bibi/issues/558)) ([92f12e4](https://github.com/simpel/bibi/commit/92f12e4e39bd2022f235daf14a098ff5f5e9b006))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 7.0.0
+    * @bibi/auth bumped to 1.6.0
+    * @bibi/core bumped to 8.0.0
+    * @bibi/db bumped to 6.0.0
+    * @bibi/graphql bumped to 5.0.0
+    * @bibi/mail bumped to 2.0.0
+    * @bibi/storage bumped to 0.2.19
+  * devDependencies
+    * @bibi/api bumped to 5.0.0
+
 ## [6.3.2](https://github.com/simpel/bibi/compare/@bibi/mcp-v6.3.1...@bibi/mcp-v6.3.2) (2026-12-19)
 
 

@@ -1,5 +1,22 @@
 # Changelog
 
+## [6.0.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.7.0...@bibi/i18n-v6.0.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* InboundChannel no longer has WEB_FORM or SMS, and ReservationState no longer has PENDING_PAYMENT (GraphQL, REST, MCP enums).
+
+### Features
+
+* architecture docs, run-sheet export, ledger-only money, shared approval tokens ([#552](https://github.com/simpel/bibi/issues/552)) ([e137747](https://github.com/simpel/bibi/commit/e137747349d3f8ea0c8370ccaaab90dd5592b2a2))
+* dev banner Docs and Umami rows, Umami with pnpm dev, updated legal page ([#560](https://github.com/simpel/bibi/issues/560)) ([a4505b9](https://github.com/simpel/bibi/commit/a4505b937c47b1bad42260c81d1436c8c2b34c26))
+
+
+### Bug Fixes
+
+* read Umami env after cookies() so the web image build can prerender ([#555](https://github.com/simpel/bibi/issues/555)) ([8a9b497](https://github.com/simpel/bibi/commit/8a9b497907db0757f16368c00e0f5d431148b9da))
+
 ## [5.7.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v5.6.2...@bibi/i18n-v5.7.0) (2026-12-19)
 
 
