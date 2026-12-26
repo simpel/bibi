@@ -18,7 +18,7 @@ The server is small (2 vCPU, 4 GB RAM, 19 GB disk) and runs Coolify, its proxy, 
 - **Swap.** The server has a 2 GB swapfile so a spike is slow instead of fatal. `server/bootstrap.sh` in `simpel/infra` creates it, and skips it when less than 5 GB of disk is free.
 - **Journal size.** Capped at 200 MB by the same script.
 - **Alerts.** Coolify > Notifications (email): server disk usage, container status changes and failed deployments. The web health checks do not touch the database, so a dead Postgres shows up only as an unhealthy container or a crash-looping worker; these alerts are what catch it. Backups alert through `BACKUP_HEARTBEAT_URL` (`docs/operations/backup-and-restore.md`).
-- **Check** after setup and after any deploy failure: `tools/server/coolify-tunnel.sh` prints every Coolify container's state and what Coolify answers; `ssh root@<server> 'df -h / && free -m && docker system df'`.
+- **Check** after setup and after any deploy failure: `server/coolify-tunnel.sh` in `simpel/infra` prints every Coolify container's state and what Coolify answers; `ssh root@<server> 'df -h / && free -m && docker system df'`.
 
 ## Moving MCP into web (once, ADR 0104)
 The first release without the `mcp` service removes that container, and its `mcp.<domain>` route with it. In Coolify, during that release's deploy (or right after it, if the health gate fails on `${MCP_ORIGIN}/health`):
