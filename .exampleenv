@@ -114,6 +114,3 @@ UMAMI_WEBSITE_ID=
 # --- Tooling (not read by the app) ---
 # Separate test database; default <db>_test.
 # TEST_DATABASE_URL=
-# Coolify tunnel (tools/server/coolify-tunnel.sh): the server's IP and the local port.
-# COOLIFY_HOST=
-# COOLIFY_PORT=8000

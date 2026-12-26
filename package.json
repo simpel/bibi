@@ -27,7 +27,6 @@
     "seed:skills": "turbo run seed:skills --filter=@bibi/core",
     "seed:demo": "turbo run seed:demo --filter=@bibi/core",
     "gen": "node tools/gen.mjs",
-    "coolify": "tools/server/coolify-tunnel.sh",
     "wt:new": "tools/worktree/new.sh",
     "wt:rm": "tools/worktree/rm.sh",
     "wt:list": "tools/worktree/list.sh"
