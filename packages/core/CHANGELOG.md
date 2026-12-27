@@ -1,5 +1,18 @@
 # Changelog
 
+## [8.1.1](https://github.com/simpel/bibi/compare/@bibi/core-v8.1.0...@bibi/core-v8.1.1) (2026-12-27)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/analytics bumped to 1.1.2
+    * @bibi/config bumped to 1.6.0
+    * @bibi/db bumped to 6.1.1
+    * @bibi/i18n bumped to 6.1.1
+    * @bibi/logger bumped to 0.2.7
+
 ## [8.1.0](https://github.com/simpel/bibi/compare/@bibi/core-v8.0.0...@bibi/core-v8.1.0) (2026-12-27)
 
 

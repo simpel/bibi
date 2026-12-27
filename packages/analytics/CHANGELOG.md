@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.2](https://github.com/simpel/bibi/compare/@bibi/analytics-v1.1.1...@bibi/analytics-v1.1.2) (2026-12-27)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.6.0
+    * @bibi/logger bumped to 0.2.7
+
 ## [1.1.1](https://github.com/simpel/bibi/compare/@bibi/analytics-v1.1.0...@bibi/analytics-v1.1.1) (2026-12-27)
 
 

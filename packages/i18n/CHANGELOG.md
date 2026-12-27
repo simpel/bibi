@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.1.1](https://github.com/simpel/bibi/compare/@bibi/i18n-v6.1.0...@bibi/i18n-v6.1.1) (2026-12-27)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @bibi/config bumped to 1.6.0
+
 ## [6.1.0](https://github.com/simpel/bibi/compare/@bibi/i18n-v6.0.0...@bibi/i18n-v6.1.0) (2026-12-27)
 
 

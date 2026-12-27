@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.6.2](https://github.com/simpel/bibi/compare/@bibi/auth-v1.6.1...@bibi/auth-v1.6.2) (2026-12-27)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.6.0
+    * @bibi/core bumped to 8.1.1
+    * @bibi/db bumped to 6.1.1
+    * @bibi/i18n bumped to 6.1.1
+    * @bibi/logger bumped to 0.2.7
+    * @bibi/mail bumped to 2.0.2
+
 ## [1.6.1](https://github.com/simpel/bibi/compare/@bibi/auth-v1.6.0...@bibi/auth-v1.6.1) (2026-12-27)
 
 
