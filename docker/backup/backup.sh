@@ -3,9 +3,6 @@
 # Env: PGHOST PGUSER PGPASSWORD PGDATABASE, BACKUP_S3_BUCKET, BACKUP_S3_ENDPOINT (optional),
 #      BACKUP_PREFIX (default bibi/db), BACKUP_RETENTION_DAYS (default 30),
 #      BACKUP_LOCAL_DIR (if set, write there instead of uploading; used by the restore test).
-# Optional second database, Umami's own (docs/specs/analytics.md): when UMAMI_PGHOST is set, the same
-#      steps also run for it with UMAMI_PGUSER, UMAMI_PGPASSWORD and UMAMI_PGDATABASE, into
-#      BACKUP_UMAMI_PREFIX (default bibi/umami) as umami-<stamp>.dump.
 set -euo pipefail
 
 retention="${BACKUP_RETENTION_DAYS:-30}"
@@ -49,9 +46,3 @@ run_backup() {
 
 run_backup bibi "${BACKUP_PREFIX:-bibi/db}"
 
-if [ -n "${UMAMI_PGHOST:-}" ]; then
-  PGHOST="$UMAMI_PGHOST" PGUSER="${UMAMI_PGUSER:?set UMAMI_PGUSER}" \
-    PGPASSWORD="${UMAMI_PGPASSWORD:?set UMAMI_PGPASSWORD}" \
-    PGDATABASE="${UMAMI_PGDATABASE:?set UMAMI_PGDATABASE}" \
-    run_backup umami "${BACKUP_UMAMI_PREFIX:-bibi/umami}"
-fi

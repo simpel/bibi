@@ -26,16 +26,8 @@ The first release without the `mcp` service removes that container, and its `mcp
 2. Save and redeploy from the Rollback workflow with the release's SHA, then check `https://mcp.<domain>/health` and `https://mcp.<domain>/.well-known/oauth-protected-resource`.
 3. Delete the old `-mcp` package from GHCR once no rollback target needs it.
 
-## Analytics (Umami, once)
-Product analytics (`docs/specs/analytics.md`) runs as the `umami` and `umami-db` services of the same resource. Set the secrets in Coolify **before** the first deploy that has them: `docker-compose.prod.yml` refuses to start without `UMAMI_DB_PASSWORD` and `UMAMI_APP_SECRET`, and that stops the whole deploy.
-1. Generate both with `openssl rand -hex 32` and add them as secrets in Coolify (`UMAMI_DB_PASSWORD`, `UMAMI_APP_SECRET`). Hex only: the password sits in a URL.
-2. DNS: an A record for `stats.<domain>` to the server. In the resource's `umami` service add the domain `https://stats.<domain>:3000`.
-3. Deploy. Open `https://stats.<domain>`, sign in as `admin` / `umami` and change the password at once (Settings > Profile).
-4. Websites > Add website (name `Bibi`, domain `<domain>`, the apex). Copy its id from the website's settings.
-5. In Coolify set `UMAMI_ORIGIN=https://stats.<domain>` and `UMAMI_WEBSITE_ID=<id>`, then redeploy. Until both are set the app sends nothing.
-6. Check: sign in to Bibi and create an order, then open the website's **Events** tab in Umami (`order.created`). Build the funnels from `docs/specs/analytics.md` under Reports > Funnels.
-
-Umami is backed up with the database: nightly dumps in `bibi/umami/` next to `bibi/db/` (`docs/operations/backup-and-restore.md`).
+## Analytics (Umami)
+Umami is shared by every app on the server and runs as its own Coolify resource, set up in `simpel/infra` (`umami/`). Bibi only sends to it: set `UMAMI_ORIGIN=https://stats.<domain>` and `UMAMI_WEBSITE_ID=<id>` in Coolify (the website's id is in its settings in Umami), then redeploy. Until both are set the app sends nothing. Check: sign in to Bibi and create an order, then open the website's **Events** tab in Umami (`order.created`). Build the funnels from `docs/specs/analytics.md` under Reports > Funnels.
 
 ## Stuck deployment
 Coolify runs one deployment per resource at a time. If a deployment's build container dies, its status can stay `in_progress` and every later deploy queues behind it: the resource header keeps showing "Deploying…" and Environment Variables show "Changes pending". The deploy job then fails at "No earlier Coolify deployment is still running" and names the deployment.
