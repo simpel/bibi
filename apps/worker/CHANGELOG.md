@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.1](https://github.com/simpel/bibi/compare/@bibi/worker-v3.0.0...@bibi/worker-v3.0.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* worker loads again in production; backup image 952 MB → 308 MB ([#563](https://github.com/simpel/bibi/issues/563)) ([4ad08d0](https://github.com/simpel/bibi/commit/4ad08d05e43243ee7e26058ecea23ce5e2b08f84))
+
 ## [3.0.0](https://github.com/simpel/bibi/compare/@bibi/worker-v2.2.9...@bibi/worker-v3.0.0) (2026-12-20)
 
 
