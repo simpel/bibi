@@ -10,26 +10,16 @@ on:
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
+    # Shared with every app repo (simpel/infra). Uses the bibi-release app's token, not GITHUB_TOKEN:
+    # GitHub runs no workflows on PRs that GITHUB_TOKEN opens, and the release PR needs CI before it merges.
     permissions:
       contents: write
       pull-requests: write
-    outputs:
-      releases_created: ${{ steps.release.outputs.releases_created }}
-    steps:
-      # The release PR is opened with the bibi-release app's token, not GITHUB_TOKEN: GitHub runs no workflows on
-      # PRs that GITHUB_TOKEN opens, and the release PR needs CI before it merges.
-      - uses: actions/create-github-app-token@v3
-        id: app-token
-        with:
-          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-      - uses: googleapis/release-please-action@v5
-        id: release
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
+    uses: simpel/infra/.github/workflows/release-please.yml@main
+    with:
+      app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
   publish-images:
     needs: release-please
@@ -83,8 +73,11 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: ./.github/workflows/deploy.yml
+    uses: simpel/infra/.github/workflows/coolify-deploy.yml@main
     with:
       sha: ${{ github.sha }}
       environment: production
+      images: ghcr.io/simpel/bibi-web ghcr.io/simpel/bibi-worker ghcr.io/simpel/bibi-migrate
+      # Written out: WEB_ORIGIN and MCP_ORIGIN are environment variables, unreadable where a reusable workflow is called.
+      health-urls: https://heybibi.se/api/health https://mcp.heybibi.se/health
     secrets: inherit

@@ -25,8 +25,14 @@ jobs:
           [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Expected a full 40-character lowercase SHA"; exit 1; }
   redeploy:
     needs: validate
-    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      packages: read
+    uses: simpel/infra/.github/workflows/coolify-deploy.yml@main
     with:
       sha: ${{ inputs.sha }}
       environment: ${{ inputs.environment }}
+      images: ghcr.io/simpel/bibi-web ghcr.io/simpel/bibi-worker ghcr.io/simpel/bibi-migrate
+      # Written out: WEB_ORIGIN and MCP_ORIGIN are environment variables, unreadable where a reusable workflow is called.
+      health-urls: https://heybibi.se/api/health https://mcp.heybibi.se/health
     secrets: inherit
