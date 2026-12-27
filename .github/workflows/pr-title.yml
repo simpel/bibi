@@ -1,6 +1,6 @@
 name: PR title
 # PRs are squash-merged with the title as the commit; release-please needs it to be a Conventional
-# Commit (shared check in simpel/infra).
+# Commit (shared check in simpel/workflows).
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
@@ -9,4 +9,4 @@ jobs:
   pr-title:
     permissions:
       pull-requests: read
-    uses: simpel/infra/.github/workflows/pr-title.yml@main
+    uses: simpel/workflows/.github/workflows/pr-title.yml@main
