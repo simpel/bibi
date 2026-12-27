@@ -17,13 +17,11 @@ BETTER_AUTH_URL=http://localhost:3330
 # --- Origins and ports. *_ORIGIN is scheme://host[:port] with no path; *_URL is used as written;
 # *_BASE_URL is an API root. Local https: set WEB_ORIGIN and BETTER_AUTH_URL to https://localhost:3330
 # and `pnpm dev` serves https (mkcert); needed for providers that only redirect to https (Visma). ---
+# Production: https://www.heybibi.se (the one web address; host redirects live in the proxy, ADR 0128).
 WEB_ORIGIN=http://localhost:3330
 # MCP's origin; its endpoint is <MCP_ORIGIN>/mcp, served by the web app (ADR 0104). Unset = WEB_ORIGIN.
 # Production: https://mcp.heybibi.se
 # MCP_ORIGIN=
-# Hosts that 308 every page to WEB_ORIGIN (ADR 0125), comma-separated. Unset locally.
-# Production: app.heybibi.se,mcp.heybibi.se,www.heybibi.se,heybibi.tech,www.heybibi.tech
-# REDIRECT_HOSTS=
 # Dev server ports; `pnpm wt:new` sets them per worktree.
 # WEB_PORT=3330
 # STORYBOOK_PORT=3332

@@ -41,7 +41,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  proxy["Coolify proxy<br/>apex, mcp., app., www. hosts"]
+  proxy["Coolify proxy (Traefik)<br/>www. and mcp. hosts;<br/>apex and redirect domain 308 to www."]
   subgraph compose["docker-compose.prod.yml"]
     migrate["migrate (one-off)"]
     web["web :3330"]
@@ -62,7 +62,7 @@ flowchart TB
   web --> s3
 ```
 
-- There is no MCP container: the web container serves MCP, and Coolify routes `mcp.<domain>` to its port 3330 (ADR 0104). `REDIRECT_HOSTS` 308-redirects the other hosts to `WEB_ORIGIN` (ADR 0125).
+- There is no MCP container: the web container serves MCP, and Coolify routes `mcp.<domain>` to its port 3330 (ADR 0104). The app has one address, `www.<domain>` (`WEB_ORIGIN`); Traefik 308-redirects the apex and the redirect domain to it (`server/traefik/` in `simpel/infra`), and the app does no host redirects (ADR 0128).
 - No host ports are published; web only `expose`s 3330. Every service has a `mem_limit`, with Node's heap capped below it.
 - Uploaded files must be in S3-compatible storage because container disk is wiped on every deploy (`STORAGE_DRIVER: s3` is fixed in compose).
 - Coolify passes into containers only the keys listed in the compose file (`x-app-env`), so a new app setting needs a line there; `pnpm env:check` keeps `.env` in step with `.exampleenv`.
@@ -87,6 +87,7 @@ flowchart TB
 - ADR 0063 – File storage
 - ADR 0104 – MCP is served by the web app
 - ADR 0107 – Push to main behind a pre-push hook
-- ADR 0125 – The app moves to the apex
+- ADR 0125 – The app moves to the apex (superseded by 0128)
+- ADR 0128 – One address, www, with host redirects in the proxy
 - `docs/runbooks/deploy.md`, `docs/operations/backup-and-restore.md`, `docs/runbooks/object-storage.md`
 - `docker-compose.yml`, `docker-compose.prod.yml`, `docker/Dockerfile`, `.github/workflows/`

@@ -21,33 +21,14 @@ describe("parseEnv", () => {
   });
 
   it("serves MCP from the web app's URL unless MCP_ORIGIN names its own host", () => {
-    const web = { ...base, WEB_ORIGIN: "https://heybibi.se" };
-    expect(parseEnv({ source: web }).MCP_ORIGIN).toBe("https://heybibi.se");
-    expect(parseEnv({ source: { ...web, MCP_ORIGIN: "" } }).MCP_ORIGIN).toBe("https://heybibi.se");
+    const web = { ...base, WEB_ORIGIN: "https://www.heybibi.se" };
+    expect(parseEnv({ source: web }).MCP_ORIGIN).toBe("https://www.heybibi.se");
+    expect(parseEnv({ source: { ...web, MCP_ORIGIN: "" } }).MCP_ORIGIN).toBe(
+      "https://www.heybibi.se",
+    );
     expect(parseEnv({ source: { ...web, MCP_ORIGIN: "https://mcp.heybibi.se" } }).MCP_ORIGIN).toBe(
       "https://mcp.heybibi.se",
     );
-  });
-
-  it("reads REDIRECT_HOSTS as a lowercased host list, empty when unset", () => {
-    expect(parseEnv({ source: base }).REDIRECT_HOSTS).toEqual([]);
-    expect(parseEnv({ source: { ...base, REDIRECT_HOSTS: "" } }).REDIRECT_HOSTS).toEqual([]);
-    const hosts = " App.heybibi.se, www.heybibi.se ,,heybibi.tech:8443";
-    expect(parseEnv({ source: { ...base, REDIRECT_HOSTS: hosts } }).REDIRECT_HOSTS).toEqual([
-      "app.heybibi.se",
-      "www.heybibi.se",
-      "heybibi.tech:8443",
-    ]);
-  });
-
-  it("rejects a redirect host with a scheme or one that is WEB_ORIGIN's own host", () => {
-    const web = { ...base, WEB_ORIGIN: "https://heybibi.se" };
-    expect(() =>
-      parseEnv({ source: { ...web, REDIRECT_HOSTS: "https://app.heybibi.se" } }),
-    ).toThrow();
-    expect(() =>
-      parseEnv({ source: { ...web, REDIRECT_HOSTS: "app.heybibi.se,heybibi.se" } }),
-    ).toThrow();
   });
 
   it("treats empty optional and defaulted vars as unset", () => {
