@@ -28,7 +28,7 @@ function createListAiModels({ listCompatibleModels }: CreateAiSettingOperationsI
   return definePlatformOperation({
     name: "aiModel.list",
     kind: "query",
-    description: "List the AI Gateway models that are possible for one AI feature, with prices.",
+    description: "List the OpenAI models that are possible for one AI feature.",
     input: AiModelListInputSchema,
     output: AiModelListOutputSchema,
     handler: async ({ input }) => ok({ value: { items: await listCompatibleModels(input) } }),
@@ -60,7 +60,7 @@ function createUpdateAiFeature({ listCompatibleModels }: CreateAiSettingOperatio
   });
 }
 
-/** Operations that need the live model catalog (injected, see `ListAiModels`). */
+/** Operations that need the model list (injected, see `ListCompatibleModels`). */
 export function createAiSettingOperations({
   listCompatibleModels,
 }: CreateAiSettingOperationsInput) {

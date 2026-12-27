@@ -47,7 +47,7 @@
 - Data: Prisma on Postgres with pgvector (Docker image `pgvector/pgvector`).
 - Auth: Better Auth with the organization plugin (multi-tenancy), API key plugin (REST, keys belong to the organization, ADR 0050) and OAuth plugin (MCP).
 - APIs: GraphQL via Pothos (Zod-derived types, no Prisma plugin), REST `/api/v1` with OpenAPI generated from operations, MCP (`apps/mcp`, served by the web app at `/mcp`, ADR 0104).
-- AI: Vercel AI SDK via AI Gateway, provider-agnostic, Claude by default.
+- AI: Vercel AI SDK calling OpenAI directly (`@ai-sdk/openai`, ADR 0127); the choosable models are `AI_MODELS` in `packages/ai/src/ai-models.ts`.
 - UI: Tailwind v4 (CSS-first tokens), cva, shadcn primitives and shadcn AI Elements (chat, message, prompt input, suggestion, confirmation, questionnaire), React Flow for the integration account-mapping canvas, Storybook for `packages/ui`.
 - i18n: next-intl, Swedish and English.
 - Tooling: Biome (lint + format), Vitest (unit/service layer against real Postgres), Playwright (e2e).
@@ -135,7 +135,7 @@
 - `pnpm dev`: starts the web app with MCP at `/mcp` (:3330), Storybook (:3332) and the architecture docs (:3336) via Turborepo. With the Stripe CLI installed and `STRIPE_SECRET_KEY` set it also runs `stripe listen`, forwarding both Stripe webhooks; paste the printed `whsec_` once into Mothership → Stripe settings for Bibi's own billing.
 - Local https: set `WEB_ORIGIN`, `BETTER_AUTH_URL` (and `MCP_ORIGIN` if set) to `https://localhost:3330` in `.env`; `pnpm dev` then serves https (Next's mkcert certificate, `apps/web/scripts/dev.mjs`) and the worker re-provisions the assistant's OAuth client for it. Never override an origin on the command line: the worker and scripts would not see it. CI, e2e and cloud sessions stay on http.
 - `pnpm wt:new <name> [--base <ref>] [--branch <branch>]`: a git worktree in `../bibi-worktrees/<name>` with its own database (`bibi_<name>`), ports (a block of ten from 3340 up) and `.env`. `pnpm wt:rm <name> [--force] [--delete-branch]` drops it, `pnpm wt:list` lists them. Scripts in `tools/worktree/` (Superset's `.superset/*.sh` just call them).
-- Tests load the root `.env` via `loadTestEnv()` (`@bibi/config/load-test-env`) in every `vitest.config.ts`, with `AI_GATEWAY_API_KEY` blanked: tests never call paid AI. `DATABASE_URL` is replaced by the test database: `TEST_DATABASE_URL` if set, else `<db>_test` (`bibi_test` in the main checkout, `bibi_<name>_test` in a worktree), so tests never write into the dev database.
+- Tests load the root `.env` via `loadTestEnv()` (`@bibi/config/load-test-env`) in every `vitest.config.ts`, with `OPENAI_API_KEY` blanked: tests never call paid AI. `DATABASE_URL` is replaced by the test database: `TEST_DATABASE_URL` if set, else `<db>_test` (`bibi_test` in the main checkout, `bibi_<name>_test` in a worktree), so tests never write into the dev database.
 - `pnpm test:db`: creates the test database if missing and applies migrations (pgvector included). `pnpm test` runs it first (Turbo `@bibi/db#migrate:test`); run it yourself before `vitest` in a single package after a new migration.
 - `pnpm --filter @bibi/core cleanup:test-orgs`: opt-in dry run listing organizations left by old test runs in the dev database; `-- --yes` deletes them. Organizations with a real member are kept.
 - `pnpm --filter @bibi/docs dev`: architecture docs on :3336 alone (local only, never deployed).

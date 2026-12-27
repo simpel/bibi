@@ -22,7 +22,7 @@ flowchart TD
     GONE -- "yes" --> TXT["embeddable.toText()"]
     TXT --> H{"content hash changed?"}
     H -- "no" --> SKIP["unchanged"]
-    H -- "yes" --> EMB["embed() via AI Gateway"]
+    H -- "yes" --> EMB["embed() via OpenAI"]
     EMB --> UP["upsert Embedding row"]
     HOOK -. "error" .-> LOG["log search.index_failed"]
 ```
@@ -30,7 +30,7 @@ flowchart TD
 1. `createIndexingHook` (`packages/core/src/search/indexing-hook.ts`) is passed as an `afterCommit` hook to `execute` by each surface (for example `apps/mcp/src/server/create-tools.ts`, `packages/graphql/src/server/create-handler.ts`, `packages/api/src/create-rest-handler.ts`). For `changeSet.apply` it indexes each step's output.
 2. `indexEntity` (`packages/core/src/search/index-entity.ts`) loads the entity, builds text with `toText`, and compares a content hash (`search/content-hash.ts`) to the stored one. Missing or archived entities are removed.
 3. Failures are logged as `search.index_failed` and swallowed (ADR 0030).
-4. `createEmbed` (`packages/ai/src/embeddings/create-embed.ts`) calls `embedMany` through AI Gateway with the model a superadmin chose for `search.embedding`, 1536 dimensions. Without `AI_GATEWAY_API_KEY` outside production it uses a deterministic placeholder.
+4. `createEmbed` (`packages/ai/src/embeddings/create-embed.ts`) calls `embedMany` through OpenAI with the model a superadmin chose for `search.embedding`, 1536 dimensions. Without `OPENAI_API_KEY` outside production it uses a deterministic placeholder.
 5. `pnpm --filter @bibi/ai reindex` re-embeds rows with another model and indexes stale entities (`packages/ai/src/embeddings/reindex/`).
 6. Embeddable entities today: venue, item, customer, contact, conversation and skill (`packages/core/src/search/embeddables.ts`).
 

@@ -34,7 +34,7 @@ const listOrganizationIds = async ({ db, organizationId }: ListOrgsInput): Promi
 
 /**
  * Brings the search index in line with the current embedding model: re-embeds every row whose
- * `model` differs (e.g. placeholder → Gateway model) and indexes entities whose row is missing or
+ * `model` differs (e.g. placeholder → OpenAI model) and indexes entities whose row is missing or
  * stale (e.g. after `search.index_failed`).
  * Idempotent; safe to re-run. CLI: `pnpm --filter @bibi/ai reindex [--org <id>]`.
  */

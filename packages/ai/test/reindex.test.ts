@@ -9,7 +9,7 @@ import { reindexAll } from "../src/embeddings/reindex/reindex-all";
 import { runCore } from "../src/server/run-core";
 
 const realModel = new MockEmbeddingModelV4({
-  modelId: "mock-gateway-embedding",
+  modelId: "mock-openai-embedding",
   maxEmbeddingsPerCall: 100,
   doEmbed: async ({ values }) => ({
     embeddings: values.map(() => new Array<number>(EMBEDDING_DIMENSIONS).fill(0.01)),
@@ -46,15 +46,15 @@ describe("reindexAll", () => {
     const embed = createEmbed({ model: realModel });
     const report = await reindexAll({ embed, organizationId, includeGlobal: false });
     expect(report).toEqual({
-      model: "mock-gateway-embedding",
+      model: "mock-openai-embedding",
       reembedded: 1,
       indexed: 1,
       organizations: 1,
     });
     const rows = await embeddings();
     expect(rows.map((row) => row.model)).toEqual([
-      "mock-gateway-embedding",
-      "mock-gateway-embedding",
+      "mock-openai-embedding",
+      "mock-openai-embedding",
     ]);
     expect(rows.map((row) => row.entityId).sort()).toEqual([indexed.value.id, missing.id].sort());
 

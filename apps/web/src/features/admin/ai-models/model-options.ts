@@ -8,7 +8,7 @@ export const FEATURE_KEY = {
   "order.title": "orderTitle",
 } as const satisfies Record<AiFeatureId, string>;
 
-/** One table row: a feature and the models that are possible for it (`null` = catalog failed). */
+/** One table row: a feature and the models that are possible for it (`null` = listing failed). */
 export type AiFeatureRow = { setting: AiFeatureSetting; models: AiModel[] | null };
 
 export type ProviderGroup = { provider: string; models: AiModel[] };
@@ -21,13 +21,4 @@ export function groupByProvider({ models }: GroupByProviderInput): ProviderGroup
   for (const model of models)
     groups.set(model.provider, [...(groups.get(model.provider) ?? []), model]);
   return [...groups].map(([provider, entries]) => ({ provider, models: entries }));
-}
-
-export type PerMillionInput = { price: string | null };
-
-/** Gateway prices are USD per token; people compare per million tokens. */
-export function perMillion({ price }: PerMillionInput): number | null {
-  if (price === null) return null;
-  const value = Number(price);
-  return Number.isFinite(value) ? value * 1_000_000 : null;
 }

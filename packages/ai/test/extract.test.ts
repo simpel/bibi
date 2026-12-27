@@ -39,7 +39,7 @@ describe("createExtract (ADR 0084)", () => {
     expect(result.ok ? null : result.error.code).toBe("UNAVAILABLE");
   });
 
-  it("is UNAVAILABLE without a gateway key", async () => {
+  it("is UNAVAILABLE without an OpenAI key", async () => {
     const result = await createExtract({ apiKey: null })(input);
     expect(result.ok ? null : result.error.code).toBe("UNAVAILABLE");
   });

@@ -24,11 +24,11 @@ ADR 0008 requires hybrid search to be tested on real examples. The test is
   queries that share words with the target, so it guards the fusion and full-text mechanics.
   Queries marked `semantic: true` are skipped.
 - **Real model (manual or nightly, not in CI):** also runs the `semantic` queries (no shared
-  words, e.g. Swedish phrasing against English text). Uses the AI Gateway and needs a 1536
-  dimension model:
+  words, e.g. Swedish phrasing against English text). Uses an OpenAI model of 1536
+  dimensions:
 
 ```sh
-RELEVANCE_GATEWAY_KEY=... RELEVANCE_EMBEDDING_MODEL=openai/text-embedding-3-small \
+RELEVANCE_OPENAI_API_KEY=... RELEVANCE_EMBEDDING_MODEL=text-embedding-3-small \
   pnpm --filter @bibi/core exec vitest run test/search-relevance.test.ts
 ```
 

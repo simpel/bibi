@@ -1,3 +1,4 @@
+export { AI_MODEL_CATALOG, AI_MODELS, type AiModelId } from "./ai-models";
 export {
   type ApprovalRequest,
   ApprovalRequestSchema,
@@ -39,22 +40,7 @@ export {
   type ReindexReport,
   reindexAll,
 } from "./embeddings/reindex/reindex-all";
-export {
-  type CreateListCompatibleModelsInput,
-  createListCompatibleModels,
-} from "./gateway/list-compatible-models";
-export {
-  type CreateListGatewayModelsInput,
-  clearGatewayModelCache,
-  createListGatewayModels,
-  GATEWAY_MODELS_URL,
-  type ListGatewayModels,
-} from "./gateway/list-gateway-models";
-export {
-  createEmbeddingProbe,
-  type ProbeEmbedding,
-  type ProbeEmbeddingInput,
-} from "./gateway/probe-embedding";
+export { listCompatibleModels } from "./models/list-compatible-models";
 export { type BuildSystemPromptInput, buildSystemPrompt } from "./prompt/build-system-prompt";
 export {
   ASSISTANT_LOCALES,

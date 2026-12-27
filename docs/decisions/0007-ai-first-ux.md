@@ -2,6 +2,7 @@
 
 - **Date:** 2026-10-13
 - **Status:** Accepted
+- **Superseded in part by:** 0127 (point 1 and the gateway consequence: AI calls go directly to OpenAI)
 
 ## Context
 - Staff work through many steps from first contact to run sheet. An assistant that only answers questions is not enough.

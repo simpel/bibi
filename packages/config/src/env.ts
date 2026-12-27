@@ -131,7 +131,8 @@ const envSchema = z
       .string()
       .refine((value) => Buffer.from(value, "base64").length === 32, "must be 32 bytes, base64")
       .optional(),
-    AI_GATEWAY_API_KEY: z.string().optional(),
+    /** OpenAI for the assistant, extraction and embeddings (ADR 0127). Unset: placeholder embeddings outside production, no AI features. */
+    OPENAI_API_KEY: z.string().min(1).optional(),
     WEB_ORIGIN: origin.default("http://localhost:3330"),
     /**
      * Hosts that 308 every page to the same path on `WEB_ORIGIN` (ADR 0125), e.g.

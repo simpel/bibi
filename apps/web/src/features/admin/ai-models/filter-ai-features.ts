@@ -28,9 +28,6 @@ type ValueInput = { row: AiFeatureRow; sort: AiModelViewParams["sort"]; t: Trans
 function sortValue({ row, sort, t }: ValueInput): string | number {
   if (sort === "feature") return t(`features.${FEATURE_KEY[row.setting.id]}.name`);
   if (sort === "model") return row.setting.modelId ?? "";
-  if (sort === "price") {
-    return Number(row.models?.find((m) => m.id === row.setting.modelId)?.inputPrice ?? 0);
-  }
   return row.setting.updatedAt ? new Date(row.setting.updatedAt).getTime() : 0;
 }
 

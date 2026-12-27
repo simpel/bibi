@@ -81,6 +81,6 @@ Pages that exist: `/en/lindholmen-demo/` (assistant), `orders`, `pipeline`, `cal
 
 ## Not covered
 
-- The assistant chat needs a real `AI_GATEWAY_API_KEY` (set it as an environment secret, never in chat). Everything else works without it.
+- The assistant chat needs a real `OPENAI_API_KEY` (set it as an environment secret, never in chat). Everything else works without it.
 - Storybook (`:3332`) is not started.
 - Why Turbo fails here is unknown.

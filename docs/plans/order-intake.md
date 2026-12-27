@@ -31,7 +31,7 @@ Staff create an order in one page: customer, when and how many, then a package o
 - Customers: no duplicate detection; `customer.list` has a name `query`; `PUBLIC_EMAIL_DOMAINS` exists (`packages/core/src/organization/email-domain.ts`).
 - No preview op for lines; `dryRun` and `previewChange` exist (rolled-back transaction).
 - Inbound mail: only `order-<id>@`, `InboundEmail.orderId` required, unmatched mail is dropped (ADR 0012).
-- AI: only `streamText` in chat; no structured output anywhere. A new AI feature needs an `AI_FEATURES` entry, a chosen model in `/admin/ai-models` and a seed row. Tests blank the gateway key; E2E uses `E2E_MOCK_MODEL`.
+- AI: only `streamText` in chat; no structured output anywhere. A new AI feature needs an `AI_FEATURES` entry, a chosen model in `/admin/ai-models` and a seed row. Tests blank the OpenAI key; E2E uses `E2E_MOCK_MODEL`.
 - Web: current intake is `order-create.tsx` (wizard or template short form). The line dialog saves straight away (needs a `orderId`), but its field components take a form and can be reused for drafts. `AvailabilityCalendar`, `OrderLanes`, `clashesOf`/`freeSlotAt` exist for saved lines. There is no async combobox, time-only field or step-section component. No E2E covers `/new/order`.
 - ADR number 0080 is taken; next free is **0081**.
 

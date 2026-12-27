@@ -16,7 +16,7 @@
 4. Times are resolved by core in the organization's zone (ADR 0064), not by the model.
 5. Model output is Zod-validated. Invalid output gives `UNAVAILABLE` and intake falls back to manual entry.
 6. It is an AI feature, `order.intakeDraft`, with a model chosen by a superadmin. Core calls the model through an injected `extract` port so core does not depend on the AI SDK.
-7. The message text goes to the gateway only. The draft is not stored and the log never holds the text or extracted values.
+7. The message text goes to the model provider only. The draft is not stored and the log never holds the text or extracted values.
 8. The person pressing Create is the approval (ADR 0007). Every guessed value becomes an open question that blocks Create. The order's history records that it was drafted from a message.
 9. In chat, a system skill calls `orderDraft.fromMessage` through MCP and proposes `order.create` as an approval card.
 

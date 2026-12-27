@@ -6,7 +6,7 @@ export const SAFE_ERROR = "The assistant could not finish the answer. Please try
 export type StreamFailureInput = { modelId: string };
 
 /**
- * `onError` for the UI stream: logs the cause (e.g. the gateway rejecting an unknown model) as
+ * `onError` for the UI stream: logs the cause (e.g. OpenAI rejecting an unknown model) as
  * `ai.streamFailed` at error level in the request's log context, and returns the safe text.
  * Stream callbacks run after the response returned, hence the captured context.
  */

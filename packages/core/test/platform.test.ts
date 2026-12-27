@@ -17,20 +17,18 @@ import { errorCode, unwrap } from "./helpers";
 const model = ({ id, type }: { id: string; type: AiModel["type"] }): AiModel => ({
   id,
   name: id,
-  provider: id.split("/")[0] ?? "",
+  provider: "openai",
   type,
   description: null,
   contextWindow: null,
-  inputPrice: null,
-  outputPrice: null,
   tags: [],
 });
 
 const catalog = [
-  model({ id: "anthropic/test-chat", type: "language" }),
-  model({ id: "openai/test-embed", type: "embedding" }),
+  model({ id: "gpt-6-luna", type: "language" }),
+  model({ id: "text-embedding-3-small", type: "embedding" }),
 ];
-// Stand-in for the gateway catalog + probe: a feature’s possible models are those of its type.
+// Stand-in for the `AI_MODELS` list: a feature’s possible models are those of its type.
 const ops = createPlatformOperations({
   listCompatibleModels: async ({ feature }) =>
     catalog.filter((entry) => entry.type === aiFeature({ feature }).modelType),
@@ -102,18 +100,18 @@ describe("platform operations (ADR 0015)", () => {
   it("only accepts a catalog model of the feature's type, and audits the change", async () => {
     const wrongType = await executePlatform({
       operation: ops.updateAiFeature,
-      input: { feature: "assistant.chat", modelId: "openai/test-embed" },
+      input: { feature: "assistant.chat", modelId: "text-embedding-3-small" },
       context: admin,
     });
     expect(errorCode({ result: wrongType })).toBe("VALIDATION");
     const saved = unwrap({
       result: await executePlatform({
         operation: ops.updateAiFeature,
-        input: { feature: "assistant.chat", modelId: "anthropic/test-chat" },
+        input: { feature: "assistant.chat", modelId: "gpt-6-luna" },
         context: admin,
       }),
     });
-    expect(saved).toMatchObject({ modelId: "anthropic/test-chat", updatedBy: admin.actor.userId });
+    expect(saved).toMatchObject({ modelId: "gpt-6-luna", updatedBy: admin.actor.userId });
     const [row] = await getDb().auditLog.findMany({
       where: { organizationId: PLATFORM_SCOPE, actorId: admin.actor.userId },
     });
@@ -133,10 +131,10 @@ describe("platform operations (ADR 0015)", () => {
   it("resolves the admin's choice at runtime", async () => {
     await executePlatform({
       operation: ops.updateAiFeature,
-      input: { feature: "assistant.chat", modelId: "anthropic/test-chat" },
+      input: { feature: "assistant.chat", modelId: "gpt-6-luna" },
       context: admin,
     });
     const resolved = await resolveAiModel({ feature: "assistant.chat" });
-    expect(unwrap({ result: resolved })).toBe("anthropic/test-chat");
+    expect(unwrap({ result: resolved })).toBe("gpt-6-luna");
   });
 });

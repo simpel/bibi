@@ -4,12 +4,11 @@ import { useMemo } from "react";
 import { useDateTimeFormat } from "@/lib/time/use-date-time-format";
 import { FeatureCell } from "./feature-cell";
 import { type AiFeatureRow, FEATURE_KEY } from "./model-options";
-import { ModelPrice } from "./model-price";
 import { ModelSelectForm } from "./model-select-form";
 
 type Column = ColumnDef<AiFeatureRow>;
 
-/** Feature · model picker (form) · last change · price of the chosen model. */
+/** Feature · model picker (form) · last change. */
 export function useAiFeatureColumns(): Column[] {
   const t = useTranslations("admin.aiModels");
   const format = useDateTimeFormat();
@@ -36,15 +35,6 @@ export function useAiFeatureColumns(): Column[] {
           original.setting.updatedAt
             ? format.dateTime({ instant: original.setting.updatedAt })
             : "–",
-      },
-      {
-        id: "price",
-        header: t("columns.price"),
-        accessorFn: (row) =>
-          row.models?.find((m) => m.id === row.setting.modelId)?.inputPrice ?? "",
-        cell: ({ row: { original } }) => (
-          <ModelPrice model={original.models?.find((m) => m.id === original.setting.modelId)} />
-        ),
       },
     ],
     [t, format],

@@ -4,12 +4,12 @@ import { parseAiModelParams } from "./ai-model-params";
 describe("parseAiModelParams", () => {
   it("reads search, page, pageSize, sort and dir", () => {
     const params = parseAiModelParams({
-      params: { page: "2", pageSize: "50", sort: "price", dir: "desc", q: "chat" },
+      params: { page: "2", pageSize: "50", sort: "model", dir: "desc", q: "chat" },
     });
     expect(params).toEqual({
       page: 2,
       pageSize: 50,
-      sort: "price",
+      sort: "model",
       direction: "desc",
       q: "chat",
     });
