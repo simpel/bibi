@@ -5,14 +5,15 @@ import { testDatabaseUrl } from "@bibi/config/test-database-url";
 /**
  * Environment for Vitest: the root `.env`, with `DATABASE_URL` pointed at the test database
  * (`TEST_DATABASE_URL`, else `<db>_test`, created and migrated by `pnpm test:db`) so tests never
- * write into the dev database, and the AI Gateway key blanked so tests never call a paid model or
- * embedder. An empty key selects the deterministic placeholder embedder. Provider app keys and
+ * write into the dev database, and the OpenAI key blanked so tests never call a paid model or embedder.
+ * An empty key selects the deterministic placeholder embedder. Provider app keys and
  * the Umami origin are blanked too, so a local `.env` with sandbox keys never makes a test call Stripe, Fortnox or
  * Visma (tests install memory providers or set keys in their own `vitest.config.ts`). Call it at
  * the top of every `vitest.config.ts`.
  */
 const BLANKED = [
-  "AI_GATEWAY_API_KEY",
+  "OPENAI_API_KEY",
+  "OPENAI_API_BASE_URL",
   "STRIPE_SECRET_KEY",
   "STRIPE_PLATFORM_ACCOUNT_ID",
   "STRIPE_WEBHOOK_SECRET",

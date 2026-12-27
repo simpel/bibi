@@ -20,7 +20,7 @@ sequenceDiagram
     participant A as "@bibi/ai handler"
     participant C as Core execute
     participant M as MCP /mcp
-    participant L as AI Gateway model
+    participant L as OpenAI model
 
     B->>W: POST last user message, conversationId, pageContext
     W->>A: createChatHandler

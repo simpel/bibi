@@ -23,7 +23,7 @@ flowchart LR
   swish["Swish"]
   fortnox["Fortnox"]
   visma["Visma eEkonomi (Spiris)"]
-  gateway["Vercel AI Gateway"]
+  openai["OpenAI"]
   mail["Mail: SMTP or Resend"]
   s3["S3-compatible storage"]
   umami["Umami analytics"]
@@ -42,7 +42,7 @@ flowchart LR
   bibi --> visma
   stripe -->|"webhooks"| bibi
   fortnox -->|"webhooks"| bibi
-  bibi --> gateway
+  bibi --> openai
   bibi --> mail
   mail -->|"inbound webhook (Resend)"| bibi
   bibi --> s3
@@ -69,7 +69,7 @@ External hosts come only from env, read through `@bibi/config` (see `.exampleenv
 | Swish | Swish Handel payments, API root from env; simulator in dev | `SWISH_API_BASE_URL` |
 | Fortnox | Accounting system (invoices, prepayment invoices, payment mirroring) via OAuth | `FORTNOX_*` |
 | Visma eEkonomi (Spiris) | Accounting system, payments polled | `VISMA_*` |
-| Vercel AI Gateway | Provider-agnostic model access for the assistant and embeddings | `AI_GATEWAY_API_KEY` |
+| OpenAI | Models for the assistant, extraction and embeddings (ADR 0127) | `OPENAI_API_KEY`, `OPENAI_API_BASE_URL` |
 | Mail | SMTP (Mailpit in dev) or Resend; Resend inbound webhook at `/api/webhooks/resend` | `MAIL_PROVIDER`, `SMTP_URL`, `RESEND_*`, `MAIL_INBOUND_DOMAIN` |
 | S3-compatible storage | Uploaded files (MinIO in dev, Hetzner Object Storage in production); a disk adapter exists for local use | `STORAGE_DRIVER`, `S3_*` |
 | Umami | Self-hosted product analytics, events sent server-side | `UMAMI_ORIGIN`, `UMAMI_WEBSITE_ID` |

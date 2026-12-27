@@ -3,6 +3,7 @@ import { AppError, type ExtractFn, type ExtractInput, err, ok } from "@bibi/core
 import { getLogger } from "@bibi/logger";
 import { generateText, type LanguageModel, Output } from "ai";
 import { configuredLanguageModel } from "../chat/language-model";
+import { openAiApiKey } from "../openai/openai-provider";
 
 /** Bounds of one reading: a draft is short, and staff wait for it. */
 export const EXTRACT_LIMITS = { maxOutputTokens: 4096, totalTimeoutMs: 60_000 } as const;
@@ -35,22 +36,23 @@ async function run({ model, instructions, prompt, schema, feature, limits }: Run
 export type CreateExtractInput = {
   /** Test and E2E seam (`MockLanguageModelV4`). Default: the model a superadmin chose (ADR 0015). */
   model?: LanguageModel;
-  /** Override for tests; default from `@bibi/config`. `null` = no key. */
+  /** Override for tests; default `OPENAI_API_KEY` from config. `null` = no key. */
   apiKey?: string | null;
 };
 
 /**
  * The `extract` port injected into core (ADR 0084): AI SDK `generateText` with
- * `Output.object` through the AI Gateway, on the model chosen for the input's feature. Without
- * `AI_GATEWAY_API_KEY` or a chosen model every call is UNAVAILABLE: there is no placeholder for
- * reading text. Core parses the result with the schema again.
+ * `Output.object` through OpenAI, on the model chosen for the input's feature. Without
+ * `OPENAI_API_KEY` or a chosen model every call is UNAVAILABLE: there is no placeholder for reading text. Core parses the result with the schema again.
  */
 export function createExtract({ model, apiKey }: CreateExtractInput = {}): ExtractFn {
   if (model) return (input) => run({ ...input, model });
-  const key = apiKey === undefined ? getEnv().AI_GATEWAY_API_KEY : apiKey;
-  if (!key) return async () => unavailable({ message: "AI_GATEWAY_API_KEY is not set" });
+  const key = apiKey === undefined ? openAiApiKey() : apiKey;
+  if (!key) {
+    return async () => unavailable({ message: "OPENAI_API_KEY is not set" });
+  }
   return async (input) => {
-    const chosen = await configuredLanguageModel({ feature: input.feature });
+    const chosen = await configuredLanguageModel({ feature: input.feature, apiKey: key });
     if (!chosen.ok) return chosen;
     return run({ ...input, model: chosen.value.model });
   };

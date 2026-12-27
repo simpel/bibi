@@ -3,7 +3,7 @@ import { AI_FEATURE_IDS, type AiFeatureId } from "./ai-features";
 
 export const AiModelTypeSchema = z.enum(["language", "embedding", "image", "video", "reranking"]);
 
-/** One model from the Vercel AI Gateway catalog (`GET /v1/models`), normalised. */
+/** One model Bibi can run on: an OpenAI model (`AI_MODELS` in `@bibi/ai`). */
 export const AiModelSchema = z.object({
   id: z.string(),
   name: z.string(),
@@ -11,10 +11,7 @@ export const AiModelSchema = z.object({
   type: AiModelTypeSchema,
   description: z.string().nullable(),
   contextWindow: z.number().nullable(),
-  /** USD per token, as the gateway reports it (strings keep precision). */
-  inputPrice: z.string().nullable(),
-  outputPrice: z.string().nullable(),
-  /** Gateway capability tags, e.g. `tool-use`, `reasoning`, `vision`. */
+  /** Capability tags, e.g. `tool-use`. */
   tags: z.array(z.string()),
 });
 
@@ -24,7 +21,7 @@ export const AiFeatureIdSchema = z.enum(AI_FEATURE_IDS);
 
 /**
  * The models that are *possible* for a feature (meet `AI_FEATURES[].requires`), sorted by id.
- * Injected by the app (`@bibi/ai`, gateway catalog + embedding probe): core has no network
+ * Injected by the app (`@bibi/ai`, the `AI_MODELS` list): core has no network
  * or AI SDK dependency.
  */
 export type ListCompatibleModels = (input: { feature: AiFeatureId }) => Promise<AiModel[]>;

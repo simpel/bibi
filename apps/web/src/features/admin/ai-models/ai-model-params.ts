@@ -1,6 +1,6 @@
 export const AI_MODEL_PAGE_SIZES = [10, 25, 50];
 
-export const AI_MODEL_LIST_SORTS = ["feature", "model", "price", "changed"] as const;
+export const AI_MODEL_LIST_SORTS = ["feature", "model", "changed"] as const;
 
 export type AiModelListSort = (typeof AI_MODEL_LIST_SORTS)[number];
 

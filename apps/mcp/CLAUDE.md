@@ -49,7 +49,7 @@ The MCP server (ADR 0003, 0007). Thin adapter: all logic and permissions live in
 `dev:stdio`, `build` (tsup → `dist/stdio.js`, workspace packages are bundled, npm packages are external and listed in package.json), `start:stdio`, `typecheck`, `test`. HTTP runs in `pnpm --filter @bibi/web dev`.
 
 ## Good to know
-- `embed` (`src/embed.ts`) = `createEmbed()` from `@bibi/ai/embed` (AI Gateway, model chosen in `/admin/ai-models`). Without `AI_GATEWAY_API_KEY`: a deterministic placeholder outside production, a clear error in production.
+- `embed` (`src/embed.ts`) = `createEmbed()` from `@bibi/ai/embed` (OpenAI, model chosen in `/admin/ai-models`). Without `OPENAI_API_KEY`: a deterministic placeholder outside production, a clear error in production.
 - The GraphQL handler gets the caller's context via an internal relay header (`graphql/context-relay.ts`), never from the client.
 
 ## Tests

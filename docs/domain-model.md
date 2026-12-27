@@ -1794,7 +1794,7 @@ Replaced as a set by `priceList.setItems`; refused while the list has a general 
 
 **Attributes**
 - AI function (`assistant.chat`, `search.embedding`, `order.intakeDraft` ([ADR 0084](decisions/0084-order-draft-from-a-message.md)))
-- model (from Vercel AI Gateway, must be possible for the function)
+- model (an OpenAI model from `AI_MODELS`, must be possible for the function)
 - changed by, changed
 
 **Relations**

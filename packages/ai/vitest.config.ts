@@ -11,8 +11,8 @@ export default defineConfig({
     // Files run in parallel against the real Postgres; each test makes its own organization.
     maxWorkers: TEST_MAX_WORKERS,
     testTimeout: 30_000,
-    // First-party web client id (tests register it) + no Gateway key: no network, ever.
-    env: { WEB_OAUTH_CLIENT_ID: "bibi-web-test", AI_GATEWAY_API_KEY: "" },
+    // First-party web client id (tests register it) + no OpenAI key: no network, ever.
+    env: { WEB_OAUTH_CLIENT_ID: "bibi-web-test", OPENAI_API_KEY: "" },
     // The in-process MCP server (apps/mcp) pulls graphql, which ships CJS + ESM copies.
     server: { deps: { inline: [/graphql/, /@pothos/, /@envelop/, /@escape\.tech/] } },
   },
