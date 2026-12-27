@@ -48,21 +48,16 @@ flowchart TB
     worker["worker"]
     pg[("postgres pgvector:pg17")]
     backup["backup (nightly pg_dump)"]
-    umami["umami"]
-    umamidb[("umami-db")]
   end
   s3["Hetzner Object Storage"]
 
   proxy --> web
-  proxy -->|"stats. host"| umami
   migrate --> pg
   web -->|"after migrate"| migrate
   worker -->|"after migrate"| migrate
   web --> pg
   worker --> pg
-  umami --> umamidb
   backup --> pg
-  backup --> umamidb
   backup --> s3
   web --> s3
 ```

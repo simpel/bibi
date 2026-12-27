@@ -72,6 +72,6 @@ Add the operation to one of `rules-product.ts`, `rules-setup.ts`, `rules-money.t
 Filter any report by the `orgId` property to see one venue.
 
 ## Running it
-Local: `docker compose --profile analytics up -d` (Umami on http://localhost:3334, `admin` / `umami`), create a website, then set `UMAMI_ORIGIN` and `UMAMI_WEBSITE_ID` in `.env`. Production: `docs/runbooks/deploy.md`, "Analytics (Umami, once)". Umami has its own Postgres container, dumped nightly with the main database.
+Local: `docker compose --profile analytics up -d` (Umami on http://localhost:3334, `admin` / `umami`), create a website, then set `UMAMI_ORIGIN` and `UMAMI_WEBSITE_ID` in `.env`. Production: Umami is shared by every app on the server and set up in `simpel/infra` (`umami/`); `docs/runbooks/deploy.md`, "Analytics (Umami)", covers Bibi's side.
 
 Umami drops events whose User-Agent its bot check flags (and still answers 200 `{"beep":"boop"}`); the adapter sends a browser string and logs `analytics.failed` if it is dropped.
