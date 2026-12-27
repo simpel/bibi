@@ -1,5 +1,24 @@
 # Changelog
 
+## [7.1.1](https://github.com/simpel/bibi/compare/@bibi/mcp-v7.1.0...@bibi/mcp-v7.1.1) (2026-12-27)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 7.1.1
+    * @bibi/auth bumped to 1.6.2
+    * @bibi/config bumped to 1.6.0
+    * @bibi/core bumped to 8.1.1
+    * @bibi/db bumped to 6.1.1
+    * @bibi/graphql bumped to 5.0.2
+    * @bibi/logger bumped to 0.2.7
+    * @bibi/mail bumped to 2.0.2
+    * @bibi/storage bumped to 0.2.21
+  * devDependencies
+    * @bibi/api bumped to 5.0.2
+
 ## [7.1.0](https://github.com/simpel/bibi/compare/@bibi/mcp-v7.0.0...@bibi/mcp-v7.1.0) (2026-12-27)
 
 

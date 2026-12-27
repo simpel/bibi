@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/simpel/bibi/compare/@bibi/config-v1.5.0...@bibi/config-v1.6.0) (2026-12-27)
+
+
+### Features
+
+* one address, www.heybibi.se; drop app host redirects ([#571](https://github.com/simpel/bibi/issues/571)) ([13da455](https://github.com/simpel/bibi/commit/13da45515e695b04cca01805e8eba314913768e7))
+
 ## [1.5.0](https://github.com/simpel/bibi/compare/@bibi/config-v1.4.0...@bibi/config-v1.5.0) (2026-12-27)
 
 
