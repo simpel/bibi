@@ -56,7 +56,6 @@ Copy `.exampleenv` to `.env` in the repo root and fill it in. The web app, the M
 | `RESEND_WEBHOOK_SECRET` | Signing secret (`whsec_...`) of Resend's `email.received` webhook; inbound mail is refused without it |
 | `MAIL_INBOUND_DOMAIN` | Inbound subdomain for order reply addresses (`order-<id>@<domain>`) and organization inbox addresses; unset = no reply address and the webhook answers 503. DNS: `docs/runbooks/inbound-email.md` |
 | `OPENAI_API_KEY` | OpenAI API key (assistant, extraction and embeddings) |
-| `OPENAI_API_BASE_URL` | Optional OpenAI-compatible API root in front of OpenAI (e.g. LiteLLM); unset = OpenAI's own API |
 | `WEB_ORIGIN` | Origin of the web app (no path), e.g. `http://localhost:3330` |
 | `MCP_ORIGIN` | Public origin of MCP (no path); its endpoint and OAuth resource are `<MCP_ORIGIN>/mcp`; unset = `WEB_ORIGIN` (production: `https://mcp.<domain>`, routed to web) |
 | `WEB_OAUTH_CLIENT_ID` | The web app's first-party client for the assistant (from `provision:oauth`). Read by the web app and the MCP server; only that client may act as the AI actor |

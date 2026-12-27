@@ -9,9 +9,9 @@ export function openAiApiKey(): string | null {
 export type OpenAiProviderInput = { apiKey: string };
 
 /**
- * The AI SDK OpenAI provider (ADR 0127); model ids are OpenAI model names (`AI_MODELS`). With
- * `OPENAI_API_BASE_URL` it talks to that OpenAI-compatible API root instead (e.g. LiteLLM).
+ * The AI SDK OpenAI provider (ADR 0127); model ids are OpenAI model names (`AI_MODELS`). Always
+ * OpenAI's standard global endpoint, written out so a stray `OPENAI_BASE_URL` can't redirect it.
  */
 export function openAiProvider({ apiKey }: OpenAiProviderInput): OpenAIProvider {
-  return createOpenAI({ apiKey, baseURL: getEnv().OPENAI_API_BASE_URL });
+  return createOpenAI({ apiKey, baseURL: "https://api.openai.com/v1" });
 }

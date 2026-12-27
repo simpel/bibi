@@ -13,7 +13,6 @@ import { testDatabaseUrl } from "@bibi/config/test-database-url";
  */
 const BLANKED = [
   "OPENAI_API_KEY",
-  "OPENAI_API_BASE_URL",
   "STRIPE_SECRET_KEY",
   "STRIPE_PLATFORM_ACCOUNT_ID",
   "STRIPE_WEBHOOK_SECRET",

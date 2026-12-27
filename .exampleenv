@@ -55,8 +55,6 @@ S3_SECRET_KEY=bibi-minio-dev
 # --- AI (OpenAI) ---
 # Unset = placeholder embedder; the chat needs a real key. Models are chosen in /admin/ai-models.
 OPENAI_API_KEY=
-# Optional OpenAI-compatible API root in front of OpenAI (e.g. LiteLLM). Unset = OpenAI's own API.
-# OPENAI_API_BASE_URL=
 # Assistant OAuth client, printed by: pnpm --filter @bibi/web provision:oauth
 WEB_OAUTH_CLIENT_ID=
 # API key for the stdio MCP server (apps/mcp run on its own).
