@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/simpel/bibi/compare/@bibi/docs-v1.0.0...@bibi/docs-v1.1.0) (2026-12-27)
+
+
+### Features
+
+* AI calls go directly to OpenAI instead of the Vercel AI Gateway ([#567](https://github.com/simpel/bibi/issues/567)) ([f8007cb](https://github.com/simpel/bibi/commit/f8007cb03f2d4d622b274f8460949473725988b2))
+
 ## [1.0.0](https://github.com/simpel/bibi/compare/@bibi/docs-v0.1.0...@bibi/docs-v1.0.0) (2026-12-20)
 
 

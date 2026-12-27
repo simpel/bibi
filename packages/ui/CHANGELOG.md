@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.0.1](https://github.com/simpel/bibi/compare/@bibi/ui-v4.0.0...@bibi/ui-v4.0.1) (2026-12-27)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @bibi/config bumped to 1.5.0
+
 ## [4.0.0](https://github.com/simpel/bibi/compare/@bibi/ui-v3.3.2...@bibi/ui-v4.0.0) (2026-12-20)
 
 

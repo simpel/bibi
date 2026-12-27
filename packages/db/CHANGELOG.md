@@ -1,5 +1,19 @@
 # Changelog
 
+## [6.1.0](https://github.com/simpel/bibi/compare/@bibi/db-v6.0.0...@bibi/db-v6.1.0) (2026-12-27)
+
+
+### Features
+
+* AI calls go directly to OpenAI instead of the Vercel AI Gateway ([#567](https://github.com/simpel/bibi/issues/567)) ([f8007cb](https://github.com/simpel/bibi/commit/f8007cb03f2d4d622b274f8460949473725988b2))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.5.0
+
 ## [6.0.0](https://github.com/simpel/bibi/compare/@bibi/db-v5.1.2...@bibi/db-v6.0.0) (2026-12-20)
 
 

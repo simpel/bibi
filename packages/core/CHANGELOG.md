@@ -1,5 +1,23 @@
 # Changelog
 
+## [8.1.0](https://github.com/simpel/bibi/compare/@bibi/core-v8.0.0...@bibi/core-v8.1.0) (2026-12-27)
+
+
+### Features
+
+* AI calls go directly to OpenAI instead of the Vercel AI Gateway ([#567](https://github.com/simpel/bibi/issues/567)) ([f8007cb](https://github.com/simpel/bibi/commit/f8007cb03f2d4d622b274f8460949473725988b2))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/analytics bumped to 1.1.1
+    * @bibi/config bumped to 1.5.0
+    * @bibi/db bumped to 6.1.0
+    * @bibi/i18n bumped to 6.1.0
+    * @bibi/logger bumped to 0.2.6
+
 ## [8.0.0](https://github.com/simpel/bibi/compare/@bibi/core-v7.3.2...@bibi/core-v8.0.0) (2026-12-20)
 
 
