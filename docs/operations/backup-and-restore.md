@@ -47,7 +47,7 @@ tools/backup/restore-test.sh --latest
 tools/backup/restore-test.sh ./bibi-20261015T023000Z.dump
 ```
 
-CI runs this automatically (`.github/workflows/backup-restore.yml`): it builds the backup image, dumps a migrated database with `backup.sh` in local mode and runs the restore test on the dump. It runs on changes to `docker/backup/`, `tools/backup/` and the workflow itself, and weekly (Monday 05:00 UTC), so a Postgres or pgvector image upgrade that breaks dump or restore fails CI. When you change the Postgres image tag, update it in `docker/backup/Dockerfile`, `tools/backup/restore-test.sh` and the workflow together.
+CI runs this automatically (`.github/workflows/backup-restore.yml`): it pulls the shared backup image (`ghcr.io/simpel/pg-backup:1`, built in `simpel/infra`), dumps a migrated database with `backup.sh` in local mode and runs the restore test on the dump. It runs on changes to `tools/backup/` and the workflow itself, and weekly (Monday 05:00 UTC), so a Postgres or pgvector image upgrade that breaks dump or restore fails CI. When you change the Postgres image tag, update it in `tools/backup/restore-test.sh` and the workflow, and the client version in `simpel/infra`'s `backup/Dockerfile`.
 
 Repeat the test against production dumps after changing the backup setup, after a Postgres major upgrade, and at least quarterly.
 

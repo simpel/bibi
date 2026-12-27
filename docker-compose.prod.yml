@@ -155,13 +155,14 @@ services:
     logging: *logging
 
   # Nightly pg_dump to S3-compatible storage (Hetzner Object Storage) with retention.
-  # See docs/operations/backup-and-restore.md. Built in CI from docker/backup/Dockerfile, so the
-  # server never builds images (a build leaves a cache on its disk).
+  # See docs/operations/backup-and-restore.md. The shared image every app on the server runs
+  # (simpel/infra, backup/): dumps go to <bucket>/bibi/db/.
   backup:
-    image: ${IMAGE_REPO:-ghcr.io/simpel/bibi}-backup:${IMAGE_TAG:?set IMAGE_TAG to the git sha}
+    image: ghcr.io/simpel/pg-backup:1
     restart: unless-stopped
     mem_limit: 256m
     environment:
+      BACKUP_NAME: bibi
       PGHOST: postgres
       PGUSER: bibi
       PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}

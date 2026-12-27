@@ -46,9 +46,6 @@ jobs:
           - { image: web, file: docker/Dockerfile, target: web, app: web }
           - { image: worker, file: docker/Dockerfile, target: node, app: worker }
           - { image: migrate, file: docker/Dockerfile, target: migrate, app: db }
-          # Cached so its layers (Postgres client, AWS CLI) keep their digests and the server pulls
-          # nothing new for it when only the app changed.
-          - { image: backup, file: docker/backup/Dockerfile, target: "", app: "", cache: true }
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4

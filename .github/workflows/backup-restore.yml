@@ -5,13 +5,11 @@ on:
   push:
     branches: [main]
     paths:
-      - docker/backup/**
       - tools/backup/**
       - packages/db/prisma/migrations/**
       - .github/workflows/backup-restore.yml
   pull_request:
     paths:
-      - docker/backup/**
       - tools/backup/**
       - packages/db/prisma/migrations/**
       - .github/workflows/backup-restore.yml
@@ -50,14 +48,15 @@ jobs:
         run: |
           pnpm db:migrate
           pnpm --filter @bibi/core seed:skills
-      - name: Build the backup image
-        run: docker build -f docker/backup/Dockerfile -t bibi-backup .
+      # The shared image production runs (simpel/infra, backup/).
+      - name: Pull the backup image
+        run: docker pull ghcr.io/simpel/pg-backup:1
       - name: Dump with backup.sh in local mode
         run: |
           mkdir -p "$RUNNER_TEMP/dumps"
           docker run --rm --network host --entrypoint backup.sh \
-            -e PGHOST=localhost -e PGUSER=bibi -e PGPASSWORD=bibi -e PGDATABASE=bibi \
-            -e BACKUP_LOCAL_DIR=/dumps -v "$RUNNER_TEMP/dumps:/dumps" bibi-backup
+            -e BACKUP_NAME=bibi -e PGHOST=localhost -e PGUSER=bibi -e PGPASSWORD=bibi -e PGDATABASE=bibi \
+            -e BACKUP_LOCAL_DIR=/dumps -v "$RUNNER_TEMP/dumps:/dumps" ghcr.io/simpel/pg-backup:1
           ls -l "$RUNNER_TEMP/dumps"
       - name: Restore test
         run: tools/backup/restore-test.sh "$(ls "$RUNNER_TEMP"/dumps/bibi-*.dump | tail -1)"

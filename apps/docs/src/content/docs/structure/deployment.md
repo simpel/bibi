@@ -33,7 +33,7 @@ flowchart LR
 - The commit-msg hook rejects titles that are not `<type>: <summary>` because release-please reads them (ADR 0060).
 - `.github/workflows/ci.yml` runs on push to `main` and on pull requests. Jobs: `check` (lint, structure, typecheck via Turborepo), `test` (four shards: core, mcp, surfaces, rest, each with its own pgvector Postgres), `tools`, `storybook` and `e2e` (Playwright against a production build with a scripted model and Mailpit).
 - `.github/workflows/release.yml` runs release-please on every push to `main` (config `release-please-config.json`, node-workspace plugin, one component per app and package). Merging the release PR creates `@bibi/<name>-vX.Y.Z` tags and releases, then runs `publish-images` and `deploy`. It can also be run by hand on `main` to build and deploy its head.
-- `publish-images` builds `-web`, `-worker`, `-migrate` (all from `docker/Dockerfile`) and `-backup` (`docker/backup/Dockerfile`) and pushes them to `ghcr.io/<repo>-<image>` tagged with the full SHA.
+- `publish-images` builds `-web`, `-worker` and `-migrate` (all from `docker/Dockerfile`) and pushes them to `ghcr.io/<repo>-<image>` tagged with the full SHA.
 - `.github/workflows/deploy.yml` verifies the images exist, opens an SSH tunnel to Coolify, sets `IMAGE_TAG` on the compose resource, triggers a deploy, waits for Coolify's status to reach `finished`, then polls `${WEB_ORIGIN}/api/health` and `${MCP_ORIGIN}/health`. `rollback.yml` redeploys an earlier SHA through the same job.
 - Other workflows: `backup-restore.yml` (scheduled restore test, weekly) and `design-system-check.yml` (design system sync check).
 
