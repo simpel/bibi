@@ -10,12 +10,12 @@ on:
 
 jobs:
   release-please:
-    # Shared with every app repo (simpel/infra). Uses the bibi-release app's token, not GITHUB_TOKEN:
+    # Shared with every app repo (simpel/workflows). Uses the bibi-release app's token, not GITHUB_TOKEN:
     # GitHub runs no workflows on PRs that GITHUB_TOKEN opens, and the release PR needs CI before it merges.
     permissions:
       contents: write
       pull-requests: write
-    uses: simpel/infra/.github/workflows/release-please.yml@main
+    uses: simpel/workflows/.github/workflows/release-please.yml@main
     with:
       app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
     secrets:
@@ -73,7 +73,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: simpel/infra/.github/workflows/coolify-deploy.yml@main
+    uses: simpel/workflows/.github/workflows/coolify-deploy.yml@main
     with:
       sha: ${{ github.sha }}
       environment: production
