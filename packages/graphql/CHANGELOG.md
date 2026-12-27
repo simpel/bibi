@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.0.1](https://github.com/simpel/bibi/compare/@bibi/graphql-v5.0.0...@bibi/graphql-v5.0.1) (2026-12-27)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/core bumped to 8.1.0
+    * @bibi/db bumped to 6.1.0
+    * @bibi/logger bumped to 0.2.6
+  * devDependencies
+    * @bibi/config bumped to 1.5.0
+
 ## [5.0.0](https://github.com/simpel/bibi/compare/@bibi/graphql-v4.2.5...@bibi/graphql-v5.0.0) (2026-12-20)
 
 

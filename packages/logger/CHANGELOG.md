@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.6](https://github.com/simpel/bibi/compare/@bibi/logger-v0.2.5...@bibi/logger-v0.2.6) (2026-12-27)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/config bumped to 1.5.0
+
 ## [0.2.5](https://github.com/simpel/bibi/compare/@bibi/logger-v0.2.4...@bibi/logger-v0.2.5) (2026-12-14)
 
 

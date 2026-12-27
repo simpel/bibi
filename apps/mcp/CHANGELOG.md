@@ -1,5 +1,29 @@
 # Changelog
 
+## [7.1.0](https://github.com/simpel/bibi/compare/@bibi/mcp-v7.0.0...@bibi/mcp-v7.1.0) (2026-12-27)
+
+
+### Features
+
+* AI calls go directly to OpenAI instead of the Vercel AI Gateway ([#567](https://github.com/simpel/bibi/issues/567)) ([f8007cb](https://github.com/simpel/bibi/commit/f8007cb03f2d4d622b274f8460949473725988b2))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 7.1.0
+    * @bibi/auth bumped to 1.6.1
+    * @bibi/config bumped to 1.5.0
+    * @bibi/core bumped to 8.1.0
+    * @bibi/db bumped to 6.1.0
+    * @bibi/graphql bumped to 5.0.1
+    * @bibi/logger bumped to 0.2.6
+    * @bibi/mail bumped to 2.0.1
+    * @bibi/storage bumped to 0.2.20
+  * devDependencies
+    * @bibi/api bumped to 5.0.1
+
 ## [7.0.0](https://github.com/simpel/bibi/compare/@bibi/mcp-v6.3.2...@bibi/mcp-v7.0.0) (2026-12-20)
 
 
