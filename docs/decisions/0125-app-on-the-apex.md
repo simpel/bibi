@@ -1,7 +1,7 @@
 # 0125 – The app moves to the apex
 
 - **Date:** 2026-12-14
-- **Status:** Proposed
+- **Status:** Superseded by 0128
 - **Related:** 0013, 0062, 0073, 0104
 - **Amends:** 0073 (points 2, 3 and 5: the app leaves `app.`; the front page and the reserved `site` slug stay)
 

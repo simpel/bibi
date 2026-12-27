@@ -1,35 +1,15 @@
-import { getEnv } from "@bibi/config";
 import { routing } from "@bibi/i18n/routing";
-import { type NextRequest, NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { bookingFrameHeader } from "./features/guest-booking/server/frame-header";
 import { setCurrentPathHeader } from "./server/current-path-header";
-import { resolveHostAction } from "./server/host-routing";
 import { syncActiveOrganization } from "./server/sync-active-organization";
 
 type CreateProxyInput = { intl: ReturnType<typeof createMiddleware> };
-type HostRoutingInput = { request: NextRequest };
-
-/** Old and alias hosts redirect to `WEB_ORIGIN` (ADR 0125); null = no host rule applies. */
-function routeByHost({ request }: HostRoutingInput): NextResponse | null {
-  const { REDIRECT_HOSTS, WEB_ORIGIN } = getEnv();
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "";
-  const { pathname, search } = request.nextUrl;
-  const action = resolveHostAction({
-    host,
-    pathname,
-    search,
-    redirectHosts: REDIRECT_HOSTS,
-    webUrl: WEB_ORIGIN,
-  });
-  return action.type === "redirect" ? NextResponse.redirect(action.url, 308) : null;
-}
 
 /** Next calls the proxy with the request alone, so the handler is built here. */
 function createProxy({ intl }: CreateProxyInput) {
   return async (request: NextRequest) => {
-    const hostResponse = routeByHost({ request });
-    if (hostResponse) return hostResponse;
     setCurrentPathHeader({ request });
     const response = intl(request);
     await syncActiveOrganization({ request, response });
@@ -41,8 +21,9 @@ function createProxy({ intl }: CreateProxyInput) {
 }
 
 /**
- * Host routing first (ADR 0125), then next-intl locale routing (`/` → `/sv`, `/en/...`), then the
- * active organization follows the slug in the URL (ADR 0062). Next 16 calls this file `proxy`; it runs on the Node.js runtime.
+ * Next-intl locale routing (`/` → `/sv`, `/en/...`), then the active organization follows the slug in
+ * the URL (ADR 0062). Host redirects (apex, other domains) live in the reverse proxy, not here
+ * (ADR 0128). Next 16 calls this file `proxy`; it runs on the Node.js runtime.
  */
 export const proxy = createProxy({ intl: createMiddleware(routing) });
 

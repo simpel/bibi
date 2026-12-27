@@ -6,7 +6,7 @@ import { isWebHost } from "@/server/host-routing";
 
 export const dynamic = "force-dynamic";
 
-/** The front page in every locale (ADR 0125); other hosts have nothing to list. */
+/** The front page in every locale (ADR 0125, 0128); other hosts have nothing to list. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { WEB_ORIGIN } = getEnv();
   const host = (await headers()).get("host") ?? "";
