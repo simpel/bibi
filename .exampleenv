@@ -37,7 +37,7 @@ RESEND_API_KEY=
 RESEND_WEBHOOK_SECRET=
 # Inbound subdomain for order reply addresses, e.g. in.heybibi.se (docs/runbooks/inbound-email.md).
 MAIL_INBOUND_DOMAIN=
-# Address shown on /support. Unset: the page points to the assistant and admins only.
+# Address shown on /support and the legal pages, and reply-to of sign-in, invitation and billing mails.
 # SUPPORT_EMAIL=
 
 # --- File storage (ADR 0063; MinIO in docker compose, `pnpm docker:up` creates the bucket) ---

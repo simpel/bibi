@@ -122,7 +122,10 @@ const envSchema = z
     /** OpenAI for the assistant, extraction and embeddings (ADR 0127). Unset: placeholder embeddings outside production, no AI features. */
     OPENAI_API_KEY: z.string().min(1).optional(),
     WEB_ORIGIN: origin.default("http://localhost:3330"),
-    /** Address shown on the public `/support` page. Unset: the page points to the assistant and admins only. */
+    /**
+     * Bibi's own contact address, e.g. on `heybibi.se`: shown on `/support` and the legal pages, and
+     * the reply-to of Bibi's own mails (sign-in, invitations, billing). Unset: none of them has one.
+     */
     SUPPORT_EMAIL: z.string().email().optional(),
     /**
      * Public origin of MCP; its endpoint and OAuth resource are `${MCP_ORIGIN}/mcp`, served by the web app
