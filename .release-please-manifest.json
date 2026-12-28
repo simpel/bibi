@@ -1,6 +1,6 @@
 {
   "apps/mcp": "7.1.1",
-  "apps/web": "7.2.0",
+  "apps/web": "7.2.1",
   "apps/worker": "3.0.3",
   "packages/ai": "7.1.1",
   "packages/api": "5.0.2",

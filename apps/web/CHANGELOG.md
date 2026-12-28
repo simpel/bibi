@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.2.1](https://github.com/simpel/bibi/compare/@bibi/web-v7.2.0...@bibi/web-v7.2.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* share pictures in link previews, and robots that let crawlers render the front page ([#573](https://github.com/simpel/bibi/issues/573)) ([8e6a2fc](https://github.com/simpel/bibi/commit/8e6a2fccef951133c884b2fabeda14082f8ba93d))
+
 ## [7.2.0](https://github.com/simpel/bibi/compare/@bibi/web-v7.1.0...@bibi/web-v7.2.0) (2026-12-27)
 
 
