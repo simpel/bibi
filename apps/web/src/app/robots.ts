@@ -28,10 +28,15 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const allow = [
     "/$",
     ...routing.locales.map((locale) => `/${locale}$`),
+    "/sitemap.xml$",
     "/llms.txt$",
+    "/favicon.ico",
+    "/icon.svg",
+    "/apple-icon.png",
     "/opengraph-image.png",
     "/twitter-image.png",
     "/_next/static/",
+    "/_next/image",
     "/site/",
   ];
   return {
