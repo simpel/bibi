@@ -18,6 +18,7 @@ import { DisplayFormatsProvider } from "@/lib/time/display-formats-provider";
 import { loadDisplayFormats } from "@/server/display-formats";
 import webPackage from "../../../package.json";
 import "../globals.css";
+import { shareImages } from "@/lib/share-images";
 
 // Typefaces from the design system; tokens.css reads these variables.
 const sans = Schibsted_Grotesk({
@@ -65,14 +66,21 @@ export async function generateMetadata({
     namespace: "common",
   });
   const appName = t("appName");
+  const images = shareImages({ alt: appName });
   return {
     title: {
       default: appName,
       template: `%s · ${appName}`,
     },
     metadataBase: new URL(getEnv().BETTER_AUTH_URL),
-    openGraph: { siteName: appName, title: appName, type: "website", locale },
-    twitter: { card: "summary_large_image", title: appName },
+    openGraph: {
+      siteName: appName,
+      title: appName,
+      type: "website",
+      locale,
+      images: images.openGraph,
+    },
+    twitter: { card: "summary_large_image", title: appName, images: images.twitter },
     // The released version (release-please bumps package.json), readable in the page source.
     other: { "app-version": webPackage.version },
   };

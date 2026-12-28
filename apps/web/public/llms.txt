@@ -1,0 +1,13 @@
+# Bibi
+
+> Bibi is a Swedish booking system for conferences, food and drink at venues without a hotel system: experience centres, museums, conference estates, manor houses and restaurants with private rooms. Book the room, the food and the activity in one order, take payment by Swish, card or invoice, and send the run sheet to the kitchen.
+
+- Published price: 4 990 SEK a month excl. VAT, 10 seats included, 14 days free. Venues sign up themselves, no sales call.
+- Payments and accounting: Swish, Stripe (card), Fortnox and Visma eEkonomi.
+- Restaurant table booking with a booking page for guests.
+- Available in Swedish and English.
+
+## Pages
+
+- [Bibi (Swedish)](https://www.heybibi.se/sv): the front page, features and price
+- [Bibi (English)](https://www.heybibi.se/en): the same in English
