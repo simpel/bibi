@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.0.3](https://github.com/simpel/bibi/compare/@bibi/api-v5.0.2...@bibi/api-v5.0.3) (2026-12-28)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/core bumped to 8.1.2
+    * @bibi/logger bumped to 0.2.8
+  * devDependencies
+    * @bibi/config bumped to 1.6.1
+    * @bibi/db bumped to 6.1.2
+
 ## [5.0.2](https://github.com/simpel/bibi/compare/@bibi/api-v5.0.1...@bibi/api-v5.0.2) (2026-12-27)
 
 

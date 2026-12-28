@@ -1,5 +1,31 @@
 # Changelog
 
+## [7.2.2](https://github.com/simpel/bibi/compare/@bibi/web-v7.2.1...@bibi/web-v7.2.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* let crawlers read the sitemap, front page images and icons ([#575](https://github.com/simpel/bibi/issues/575)) ([55e43d3](https://github.com/simpel/bibi/commit/55e43d3e0297769501fce25929ff91523c9d80b8))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/ai bumped to 7.1.2
+    * @bibi/api bumped to 5.0.3
+    * @bibi/auth bumped to 1.6.3
+    * @bibi/config bumped to 1.6.1
+    * @bibi/core bumped to 8.1.2
+    * @bibi/db bumped to 6.1.2
+    * @bibi/graphql bumped to 5.0.3
+    * @bibi/i18n bumped to 6.1.2
+    * @bibi/logger bumped to 0.2.8
+    * @bibi/mail bumped to 2.0.3
+    * @bibi/mcp bumped to 7.1.2
+    * @bibi/storage bumped to 0.2.22
+    * @bibi/ui bumped to 4.0.3
+
 ## [7.2.1](https://github.com/simpel/bibi/compare/@bibi/web-v7.2.0...@bibi/web-v7.2.1) (2026-12-28)
 
 

@@ -1,5 +1,18 @@
 # Changelog
 
+## [7.1.2](https://github.com/simpel/bibi/compare/@bibi/ai-v7.1.1...@bibi/ai-v7.1.2) (2026-12-28)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @bibi/auth bumped to 1.6.3
+    * @bibi/config bumped to 1.6.1
+    * @bibi/core bumped to 8.1.2
+    * @bibi/db bumped to 6.1.2
+    * @bibi/logger bumped to 0.2.8
+
 ## [7.1.1](https://github.com/simpel/bibi/compare/@bibi/ai-v7.1.0...@bibi/ai-v7.1.1) (2026-12-27)
 
 

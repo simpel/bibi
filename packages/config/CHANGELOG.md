@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/simpel/bibi/compare/@bibi/config-v1.6.0...@bibi/config-v1.6.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* send replies to sign-in, invitation and billing mails to SUPPORT_EMAIL ([97ff796](https://github.com/simpel/bibi/commit/97ff79642f258b731c1dde03c068ddf13be64b81))
+
 ## [1.6.0](https://github.com/simpel/bibi/compare/@bibi/config-v1.5.0...@bibi/config-v1.6.0) (2026-12-27)
 
 
